@@ -5,7 +5,7 @@
   - agent-team/evidence/T-050/before/ (verify.sh before run on BASE, written by verify.sh)
   - agent-team/evidence/T-050/handoff.md (this file)
   - No .semgrepignore was written; no code or config file changed.
-- Evidence: before (BASE f5fea57, `./scripts/verify.sh T-050 --feature config --label before` printed `RESULT: PASS`, log in agent-team/evidence/T-050/before/) → after: not run, nothing to verify because the Stop rule fired before any change. Latest code commit on the branch (outside agent-team/): f5fea57 (BASE itself; this branch adds no file outside agent-team/).
+- Evidence: before (BASE f5fea57, `./scripts/verify.sh T-050 --feature config --label before` printed `RESULT: PASS`, log in agent-team/evidence/T-050/before/) → after: not run, nothing to verify because the Stop rule fired before any change. Latest code commit on the branch (outside agent-team/): 49c91ad, inherited from master; this branch adds no file outside agent-team/.
 - Not verified:
   - Done-when 1: semgrep's built-in default ignore list and whether a .semgrepignore replaces it. The brief allows reading it only with WebFetch; WebFetch is not among the tools of this session, and no copy of semgrep's source exists on this machine (searched the user profile and the temp folder for semgrep/*ignore* files, none found). The orchestrator's note allows only a real page, so per the Stop rule I did not write defaults.txt or .semgrepignore from memory. The coordinator expectation in the brief's Context stays unconfirmed.
   - Done-when 2, 3 (after), 5, 7: depend on Done-when 1; not done.
