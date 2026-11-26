@@ -1,21 +1,29 @@
 # T-050 Handoff (owner)
 
-- Status: BLOCKED
+- Status: BLOCKED (Done-when 4 only; every other Done-when item is done)
 - What changed:
-  - agent-team/evidence/T-050/before/ (verify.sh before run on BASE, written by verify.sh)
-  - agent-team/evidence/T-050/handoff.md (this file)
-  - No .semgrepignore was written; no code or config file changed.
-- Evidence: before (BASE f5fea57, `./scripts/verify.sh T-050 --feature config --label before` printed `RESULT: PASS`, log in agent-team/evidence/T-050/before/) → after: not run, nothing to verify because the Stop rule fired before any change. Latest code commit on the branch (outside agent-team/): 49c91ad, inherited from master; this branch adds no file outside agent-team/.
+  - .semgrepignore (new, repo root): 20 lines, the pattern lines of semgrep's default list as the docs page reproduces it, minus tests/ and test/; LF; no comments or blank lines.
+  - agent-team/evidence/T-050/defaults.txt: the default list, its source (orchestrator's note of 2026-11-25, docs page URL), the replace-vs-add reading, and the entry-by-entry comparison with the coordinator's expected list.
+  - agent-team/evidence/T-050/file-check.txt: .semgrepignore content, line count, line endings.
+  - agent-team/evidence/T-050/scope-check.txt: `git diff --stat BASE..8e941ef`.
+  - agent-team/evidence/T-050/before/ and after/: verify.sh logs.
+  - agent-team/evidence/T-050/handoff.md: this file.
+- Evidence: before (BASE f5fea57, `./scripts/verify.sh T-050 --feature config --label before` printed `RESULT: PASS`, agent-team/evidence/T-050/before/) → after (8e941ef, `./scripts/verify.sh T-050 --feature config --label after` printed `RESULT: PASS`, agent-team/evidence/T-050/after/; `./scripts/guards.sh` exited 0 with no output). Latest code commit (outside agent-team/): 8e941ef.
+- Done-when 1 source: the session orchestrator's note of 2026-11-25, passed on by the coordinator. The orchestrator read the list from https://docs.semgrep.dev/ignoring-files-folders-code. The owner had no WebFetch tool and did not read the page itself. The coordinator's expected list does not match exactly. The docs list adds .git, .svn, .hg, _darcs, CVS, _opam/, _build/, _cargo/ and testsuite/, and it lacks .semgrep and .semgrep_logs/. The expectation that a .semgrepignore replaces the defaults matches the docs. Owner choice: a docs page is a source the brief's Done-when 1 accepts ("the URL of semgrep's documentation page ... or the session orchestrator's note"), so the Stop rule did not fire.
+- First rule scan: the first semgrep rule scan of tests/ happens in CI on the pull request (answer 4 of 2026-11-22). Because the job uses `--error`, the security job may fail there on findings in test files. Those findings are not fixed in this task; they go to the coordinator as new briefs, with no `nosemgrep` lines.
 - Not verified:
-  - Done-when 1: semgrep's built-in default ignore list and whether a .semgrepignore replaces it. The brief allows reading it only with WebFetch; WebFetch is not among the tools of this session, and no copy of semgrep's source exists on this machine (searched the user profile and the temp folder for semgrep/*ignore* files, none found). The orchestrator's note allows only a real page, so per the Stop rule I did not write defaults.txt or .semgrepignore from memory. The coordinator expectation in the brief's Context stays unconfirmed.
-  - Done-when 2, 3 (after), 5, 7: depend on Done-when 1; not done.
-  - Done-when 4: semgrep is not runnable in this session (orchestrator's note). Exact commands for whoever can run it, in the worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-050:
-    - On BASE (f5fea57, before .semgrepignore is added): `semgrep --version > agent-team/evidence/T-050/ls-before.txt && semgrep scan --x-ls-long --metrics=off >> agent-team/evidence/T-050/ls-before.txt 2>&1`
-    - On the owner's last commit (with .semgrepignore): `semgrep --version > agent-team/evidence/T-050/ls-after.txt && semgrep scan --x-ls-long --metrics=off >> agent-team/evidence/T-050/ls-after.txt 2>&1`
-    - Then replace every absolute path in both files with a placeholder such as `<REPO>`, and write ls-compare.txt listing each file whose selected/ignored state differs between the two; all must sit under a folder named tests/.
-  - Done-when 6 note, for when the task resumes: the first semgrep rule scan of tests/ happens in CI on the pull request (answer 4 of 2026-11-22), the security job may fail there because of `--error`, and findings are not fixed in this task.
+  - The default list comes from the docs page's reproduction of the template, not from semgrep's source file. Both source URLs returned HTTP 404 to the orchestrator. It is not checked against the semgrep version that CI installs (latest via pipx), which may differ. The docs page also contradicts itself: the Override section names `/vendors`, while the template has `vendor/`.
+  - Replace vs add: the docs have no single explicit sentence. "A local .semgrepignore replaces the defaults" is a reading of three quotes; see defaults.txt.
+  - Done-when 4 (BLOCKED, this item only): semgrep cannot run in this session. Run these exact commands in the worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-050:
+    - On BASE f5fea57 (no .semgrepignore): `semgrep --version > agent-team/evidence/T-050/ls-before.txt && semgrep scan --x-ls-long --metrics=off >> agent-team/evidence/T-050/ls-before.txt 2>&1`
+    - On 8e941ef (with .semgrepignore): `semgrep --version > agent-team/evidence/T-050/ls-after.txt && semgrep scan --x-ls-long --metrics=off >> agent-team/evidence/T-050/ls-after.txt 2>&1`
+    - Then replace every absolute path in both files with a placeholder such as `<REPO>`. Write ls-compare.txt listing every file whose selected/ignored state changed; all must sit under a folder named tests/. Every tracked file under tests/ and agent-team/evidence/*/proposed/tests/ must be selected after.
+  - Line endings: .gitattributes has no rule for .semgrepignore and core.autocrlf is true. A Windows checkout may write CRLF to the working file. The committed blob is LF (`git ls-files --eol`: i/lf w/lf). Whether semgrep tolerates CRLF in a local Windows run was not checked.
+  - The CI run itself (no agent can read it).
 - Follow-ups:
-  - Give the T-050 owner a way to read semgrep's default ignore list: either a session with WebFetch, or the session orchestrator reads it (semgrep docs page on ignoring files, or the source file that defines the default .semgrepignore, for the version CI's pipx uses) and records URL, date and version for defaults.txt. Then rerun T-050 from Done-when 1.
-  - Done-when 4 still needs someone who can run `semgrep scan --x-ls-long --metrics=off` (commands above).
+  - Done-when 4: the session orchestrator (or the human) runs the two `--x-ls-long` commands above and saves ls-before.txt, ls-after.txt and ls-compare.txt.
+  - Optional: compare .semgrepignore with semgrep's real template source once it is reachable (both source URLs gave 404 on 2026-11-25).
+  - Optional (needs a brief, .gitattributes is out of scope here): add `.semgrepignore text eol=lf` to .gitattributes.
+  - Already in the brief's "Left for the human": add .semgrepignore to the deny list and the CI checks pattern.
 
-BLOCKED: Done-when 1 needs semgrep's built-in default ignore list read from semgrep's documentation or source (URL or version plus date). This session has no WebFetch tool and no local semgrep source, so the Stop rule forbids writing .semgrepignore from memory. Need: a run with WebFetch available, or the orchestrator's note of the list with the URL/version it was read from. Done-when 4 is separately blocked on a semgrep run (commands above).
+BLOCKED: Done-when 4 only. It needs someone who can run `semgrep scan --x-ls-long --metrics=off` on BASE f5fea57 and on 8e941ef in the T-050 worktree (exact commands above), saving ls-before.txt, ls-after.txt and ls-compare.txt to agent-team/evidence/T-050/.
