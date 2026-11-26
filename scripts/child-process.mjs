@@ -17,6 +17,7 @@ const CLOSERS = [')', ']', '}'];
 const PUNCTS = ['...', '?.', '=>', '++', '--'];
 const REGEX_AFTER = ['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await'];
 const LINE_BREAKS = [10, 13, 8232, 8233];
+const REGEX = /^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])*(\/?)[\w$]*/;
 const MESSAGE = 'GUARD FAIL [child-process]: Start child processes with execFile, execFileSync, spawn or spawnSync, a fixed command (a string literal or process.execPath) and no shell option';
 
 const isWord = (ch) => ch !== undefined && (/[A-Za-z0-9_$#\\]/.test(ch) || ch.charCodeAt(0) > 127);
@@ -25,8 +26,8 @@ const isDot = (token) => is(token, 'punct', '.') || is(token, 'punct', '?.');
 const isOpener = (token) => token.type === 'punct' && OPENERS.includes(token.value);
 const byPlace = (a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line || (a.rule ?? '').localeCompare(b.rule ?? ''));
 
-const cook = (raw) => raw.replace(/\\(u\{([0-9a-fA-F]+)\}|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|\r\n|[\s\S])/g, (all, rest, braced, four, two) => {
-  const code = parseInt(braced ?? four ?? two, 16);
+const cook = (raw) => raw.replace(/\\(u\{([0-9a-fA-F]+)\}|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|([0-3][0-7]{0,2}|[4-7][0-7]?)|\r\n|[\s\S])/g, (all, rest, braced, four, two, octal) => {
+  const code = octal === undefined ? parseInt(braced ?? four ?? two, 16) : parseInt(octal, 8);
   if (!Number.isNaN(code)) return code > 0x10ffff ? '' : String.fromCodePoint(code);
   return LINE_BREAKS.includes(rest.charCodeAt(0)) ? '' : rest;
 });
@@ -41,12 +42,8 @@ function tokenize(text) {
     i = to;
   };
   const push = (type, value) => tokens.push({ type, value, line });
-  const regexNext = () => {
-    const last = tokens[tokens.length - 1];
-    if (last === undefined) return true;
-    if (last.type === 'name') return REGEX_AFTER.includes(last.value) && !isDot(tokens[tokens.length - 2]);
-    return last.type === 'punct' && ![')', ']', '}', '++', '--'].includes(last.value);
-  };
+  const regexNext = (last = tokens[tokens.length - 1]) => last === undefined || (last.type === 'name'
+    ? REGEX_AFTER.includes(last.value) && !isDot(tokens[tokens.length - 2]) : last.type === 'punct' && ![')', ']', '}', '++', '--'].includes(last.value));
   const template = (token) => {
     let j = i;
     while (j < text.length && text[j] !== '`' && !(text[j] === '$' && text[j + 1] === '{')) j += text[j] === '\\' ? 2 : 1;
@@ -70,16 +67,7 @@ function tokenize(text) {
     else if (two === '/' + '/') move(text.includes('\n', i) ? text.indexOf('\n', i) : text.length);
     else if (two === '/' + '*') move(text.includes('*' + '/', i + 2) ? text.indexOf('*' + '/', i + 2) + 2 : text.length);
     else if (ch === '/' && regexNext()) {
-      let j = i + 1;
-      let inClass = false;
-      while (j < text.length && text[j] !== '\n' && (inClass || text[j] !== '/')) {
-        if (text[j] === '\\') j += 1;
-        else if (text[j] === '[') inClass = true;
-        else if (text[j] === ']') inClass = false;
-        j += 1;
-      }
-      j += 1;
-      while (isWord(text[j])) j += 1;
+      const j = i + text.slice(i).match(REGEX)[0].length;
       push('regex', text.slice(i, j));
       move(j);
     } else if (ch === '\'' || ch === '"') {
@@ -105,6 +93,7 @@ function tokenize(text) {
       const value = PUNCTS.find((p) => p === text.slice(i, i + 3) || (p === two && !(p === '?.' && /[0-9]/.test(text[i + 2] ?? '')))) ?? ch;
       if (value === '{') stack.push('brace');
       else if (value === '}') stack.pop();
+      else if (value === '/' && ((m) => m[1] === '/' && /`|\/\*/.test(m[0]))(text.slice(i).match(REGEX))) push('unclear', '/');
       push('punct', value);
       move(i + value.length);
     }
@@ -152,9 +141,11 @@ function staticImport(tokens, at) {
 }
 
 const isObject = (arg) => is(arg[0], 'punct', '{') && closing(arg, 0) === arg.length - 1;
-const isFunction = (arg) => is(arg[0], 'name', 'function') || is(arg[0], 'name', 'async')
-  || (arg[0]?.type === 'name' && is(arg[1], 'punct', '=>'))
-  || (is(arg[0], 'punct', '(') && is(arg[closing(arg, 0) + 1], 'punct', '=>'));
+const isFunction = (arg, body = is(arg[0], 'name', 'async') ? arg.slice(1) : arg) => {
+  const params = body.findIndex((t) => is(t, 'punct', '('));
+  if (is(body[0], 'name', 'function')) return params > 0 && is(body[closing(body, params) + 1], 'punct', '{') && closing(body, closing(body, params) + 1) === body.length - 1;
+  return (body[0]?.type === 'name' && is(body[1], 'punct', '=>')) || (params === 0 && is(body[closing(body, 0) + 1], 'punct', '=>'));
+};
 
 function checkText(file, text) {
   const tokens = tokenize(text);
@@ -164,6 +155,7 @@ function checkText(file, text) {
   const names = new Set();
   const inImport = new Set();
   tokens.forEach((token, at) => {
+    if (token.type === 'unclear') add(token.line, 'parse');
     if ((token.type !== 'str' && token.type !== 'tpl') || !SPECIFIERS.includes(token.value)) return;
     const named = staticImport(tokens, at);
     if (named === null) add(token.line, 'import');
@@ -189,13 +181,16 @@ function checkText(file, text) {
     if (exception) excepted = true;
     else if (!literal && !execPath) add(token.line, 'command');
     const inside = tokens.slice(at + 2, end);
-    if (inside.some((t) => (t.type === 'name' || t.type === 'str' || t.type === 'tpl') && t.value === SHELL)) add(token.line, 'shell');
+    const keyed = (value) => inside.some((t) => (t.type === 'name' || t.type === 'str' || t.type === 'tpl') && t.value === value);
+    if (keyed(SHELL)) add(token.line, 'shell');
+    if (keyed('__proto__')) add(token.line, 'options');
     const open = [];
-    for (const t of inside) {
+    inside.forEach((t, k) => {
+      const computed = is(t, 'punct', '[') && (is(inside[k - 1], 'punct', '{') || is(inside[k - 1], 'punct', ','));
+      if ((is(t, 'punct', '...') || computed) && open[open.length - 1] === '{') add(token.line, 'options');
       if (isOpener(t)) open.push(t.value);
       else if (t.type === 'punct' && CLOSERS.includes(t.value)) open.pop();
-      else if (is(t, 'punct', '...') && open[open.length - 1] === '{') add(token.line, 'options');
-    }
+    });
     if (list.length > 2 && !isObject(list[2]) && !isFunction(list[2])) add(token.line, 'options');
   });
   return { calls, findings: [...found.values()] };

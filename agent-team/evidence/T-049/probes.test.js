@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { checkTree } from '../../../scripts/child-process.mjs';
 
 const CP = 'child' + '_process';
@@ -89,6 +90,27 @@ test('probe: symbolic links and junctions to a file and to a folder', (t) => {
   linkProbe(t, 'dir symlink to a folder', 'dir', true);
   linkProbe(t, 'junction to a folder', 'junction', true);
   linkProbe(t, 'junction to a file', 'junction', false);
+});
+
+test('probe round 2: does Node honour a shell option inherited through __proto__', (t) => {
+  const run = (options) => {
+    const result = spawnSync('ver', [], { encoding: 'utf8', windowsHide: true, ...options });
+    return result.error ? `error ${result.error.code} (no shell used)` : `status ${result.status}, output ${result.stdout.trim() ? 'present' : 'empty'} (cmd.exe ran the builtin ver)`;
+  };
+  t.diagnostic(`own shell option (control): ${run({ [SH]: true })}`);
+  t.diagnostic(`no shell option (control): ${run({})}`);
+  t.diagnostic(`inherited through __proto__: ${run({ __proto__: { [SH]: true } })}`);
+});
+
+test('probe round 2: a regular expression after ) holding a backtick or a comment opener', (t) => {
+  const call = "execFile('git', [], { " + SH + ': true });\n';
+  const head = "import { execFile } from 'node:" + CP + "';\n";
+  withTree({ 'tests/a.js': head + 'if (x) /`/.test(y);\n' + call + call + 'const z = `end`;\n' + call }, (root) => say(t, 'backtick in a regex after )', listed(root)));
+  withTree({ 'tests/a.js': head + 'if (x) /\\/*/.test(y);\n' + call + 'const z = 1; /' + '* *' + '/\n' + call }, (root) => say(t, 'comment opener in a regex after )', listed(root)));
+});
+
+test('probe round 2: other file extensions Node can run', (t) => {
+  withTree({ 'tests/a.ts': BAD, 'tests/b.mts': BAD, 'tests/c.cts': BAD, 'tests/d': BAD }, (root) => say(t, '.ts, .mts, .cts and no extension', listed(root)));
 });
 
 test('probe: tests/ itself a junction to a folder with a bad call', (t) => {
