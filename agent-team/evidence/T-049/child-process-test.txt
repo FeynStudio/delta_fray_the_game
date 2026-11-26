@@ -1,0 +1,62 @@
+T-049 Done-when 3 and 5: node --test tests/child-process.test.js on commit 9283912 (worktree root, Windows 11, Node from PATH)
+Output copied word for word from the run (the permission system refuses shell redirection, so it was saved with the editor). Exit code 0.
+
+✔ checkTree passes a 'git' command (4.3658ms)
+✔ checkTree passes a "git" command (1.5482ms)
+✔ checkTree passes process.execPath as the command (2.0299ms)
+✔ checkTree passes an options literal without the option (2.1758ms)
+✔ checkTree passes a call spread over several lines (1.7283ms)
+✔ checkTree passes an arguments array with spreads (1.3732ms)
+✔ checkTree passes a callback as fourth argument (1.2368ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (1.3112ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (1.3528ms)
+✔ checkTree flags shell: true (1.5369ms)
+✔ checkTree flags shell: false (1.2322ms)
+✔ checkTree flags 'shell': true (1.2239ms)
+✔ checkTree flags { shell } (1.1108ms)
+✔ checkTree flags { ...opts } (1.1457ms)
+✔ checkTree flags options passed as a variable (1.3697ms)
+✔ checkTree flags a variable as the command (1.9643ms)
+✔ checkTree flags a member as the command (1.2239ms)
+✔ checkTree flags a call as the command (1.506ms)
+✔ checkTree flags a template literal as the command (1.2957ms)
+✔ checkTree flags bare exec( without an import (1.2772ms)
+✔ checkTree flags bare execSync( with an import (1.1668ms)
+✔ checkTree flags importing exec (1.1714ms)
+✔ checkTree flags importing execSync (1.135ms)
+✔ checkTree flags importing fork (1.0774ms)
+✔ checkTree flags a namespace import (1.2857ms)
+✔ checkTree flags a default import (1.1055ms)
+✔ checkTree flags an as rename (1.1012ms)
+✔ checkTree flags the specifier 'child_process' (1.5743ms)
+✔ checkTree flags require('node:child_process') (1.1079ms)
+✔ checkTree flags import('node:child_process') (1.1504ms)
+✔ checkTree flags promisify(execFile) (1.2099ms)
+✔ checkTree flags const run = spawn (1.3106ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (1.1582ms)
+✔ checkTree flags spawn(exe, in another file (1.5367ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (1.1239ms)
+✔ checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else (6.8746ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (2.408ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (2.2564ms)
+✔ report gives no lines and code 0 for no finding (0.1413ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.0851ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (115.829ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (39.156ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.2136
+
+Notes:
+- Every case test asserts the exact `path:line: rule` list with assert.deepEqual (CLEAN cases: []; FLAGGED cases: the listed lines).
+- The tree test runs on ROOT (the repo root): findings empty, and calls as `file name` pairs equal exactly
+  scripts/handoff-check.mjs execFileSync, scripts/smoke.mjs spawn, tests/child-process.test.js execFileSync,
+  tests/conflict-markers.test.js execFileSync, tests/handoff-check.test.js execFile, tests/home-paths.test.js execFileSync,
+  tests/syntax-check.test.js execFileSync (the inventory of call-sites.txt plus the new test's own call).
+- The file symlink test ran (this Windows user may make file symlinks); where that is refused it skips with the error code.
+- Duration: 313 ms for the whole file in its own run, under the 1 s budget; the run-directly case (two Node starts) takes about 116 ms.

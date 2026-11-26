@@ -1,0 +1,8 @@
+T-049 Done-when 4: the checker run directly on the worktree, code commit 9283912.
+Command (worktree root): node scripts/child-process.mjs
+Output: nothing (empty stdout and stderr).
+Exit code: 0 (the Bash tool reported a normal completion with no output; a non-zero exit is reported by the tool as "Exit code N", as it did during development when an earlier draft printed two findings).
+
+The exit 1 with the GUARD FAIL line on a bad call is shown by the test
+"run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call"
+in child-process-test.txt. Hooking it into guards.sh is the human's step after the merge (apply-steps.txt) and is not proven here.

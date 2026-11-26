@@ -1,0 +1,16 @@
+T-049 Done-when 7: self-check on code commit 9283912 (worktree root, Windows 11).
+
+1. `node scripts/no-comments.mjs && node scripts/conflict-markers.mjs && node scripts/home-paths.mjs && echo "three checkers exit 0"`
+   Output: three checkers exit 0
+   (each command runs only when the one before it exited 0)
+
+2. Grep (ripgrep) for the pattern  eval\(|new Function|fetch\(|http:|https:
+   in scripts/child-process.mjs, tests/child-process.test.js and agent-team/evidence/T-049/probes.test.js
+   Result: No matches found.
+   Control: the same file glob with the pattern ^import found 3, 8 and 5 lines in those three files, so all three were searched.
+
+3. Duration of tests/child-process.test.js (child-process-test.txt): duration_ms 313.2136 for the file in its own run, which
+   includes Node start-up of the test runner; the slowest case, the run-directly test that starts Node twice, took 115.829 ms.
+   Added to the unit tests of verify.sh: under 1 s (see also the after log, where the whole unit-test step is compared with before).
+
+4. `node scripts/child-process.mjs` (the checker on its own repo, its own source and test included): no output, exit 0 (run-direct.txt).

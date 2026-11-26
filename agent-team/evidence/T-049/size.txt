@@ -1,0 +1,8 @@
+T-049 Done-when 2: size of the two new files, BASE 1d58b54 to code commit 9283912.
+Command: git -C <worktree> diff --numstat 1d58b54 9283912 -- scripts tests
+
+243	0	scripts/child-process.mjs
+153	0	tests/child-process.test.js
+
+Added lines total: 396 (limit 400). Removed: 0.
+`git -C <worktree> diff --stat 1d58b54 9283912 -- scripts/guards.sh` printed nothing: scripts/guards.sh is unchanged from BASE.
