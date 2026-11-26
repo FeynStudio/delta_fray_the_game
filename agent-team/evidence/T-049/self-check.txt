@@ -1,16 +1,13 @@
-T-049 Done-when 7: self-check on code commit 9283912 (worktree root, Windows 11).
+T-049 Done-when 7: self-check (worktree root, Windows 11, Node v24.15.0).
 
-1. `node scripts/no-comments.mjs && node scripts/conflict-markers.mjs && node scripts/home-paths.mjs && echo "three checkers exit 0"`
-   Output: three checkers exit 0
+Review round 1, on the round 1 code (committed unchanged as ce4c743):
+1. `node scripts/child-process.mjs && node scripts/no-comments.mjs && node scripts/conflict-markers.mjs && node scripts/home-paths.mjs && ./scripts/guards.sh && echo "all exit 0"`
+   Output: all exit 0
    (each command runs only when the one before it exited 0)
+2. Grep (ripgrep) for  eval\(|new Function|fetch\(|http:|https:  in scripts/child-process.mjs, tests/child-process.test.js and
+   agent-team/evidence/T-049/probes.test.js: No matches found. (Round 0 control: the same glob with ^import matched all three files.)
+3. Duration: tests/child-process.test.js 301 ms in its own run; unit-test step of verify.sh 12963 ms before, 13038 ms after2 (+75 ms).
+4. probes.test.js now imports spawnSync from node:child_process for the __proto__ probe (a fixed command, 'ver', no shell except in the
+   control case that sets one on purpose); it lives under agent-team/evidence/, which the checker does not cover.
 
-2. Grep (ripgrep) for the pattern  eval\(|new Function|fetch\(|http:|https:
-   in scripts/child-process.mjs, tests/child-process.test.js and agent-team/evidence/T-049/probes.test.js
-   Result: No matches found.
-   Control: the same file glob with the pattern ^import found 3, 8 and 5 lines in those three files, so all three were searched.
-
-3. Duration of tests/child-process.test.js (child-process-test.txt): duration_ms 313.2136 for the file in its own run, which
-   includes Node start-up of the test runner; the slowest case, the run-directly test that starts Node twice, took 115.829 ms.
-   Added to the unit tests of verify.sh: under 1 s (see also the after log, where the whole unit-test step is compared with before).
-
-4. `node scripts/child-process.mjs` (the checker on its own repo, its own source and test included): no output, exit 0 (run-direct.txt).
+Round 0, code commit 9283912: the same three checkers exited 0, the same Grep found nothing, the test file took 313 ms.

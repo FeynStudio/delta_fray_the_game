@@ -1,41 +1,63 @@
-T-049 Done-when 6: probes on Windows 11 (the owner's platform); Linux and macOS not run.
+T-049 Done-when 6: probes on Windows 11 (the owner's platform), Node v24.15.0; Linux and macOS not run.
 Command (worktree root): node --test agent-team/evidence/T-049/probes.test.js
-Output, copied word for word from the run (the permission system refuses shell redirection, so it was saved with the editor):
+Run on code commit ce4c743 (review round 1 fixes). The round 0 run on 9283912 gave the same lines for the first seven probes, except that the
+round 2 probes did not exist yet. Output copied word for word (the permission system refuses shell redirection, so it was saved with the editor):
 
-✔ probe: %2F and %5C in a file name under tests/ (5.5227ms)
+✔ probe: %2F and %5C in a file name under tests/ (5.063ms)
 ℹ encoded separators: findings ["tests/a%2Fb.js:2: shell","tests/c%5Cd.mjs:2: shell","tests/e%2f.js:2: shell"]; bad call gets through: no
-✔ probe: TESTS and Scripts as the folder names on disk (2.9409ms)
+✔ probe: TESTS and Scripts as the folder names on disk (2.7075ms)
 ℹ TESTS folder: findings ["tests/a.js:2: shell"]; bad call gets through: no
 ℹ Scripts folder: findings ["scripts/a.mjs:2: shell"]; bad call gets through: no
-✔ probe: the root path given in another letter case (1.7096ms)
+✔ probe: the root path given in another letter case (1.5324ms)
 ℹ root path upper case: findings ["tests/a.js:2: shell"]; bad call gets through: no
 ℹ root path lower case: findings ["tests/a.js:2: shell"]; bad call gets through: no
-✔ probe: NODE_MODULES under tests/ and a .MJS file (5.3218ms)
+✔ probe: NODE_MODULES under tests/ and a .MJS file (5.4033ms)
 ℹ NODE_MODULES folder: findings ["tests/NODE_MODULES/p/a.js:2: shell"]; bad call gets through: no
 ℹ .MJS extension: findings ["tests/A.MJS:2: shell"]; bad call gets through: no
 ℹ node_modules folder (skipped by design): findings []; bad call gets through: YES
-✔ probe: 8.3 short name of a long file name (2.164ms)
+✔ probe: 8.3 short name of a long file name (1.5613ms)
 ℹ 8.3 short name AVERYL~1.JS exists: true
 ℹ long name reported: findings ["tests/averylongfilename.test.js:2: shell"]; bad call gets through: no
-✔ probe: NTFS alternate data stream holding a bad call (1.6532ms)
+✔ probe: NTFS alternate data stream holding a bad call (1.5085ms)
 ℹ stream x.mjs:s.mjs: findings []; bad call gets through: YES
-✔ probe: symbolic links and junctions to a file and to a folder (8.7244ms)
+✔ probe: symbolic links and junctions to a file and to a folder (8.8795ms)
 ℹ file symlink to a file: findings ["tests/l.js:0: link"]; bad call gets through: no
 ℹ dir symlink to a folder: findings ["tests/l:0: link"]; bad call gets through: no
 ℹ junction to a folder: findings ["tests/l:0: link"]; bad call gets through: no
 ℹ junction to a file: findings ["tests/l.js:0: link"]; bad call gets through: no
-✔ probe: tests/ itself a junction to a folder with a bad call (1.8182ms)
+✔ probe round 2: does Node honour a shell option inherited through __proto__ (28.7758ms)
+ℹ own shell option (control): status 0, output present (cmd.exe ran the builtin ver)
+ℹ no shell option (control): error ENOENT (no shell used)
+ℹ inherited through __proto__: error ENOENT (no shell used)
+✔ probe round 2: a regular expression after ) holding a backtick or a comment opener (3.3266ms)
+ℹ backtick in a regex after ): findings ["tests/a.js:2: parse"]; bad call gets through: no
+ℹ comment opener in a regex after ): findings ["tests/a.js:2: parse","tests/a.js:5: shell"]; bad call gets through: no
+✔ probe round 2: other file extensions Node can run (2.801ms)
+ℹ .ts, .mts, .cts and no extension: findings []; bad call gets through: YES
+✔ probe: tests/ itself a junction to a folder with a bad call (1.7962ms)
 ℹ tests/ as a junction: findings ["tests:0: link"]; bad call gets through: no
-ℹ tests 8
+ℹ tests 11
 ℹ suites 0
-ℹ pass 8
+ℹ pass 11
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 97.968
+ℹ duration_ms 134.476
 
 Reading:
-- Gets through: a bad call held in an NTFS alternate data stream (tests/x.mjs:s.mjs); the walk lists only the main stream. A bad call in a folder named exactly node_modules (skipped by design, as the brief says).
-- Found: encoded separators in file names, TESTS/Scripts folder names on disk, a root path in another case, NODE_MODULES (names are compared exactly, so only node_modules is skipped), .MJS, a long file name with an 8.3 short name (the report uses the long name from the folder listing), every symlink and junction (to a file and to a folder, and tests/ itself as a junction) as one `link` finding with line 0, target not read.
+- Gets through: a bad call held in an NTFS alternate data stream (tests/x.mjs:s.mjs; the walk lists only the main stream); a bad call in a
+  folder named exactly node_modules (skipped by design); files with .ts, .mts, .cts or no extension (only .js, .mjs and .cjs are checked).
+- __proto__ (review round 1, issue 2): the probe starts the cmd.exe builtin `ver` with spawnSync. With an own shell option cmd.exe runs it
+  (control); with no option, and with the option inherited through `{ __proto__: { shell: true } }`, Node does not use a shell (ENOENT).
+  So on Node v24.15.0 an inherited shell option is not honoured. The checker flags a `__proto__` key as `options` anyway. The first run
+  of this probe used `echo`, which runs without a shell here because an echo.exe is on PATH, so that run could not tell the cases apart
+  and was replaced by `ver`.
+- Regular expression after `)` (review round 1, issue 5): before the fix, a backtick inside such a regex hid every following call in the
+  fixture up to the next backtick (run during round 1 before the `parse` finding was added: findings [], all three bad calls hidden). Now the line is a `parse` finding, so the file fails.
+  With `/*` inside such a regex, the `parse` finding is given and the calls after the closing `*/` are found again (line 5); the call on
+  line 3, inside the misread comment, is still not seen, but the file fails on the `parse` finding.
+- Found: encoded separators in file names, TESTS/Scripts folder names on disk, a root path in another case, NODE_MODULES (names are
+  compared exactly, so only node_modules is skipped), .MJS, a long file name with an 8.3 short name (the report uses the long name), every
+  symlink and junction (to a file and to a folder, and tests/ itself as a junction) as one `link` finding with line 0, target not read.
 - Note: with a folder named TESTS on disk the report names it tests/ (the name the checker asked for), not TESTS/.
