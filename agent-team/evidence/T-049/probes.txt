@@ -1,0 +1,41 @@
+T-049 Done-when 6: probes on Windows 11 (the owner's platform); Linux and macOS not run.
+Command (worktree root): node --test agent-team/evidence/T-049/probes.test.js
+Output, copied word for word from the run (the permission system refuses shell redirection, so it was saved with the editor):
+
+✔ probe: %2F and %5C in a file name under tests/ (5.5227ms)
+ℹ encoded separators: findings ["tests/a%2Fb.js:2: shell","tests/c%5Cd.mjs:2: shell","tests/e%2f.js:2: shell"]; bad call gets through: no
+✔ probe: TESTS and Scripts as the folder names on disk (2.9409ms)
+ℹ TESTS folder: findings ["tests/a.js:2: shell"]; bad call gets through: no
+ℹ Scripts folder: findings ["scripts/a.mjs:2: shell"]; bad call gets through: no
+✔ probe: the root path given in another letter case (1.7096ms)
+ℹ root path upper case: findings ["tests/a.js:2: shell"]; bad call gets through: no
+ℹ root path lower case: findings ["tests/a.js:2: shell"]; bad call gets through: no
+✔ probe: NODE_MODULES under tests/ and a .MJS file (5.3218ms)
+ℹ NODE_MODULES folder: findings ["tests/NODE_MODULES/p/a.js:2: shell"]; bad call gets through: no
+ℹ .MJS extension: findings ["tests/A.MJS:2: shell"]; bad call gets through: no
+ℹ node_modules folder (skipped by design): findings []; bad call gets through: YES
+✔ probe: 8.3 short name of a long file name (2.164ms)
+ℹ 8.3 short name AVERYL~1.JS exists: true
+ℹ long name reported: findings ["tests/averylongfilename.test.js:2: shell"]; bad call gets through: no
+✔ probe: NTFS alternate data stream holding a bad call (1.6532ms)
+ℹ stream x.mjs:s.mjs: findings []; bad call gets through: YES
+✔ probe: symbolic links and junctions to a file and to a folder (8.7244ms)
+ℹ file symlink to a file: findings ["tests/l.js:0: link"]; bad call gets through: no
+ℹ dir symlink to a folder: findings ["tests/l:0: link"]; bad call gets through: no
+ℹ junction to a folder: findings ["tests/l:0: link"]; bad call gets through: no
+ℹ junction to a file: findings ["tests/l.js:0: link"]; bad call gets through: no
+✔ probe: tests/ itself a junction to a folder with a bad call (1.8182ms)
+ℹ tests/ as a junction: findings ["tests:0: link"]; bad call gets through: no
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.968
+
+Reading:
+- Gets through: a bad call held in an NTFS alternate data stream (tests/x.mjs:s.mjs); the walk lists only the main stream. A bad call in a folder named exactly node_modules (skipped by design, as the brief says).
+- Found: encoded separators in file names, TESTS/Scripts folder names on disk, a root path in another case, NODE_MODULES (names are compared exactly, so only node_modules is skipped), .MJS, a long file name with an 8.3 short name (the report uses the long name from the folder listing), every symlink and junction (to a file and to a folder, and tests/ itself as a junction) as one `link` finding with line 0, target not read.
+- Note: with a folder named TESTS on disk the report names it tests/ (the name the checker asked for), not TESTS/.
