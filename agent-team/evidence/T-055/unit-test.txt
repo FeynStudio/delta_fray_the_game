@@ -1,0 +1,36 @@
+Output of node --test tests/count-leftovers.test.js, run from the worktree root, copied unchanged from the Bash tool output (tool reported success, exit 0).
+Note: a first run, before this one, failed the new test only (25 pass, 1 fail) because an edit had dropped the space after the new first argument; the new test caught it, the space was put back, and this is the run after that.
+✔ parseWait: [] gives 0 (0.7688ms)
+✔ parseWait: ["0"] gives 0 (0.0994ms)
+✔ parseWait: ["15"] gives 15 (0.0975ms)
+✔ parseWait: ["120"] gives 120 (0.0764ms)
+✔ parseWait: ["121"] gives null (0.0824ms)
+✔ parseWait: ["-1"] gives null (0.0578ms)
+✔ parseWait: ["1.5"] gives null (0.0534ms)
+✔ parseWait: ["abc"] gives null (0.0481ms)
+✔ parseWait: [""] gives null (0.0756ms)
+✔ parseWait: ["1e1"] gives null (0.1107ms)
+✔ parseWait: ["0x1"] gives null (0.0875ms)
+✔ parseWait: ["15","1"] gives null (0.0501ms)
+✔ countImage: a CRLF listing gives 2 for chrome.exe (0.1856ms)
+✔ countImage: a CRLF listing gives 1 for msedge.exe (0.7212ms)
+✔ countImage: an LF listing gives 2 for chrome.exe (0.0646ms)
+✔ countImage: an LF listing gives 1 for msedge.exe (0.0352ms)
+✔ countImage: the INFO line for no match gives 0 for chrome.exe (0.0306ms)
+✔ countImage: another case gives 0 for chrome.exe (0.0975ms)
+✔ countImage: a longer name gives 0 for chrome.exe (0.044ms)
+✔ countImage: a leading blank gives 0 for chrome.exe (0.0303ms)
+✔ countImage: an empty string gives 0 for chrome.exe (0.0283ms)
+✔ countFolders: exact-case galaxy-smoke- entries, files too, give 3; an empty folder gives 0; a missing folder throws (5.7168ms)
+✔ formatCounts: the line with process counts and the line with processes null, neither holding a slash (0.7952ms)
+✔ run directly with a bad argument: usage line, exit 2, empty stderr (57.0695ms)
+✔ the one tasklist call uses the full System32 path (0.2422ms)
+✔ import: importing the module prints nothing and starts no wait (1.2132ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.1651

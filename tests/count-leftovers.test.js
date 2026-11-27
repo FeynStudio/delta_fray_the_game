@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,6 +71,16 @@ test('run directly with a bad argument: usage line, exit 2, empty stderr', () =>
   assert.equal(failure.status, 2);
   assert.equal(failure.stdout, USAGE + '\n');
   assert.equal(failure.stderr, '');
+});
+
+test('the one tasklist call uses the full System32 path', () => {
+  const text = readFileSync(SCRIPT, 'utf8');
+  const call = 'execFileSync(';
+  const at = text.indexOf(call);
+  assert.ok(at !== -1);
+  assert.equal(text.indexOf(call, at + 1), -1);
+  assert.ok(text.startsWith("'C:\\\\Windows\\\\System32\\\\tasklist.exe', ", at + call.length));
+  assert.ok(!text.includes("'tasklist'"));
 });
 
 test('import: importing the module prints nothing and starts no wait', async () => {

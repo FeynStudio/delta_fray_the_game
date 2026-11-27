@@ -1,0 +1,7 @@
+Outputs copied unchanged from the Bash tool output, run from the worktree root on the code of this branch (full-path call), Windows, no browser run made.
+Run 1: node scripts-count-leftovers with no argument. Tool reported success (exit 0). Output:
+counted 2026-11-27T03:19:54.935Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 48
+Run 2: same script with the argument 2. Tool reported success (exit 0). Output:
+counted 2026-11-27T03:19:57.399Z after waiting 2 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 48
+Run 3: same script with the argument abc. Tool reported: Exit code 2. Output (the fixed usage text of the script; its one slash is in the script name, not a machine path):
+usage: node scripts/count-leftovers.mjs [seconds 0-120]
