@@ -226,3 +226,5 @@ Reported by human in session, 2026-11-26: "T-050 unable to install semgrep. semg
 Context: T-050 Done-when 4 (local semgrep --x-ls-long run) stays BLOCKED; no route chosen yet.
 Decided by human in session, 2026-11-26: "T-050 choose option a."
 Context: T-050 Done-when 4 is waived; the CI security job on the T-050 pull request proves the .semgrepignore change. T-050 moves from BLOCKED to IN REVIEW (normal and security review). Not a merge approval.
+Decided by human in session, 2026-11-27: "Rename in brief (Recommended)"
+Context: T-056; the owner's Write tool refuses the file name agent-team/evidence/T-056/findings.md. The brief now names that file report.md (all 11 mentions); the owner resumes and commits it on task/T-056-serve-test-flake. Not a merge approval.
