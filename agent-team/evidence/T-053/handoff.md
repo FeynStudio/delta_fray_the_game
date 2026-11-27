@@ -1,0 +1,26 @@
+# T-053 Handoff (owner)
+
+- Status: DONE
+- BASE: master HEAD 4dd4c2f. `git -C <worktree> merge-base --is-ancestor 05441bc 4dd4c2f` exited 0 (05441bc "Merge branch 'task/T-047-smoke-close-on-throw'" is an ancestor). On BASE, scripts/smoke.mjs has exactly one `p.screenshot()` call (line 527, in fixedShot).
+- Latest code commit: de9cf7f (branch task/T-053-smoke-blank-capture).
+- Files read before the change: scripts/smoke.mjs (page.eval 99-116, page.screenshot 121-123, scorePixelsProbe 356-431, fixedShot 522-538), agent-team/FEATURE_MAP.md section 9, the brief.
+- What changed:
+  - scripts/smoke.mjs: new probe blankCaptureProbe(base64) (decodes the saved PNG in the page with atob, a Blob of type image/png, createImageBitmap, a detached canvas and getImageData; for each of COLORS.ships[0] and COLORS.ships[1] with no pixel within 48 in each of R, G, B it returns `capture is blank: no pixel within 48 of ship colour <colour> (player <n>)`); fixedShot calls it with `png.toString('base64')` after the "after" state reading and pushes its entries into the existing problems list (one added line).
+  - agent-team/FEATURE_MAP.md: one sentence added to the "Fixed-clock captures (T-027)" line of section 9 (it is line 108 on BASE 4dd4c2f, not 107 as the brief says; the line is the same one) naming the probe, the rule and the error text, with "(T-053)".
+  - agent-team/evidence/T-053/: before/, after/, negative-black/, negative-hidden/, negative-one-colour/, negative-undecodable/, screenshot-hashes.txt, smoke-diff.txt, scratch-changes.txt, handoff.md.
+- Evidence: before (4dd4c2f, `--feature all --label before`: RESULT: PASS, dirty: no, 12 screenshots) -> after (de9cf7f, `--feature all --label after`: RESULT: PASS, dirty: no, 12 screenshots, all 12 byte-identical to before by git blob id, agent-team/evidence/T-053/screenshot-hashes.txt). Negative controls on de9cf7f plus one uncommitted scratch edit each (agent-team/evidence/T-053/scratch-changes.txt), all `--feature input`, all `FAIL input browser runs` and `RESULT: FAIL`:
+  - negative-black (bytes from agent-team/evidence/T-047/after/input-smoke.png): `input-smoke.png: capture is blank: no pixel within 48 of ship colour #4fd1ff (player 1); capture is blank: no pixel within 48 of ship colour #ff6b6b (player 2)`
+  - negative-hidden (canvas visibility hidden before the screenshot, canvas pixels untouched): same error text as negative-black, with no state problem, so the check reads the saved PNG, not the canvas.
+  - negative-one-colour ('#00ff00' in place of COLORS.ships[0]): `input-smoke.png: capture is blank: no pixel within 48 of ship colour #00ff00 (player 1)` (#ff6b6b not named).
+  - negative-undecodable (`Buffer.from('not a png')`): `page error: InvalidStateError: The source image could not be decoded.`
+  - Each scratch edit undone with `git checkout -- scripts/smoke.mjs` (run as `git -C <worktree> checkout -- scripts/smoke.mjs`) before the next; `git status --short` after the last undo shows only `?? agent-team/evidence/T-053/`.
+  - Scope: `git diff --stat 4dd4c2f -- src/ tests/ expected/ scenarios/ index.html docs/ package.json` is empty; numstat 22+0 (smoke.mjs) and 1+1 (FEATURE_MAP), 24 lines in total. ./scripts/guards.sh passed (silent, exit 0).
+- Not verified:
+  - Whether this rule would have caught the actual cause of the T-047 black capture (that cause is unknown; negative-black shows only that it fails on the saved black file).
+  - Which browser findBrowser picked: the verify logs do not print it and the brief's commands give no allowed way to print it; the run was on Windows with CHROME_PATH unset, so Chrome if installed in the program folders, else Edge. No file differed, so the brief's rerun rule did not apply.
+  - The time the probe adds per capture was not measured; no evaluation came near the 15000 ms limit (both full runs passed).
+  - Linux and macOS not run (CI runs it on Linux).
+- Follow-ups: none.
+- Owner choice: the probe returns one entry per colour (null when found), so the existing filter(Boolean) in fixedShot drops the nulls; the pixel test is written out per channel rather than with Array.every, to keep the scan of up to 4 million pixels (1000x1000 at dpr 2) short.
+- Owner choice: the probe is inserted above the two existing blank lines before FULL_HD, so the smoke.mjs diff has additions only.
+- Promote to guard: none.
