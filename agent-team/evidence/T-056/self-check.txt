@@ -14,4 +14,6 @@ $ ./scripts/guards.sh
 
 Rerun 2026-11-27 after the brief renamed findings.md to report.md (runs.txt and scratch-changes.txt now say report.md; after/ and handoff.md in the tree; report.md still absent): `node scripts/home-paths.mjs`, `node scripts/no-comments.mjs` and `node scripts/conflict-markers.mjs` again printed nothing, exit 0.
 
+Rerun 2026-11-27 for review round 1, with report.md (main session commit d3c61bf, edited by the owner), s10, s11, after-3/ and every other T-056 evidence file in the tree: `node scripts/home-paths.mjs`, `node scripts/no-comments.mjs` and `node scripts/conflict-markers.mjs` each printed nothing, exit 0.
+
 The scratch probes (.probe.js) and the untracked first copies (.test.js) were all in the tree for these runs; no-comments checks .js under agent-team/evidence/, and the format-string guard in guards.sh checks them too.

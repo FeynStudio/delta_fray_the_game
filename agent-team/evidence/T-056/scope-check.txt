@@ -40,3 +40,22 @@ $ git diff --stat 79c4c2b -- scripts/ tests/ src/ sim/ index.html .claude/ .gith
 $ git diff --stat 79c4c2b -- . ":(exclude)agent-team/evidence/T-056"
 (no output: empty; nothing outside agent-team/evidence/T-056/ changed, the brief included)
 Scratch .js unchanged since the numstat above: 150 added lines. report.md is still not on the branch: the Write tool refused report.md as well (same message as for findings.md).
+
+Rerun 2026-11-27 for review round 1 (report.md now on the branch, added by the main session in d3c61bf; s10 and s11 staged):
+$ git diff --stat 79c4c2b -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ package.json agent-team/FEATURE_MAP.md
+(no output: empty)
+$ git diff --stat 79c4c2b -- . ":(exclude)agent-team/evidence/T-056"
+(no output: empty)
+$ git diff --numstat 79c4c2b -- agent-team/evidence/T-056/scratch/
+17	0	agent-team/evidence/T-056/scratch/s1-exit-after-pass.probe.js
+11	0	agent-team/evidence/T-056/scratch/s10-exit-after-a-timer.probe.js
+11	0	agent-team/evidence/T-056/scratch/s11-killed-after-a-timer.probe.js
+12	0	agent-team/evidence/T-056/scratch/s2-exit-in-first-test.probe.js
+10	0	agent-team/evidence/T-056/scratch/s3-module-load-throw.probe.js
+26	0	agent-team/evidence/T-056/scratch/s4-handler-throw-during-test.probe.js
+26	0	agent-team/evidence/T-056/scratch/s5-handler-throw-after-test.probe.js
+21	0	agent-team/evidence/T-056/scratch/s6-junction-exists.probe.js
+8	0	agent-team/evidence/T-056/scratch/s7-unsettled-top-level-await.probe.js
+15	0	agent-team/evidence/T-056/scratch/s8-exit-hook-diagnostic.probe.js
+15	0	agent-team/evidence/T-056/scratch/s9-killed-from-outside.probe.js
+Total: 172 added lines in scratch .js files (limit 300).

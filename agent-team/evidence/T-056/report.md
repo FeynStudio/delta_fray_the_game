@@ -59,7 +59,7 @@ The full log of that run is lost:
 
 No run failed, so there is no failure to compare with the signature: 0 of 20 signature failures and 0 of 20 other failures. The counts were read from the logs with the Grep tool, pattern `^ℹ (tests|pass|fail|skipped) |^✖|RESULT`; no log has a ✖ line.
 
-Timing, used under H7:
+Timing, used under H5, H6 and H7:
 - In rep-01 the 12 serve subtests took 120.1 + 88.8 + 47.6 + 34.4 + 58.1 + 105.4 + 64.0 + 107.7 + 47.0 + 41.4 + 39.9 + 1.8 ≈ 756 ms.
 - In the T-052 rerun (before/before-config.log lines 385-398) they took ≈ 988 ms.
 - Run alone (group 1), the whole file takes ≈ 316-333 ms.
@@ -88,6 +88,10 @@ Each probe is in agent-team/evidence/T-056/scratch/. Its fault is a hunk in scra
 | s7-unsettled-top-level-await | top-level await that never settles | `Warning: Detected unsettled top-level await at ...` on stderr, then the s1 shape | yes in the counted lines; it adds a warning before the ✖ line |
 | s8-exit-hook-diagnostic | s1's fault plus the proposed exit hook | `serve.test.js: test process exit code 1 after 28 ms` on stderr, then the s1 shape | yes, and the hook line names the exit code |
 | s9-killed-from-outside | s8's hook, and test b ends its own process with process.kill(process.pid, 'SIGKILL') | the s1 shape and no hook line | yes, with no stderr line at all |
+| s10-exit-after-a-timer | test a passes, test b awaits a 20 ms timer, then calls process.exit(1) | `✔ a: passes first`, then a file-level ✖ with `test at ...:1:1` and `'test failed'`; tests 2, pass 1, fail 1 | no (test a is reported) |
+| s11-killed-after-a-timer | as s10, but test b ends its own process with process.kill(process.pid, 'SIGKILL') after the timer | `✔ a: passes first`, then the file-level ✖; tests 2, pass 1, fail 1 | no (test a is reported) |
+
+s1 and s9 end the process in the same event-loop turn in which test a's result is produced, so that result never reaches the parent. s10 and s11 end it after one timer turn, and the passed test a is then reported. So a passed subtest is dropped only when the child ends before its result has been sent; once it has been sent, it is counted. The review of round 1 reported the same with its own probes r1, r2 and r4 (delays 0, 20 and 100 ms); those probes are not in this branch.
 
 The first versions of s4 and s5 used plain server.close() without closeAllConnections, and they never ended: the client socket stayed open with no time limit. tests/serve.test.js does not have that shape: its close() calls closeAllConnections() first (scripts/serve.mjs line 75), and every request has a 4000 ms limit (tests/serve.test.js lines 27, 103, 117). A hang would also make verify.sh hang rather than print the signature. So this is recorded but is not a candidate.
 
@@ -123,23 +127,24 @@ Files read for this section:
   - Ports: only serve.test.js, always port 0 (tests/serve.test.js line 92). The OS picks a free port, so there is no fixed-port clash.
 - Every temp folder comes from mkdtempSync with its own prefix, so no two files share a path.
 - Results: 0 failures in 30 parallel runs (rep-01 to rep-20 and group 2) and 0 in 10 one-at-a-time runs. Contention is not a frequent cause, and reading found no shared resource. But 30 runs cannot rule out a rare effect.
-- A thrown error from such contention would fail a named subtest (H2, H3), not give the signature. So contention could only matter through H7 (machine load).
+- A thrown error from such contention would fail a named subtest (H2, H3), not give the signature. So contention could only matter through machine load (H6, H7).
 
 **H5: a behaviour of the node --test runner** (Node v24.15.0). Verdict: reproduced, as the mechanism of the signature, not as its trigger.
 - When a test file's child process ends without finishing normally (process.exit in s1 and s2; ended from outside in s9), or fails before any test is registered (s3, s7), the runner reports the whole file as one failed test with location 1:1 and the text `'test failed'`.
-- It drops every subtest result of that file, even of tests that had already passed. In s1, test a passed and is not counted; its diagnostic line is not printed either.
+- Subtest results that already reached the parent are kept: in s10 and s11 the child ends after one timer turn, and the passed test a is reported (tests 2, pass 1). Only a result produced in the same event-loop turn as the end is lost: in s1 and s9 the passed test a is not counted, and in s1 its diagnostic line is not printed either.
 - The spec reporter that verify.sh uses prints neither the child's exit code nor its signal.
 - A child that ends with a non-zero code through the normal end of the event loop keeps its subtest results (s5).
-- So the signature means the serve child process ended abruptly or could not load, at any point during the file, not only before its first test.
+- So the signature, with none of the 12 serve subtests counted, means the serve child ended before its first subtest result reached the parent: while the file was loading, or during test a (or in the same turn as test a's result). It did not run most of its tests first.
+- Timing: the file-level ✖ took 964 ms. Under the parallel run test a takes about 106 to 120 ms (T-052 rerun, rep-01). So the child spent about 850 ms or more before its first serve result could have been sent, against about 50 to 70 ms of start-up and load on an idle machine (s3, s7, s10). Start-up or load was slow, which points to a loaded machine.
 
 **H6 (owner's addition): the file failed to load**, meaning an import of tests/serve.test.js or scripts/serve.mjs failed in the child (for example, a read error on one of the files under load). Verdict: open.
 - It gives the counted lines of the signature (s3), plus a stack trace on stderr that would have been in the lost log.
-- Against it: on an idle machine a load failure ends within about 70 ms (s3, s7), while the failed file took 964 ms.
+- Timing does not argue against it. On an idle machine a load failure ends within about 70 ms (s3, s7). But by H5 the child ended before its first serve result, after about 850 ms or more, so start-up was slow anyway, and a load that slow under load can also fail late.
 - No allowed command can force a read error on a real repo file.
 
 **H7 (owner's addition): the child process was ended from outside or by a native crash** (killed, out of memory, or an access violation in native code). Verdict: open.
 - It gives the exact signature with no stderr line at all (s9).
-- The 964 ms fits. Under the parallel run the 12 serve subtests take about 756 ms (rep-01) to 988 ms (T-052 rerun 30 s later). So the child had time to run most or all of its tests and then end abruptly, and H5 explains why none of them was counted.
+- By H5 the child ended before its first serve result reached the parent, so it was killed or crashed during load or during test a, after about 850 ms or more of slow start-up. That fits a loaded machine but does not favour H7 over H6.
 - The machine was loaded at the time: two minutes after the failure, agent-team/evidence/T-052/run-direct.txt counted 94 chrome.exe and 55 msedge.exe processes.
 - No allowed command shows memory use, crash records or today's counts (scripts/count-leftovers.mjs is not on this brief's command list), so this was not tested further.
 
@@ -155,8 +160,8 @@ Files read for this section:
 
 **Verdicts:**
 - Ruled out: H1 (port read after close), H2 (throws and rejections in the handler or withServer), H3 (junction and symlink creation or removal failures).
-- Reproduced as the mechanism: H5. An abrupt end or a load failure of the serve child makes the runner report the file as one `'test failed'` item and drop all 12 subtests.
-- Still open: H4 (contention, only through machine load), H6 (load failure), H7 (killed or crashed child; the best fit for the 964 ms), H8 (first run in a fresh worktree).
+- Reproduced as the mechanism: H5. An abrupt end or a load failure of the serve child makes the runner report the file as one `'test failed'` item. None of the 12 subtests is counted only when the child ends before its first subtest result reaches the parent (s1, s2, s3, s7, s9); after one event-loop turn, passed results are kept (s10, s11). So the serve child ended during load or during test a, after about 850 ms or more of slow start-up.
+- Still open, equally: H6 (load failure) and H7 (killed or crashed child), both during a slow start under load. Also open: H4 (contention, only through machine load) and H8 (first run in a fresh worktree).
 
 **Smallest diagnostic change that would capture the cause next time:** an exit hook at the top of tests/serve.test.js that writes the child's exit code synchronously to stderr when it is not 0.
 - verify.sh already sends stderr into the log (scripts/verify.sh line 27, `>>"$LOG" 2>&1`), so the line lands in the log.

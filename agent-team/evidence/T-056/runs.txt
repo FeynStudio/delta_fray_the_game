@@ -1,4 +1,4 @@
-Summary lines copied unchanged from the tool output of each run (Write tool), BASE 79c4c2b, worktree root, Windows 11, 2026-11-27 (UTC). Each run is one command with no pipe or redirection. Group 1 runs printed in the foreground; groups 2 and 3 and the probes were started as background tool runs (same command; the tool saved the output in its own task file) and the lines below were taken from that output with the Grep tool, pattern `^ℹ (tests|pass|fail|skipped|duration_ms) |^✖|serve\.test`. A run with no ✖ line printed none.
+Groups 1 to 3 are tables summarised from the tool output of each run (one row per run, values as printed; written with the Write tool); the probe outputs further down are copied from the tool output, with paths replaced as noted there. BASE 79c4c2b, worktree root, Windows 11, 2026-11-27 (UTC). Each run is one command with no pipe or redirection. Group 1 runs printed in the foreground; groups 2 and 3 were started as background tool runs (same command; the tool saved the output in its own task file) and the lines below were taken from that output with the Grep tool, pattern `^ℹ (tests|pass|fail|skipped|duration_ms) |^✖|serve\.test`. A run with no ✖ line printed none.
 
 == Group 1: `node --test tests/serve.test.js`, 20 runs ==
 run  tests  pass  fail  skipped  duration_ms  ✖ lines
@@ -248,4 +248,42 @@ $ node --test agent-team/evidence/T-056/scratch/s9-killed-from-outside.probe.js
 
 test at agent-team\evidence\T-056\scratch\s9-killed-from-outside.probe.js:1:1
 ✖ agent-team\evidence\T-056\scratch\s9-killed-from-outside.probe.js (50.1827ms)
+  'test failed'
+
+== Review round 1 probes (run in the foreground, 2026-11-27) ==
+
+$ node --test agent-team/evidence/T-056/scratch/s10-exit-after-a-timer.probe.js
+✔ a: passes first (0.5244ms)
+✖ agent-team\evidence\T-056\scratch\s10-exit-after-a-timer.probe.js (79.9844ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.3672
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s10-exit-after-a-timer.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s10-exit-after-a-timer.probe.js (79.9844ms)
+  'test failed'
+
+$ node --test agent-team/evidence/T-056/scratch/s11-killed-after-a-timer.probe.js
+✔ a: passes first (0.5264ms)
+✖ agent-team\evidence\T-056\scratch\s11-killed-after-a-timer.probe.js (78.8466ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.3707
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s11-killed-after-a-timer.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s11-killed-after-a-timer.probe.js (78.8466ms)
   'test failed'

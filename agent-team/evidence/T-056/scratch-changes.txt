@@ -9,7 +9,7 @@ s1-exit-after-pass.probe.js (H5: does the runner still report subtests that pass
 +  process.exit(1);
    for (const path of KINDS.b) await refused(port, path);
  }));
-The probe's first test also writes `node <version> on <platform>` as a test diagnostic; that line never reached the output (runs.txt), because the runner dropped everything the process had reported.
+The probe's first test also writes `node <version> on <platform>` as a test diagnostic; that line never reached the output (runs.txt), because the process ended in the same event-loop turn, before test a's result reached the runner (s10 shows a result is kept after one timer turn).
 
 s2-exit-in-first-test.probe.js (H2, H5: the process ends before any subtest result is written)
 --- a/tests/serve.test.js
@@ -95,6 +95,26 @@ s9-killed-from-outside.probe.js (H7: the process is ended from outside, as a kil
 Same hook hunk as s8, and instead of process.exit(1):
 @@ -143,3 +147,4 @@
  test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  process.kill(process.pid, 'SIGKILL');
+   for (const path of KINDS.b) await refused(port, path);
+ }));
+
+s10-exit-after-a-timer.probe.js (H5, review round 1 issue 1: is a passed subtest still dropped when the process ends one timer turn later?)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -143,3 +143,5 @@
+ test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  await new Promise((ok) => setTimeout(ok, 20));
++  process.exit(1);
+   for (const path of KINDS.b) await refused(port, path);
+ }));
+
+s11-killed-after-a-timer.probe.js (H5, H7: the same, ended as by a kill)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -143,3 +143,5 @@
+ test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  await new Promise((ok) => setTimeout(ok, 20));
 +  process.kill(process.pid, 'SIGKILL');
    for (const path of KINDS.b) await refused(port, path);
  }));
