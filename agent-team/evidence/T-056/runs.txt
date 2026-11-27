@@ -59,7 +59,7 @@ Between group 3 runs 07 and 08 the probes s1 to s7 were run once under their fir
 Twelve `ok N - <name>` lines, `1..12`, `# tests 12`, `# suites 0`, `# pass 12`, `# fail 0`, `# cancelled 0`, `# skipped 0`, `# todo 0`, `# duration_ms 321.1052`. Each ok line has a YAML block with duration_ms and type 'test' only; a passing file has no file-level entry, so this run shows no exit code.
 
 == Probes (scratch/, see scratch-changes.txt for each fault) ==
-Full output of each run, copied from the tool output. Absolute paths replaced as listed in findings.md section "Paths": the worktree folder by `<worktree>`, the OS temp dir by `<OS temp dir>`. Each command printed `Exit code 1` as reported by the tool.
+Full output of each run, copied from the tool output. Absolute paths replaced as listed in report.md section "Paths": the worktree folder by `<worktree>`, the OS temp dir by `<OS temp dir>`. Each command printed `Exit code 1` as reported by the tool.
 
 $ node --test agent-team/evidence/T-056/scratch/s1-exit-after-pass.probe.js
 ✖ agent-team\evidence\T-056\scratch\s1-exit-after-pass.probe.js (72.6815ms)

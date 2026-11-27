@@ -33,3 +33,10 @@ $ git diff --numstat 79c4c2b -- agent-team/evidence/T-056/scratch/
 Total: 150 added lines in scratch .js files (limit 300).
 
 Only files under agent-team/evidence/T-056/ are changed. The brief agent-team/tasks/T-056.md is not changed on this branch (the owner's instructions say the owner never edits the brief; the main session writes the Handoff into it). The untracked first copies scratch/s1 to s7 *.test.js stay in the worktree and are not staged. This file and handoff.md are not in the counts above (handoff.md is added in the last commit, under agent-team/evidence/T-056/). findings.md is not on the branch: the owner's Write tool refused that file name, so its text is in the owner's final report for the main session to commit (see the handoff).
+
+Rerun 2026-11-27 after the brief renamed findings.md to report.md:
+$ git diff --stat 79c4c2b -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ package.json agent-team/FEATURE_MAP.md
+(no output: empty)
+$ git diff --stat 79c4c2b -- . ":(exclude)agent-team/evidence/T-056"
+(no output: empty; nothing outside agent-team/evidence/T-056/ changed, the brief included)
+Scratch .js unchanged since the numstat above: 150 added lines. report.md is still not on the branch: the Write tool refused report.md as well (same message as for findings.md).
