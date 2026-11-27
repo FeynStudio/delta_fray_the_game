@@ -14,7 +14,7 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | evidence log header commit does not match the code that ran (uncommitted change at run time) (promoted to guard, marked 2026-11-16: verify.sh writes a `dirty:` line (yes, no or unknown) as line 2 of every log, T-036, merge 794bf0c, applied d47fac1; information only, it never changes RESULT) | 4 | T-008, T-009, T-017, T-033 |
 | before evidence overwritten by the after run (verify.sh writes the same artifact file names for every label) (PROMOTED 2026-11-20: the human changed scripts/verify.sh line 17 to OUT=agent-team/evidence/$TASK/$LABEL, commit 569c7ec, pull request #11, 9bfe02e; raised by the T-031 reviewer) | 3 | T-012, T-019, T-031 |
 | file edited outside the brief's Allowed sections (disclosed leftover-conflict cleanup) | 2 | T-014, T-009 |
-| owner wrote a 'Decided by human' line the brief reserves for the coordinator (verbatim copy, not an approval) | 2 | T-013, T-029 |
+| owner wrote a 'Decided by human' line the brief reserves for the coordinator (verbatim copy, not an approval) | 3 | T-013, T-029, T-056 |
 | handoff claims more test coverage than the tests have (e.g. "states include explosions" with empty explosions arrays) | 1 | T-010 |
 | smoke screenshots differ between two runs of the same commit (real-time animation during capture), so before/after pairs cannot be compared byte for byte (HANDLED 2026-11-22: T-027 merged, pull request #12, d0c076c; every smoke screenshot goes through fixedShot; raised by the T-027 reviewer 2026-11-20) | 1 | T-021 |
 | brief or handoff cites a section that does not exist (dangling 'open question N' reference) | 1 | T-023 |
@@ -28,7 +28,7 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | new test fails on a platform the owner did not run because of path handling (temp dir behind a symlink or junction: macOS /var, Windows junction) | 1 | T-039 |
 | guard's documented rule omits the false hits it makes on ordinary text (web routes such as /home/<page> flagged by the home-path pattern) | 2 | T-041, T-049 |
 | Handoff misstates what a commit contains (names a file the commit does not touch) | 1 | T-038 |
-| evidence hand-pasted from terminal output or a patch re-made without a run (disclosed, cross-checked) | 3 | T-040, T-019, T-049 |
+| evidence hand-pasted from terminal output or a patch re-made without a run (disclosed, cross-checked) | 4 | T-040, T-019, T-049, T-056 |
 | brief scope check lists a file that the review-record step itself changes on the branch (REPEATS.md after review round 1) | 1 | T-039 |
 | one-off evidence script or test run leaves its throw-away temp fixture behind when the process ends early (cause not found, not reproduced by the reviewer) | 1 | T-042 |
 | brief's fixed set-up point lands where the frame cannot show the case it is for (title-centre x is the space between words) | 1 | T-031 |
@@ -39,11 +39,12 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | Handoff says it quotes source lines but gives line numbers only (seen in the main session's shortened copy given to the reviewer, not in the owner's handoff) | 1 | T-046 |
 | Handoff Follow-ups item not added to agent-team/BACKLOG.md | 1 | T-047 |
 | smoke capture blank (all-black) on one run of a fixed-clock commit while verify.sh passes (fixedShot checks state, not pixels; handled by T-053 once merged) | 1 | T-047 |
-| owner ran commands outside the brief's command list (launcher's `cd <worktree> && ...` form conflicts with the brief's no-cd, no-&& rule; disclosed) | 2 | T-052, T-055 |
-| round 1 fix closes the reported example but not a near variant of the same construct (computed data key fixed, computed accessor key not) | 1 | T-049 |
+| owner ran commands outside the brief's command list (launcher's `cd <worktree> && ...` form conflicts with the brief's no-cd, no-&& rule; disclosed) | 3 | T-052, T-055, T-056 |
+| round 1 fix closes the reported example but not a near variant of the same construct (computed data key fixed, computed accessor key not) | 2 | T-049, T-056 |
 | hand-written tokenizer guard misses a JavaScript lexical edge case (regex read as division, division read as regex, lone CR or U+2028 line ends, getter keys, HTML-style comments) | 3 | T-025, T-049 (round 1), T-049 (round 2) |
-| owner writes the Handoff only in the evidence file and leaves the brief's Status/Handoff unfilled, so verify.sh's stale-handoff check skips (night-shift note: by design, run-task step 7 writes them on master) | 4 | T-050, T-051, T-053, T-055 |
+| owner writes the Handoff only in the evidence file and leaves the brief's Status/Handoff unfilled, so verify.sh's stale-handoff check skips (night-shift note: by design, run-task step 7 writes them on master) | 5 | T-050, T-051, T-053, T-055, T-056 |
 | reviewer session has no Bash permission; verify.sh, guards.sh and git checks cannot be rerun independently | 2 | T-050, T-053 (round 1) |
 | reviewer cannot make a brief's scratch edit for a negative control (no Edit tool; sed needs approval), so the control is checked only from the owner's logs | 1 | T-053 (round 2) |
-| READY set on a brief whose approval check failed, with no tagged human go-ahead recorded in the brief or DECISIONS.md | 2 | T-053, T-055 |
+| READY set on a brief whose approval check failed, with no tagged human go-ahead recorded in the brief or DECISIONS.md | 3 | T-053, T-055, T-056 |
 | brief Done-when demands a saved-output property that the program's own fixed output breaks (no `/` in saved lines vs the usage line) | 1 | T-055 |
+| investigation generalises a runtime mechanism from a probe whose timing differs from the real code (synchronous exit right after a pass vs async tests), and the conclusion's ranking rests on it | 1 | T-056 |
