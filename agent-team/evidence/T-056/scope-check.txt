@@ -1,0 +1,35 @@
+Output copied from the tool output before the evidence commit, worktree of task/T-056-serve-test-flake, BASE 79c4c2b, with the evidence files staged. The per-file lines of the first command are summarised (every line is under agent-team/evidence/T-056/), the last line is copied unchanged.
+
+$ git diff --stat 79c4c2b
+ agent-team/evidence/T-056/before/before-config.log and before/config.json (460 and 11 lines)
+ agent-team/evidence/T-056/rep-01/ to rep-20/: rep-NN-config.log (460 lines each) and config.json (11 lines each)
+ agent-team/evidence/T-056/runs.txt                 | 251 +++++++++++
+ agent-team/evidence/T-056/scratch-changes.txt      | 100 +++++
+ .../T-056/scratch/s1-exit-after-pass.probe.js      |  17 +
+ .../T-056/scratch/s2-exit-in-first-test.probe.js   |  12 +
+ .../T-056/scratch/s3-module-load-throw.probe.js    |  10 +
+ .../scratch/s4-handler-throw-during-test.probe.js  |  26 ++
+ .../scratch/s5-handler-throw-after-test.probe.js   |  26 ++
+ .../T-056/scratch/s6-junction-exists.probe.js      |  21 +
+ .../scratch/s7-unsettled-top-level-await.probe.js  |   8 +
+ .../T-056/scratch/s8-exit-hook-diagnostic.probe.js |  15 +
+ .../T-056/scratch/s9-killed-from-outside.probe.js  |  15 +
+ agent-team/evidence/T-056/self-check.txt           |  15 +
+ 54 files changed, 10407 insertions(+)
+
+$ git diff --stat 79c4c2b -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ package.json agent-team/FEATURE_MAP.md
+(no output: empty)
+
+$ git diff --numstat 79c4c2b -- agent-team/evidence/T-056/scratch/
+17	0	agent-team/evidence/T-056/scratch/s1-exit-after-pass.probe.js
+12	0	agent-team/evidence/T-056/scratch/s2-exit-in-first-test.probe.js
+10	0	agent-team/evidence/T-056/scratch/s3-module-load-throw.probe.js
+26	0	agent-team/evidence/T-056/scratch/s4-handler-throw-during-test.probe.js
+26	0	agent-team/evidence/T-056/scratch/s5-handler-throw-after-test.probe.js
+21	0	agent-team/evidence/T-056/scratch/s6-junction-exists.probe.js
+8	0	agent-team/evidence/T-056/scratch/s7-unsettled-top-level-await.probe.js
+15	0	agent-team/evidence/T-056/scratch/s8-exit-hook-diagnostic.probe.js
+15	0	agent-team/evidence/T-056/scratch/s9-killed-from-outside.probe.js
+Total: 150 added lines in scratch .js files (limit 300).
+
+Only files under agent-team/evidence/T-056/ are changed. The brief agent-team/tasks/T-056.md is not changed on this branch (the owner's instructions say the owner never edits the brief; the main session writes the Handoff into it). The untracked first copies scratch/s1 to s7 *.test.js stay in the worktree and are not staged. This file and handoff.md are not in the counts above (handoff.md is added in the last commit, under agent-team/evidence/T-056/). findings.md is not on the branch: the owner's Write tool refused that file name, so its text is in the owner's final report for the main session to commit (see the handoff).
