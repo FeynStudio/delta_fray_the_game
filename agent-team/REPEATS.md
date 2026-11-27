@@ -38,9 +38,11 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | Handoff names a second-parent commit as the latest code commit instead of the first-parent merge the handoff check uses (run-task 7a's command gives the second-parent commit) | 1 | T-046 |
 | Handoff says it quotes source lines but gives line numbers only (seen in the main session's shortened copy given to the reviewer, not in the owner's handoff) | 1 | T-046 |
 | Handoff Follow-ups item not added to agent-team/BACKLOG.md | 1 | T-047 |
-| smoke capture blank (all-black) on one run of a fixed-clock commit while verify.sh passes (fixedShot checks state, not pixels) | 1 | T-047 |
+| smoke capture blank (all-black) on one run of a fixed-clock commit while verify.sh passes (fixedShot checks state, not pixels; handled by T-053 once merged) | 1 | T-047 |
 | owner ran commands outside the brief's command list (launcher's `cd <worktree> && ...` form conflicts with the brief's no-cd, no-&& rule; disclosed) | 1 | T-052 |
 | round 1 fix closes the reported example but not a near variant of the same construct (computed data key fixed, computed accessor key not) | 1 | T-049 |
 | hand-written tokenizer guard misses a JavaScript lexical edge case (regex read as division, division read as regex, lone CR or U+2028 line ends, getter keys, HTML-style comments) | 3 | T-025, T-049 (round 1), T-049 (round 2) |
-| owner writes the Handoff only in the evidence file and leaves the brief's Status/Handoff unfilled, so verify.sh's stale-handoff check skips (night-shift note: by design, run-task step 7 writes them on master) | 2 | T-050, T-051 |
-| reviewer session has no Bash permission; verify.sh, guards.sh and git checks cannot be rerun independently | 1 | T-050 |
+| owner writes the Handoff only in the evidence file and leaves the brief's Status/Handoff unfilled, so verify.sh's stale-handoff check skips (night-shift note: by design, run-task step 7 writes them on master) | 3 | T-050, T-051, T-053 |
+| reviewer session has no Bash permission; verify.sh, guards.sh and git checks cannot be rerun independently | 2 | T-050, T-053 (round 1) |
+| reviewer cannot make a brief's scratch edit for a negative control (no Edit tool; sed needs approval), so the control is checked only from the owner's logs | 1 | T-053 (round 2) |
+| READY set on a brief whose approval check failed, with no tagged human go-ahead recorded in the brief or DECISIONS.md | 1 | T-053 |
