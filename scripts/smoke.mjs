@@ -511,6 +511,27 @@ function titleShipWrong(s, want) {
   return null;
 }
 
+async function blankCaptureProbe(base64) {
+  const { COLORS } = await import('/src/render.js');
+  const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
+  const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+  const c = document.createElement('canvas');
+  c.width = image.width;
+  c.height = image.height;
+  const g = c.getContext('2d');
+  g.drawImage(image, 0, 0);
+  const { data } = g.getImageData(0, 0, c.width, c.height);
+  const tol = 48;
+  return [0, 1].map((i) => {
+    const color = COLORS.ships[i];
+    const want = [1, 3, 5].map((k) => parseInt(color.slice(k, k + 2), 16));
+    for (let k = 0; k < data.length; k += 4) {
+      if (Math.abs(data[k] - want[0]) <= tol && Math.abs(data[k + 1] - want[1]) <= tol && Math.abs(data[k + 2] - want[2]) <= tol) return null;
+    }
+    return `capture is blank: no pixel within ${tol} of ship colour ${color} (player ${i + 1})`;
+  });
+}
+
 
 const FULL_HD = { width: 1920, height: 1080, dpr: 1 };
 const SQUARE_2X = { width: 1000, height: 1000, dpr: 2 };
@@ -530,6 +551,7 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
     const problem = wrong(s);
     return problem && `${problem} ${when} the capture`;
   });
+  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')));
   if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
   if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
   if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
