@@ -1,0 +1,3 @@
+Output of node scripts/handoff-check.mjs, run from the worktree root on 37df3b8, copied unchanged from the Bash tool output.
+SKIP handoff check (handoff not filled in)
+The brief's Handoff is still the placeholder: the owner does not edit the brief (owner rules); the main session writes the Handoff on master from agent-team/evidence/T-055/handoff.md.

@@ -1,0 +1,6 @@
+Outputs copied unchanged from the Bash tool output, run from the worktree root after the code and FEATURE_MAP edits. "(Bash completed with no output)" is the tool's text for no output and exit 0.
+node scripts/no-comments.mjs: (Bash completed with no output)
+node scripts/conflict-markers.mjs: (Bash completed with no output)
+node scripts/home-paths.mjs: (Bash completed with no output)
+./scripts/guards.sh: (Bash completed with no output)
+scripts/child-process.mjs is not on BASE 1db2896 (Glob: No files found), so it was not run.

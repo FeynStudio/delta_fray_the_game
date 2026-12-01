@@ -1,0 +1,80 @@
+T-053 scratch changes for the negative controls (Done-when 5 to 8). None was committed. Each was made on top of code commit de9cf7f, run once with ./scripts/verify.sh T-053 --feature input --label <label>, and then undone with `git checkout -- scripts/smoke.mjs` (run as `git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-053 checkout -- scripts/smoke.mjs`) before the next step. The hunks below are the `git diff -- scripts/smoke.mjs` output taken while each change was in place.
+
+== Item 5: negative-black (the real T-047 black file) ==
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 87ed843..e89e149 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -545,7 +545,8 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
+   await p.eval(freezeLoopProbe);
+   const alpha = await p.eval(fixedClockProbe, FIXED_CLOCK_MS);
+   const before = await p.eval(drawnStateProbe);
+-  const png = await p.screenshot();
++  await p.screenshot();
++  const png = readFileSync('agent-team/evidence/T-047/after/input-smoke.png');
+   const after = await p.eval(stateProbe);
+   const problems = [['before', before], ['after', after]].map(([when, s]) => {
+     const problem = wrong(s);
+Result: FAIL input browser runs, FAIL input browser output, RESULT: FAIL.
+negative-black/input-smoke.json error: "input-smoke.png: capture is blank: no pixel within 48 of ship colour #4fd1ff (player 1); capture is blank: no pixel within 48 of ship colour #ff6b6b (player 2)"
+Undone with git checkout -- scripts/smoke.mjs; git status --short then showed only `?? agent-team/evidence/T-053/`.
+
+== Item 6: negative-hidden (canvas hidden by CSS, canvas pixels untouched) ==
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 87ed843..9c3c6ed 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -545,6 +545,7 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
+   await p.eval(freezeLoopProbe);
+   const alpha = await p.eval(fixedClockProbe, FIXED_CLOCK_MS);
+   const before = await p.eval(drawnStateProbe);
++  await p.eval(() => { document.querySelector('canvas').style.visibility = 'hidden'; });
+   const png = await p.screenshot();
+   const after = await p.eval(stateProbe);
+   const problems = [['before', before], ['after', after]].map(([when, s]) => {
+Result: FAIL input browser runs, FAIL input browser output, RESULT: FAIL.
+negative-hidden/input-smoke.json error: "input-smoke.png: capture is blank: no pixel within 48 of ship colour #4fd1ff (player 1); capture is blank: no pixel within 48 of ship colour #ff6b6b (player 2)"
+The game state checks passed (no state problem in the error), so the failure comes from the saved PNG, not the canvas.
+Undone with git checkout -- scripts/smoke.mjs.
+
+== Item 7: negative-one-colour (probe looks for #00ff00 in place of COLORS.ships[0]) ==
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 87ed843..e66a03c 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -523,7 +523,7 @@ async function blankCaptureProbe(base64) {
+   const { data } = g.getImageData(0, 0, c.width, c.height);
+   const tol = 48;
+   return [0, 1].map((i) => {
+-    const color = COLORS.ships[i];
++    const color = i === 0 ? '#00ff00' : COLORS.ships[i];
+     const want = [1, 3, 5].map((k) => parseInt(color.slice(k, k + 2), 16));
+     for (let k = 0; k < data.length; k += 4) {
+       if (Math.abs(data[k] - want[0]) <= tol && Math.abs(data[k + 1] - want[1]) <= tol && Math.abs(data[k + 2] - want[2]) <= tol) return null;
+Result: FAIL input browser runs, FAIL input browser output, RESULT: FAIL.
+negative-one-colour/input-smoke.json error: "input-smoke.png: capture is blank: no pixel within 48 of ship colour #00ff00 (player 1)"
+#00ff00 named as missing; #ff6b6b not named.
+Undone with git checkout -- scripts/smoke.mjs.
+
+== Item 8: negative-undecodable (bytes that are not a PNG) ==
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 87ed843..a094e84 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -545,7 +545,8 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
+   await p.eval(freezeLoopProbe);
+   const alpha = await p.eval(fixedClockProbe, FIXED_CLOCK_MS);
+   const before = await p.eval(drawnStateProbe);
+-  const png = await p.screenshot();
++  await p.screenshot();
++  const png = Buffer.from('not a png');
+   const after = await p.eval(stateProbe);
+   const problems = [['before', before], ['after', after]].map(([when, s]) => {
+     const problem = wrong(s);
+Result: FAIL input browser runs, FAIL input browser output, RESULT: FAIL.
+negative-undecodable/input-smoke.json error: "page error: InvalidStateError: The source image could not be decoded."
+Undone with git checkout -- scripts/smoke.mjs.
+
+== git status --short after the last undo ==
+?? agent-team/evidence/T-053/
+(scripts/smoke.mjs not listed: unchanged against code commit de9cf7f.)

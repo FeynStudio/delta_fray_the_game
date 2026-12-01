@@ -1,0 +1,22 @@
+# T-055 Handoff (owner)
+
+- Status: DONE
+- BASE: master 1db2896. Latest code commit on task/T-055-tasklist-full-path: 37df3b8.
+- What changed:
+  - scripts/count-leftovers.mjs: line 36 only; the execFileSync first argument is now the literal 'C:\\Windows\\System32\\tasklist.exe' (source text), arguments and options unchanged.
+  - tests/count-leftovers.test.js: readFileSync added to the node:fs import; new test "the one tasklist call uses the full System32 path" (reads the script as text: one `execFileSync(`, followed directly by the full-path literal and `, `, no `'tasklist'` literal). The 25 earlier tests are unchanged.
+  - agent-team/FEATURE_MAP.md: line 100 ("Leftover counter (T-052)") only; names the literal full path and replaces the PATH known-limit sentence with the brief's text (current folder or earlier on PATH cannot run in its place, whether or not NoDefaultCurrentDirectoryInExePath is set; ENOENT outside C:\Windows; System32 write access).
+  - agent-team/evidence/T-055/: before/, after/, before-code.txt, code-diff.txt, code-check.txt, unit-test.txt, size.txt, run-direct.txt, self-check.txt, handoff-check.txt, scope-check.txt, handoff.md.
+- Evidence: before (1db2896, verify.sh T-055 --feature config --label before: RESULT: PASS, dirty: no; unit tests 438, pass 437, fail 0, skipped 1; Grep finds `execFileSync('tasklist'` once) -> after (37df3b8, verify.sh --label after: RESULT: PASS, dirty: no; unit tests 439, pass 438, fail 0, skipped 1, the one new test added, none dropped or renamed). `node --test tests/count-leftovers.test.js`: 26 pass, 0 fail. Size: 14 added plus deleted lines in scripts/ and tests/. Files: agent-team/evidence/T-055/before/before-config.log, after/after-config.log, and the files listed above.
+- Done-when 4 counts (run-direct.txt): no argument: `after waiting 0 s`, folders 0, chrome.exe processes 95, msedge.exe processes 48, exit 0; argument 2: `after waiting 2 s`, folders 0, chrome.exe 95, msedge.exe 48, exit 0; argument abc: usage line, exit 2. No browser run.
+- Self-check: no-comments, conflict-markers, home-paths print nothing, exit 0; guards.sh exits 0. scripts/child-process.mjs is not on BASE, so it was not run.
+- Known limits (unchanged except the first two): on a machine where Windows is not in C:\Windows the count fails with `count-leftovers: count failed (ENOENT)` and exit 1; whoever can write to C:\Windows\System32 can still make the counts wrong; process counts on Windows only; names compared in exact case; a process that starts or ends during the count may or may not be counted; the two images are counted in two separate tasklist snapshots.
+- Decisions: none from the human in this task; see the brief's Decisions section. Owner choice: the brief's Handoff and Status lines were not edited on the branch (owner rules say the owner never edits the brief), so `node scripts/handoff-check.mjs` prints `SKIP handoff check (handoff not filled in)` (handoff-check.txt).
+- Not verified:
+  - The planted-tasklist probe of T-052 was not repeated (the brief forbids creating or running any .exe); that a current-folder tasklist.exe no longer runs follows from Node's documented behaviour for an absolute command path, not from a run.
+  - The ENOENT case on a machine without C:\Windows was not run.
+  - Done-when 4 says no saved line holds `/` or `\`; the usage line `usage: node scripts/count-leftovers.mjs [seconds 0-120]` is the script's fixed text and holds one `/` in the script name. It is saved unchanged; no machine path, process id or user name is saved.
+- Launcher note (BACKLOG line 172): commands could not be run as plain commands from the worktree root. verify.sh, guards.sh, node and node --test ran as `cd <worktree> && ...`; git ran as `git -C <worktree> ...` because the permission system asks about `cd` before git. `echo "exit $?"` after a command also asks, so exit codes come from the tool's report (nothing shown for 0, "Exit code 2" for the usage run).
+- Note on the new test: its first run failed (25 pass, 1 fail) because an Edit had dropped the space after the new first argument; the test caught it and the space was put back before any commit.
+- Follow-ups: none new.
+- Promote to guard: none.

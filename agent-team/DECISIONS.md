@@ -211,3 +211,18 @@ Merged by the human, 2026-11-24: task/T-048-fixedshot-negative-controls at ab7fa
 Decided by human, 2026-11-24: "T-046 approve as is." (task/T-046-featuremap-fixedshot-lines at 070870e, after review round 2 CHANGES NEEDED at the 2-round hard stop; the Handoff keeps line numbers without quoted code text). Not a merge.
 Decided by human in session, 2026-11-24: "roadmap.md change was done by human and we are conitnuing with the current design but still tighening up loose ends."
 Context: the Phase 1 exit-gate box "Decision recorded: continue to Phase 2, rework, or change direction" in agent-team/ROADMAP.md was ticked by the human. Session orchestrator's reading, not a human decision: continue with the current design and keep closing Phase 1 loose ends. Two Phase 2 items logged in BACKLOG.md the same day (feyn-splash in every product; "Prototype 1" and version 1.0 on the play screen title). Not a build go-ahead.
+Decided by human in session, 2026-11-26: "1. phase 2 starts after phase 1 clean up. 2. do brighter retro color versions. turn cue don't wait before guage starts. keep "no fix" for turn-first rule. show splash on every page load. label scores with "P1" and "P2". start phase 2 after phase 1 clean up. 3. don't include any in draft."
+Context: answers the open questions in agent-team/plans/phase-2-draft.md (questions 1 to 6) and the design review of that draft (12 points, none taken in). Folded into the draft's backlog lines 1, 2, 3 and 9 and its out-of-scope list. Not an approval of the plan, not a build go-ahead, and not a merge or push approval.
+Decided by human in session, 2026-11-26: "T-057 owner should also run guards.sh. T-058 don't track .gitignore."
+Context: answers the open questions in agent-team/tasks/T-057.md and agent-team/tasks/T-058.md. T-057 keeps the guards.sh form; T-058 route (1) (tracked .gitignore) is ruled out, which upholds the 2026-11-12 rule. Not an approval of either brief; both stay DRAFT.
+Decided by human in session, 2026-11-26: "choose option 2 for T-058."
+Context: route (2) of the T-058 open question: the human adds the reviewer-evidence ignore rule to .git/info/exclude; T-058 shrinks to the unit test and the FEATURE_MAP sentence, with no tracked .gitignore. Not a merge or push approval.
+Decided by human in session, 2026-11-26: "T-049 choose option a."
+Context: T-049 is accepted as is after review round 2 hit the hard stop; the remaining bypasses become known limits (BACKLOG line 159). Not a merge; the human merges.
+Decided by human in session, 2026-11-26: "confirming that commit 9441412 was done by human."
+Context: 9441412 "Ready T-049 T-050 T-051" (2026-11-23) was the human's go-ahead for T-049, T-050 and T-051.
+Merged by the human, 2026-11-26: task/T-051-approval-lines at 1d0b531 (pull request #20, merge commit 7303657)
+Reported by human in session, 2026-11-26: "T-050 unable to install semgrep. semgrep not a valid cmdlet. using python to install semgrep still did not work."
+Context: T-050 Done-when 4 (local semgrep --x-ls-long run) stays BLOCKED; no route chosen yet.
+Decided by human in session, 2026-11-26: "T-050 choose option a."
+Context: T-050 Done-when 4 is waived; the CI security job on the T-050 pull request proves the .semgrepignore change. T-050 moves from BLOCKED to IN REVIEW (normal and security review). Not a merge approval.
