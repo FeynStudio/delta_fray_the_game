@@ -1,0 +1,19 @@
+Output copied unchanged from the tool output, worktree of task/T-056-serve-test-flake on BASE 79c4c2b files, with every T-056 evidence file of this folder in the tree except this file, scope-check.txt and handoff.md (the file the brief now names report.md is not in the tree: the owner's Write tool refused both findings.md and report.md; see the handoff). Each command run once from the worktree root; the tool reports a non-zero exit code, and none was reported.
+
+$ node scripts/home-paths.mjs
+(no output, exit 0)
+
+$ node scripts/no-comments.mjs
+(no output, exit 0)
+
+$ node scripts/conflict-markers.mjs
+(no output, exit 0)
+
+$ ./scripts/guards.sh
+(no output, exit 0)
+
+Rerun 2026-11-27 after the brief renamed findings.md to report.md (runs.txt and scratch-changes.txt now say report.md; after/ and handoff.md in the tree; report.md still absent): `node scripts/home-paths.mjs`, `node scripts/no-comments.mjs` and `node scripts/conflict-markers.mjs` again printed nothing, exit 0.
+
+Rerun 2026-11-27 for review round 1, with report.md (main session commit d3c61bf, edited by the owner), s10, s11, after-3/ and every other T-056 evidence file in the tree: `node scripts/home-paths.mjs`, `node scripts/no-comments.mjs` and `node scripts/conflict-markers.mjs` each printed nothing, exit 0.
+
+The scratch probes (.probe.js) and the untracked first copies (.test.js) were all in the tree for these runs; no-comments checks .js under agent-team/evidence/, and the format-string guard in guards.sh checks them too.

@@ -1,0 +1,289 @@
+Groups 1 to 3 are tables summarised from the tool output of each run (one row per run, values as printed; written with the Write tool); the probe outputs further down are copied from the tool output, with paths replaced as noted there. BASE 79c4c2b, worktree root, Windows 11, 2026-11-27 (UTC). Each run is one command with no pipe or redirection. Group 1 runs printed in the foreground; groups 2 and 3 were started as background tool runs (same command; the tool saved the output in its own task file) and the lines below were taken from that output with the Grep tool, pattern `^ℹ (tests|pass|fail|skipped|duration_ms) |^✖|serve\.test`. A run with no ✖ line printed none.
+
+== Group 1: `node --test tests/serve.test.js`, 20 runs ==
+run  tests  pass  fail  skipped  duration_ms  ✖ lines
+01   12     12    0     0        323.5531     none
+02   12     12    0     0        323.6672     none
+03   12     12    0     0        329.9572     none
+04   12     12    0     0        328.6853     none
+05   12     12    0     0        327.5732     none
+06   12     12    0     0        316.3619     none
+07   12     12    0     0        326.2312     none
+08   12     12    0     0        326.1779     none
+09   12     12    0     0        328.3875     none
+10   12     12    0     0        327.9744     none
+11   12     12    0     0        333.3461     none
+12   12     12    0     0        322.8297     none
+13   12     12    0     0        330.2481     none
+14   12     12    0     0        325.0554     none
+15   12     12    0     0        326.0165     none
+16   12     12    0     0        333.1827     none
+17   12     12    0     0        332.1896     none
+18   12     12    0     0        323.6911     none
+19   12     12    0     0        326.273      none
+20   12     12    0     0        319.9732     none
+Every group 1 run also printed `ℹ short name ENV~1 existed in the fixture: yes` and `ℹ short name src/LONGMO~1.JS existed in the fixture: yes`, and the file-symlink test passed (not skipped).
+Failures in group 1: 0 of 20.
+
+== Group 2: `node --test tests/*.test.js`, 10 runs ==
+run  tests  pass  fail  skipped  duration_ms  ✖ lines
+01   438    437   0     1        13321.7729   none
+02   438    437   0     1        13534.3085   none
+03   438    437   0     1        13320.8022   none
+04   438    437   0     1        13441.4683   none
+05   438    437   0     1        13365.1515   none
+06   438    437   0     1        13489.8764   none
+07   438    437   0     1        13530.8518   none
+08   438    437   0     1        14116.4987   none
+09   438    437   0     1        13356.0491   none
+10   438    437   0     1        13499.0413   none
+The one skipped test in every group 2 run is `﹣ the Handoff of the brief for the current task branch names the latest code commit in this repo (...) # handoff not filled in` (tests/handoff-check.test.js; seen in run 01's output), not a serve test.
+Failures in group 2: 0 of 10.
+
+== Group 3: `node --test --test-concurrency=1 tests/*.test.js`, 10 runs ==
+run  tests  pass  fail  skipped  duration_ms  ✖ lines
+01   438    437   0     1        15778.502    none
+02   438    437   0     1        15667.5209   none
+03   438    437   0     1        16336.6886   none
+04   438    437   0     1        15845.3521   none
+05   438    437   0     1        15962.7653   none
+06   438    437   0     1        15866.2189   none
+07   438    437   0     1        15803.5633   none
+08   438    437   0     1        15305.9494   none
+09   438    437   0     1        15663.7922   none
+10   438    437   0     1        15558.9658   none
+Failures in group 3: 0 of 10.
+Between group 3 runs 07 and 08 the probes s1 to s7 were run once under their first .test.js names (and s4, s5 a second time after the fix); the .probe.js runs below, s8 and s9 came after group 3 run 10. The two first-version probes (s4 and s5 as .test.js, see scratch-changes.txt) were left running in the background, idle, holding one loopback socket each; they were still running during group 3 runs 08 to 10 and the TAP run.
+
+== TAP run: `node --test --test-reporter=tap tests/serve.test.js`, 1 run (after group 3) ==
+Twelve `ok N - <name>` lines, `1..12`, `# tests 12`, `# suites 0`, `# pass 12`, `# fail 0`, `# cancelled 0`, `# skipped 0`, `# todo 0`, `# duration_ms 321.1052`. Each ok line has a YAML block with duration_ms and type 'test' only; a passing file has no file-level entry, so this run shows no exit code.
+
+== Probes (scratch/, see scratch-changes.txt for each fault) ==
+Full output of each run, copied from the tool output. Absolute paths replaced as listed in report.md section "Paths": the worktree folder by `<worktree>`, the OS temp dir by `<OS temp dir>`. Each command printed `Exit code 1` as reported by the tool.
+
+$ node --test agent-team/evidence/T-056/scratch/s1-exit-after-pass.probe.js
+✖ agent-team\evidence\T-056\scratch\s1-exit-after-pass.probe.js (72.6815ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.1432
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s1-exit-after-pass.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s1-exit-after-pass.probe.js (72.6815ms)
+  'test failed'
+(The .test.js run before it printed the same lines with 74.5481ms and duration_ms 87.4894.)
+
+$ node --test agent-team/evidence/T-056/scratch/s2-exit-in-first-test.probe.js
+✖ agent-team\evidence\T-056\scratch\s2-exit-in-first-test.probe.js (70.2217ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.676
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s2-exit-in-first-test.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s2-exit-in-first-test.probe.js (70.2217ms)
+  'test failed'
+
+$ node --test agent-team/evidence/T-056/scratch/s3-module-load-throw.probe.js
+file:///<worktree>/agent-team/evidence/T-056/scratch/s3-module-load-throw.probe.js:5
+throw new Error('probe: the test file failed while it was loading');
+      ^
+
+Error: probe: the test file failed while it was loading
+    at file:///<worktree>/agent-team/evidence/T-056/scratch/s3-module-load-throw.probe.js:5:7
+
+Node.js v24.15.0
+✖ agent-team\evidence\T-056\scratch\s3-module-load-throw.probe.js (67.3288ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.5732
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s3-module-load-throw.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s3-module-load-throw.probe.js (67.3288ms)
+  'test failed'
+
+$ node --test agent-team/evidence/T-056/scratch/s4-handler-throw-during-test.probe.js
+✖ a: a request handler reads server.address().port after close, while the test still runs (130.3128ms)
+✔ b: a later test that passes (1.8834ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 443.7047
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s4-handler-throw-during-test.probe.js:5:1
+✖ a: a request handler reads server.address().port after close, while the test still runs (130.3128ms)
+  TypeError: Cannot read properties of null (reading 'port')
+      at Server.<anonymous> (file:///<worktree>/agent-team/evidence/T-056/scratch/s4-handler-throw-during-test.probe.js:9:33)
+(First version, s4 as .test.js without closeAllConnections: printed `✖ a: ... (121.3409ms)` and `✔ b: a later test that passes (0.6597ms)`, then nothing more; the tool moved it to the background after 120 s and it had not ended when this file was written.)
+
+$ node --test agent-team/evidence/T-056/scratch/s5-handler-throw-after-test.probe.js
+✔ a: a request handler reads server.address().port after close, after the test has ended (49.0757ms)
+✔ b: a later test that waits past the rejection (404.1797ms)
+ℹ Error: Test "a: a request handler reads server.address().port after close, after the test has ended" at agent-team\evidence\T-056\scratch\s5-handler-throw-after-test.probe.js:5:1 generated asynchronous activity after the test ended. This activity created the error "TypeError: Cannot read properties of null (reading 'port')" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+✖ agent-team\evidence\T-056\scratch\s5-handler-throw-after-test.probe.js (531.6406ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 538.6596
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s5-handler-throw-after-test.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s5-handler-throw-after-test.probe.js (531.6406ms)
+  'test failed'
+(First version, s5 as .test.js without closeAllConnections: printed `✔ a: ... (50.9927ms)` and `✔ b: ... (410.2889ms)`, then nothing more; moved to the background after 120 s and not ended when this file was written.)
+
+$ node --test agent-team/evidence/T-056/scratch/s6-junction-exists.probe.js
+✖ a: a junction whose path already exists makes symlinkSync throw inside the test (2.1478ms)
+✔ b: a later test that passes (0.1501ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.597
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s6-junction-exists.probe.js:7:1
+✖ a: a junction whose path already exists makes symlinkSync throw inside the test (2.1478ms)
+  Error: EEXIST: file already exists, symlink '<OS temp dir>\serve-test-dZyScq\outside' -> '<OS temp dir>\serve-test-dZyScq\root\link-out'
+      at symlinkSync (node:fs:1869:11)
+      at TestContext.<anonymous> (file:///<worktree>/agent-team/evidence/T-056/scratch/s6-junction-exists.probe.js:13:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    errno: -4075,
+    code: 'EEXIST',
+    syscall: 'symlink',
+    path: '<OS temp dir>\\serve-test-dZyScq\\outside',
+    dest: '<OS temp dir>\\serve-test-dZyScq\\root\\link-out'
+  }
+
+$ node --test agent-team/evidence/T-056/scratch/s7-unsettled-top-level-await.probe.js
+Warning: Detected unsettled top-level await at file:///<worktree>/agent-team/evidence/T-056/scratch/s7-unsettled-top-level-await.probe.js:4
+await new Promise(() => {});
+^
+
+
+
+✖ agent-team\evidence\T-056\scratch\s7-unsettled-top-level-await.probe.js (48.9257ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.5218
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s7-unsettled-top-level-await.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s7-unsettled-top-level-await.probe.js (48.9257ms)
+  'test failed'
+
+$ node --test agent-team/evidence/T-056/scratch/s8-exit-hook-diagnostic.probe.js
+serve.test.js: test process exit code 1 after 28 ms
+✖ agent-team\evidence\T-056\scratch\s8-exit-hook-diagnostic.probe.js (51.6912ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.9205
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s8-exit-hook-diagnostic.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s8-exit-hook-diagnostic.probe.js (51.6912ms)
+  'test failed'
+
+$ node --test agent-team/evidence/T-056/scratch/s9-killed-from-outside.probe.js
+✖ agent-team\evidence\T-056\scratch\s9-killed-from-outside.probe.js (50.1827ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.7845
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s9-killed-from-outside.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s9-killed-from-outside.probe.js (50.1827ms)
+  'test failed'
+
+== Review round 1 probes (run in the foreground, 2026-11-27) ==
+
+$ node --test agent-team/evidence/T-056/scratch/s10-exit-after-a-timer.probe.js
+✔ a: passes first (0.5244ms)
+✖ agent-team\evidence\T-056\scratch\s10-exit-after-a-timer.probe.js (79.9844ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.3672
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s10-exit-after-a-timer.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s10-exit-after-a-timer.probe.js (79.9844ms)
+  'test failed'
+
+$ node --test agent-team/evidence/T-056/scratch/s11-killed-after-a-timer.probe.js
+✔ a: passes first (0.5264ms)
+✖ agent-team\evidence\T-056\scratch\s11-killed-after-a-timer.probe.js (78.8466ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.3707
+
+✖ failing tests:
+
+test at agent-team\evidence\T-056\scratch\s11-killed-after-a-timer.probe.js:1:1
+✖ agent-team\evidence\T-056\scratch\s11-killed-after-a-timer.probe.js (78.8466ms)
+  'test failed'

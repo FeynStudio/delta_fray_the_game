@@ -1,0 +1,68 @@
+T-050 Done-when 1: semgrep's built-in default ignore list
+
+Source: the session orchestrator's note of 2026-11-25 (read via a web-fetch agent), passed to the owner by the coordinator on 2026-11-25. The owner had no WebFetch tool and did not read the page itself.
+
+Orchestrator's note, as given:
+- Source page: https://docs.semgrep.dev/ignoring-files-folders-code (redirected from https://semgrep.dev/docs/ignoring-files-folders-code), read 2026-11-25. The page says the default is its repository's default template, https://github.com/semgrep/semgrep/blob/develop/cli/src/semgrep/templates/.semgrepignore, but that URL and https://raw.githubusercontent.com/semgrep/semgrep/develop/cli/src/semgrep/templates/.semgrepignore both returned HTTP 404, so the list below is the docs page's reproduction of the template, not the source file, and may differ from the current source or from the CI's latest semgrep.
+- Default list as the docs page reproduces it (lines starting # are comments, blank lines separate groups):
+
+# Administrative folder or file used by popular version control systems
+.git
+.svn
+.hg
+_darcs
+CVS
+
+# Paths to files and folders that are typically large and ignorable
+build/
+vendor/
+dist/
+*.min.js
+.env/
+.tox/
+
+# Package managers
+node_modules/
+.npm/
+.yarn/
+.venv/
+_opam/
+_build/
+_cargo/
+# Note that PHP composer uses vendor/ and C++ conan uses build/
+# .venv is used both by Go and Python.
+
+# Common test paths
+test/
+tests/
+testsuite/
+*_test.go
+
+Pattern lines of that list (22): .git, .svn, .hg, _darcs, CVS, build/, vendor/, dist/, *.min.js, .env/, .tox/, node_modules/, .npm/, .yarn/, .venv/, _opam/, _build/, _cargo/, test/, tests/, testsuite/, *_test.go
+
+Replace or add:
+- Quotes from the page: "Override the implicit ignorelist through the use of a `.semgrepignore` file."; "In the absence of a user-generated `.semgrepignore`, Semgrep refers to [its repository's default template]..."; Override section: "Create a `.semgrepignore` file at the repository root without those paths."
+- The page has no single explicit sentence. Read together: a local .semgrepignore replaces the default template; it does not add to it.
+- Inconsistency on the page: the Override section says "The default `.semgrepignore` file causes Semgrep to skip these folders: `/tests`, `/test`, `/vendors`." The template has `vendor/`, not `/vendors`.
+- `:include` is documented (typically for .gitignore); the brief says not to use it.
+
+Coordinator expectation (brief, Context) compared entry by entry with the docs list:
+- node_modules/: matches (in docs list)
+- build/: matches
+- dist/: matches
+- vendor/: matches
+- .env/: matches
+- .venv/: matches
+- .tox/: matches
+- *.min.js: matches
+- .npm/: matches
+- .yarn/: matches
+- test/: matches
+- tests/: matches
+- *_test.go: matches
+- .semgrep: does NOT match (not in the docs list)
+- .semgrep_logs/: does NOT match (not in the docs list)
+In the docs list but missing from the expectation: .git, .svn, .hg, _darcs, CVS, _opam/, _build/, _cargo/, testsuite/
+Result: the expectation does not match exactly (13 of 15 expected entries present; 2 absent; 9 docs entries not expected). The expectation that a .semgrepignore replaces the defaults matches the docs reading above.
+
+Not verified: the list is the docs page's reproduction, not semgrep's source file (404 on both source URLs), and not checked against the semgrep version CI installs (latest via pipx).

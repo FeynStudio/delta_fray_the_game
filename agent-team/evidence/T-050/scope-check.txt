@@ -1,0 +1,14 @@
+T-050 Done-when 5: scope check
+
+BASE: f5fea57 (master HEAD at build time)
+Owner's last code commit: 8e941ef
+
+`git diff --stat f5fea57..8e941ef`:
+ .semgrepignore                                     |  20 +
+ agent-team/evidence/T-050/before/before-config.log | 435 +++++++++++++++++++++
+ agent-team/evidence/T-050/before/config.json       |  11 +
+ agent-team/evidence/T-050/defaults.txt             |  68 ++++
+ agent-team/evidence/T-050/handoff.md               |  21 +
+ 5 files changed, 555 insertions(+)
+
+Only .semgrepignore and files under agent-team/evidence/T-050/. The brief itself was not edited on this branch. Commits after 8e941ef add only files under agent-team/evidence/T-050/ (after-run log, file-check.txt, scope-check.txt, updated handoff.md). The 555 lines are mostly the verify.sh log; the change outside evidence is 20 lines.
