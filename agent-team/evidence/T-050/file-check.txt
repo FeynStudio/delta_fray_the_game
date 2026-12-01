@@ -1,0 +1,28 @@
+T-050 Done-when 2: .semgrepignore check, on commit 8e941ef (branch task/T-050-semgrep-tests)
+
+Content (one pattern per line):
+.git
+.svn
+.hg
+_darcs
+CVS
+build/
+vendor/
+dist/
+*.min.js
+.env/
+.tox/
+node_modules/
+.npm/
+.yarn/
+.venv/
+_opam/
+_build/
+_cargo/
+testsuite/
+*_test.go
+
+Line count: 20 (`git diff --stat f5fea57..8e941ef` shows ".semgrepignore | 20 +"). The docs list in defaults.txt has 22 pattern lines; 22 minus tests/ and test/ = 20. No comment lines, no blank lines, same order as the docs list.
+
+Line endings: `git ls-files --eol .semgrepignore` printed "i/lf    w/lf    attr/                 	.semgrepignore" (LF in the committed blob and in the worktree file).
+Note: .gitattributes has no rule for .semgrepignore and this repo has core.autocrlf=true, so a later Windows checkout may write CRLF to the working file; the committed blob, which CI checks out on Linux, is LF.
