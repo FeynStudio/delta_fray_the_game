@@ -49,6 +49,7 @@ if [ -n "$fmt_hits" ]; then
 fi
 node scripts/conflict-markers.mjs || FAIL=1
 node scripts/home-paths.mjs || FAIL=1
+node scripts/child-process.mjs || FAIL=1
 sm=scripts/smoke.mjs
 smoke_fail () { echo "GUARD FAIL [smoke-shape]: $1"; FAIL=1; }
 [ "$(grep -o 'p\.screenshot()' "$sm" | wc -l)" = 1 ] || smoke_fail "scripts/smoke.mjs must call p.screenshot() exactly once"

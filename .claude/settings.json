@@ -23,6 +23,7 @@
       "Edit(./scripts/handoff-check.mjs)", "Edit(./tests/handoff-check.test.js)",
       "Edit(./scripts/conflict-markers.mjs)", "Edit(./tests/conflict-markers.test.js)",
       "Edit(./tests/syntax-check.test.js)", "Edit(./scripts/home-paths.mjs)", "Edit(./tests/home-paths.test.js)",
+      "Edit(./scripts/child-process.mjs)", "Edit(./tests/child-process.test.js)",
       "Edit(./scripts/serve.mjs)", "Edit(./tests/serve.test.js)", 
       "Bash(git -C * push * master)", "Bash(git -C * push * main)", "Bash(git -C * merge *)", "Bash(git -C * reset --hard *)"
     ]
