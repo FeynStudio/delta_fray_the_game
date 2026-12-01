@@ -1,0 +1,47 @@
+## Handoff T-056 (owner, after review round 1)
+- Status: DONE. Every Done-when item is met on the branch except the handoff-check PASS of item 10, which the main session runs on master.
+- Human decisions: see the brief's Decisions section. This handoff adds none.
+- BASE: 79c4c2b (master HEAD when task/T-056-serve-test-flake was cut). Latest code commit: 13a5a72 (this task changes nothing outside agent-team/).
+- Commits on the branch:
+  - a7af02a: evidence.
+  - 669df05: after/ and handoff.
+  - 0760843: references renamed to report.md.
+  - 4f8e4f1: after-2.
+  - d3c61bf: report.md, committed by the main session.
+  - c3a73b8: after-3, committed by the main session.
+  - 950dcad: review round 1 fixes.
+  - The commit that adds after-4/ and this handoff.
+  - Not pushed, not merged. The worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-056 is left in place.
+- What changed in round 1 (under agent-team/evidence/T-056/):
+  - scratch/s10-exit-after-a-timer.probe.js and scratch/s11-killed-after-a-timer.probe.js (new, 11 lines each). Their hunks are in scratch-changes.txt, and their commands and output are in runs.txt.
+  - report.md:
+    - The probe table has s10 and s11, plus a note on when results are dropped.
+    - H5 is rewritten: the signature means the serve child ended before its first subtest result reached the parent, so during load or during test a, after about 850 ms or more of slow start-up.
+    - The H6 timing argument against it is removed.
+    - H7 no longer claims the child ran most of its tests.
+    - The Conclusion ranks H6 and H7 equally open. H4 now points to machine load through H6 and H7.
+  - runs.txt: line 1 now says the group tables are "summarised from" the tool output, and the s10 and s11 output is added.
+  - scratch-changes.txt: s10 and s11 hunks are added, and the s1 note is corrected.
+  - self-check.txt, scope-check.txt (both rerun), after-4/, handoff.md. This handoff no longer holds a "Decided by human" line.
+- Evidence:
+  - Before: 79c4c2b, `./scripts/verify.sh T-056 --feature config --label before`. RESULT: PASS, dirty: no, tests 438, pass 437, fail 0, skipped 1 (before/before-config.log).
+  - After: 950dcad, code commit 13a5a72, `./scripts/verify.sh T-056 --feature config --label after-4`. RESULT: PASS, dirty: no, tests 438, pass 437, fail 0, skipped 1 (after-4/after-4-config.log).
+  - Repeat and isolation runs: 60 runs, 0 failures (report.md, runs.txt).
+  - s10 and s11: test a passes, then the process ends after a 20 ms timer, by exit and by kill. Both print `✔ a: passes first`, then a file-level ✖ with tests 2, pass 1, fail 1. So a passed result is kept once it has been sent. s1 and s9, which end in the same event-loop turn, lose it.
+  - Conclusion (B), not reproduced. H1, H2 and H3 are ruled out. H5 is the mechanism. H6 (load failure) and H7 (killed or crashed child) are equally open, both during a slow start under load. H4 and H8 are open. The diagnostic exit-hook hunk is unchanged.
+  - Self-check: home-paths, no-comments and conflict-markers each printed nothing, exit 0, with report.md, s10 and s11 in the tree. guards.sh passes inside after-4.
+  - Scope: nothing outside agent-team/evidence/T-056/ changed, the protected-paths diff is empty, and the scratch .js files total 172 added lines (limit 300).
+- Not verified:
+  - `node scripts/handoff-check.mjs` on the branch prints SKIP, because the branch copy of the brief keeps its placeholder Handoff. The main session runs the check on master.
+  - The reviewer's probes r1, r2 and r4 are not on this branch. s10 and s11 cover the same point at one delay (20 ms).
+  - I did not run the TAP reporter on a failing file, so whether it shows the exit code and signal is unknown. The cause itself is still open (H4, H6, H7, H8). Memory use, crash records, browser process counts and serve-test-* leftovers were not looked at. Linux, macOS and CI were not run.
+  - The first versions of probes s4 and s5 from the first round never ended, and may still be running as two idle background node processes. No allowed command ends them.
+  - The untracked first copies scratch/s1 to s7 *.test.js are still in the worktree and are not committed. In this worktree a bare `npm test` would pick them up.
+  - Commands outside the brief's list, first round only: read-only `cat`, `head`, `ls` and `node --version` in one Bash call.
+- Owner choice: the scratch probes are reduced copies named *.probe.js, so that the default `node --test` patterns do not run them.
+- Follow-ups:
+  - Route A brief: add the exit-code diagnostic hook to tests/serve.test.js (the Conclusion hunk in report.md). It can optionally fold in (42c).
+  - verify.sh keeps no earlier log when a label is reused (lines 17-18). Fix it by route A, or add a working rule: never reuse a label after a failure.
+  - Evidence folders hold *.test.js copies (the proposed/ folders of T-025, T-036, T-038 and T-039) that a bare `npm test` finds. Consider a naming rule.
+  - Check the machine for leftover browsers and memory use around verify.sh runs: slow start-up under load is now the common ground of H6 and H7. Related: (40c), (43a).
+  - Owner tooling: the owner's Write tool refuses new files named findings.md or report.md. Name write-up files otherwise in briefs.

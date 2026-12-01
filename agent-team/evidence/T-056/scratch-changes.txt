@@ -1,0 +1,120 @@
+Scratch probes for T-056, one fault each, written by the owner. tests/serve.test.js has 220 lines and the brief caps scratch .js at 300 added lines in total, so a full copy per fault would not fit; each probe is a reduced copy (the node:test file shape of tests/serve.test.js, the real scripts/serve.mjs imported where the fault needs it, import path ../../../../scripts/serve.mjs) and the hunk below shows where the same fault would sit in the original. None of these hunks is a proposed change; they are faults (s8 and s9 also carry the diagnostic proposed in report.md). Commands and outputs are in runs.txt.
+File names: the probes are committed as scratch/sN-<name>.probe.js. They were first written and run once as scratch/sN-<name>.test.js (same content; for s4 and s5 see the first-version note below). A .test.js name matches the default file patterns of a bare `node --test` (so `npm test`, which is on the allow list, would have run these failing probes); no allowed command can delete files, so the .test.js copies stay untracked in the worktree and are not committed. Every probe output in runs.txt is from the .probe.js run unless it says otherwise.
+
+s1-exit-after-pass.probe.js (H5: does the runner still report subtests that passed before the process ended?)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -143,3 +143,4 @@
+ test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  process.exit(1);
+   for (const path of KINDS.b) await refused(port, path);
+ }));
+The probe's first test also writes `node <version> on <platform>` as a test diagnostic; that line never reached the output (runs.txt), because the process ended in the same event-loop turn, before test a's result reached the runner (s10 shows a result is kept after one timer turn).
+
+s2-exit-in-first-test.probe.js (H2, H5: the process ends before any subtest result is written)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -139,3 +139,4 @@
+ test('a: encoded separators %5C and %2F get 404', () => withServer(async ({ port }) => {
++  process.exit(1);
+   for (const path of KINDS.a) await refused(port, path);
+ }));
+
+s3-module-load-throw.probe.js (H6: the file fails while it loads, before any test is registered)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -8,3 +8,5 @@
+ import { startServer } from '../scripts/serve.mjs';
+
++throw new Error('probe: the test file failed while it was loading');
++
+ const FILES = {
+
+s4-handler-throw-during-test.probe.js (H1, H2: the request handler throws on server.address().port after close, while the test still runs; own createServer, because scripts/serve.mjs reads the port before its first await and its close() drops every connection first, so the fault cannot be forced through it without editing it)
+--- a/scripts/serve.mjs
++++ b/scripts/serve.mjs
+@@ -39,3 +39,4 @@
+   const server = createServer({ requireHostHeader: false }, async (req, res) => {
++    await new Promise((ok) => setTimeout(ok, 100));
+     const own = server.address().port;
+     const sent = String(req.headers.host ?? '').toLowerCase();
+(the probe calls server.closeAllConnections() and then server.close(), as the real close() at scripts/serve.mjs line 75 does, 30 ms after a request was sent, and the test waits 300 ms more)
+First version of s4 and s5 (run once each, see runs.txt): the same files with `server.close();` alone, without the `server.closeAllConnections();` line before it. That version left the client socket open with no time limit, so the test process never ended; the committed files are the second version.
+
+s5-handler-throw-after-test.probe.js (H1, H2: the same throw, but 200 ms after close, when its test has already returned; a later test keeps the process alive past it)
+--- a/scripts/serve.mjs
++++ b/scripts/serve.mjs
+@@ -39,3 +39,4 @@
+   const server = createServer({ requireHostHeader: false }, async (req, res) => {
++    await new Promise((ok) => setTimeout(ok, 200));
+     const own = server.address().port;
+     const sent = String(req.headers.host ?? '').toLowerCase();
+(closeAllConnections() then close() 30 ms after the request, as in s4; the test returns at once and a later test runs for 400 ms)
+
+s6-junction-exists.probe.js (H3: a junction creation fails inside withServer)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -81,2 +81,3 @@
+     link(outside, join(root, 'link-out'), 'junction');
++    link(outside, join(root, 'link-out'), 'junction');
+     link(outside, join(root, 'src', 'link-out'), 'junction');
+
+s7-unsettled-top-level-await.probe.js (H2, (42e): a top-level await that never settles; the child's own exit code is not shown by the spec reporter)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -8,3 +8,5 @@
+ import { startServer } from '../scripts/serve.mjs';
+
++await new Promise(() => {});
++
+ const FILES = {
+
+s8-exit-hook-diagnostic.probe.js (Conclusion: does the proposed exit hook print a line when the process ends during a test? Fault as in s1, plus the hook)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -1,3 +1,3 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+-import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
++import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
+@@ -8,3 +8,7 @@
+ import { startServer } from '../scripts/serve.mjs';
+
++process.on('exit', (code) => {
++  if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);
++});
++
+ const FILES = {
+@@ -143,3 +147,4 @@
+ test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  process.exit(1);
+   for (const path of KINDS.b) await refused(port, path);
+ }));
+
+s9-killed-from-outside.probe.js (H7: the process is ended from outside, as a kill, an out-of-memory end or a native crash would end it; plus the hook of s8)
+Same hook hunk as s8, and instead of process.exit(1):
+@@ -143,3 +147,4 @@
+ test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  process.kill(process.pid, 'SIGKILL');
+   for (const path of KINDS.b) await refused(port, path);
+ }));
+
+s10-exit-after-a-timer.probe.js (H5, review round 1 issue 1: is a passed subtest still dropped when the process ends one timer turn later?)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -143,3 +143,5 @@
+ test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  await new Promise((ok) => setTimeout(ok, 20));
++  process.exit(1);
+   for (const path of KINDS.b) await refused(port, path);
+ }));
+
+s11-killed-after-a-timer.probe.js (H5, H7: the same, ended as by a kill)
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -143,3 +143,5 @@
+ test('b: case variants of secrets, dotfiles, index.html and src get 404', () => withServer(async ({ port }) => {
++  await new Promise((ok) => setTimeout(ok, 20));
++  process.kill(process.pid, 'SIGKILL');
+   for (const path of KINDS.b) await refused(port, path);
+ }));
