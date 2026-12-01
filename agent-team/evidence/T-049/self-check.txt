@@ -1,0 +1,13 @@
+T-049 Done-when 7: self-check (worktree root, Windows 11, Node v24.15.0).
+
+Review round 1, on the round 1 code (committed unchanged as ce4c743):
+1. `node scripts/child-process.mjs && node scripts/no-comments.mjs && node scripts/conflict-markers.mjs && node scripts/home-paths.mjs && ./scripts/guards.sh && echo "all exit 0"`
+   Output: all exit 0
+   (each command runs only when the one before it exited 0)
+2. Grep (ripgrep) for  eval\(|new Function|fetch\(|http:|https:  in scripts/child-process.mjs, tests/child-process.test.js and
+   agent-team/evidence/T-049/probes.test.js: No matches found. (Round 0 control: the same glob with ^import matched all three files.)
+3. Duration: tests/child-process.test.js 301 ms in its own run; unit-test step of verify.sh 12963 ms before, 13038 ms after2 (+75 ms).
+4. probes.test.js now imports spawnSync from node:child_process for the __proto__ probe (a fixed command, 'ver', no shell except in the
+   control case that sets one on purpose); it lives under agent-team/evidence/, which the checker does not cover.
+
+Round 0, code commit 9283912: the same three checkers exited 0, the same Grep found nothing, the test file took 313 ms.

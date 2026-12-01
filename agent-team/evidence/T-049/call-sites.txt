@@ -1,0 +1,31 @@
+T-049 Done-when 1: child_process call sites on BASE 1d58b54 (branch task/T-049-child-process-guard, before any change)
+
+Search: Grep (ripgrep) of scripts/ and tests/, any extension, any depth, pattern
+  child_process|(exec|spawn|fork)[A-Za-z]*\s*\(
+then each hit read in its file.
+
+Imports (all static, named, specifier 'node:child_process', no `as`):
+scripts/handoff-check.mjs:4: import { execFileSync }
+scripts/smoke.mjs:2: import { spawn }
+tests/conflict-markers.test.js:3: import { execFileSync }
+tests/handoff-check.test.js:3: import { execFile }
+tests/home-paths.test.js:7: import { execFileSync }
+tests/syntax-check.test.js:3: import { execFileSync }
+
+Calls:
+scripts/handoff-check.mjs:51: execFileSync, command literal ('git'), shell no
+scripts/smoke.mjs:60: spawn, command other (variable exe, the agreed browser-start exception), shell no
+tests/conflict-markers.test.js:189: execFileSync, command process.execPath, shell no
+tests/handoff-check.test.js:33: execFile, command literal ('git'), shell no
+tests/home-paths.test.js:180: execFileSync, command process.execPath, shell no
+tests/syntax-check.test.js:33: execFileSync, command process.execPath, shell no
+
+Other hits, not child_process calls:
+tests/serve.test.js:121: RegExp method `/^HTTP\/1\.1 (\d{3})/.exec(data)`, not a child process (preceded by `.`)
+scripts/guards.sh:58: the text child_process inside the smoke-shape grep pattern and message (a .sh file, not a call)
+tests/config.test.js:50: `spawn (` inside a test name string ('each spawn heading points at ...'), not a call
+tests/turns.test.js:24, 40, 48: spawnShip(, a local arrow function defined on line 18, not a child_process name
+
+Match with the expected inventory under the brief's Context: yes. Six calls, six imports, one RegExp `.exec(`; line numbers equal the ones in the brief.
+Differences: none in calls or imports. The search pattern also hits the four non-call lines above (guards.sh:58, config.test.js:50, turns.test.js 24/40/48), which the brief's inventory did not list because they are not calls of child_process.
+No call other than the smoke.mjs browser start breaks a rule, so the Stop rule does not apply.

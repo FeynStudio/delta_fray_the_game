@@ -1,0 +1,34 @@
+T-049 Done-when 8: scope.
+Command: git -C <worktree> diff --stat 1d58b54 HEAD, run at the review round 1 evidence commit (after code commit ce4c743), before this
+file and handoff.md were rewritten for round 1:
+
+ agent-team/FEATURE_MAP.md                          |   1 +
+ agent-team/evidence/T-049/after/after-config.log   | 477 ++++++++++++++++++++
+ agent-team/evidence/T-049/after/config.json        |  11 +
+ agent-team/evidence/T-049/after2/after2-config.log | 486 +++++++++++++++++++++
+ agent-team/evidence/T-049/after2/config.json       |  11 +
+ agent-team/evidence/T-049/apply-steps.txt          |  32 ++
+ agent-team/evidence/T-049/before/before-config.log | 435 ++++++++++++++++++
+ agent-team/evidence/T-049/before/config.json       |  11 +
+ agent-team/evidence/T-049/call-sites.txt           |  31 ++
+ agent-team/evidence/T-049/child-process-test.txt   |  79 ++++
+ agent-team/evidence/T-049/handoff.md               |  28 ++
+ agent-team/evidence/T-049/probes.test.js           | 123 ++++++
+ agent-team/evidence/T-049/probes.txt               |  63 +++
+ agent-team/evidence/T-049/run-direct.txt           |  10 +
+ agent-team/evidence/T-049/scope-check.txt          |  26 ++
+ agent-team/evidence/T-049/self-check.txt           |  13 +
+ agent-team/evidence/T-049/size.txt                 |  15 +
+ scripts/child-process.mjs                          | 238 ++++++++++
+ tests/child-process.test.js                        | 162 +++++++
+ 19 files changed, 2252 insertions(+)
+
+The owner's last commit changes only agent-team/evidence/T-049/scope-check.txt (this file) and agent-team/evidence/T-049/handoff.md.
+
+Reading:
+- Only scripts/child-process.mjs (new), tests/child-process.test.js (new), agent-team/FEATURE_MAP.md (one added line, section 9, after
+  the Home-path guard line; round 1 edits stay inside that line) and files under agent-team/evidence/T-049/ changed. 0 deletions.
+- No existing file under scripts/ or tests/ changed; nothing in src/, sim/, .claude/, .github/, docs/, scenarios/, expected/,
+  agent-team/BACKLOG.md, DECISIONS.md, REPEATS.md or product-a/.gitignore.
+- The brief agent-team/tasks/T-049.md is not edited on the branch (the owner never edits the brief; the main session writes the Handoff
+  and Status into it on master). Its Handoff section is still the placeholder, so the stale-handoff check SKIPs on this branch.

@@ -1,0 +1,30 @@
+T-053 screenshot blob ids (git hash-object --no-filters), before run on BASE 4dd4c2f, after run on code commit de9cf7f.
+Command: git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-053 hash-object --no-filters <the 24 files below, in this order>
+
+d5594e21d02f0246da034ea44550dab1051bafb8  before/render-smoke.png
+d5594e21d02f0246da034ea44550dab1051bafb8  after/render-smoke.png
+e5eafdd333fd786de6d49ef740ca2ce769ef3a59  before/render-smoke-negative-score.png
+e5eafdd333fd786de6d49ef740ca2ce769ef3a59  after/render-smoke-negative-score.png
+cc37d16be8e32eadfd596c4351890f8a1fb8f94a  before/render-smoke-negative-score-1000.png
+cc37d16be8e32eadfd596c4351890f8a1fb8f94a  after/render-smoke-negative-score-1000.png
+160f3503c6f831092b0212be710ceb928be2c4eb  before/render-smoke-title-ship.png
+160f3503c6f831092b0212be710ceb928be2c4eb  after/render-smoke-title-ship.png
+c0cd86eff3926cb45e548200ae446f39f6226cfd  before/input-smoke.png
+c0cd86eff3926cb45e548200ae446f39f6226cfd  after/input-smoke.png
+d5594e21d02f0246da034ea44550dab1051bafb8  before/input-smoke-power.png
+d5594e21d02f0246da034ea44550dab1051bafb8  after/input-smoke-power.png
+cf40695b97ee5d5fa319499e7e624e6b826a0b36  before/input-smoke-direction.png
+cf40695b97ee5d5fa319499e7e624e6b826a0b36  after/input-smoke-direction.png
+f866d0c5a1df7a1785ad7f10f6d38670ae0dd7b4  before/input-smoke-direction-backward.png
+f866d0c5a1df7a1785ad7f10f6d38670ae0dd7b4  after/input-smoke-direction-backward.png
+f5446a95e67bf145f4e728d45dad72020218c4a3  before/turns-smoke.png
+f5446a95e67bf145f4e728d45dad72020218c4a3  after/turns-smoke.png
+4dd1846c5f7b3ea9654e4c8c4b496992479a1440  before/turns-smoke-backward-mid.png
+4dd1846c5f7b3ea9654e4c8c4b496992479a1440  after/turns-smoke-backward-mid.png
+02a227eb8a9b743387260722c7485e6ad7c02a22  before/turns-smoke-backward-end.png
+02a227eb8a9b743387260722c7485e6ad7c02a22  after/turns-smoke-backward-end.png
+c2467c6011183949b470609d12a44dd7a65b7c31  before/turns-smoke-explosion.png
+c2467c6011183949b470609d12a44dd7a65b7c31  after/turns-smoke-explosion.png
+
+Result: all 12 before/after pairs are byte-identical. No rerun needed.
+Observation: render-smoke.png and input-smoke-power.png have the same blob id in both runs (both show the starting state in the power phase at power 0.6 at the fixed clock); this was already so on BASE.

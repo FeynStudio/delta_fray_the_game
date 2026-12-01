@@ -1,0 +1,5 @@
+Output of git diff --numstat 1db2896 (run with git -C on the worktree, before the evidence files were committed), copied unchanged from the Bash tool output.
+1	1	agent-team/FEATURE_MAP.md
+1	1	scripts/count-leftovers.mjs
+11	1	tests/count-leftovers.test.js
+Total in scripts/ and tests/: 2 + 12 = 14 added plus deleted lines (limit 30). tests/: 10 lines for the new test, 1 changed import line (readFileSync added).
