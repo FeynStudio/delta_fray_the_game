@@ -1,0 +1,15 @@
+T-049 Done-when 2: size of the two new files.
+Command: git -C <worktree> diff --numstat 1d58b54 <commit> -- scripts tests
+
+Round 0, code commit 9283912:
+243	0	scripts/child-process.mjs
+153	0	tests/child-process.test.js
+Total 396.
+
+Review round 1, code commit ce4c743:
+238	0	scripts/child-process.mjs
+162	0	tests/child-process.test.js
+Added lines total: 400 (limit 400, "400 or fewer"). Removed: 0. No budget is left for any further change to these files.
+Room for the round 1 fixes was made by shortening the regular-expression scanner (one pattern, REGEX) and regexNext; no rule was dropped.
+
+`git -C <worktree> diff --stat 1d58b54 HEAD -- scripts/guards.sh` printed nothing at both commits: scripts/guards.sh is unchanged from BASE.

@@ -1,0 +1,32 @@
+T-049 Left for the human: exact edits after both reviews approve and the task branch is merged.
+Do these on a branch of your own cut from master. Agents cannot make them: all three files are on the deny list.
+
+1. scripts/guards.sh: add one line directly after the line
+     node scripts/home-paths.mjs || FAIL=1
+   so the three checker calls stay together:
+     node scripts/conflict-markers.mjs || FAIL=1
+     node scripts/home-paths.mjs || FAIL=1
+     node scripts/child-process.mjs || FAIL=1
+   (On master 1d58b54 the home-paths line is line 51; the new line becomes line 52 and the smoke-shape block moves down one line.)
+
+2. .claude/settings.json, "deny" list: change the line
+      "Edit(./tests/syntax-check.test.js)", "Edit(./scripts/home-paths.mjs)", "Edit(./tests/home-paths.test.js)",
+   to
+      "Edit(./tests/syntax-check.test.js)", "Edit(./scripts/home-paths.mjs)", "Edit(./tests/home-paths.test.js)",
+      "Edit(./scripts/child-process.mjs)", "Edit(./tests/child-process.test.js)",
+
+3. .github/workflows/agent-guards.yml, step "Block changes to the checks" (line 19 on 1d58b54): in the grep -E pattern, after
+      scripts/home-paths\.mjs|tests/home-paths\.test\.js|
+   insert
+      scripts/child-process\.mjs|tests/child-process\.test\.js|
+   so that part reads
+      ...|scripts/home-paths\.mjs|tests/home-paths\.test\.js|scripts/child-process\.mjs|tests/child-process\.test\.js|scripts/serve\.mjs|...
+
+4. Run, both must pass:
+      ./scripts/verify.sh T-049-applied --feature all
+      ./scripts/guards.sh
+
+5. Commit, open the pull request with the checks-change label, merge.
+
+Until step 2 and 3 are in, an agent could weaken scripts/child-process.mjs or tests/child-process.test.js and only review would catch it.
+After the merge of the task branch and before step 1, the guard already runs in every verify.sh run (the unit-test step runs tests/child-process.test.js), and so in CI on pull requests; a bare ./scripts/guards.sh run does not run it until step 1.
