@@ -1,0 +1,18 @@
+Output of git diff --stat 1db2896 (run with git -C on the worktree at 3e3d7bf, before this file was added), copied unchanged from the Bash tool output. Only scripts/count-leftovers.mjs, tests/count-leftovers.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-055/ are listed; this file is the only later addition and is under agent-team/evidence/T-055/ too.
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-055/after/after-config.log   | 461 +++++++++++++++++++++
+ agent-team/evidence/T-055/after/config.json        |  11 +
+ agent-team/evidence/T-055/before-code.txt          |   9 +
+ agent-team/evidence/T-055/before/before-config.log | 460 ++++++++++++++++++++
+ agent-team/evidence/T-055/before/config.json       |  11 +
+ agent-team/evidence/T-055/code-check.txt           |   8 +
+ agent-team/evidence/T-055/code-diff.txt            |  14 +
+ agent-team/evidence/T-055/handoff-check.txt        |   3 +
+ agent-team/evidence/T-055/handoff.md               |  22 +
+ agent-team/evidence/T-055/run-direct.txt           |   7 +
+ agent-team/evidence/T-055/self-check.txt           |   6 +
+ agent-team/evidence/T-055/size.txt                 |   5 +
+ agent-team/evidence/T-055/unit-test.txt            |  36 ++
+ scripts/count-leftovers.mjs                        |   2 +-
+ tests/count-leftovers.test.js                      |  12 +-
+ 16 files changed, 1066 insertions(+), 3 deletions(-)

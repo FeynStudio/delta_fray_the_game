@@ -1,0 +1,9 @@
+Output of the Grep tool copied unchanged from the tool output (path shortened to the repo-relative path), on BASE 1db2896, before any edit.
+Pattern: execFileSync\('tasklist'   File: scripts/count-leftovers.mjs   Mode: count
+scripts/count-leftovers.mjs:1
+Found 1 total occurrence across 1 file.
+Matching line (Read tool, line 36):
+  return execFileSync('tasklist', ['/FI', 'IMAGENAME eq ' + image, '/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+Before verify.sh (agent-team/evidence/T-055/before/before-config.log): commit 1db2896, dirty: no, RESULT: PASS; unit tests: tests 438, pass 437, fail 0, skipped 1.
+Glob for tasklist.exe in the System32 folder: found (C:\Windows\System32\tasklist.exe).
+Glob for scripts/child-process.mjs on BASE: No files found.

@@ -33,7 +33,7 @@ export function formatCounts({ at, wait, folders, processes }) {
 }
 
 function listImage(image) {
-  return execFileSync('tasklist', ['/FI', 'IMAGENAME eq ' + image, '/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+  return execFileSync('C:\\Windows\\System32\\tasklist.exe', ['/FI', 'IMAGENAME eq ' + image, '/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
 }
 
 function errorCode(error) {

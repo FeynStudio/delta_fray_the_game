@@ -1,0 +1,8 @@
+Grep tool results on scripts/count-leftovers.mjs (branch code), copied unchanged from the tool output except that the absolute worktree prefix of the path is cut to the repo-relative path. Mode: count.
+Pattern execFileSync\(            -> scripts/count-leftovers.mjs:1 ; Found 1 total occurrence across 1 file.
+Pattern System32\\\\tasklist\.exe -> scripts/count-leftovers.mjs:1 ; Found 1 total occurrence across 1 file.
+Pattern 'tasklist'                -> No matches found ; Found 0 total occurrences across 0 files.
+Pattern process\.env              -> No matches found ; Found 0 total occurrences across 0 files.
+Pattern SystemRoot                -> No matches found ; Found 0 total occurrences across 0 files.
+Pattern windir                    -> No matches found ; Found 0 total occurrences across 0 files.
+Pattern shell                     -> No matches found ; Found 0 total occurrences across 0 files.

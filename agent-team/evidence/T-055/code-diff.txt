@@ -1,0 +1,14 @@
+Output of git diff 1db2896 -- scripts/count-leftovers.mjs (run with git -C on the worktree), copied unchanged from the Bash tool output: one deleted and one added line.
+diff --git a/scripts/count-leftovers.mjs b/scripts/count-leftovers.mjs
+index d2e2cad..632ef0f 100644
+--- a/scripts/count-leftovers.mjs
++++ b/scripts/count-leftovers.mjs
+@@ -33,7 +33,7 @@ export function formatCounts({ at, wait, folders, processes }) {
+ }
+
+ function listImage(image) {
+-  return execFileSync('tasklist', ['/FI', 'IMAGENAME eq ' + image, '/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
++  return execFileSync('C:\\Windows\\System32\\tasklist.exe', ['/FI', 'IMAGENAME eq ' + image, '/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+ }
+
+ function errorCode(error) {
