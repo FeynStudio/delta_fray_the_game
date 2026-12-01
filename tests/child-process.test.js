@@ -155,8 +155,8 @@ test('every child_process call in scripts/ and tests/ of this repo follows the r
   assert.equal(listed.length, 0, [MESSAGE, ...listed].join('\n'));
   assert.notEqual(calls.length, 0, 'the checker found no child_process call at all');
   assert.deepEqual(calls.map((c) => `${c.file} ${c.name}`), [
-    'scripts/handoff-check.mjs execFileSync', 'scripts/smoke.mjs spawn', 'tests/child-process.test.js execFileSync',
-    'tests/conflict-markers.test.js execFileSync', 'tests/handoff-check.test.js execFile',
+    'scripts/count-leftovers.mjs execFileSync', 'scripts/handoff-check.mjs execFileSync', 'scripts/smoke.mjs spawn', 'tests/child-process.test.js execFileSync',
+    'tests/conflict-markers.test.js execFileSync', 'tests/count-leftovers.test.js execFileSync','tests/handoff-check.test.js execFile',
     'tests/home-paths.test.js execFileSync', 'tests/syntax-check.test.js execFileSync',
   ]);
 });
