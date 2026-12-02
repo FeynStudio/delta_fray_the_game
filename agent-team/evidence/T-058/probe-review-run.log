@@ -1,0 +1,57 @@
+EXCERPT (not the full 559-line log): lines 1-4, 55, 446-457 and 512-558 of
+.worktrees/product-a/T-058-probe/agent-team/evidence/T-058-review/run/run-config.log,
+copied with Read and Write before the probe worktree was removed. Every line left out is a passing test line (prefix ✔ or ℹ).
+
+1	commit: 1b8076f  branch:   2026-12-02T03:23:40Z
+2	dirty: no
+3	PASS guards
+4	PASS lint
+55	✖ every child_process call in scripts/ and tests/ of this repo follows the rules (117.0796ms)
+446	✔ rule ignores reviewer output agent-team/evidence/T-001-review/run/run-config.log (1177.4681ms)
+447	✔ rule ignores reviewer output agent-team/evidence/T-058-review/run/run-config.log (813.4095ms)
+448	✔ rule ignores reviewer output agent-team/evidence/T-1234-review/x.log (655.7858ms)
+449	✔ rule does not ignore agent-team/evidence/T-001/run/run-config.log (287.1884ms)
+450	✔ rule does not ignore agent-team/evidence/T-001/before/before-config.log (210.4159ms)
+451	✔ rule does not ignore agent-team/evidence/T-001-reviewer/x.log (241.277ms)
+452	✔ rule does not ignore agent-team/evidence/T-001/T-001-review/x.log (315.0081ms)
+453	✔ rule does not ignore T-001-review/x.log (270.8661ms)
+454	✔ rule does not ignore agent-team/tasks/T-001.md (348.2302ms)
+455	✔ plain worktree remove removes a review worktree holding an untracked reviewer log (416.132ms)
+456	✔ control: plain worktree remove refuses a worktree holding an untracked owner log (363.8483ms)
+457	✔ fresh-clone control: without the exclude line plain worktree remove refuses a review worktree (297.4922ms)
+512	ℹ tests 502
+513	ℹ suites 1
+514	ℹ pass 500
+515	ℹ fail 1
+516	ℹ cancelled 0
+517	ℹ skipped 1
+518	ℹ todo 0
+519	ℹ duration_ms 14116.6575
+520
+521	✖ failing tests:
+522
+523	test at tests\child-process.test.js:152:1
+524	✖ every child_process call in scripts/ and tests/ of this repo follows the rules (117.0796ms)
+525	  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+526	  + actual - expected
+527	  ... Skipped lines
+528
+529	    [
+530	      'scripts/count-leftovers.mjs execFileSync',
+531	      'scripts/handoff-check.mjs execFileSync',
+532	      'scripts/smoke.mjs spawn',
+533	      'tests/child-process.test.js execFileSync',
+534	  ...
+535	      'tests/home-paths.test.js execFileSync',
+536	  +   'tests/review-exclude.test.js spawnSync',
+537	      'tests/syntax-check.test.js execFileSync'
+538	    ]
+539
+540	      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058-probe/tests/child-process.test.js:157:10)
+549	    actual: [ 'scripts/count-leftovers.mjs execFileSync', 'scripts/handoff-check.mjs execFileSync', 'scripts/smoke.mjs spawn', 'tests/child-process.test.js execFileSync', 'tests/conflict-markers.test.js execFileSync', 'tests/count-leftovers.test.js execFileSync', 'tests/handoff-check.test.js execFile', 'tests/home-paths.test.js execFileSync', 'tests/review-exclude.test.js spawnSync', 'tests/syntax-check.test.js execFileSync' ],
+550	    expected: [ 'scripts/count-leftovers.mjs execFileSync', 'scripts/handoff-check.mjs execFileSync', 'scripts/smoke.mjs spawn', 'tests/child-process.test.js execFileSync', 'tests/conflict-markers.test.js execFileSync', 'tests/count-leftovers.test.js execFileSync', 'tests/handoff-check.test.js execFile', 'tests/home-paths.test.js execFileSync', 'tests/syntax-check.test.js execFileSync' ],
+554	FAIL unit tests
+555	PASS config: no magic numbers
+556	PASS config: override honored
+557	PASS config output
+558	RESULT: FAIL

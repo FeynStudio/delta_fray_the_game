@@ -1,0 +1,21 @@
+T-058 Done-when 1: precondition check of the human's .git/info/exclude rule
+BASE: a91b1a3 (master HEAD at build start), branch task/T-058-ignore-review-logs, 2026-12-02 UTC
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 check-ignore -v --no-index agent-team/evidence/T-058-review/run/run-config.log
+C:/Projects/my_ai_agent_company/product-a/.git/info/exclude:7:/agent-team/evidence/T-[0-9]*-review/	agent-team/evidence/T-058-review/run/run-config.log
+exit code: 0
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 check-ignore -v --no-index agent-team/evidence/T-058/before/before-config.log
+(no output)
+exit code: 1
+
+$ cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 && ./scripts/verify.sh T-058 --feature config --label before
+commit: a91b1a3  branch: task/T-058-ignore-review-logs  2026-12-02T03:21:24Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS

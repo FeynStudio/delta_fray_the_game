@@ -1,0 +1,36 @@
+T-058 Done-when 4: live reviewer flow on code commit 1b8076f (run 2026-12-02 UTC)
+
+$ cd C:/Projects/my_ai_agent_company/product-a && git worktree add ../.worktrees/product-a/T-058-probe task/T-058-ignore-review-logs --detach
+Preparing worktree (detached HEAD 1b8076f)
+HEAD is now at 1b8076f T-058: pin the reviewer-output exclude rule with a throw-away-repo unit test; FEATURE_MAP sentence
+exit code: 0
+
+$ cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058-probe && ./scripts/verify.sh T-058-review --feature config
+commit: 1b8076f  branch:   2026-12-02T03:23:40Z
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+exit code: 1
+NOT MET: Done-when 4 asks for RESULT: PASS. The one failing unit test is tests/child-process.test.js:152
+("every child_process call in scripts/ and tests/ of this repo follows the rules"), which pins the exact list of
+child_process call sites and does not list the new 'tests/review-exclude.test.js spawnSync'. All 12 tests of
+tests/review-exclude.test.js passed. Log excerpt: agent-team/evidence/T-058/probe-review-run.log.
+
+$ cd C:/Projects/my_ai_agent_company/product-a && git worktree remove ../.worktrees/product-a/T-058-probe
+(no output)
+exit code: 0
+
+$ cd C:/Projects/my_ai_agent_company/product-a && git worktree list
+C:/Projects/my_ai_agent_company/product-a                  a91b1a3 [master]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-043 78c8380 [task/T-043-smoke-close-leak]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-054 49dcf0e [task/T-054-smoke-page-helper]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-057 a586e96 [task/T-057-owner-command-rule]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 1b8076f [task/T-058-ignore-review-logs]
+exit code: 0
+T-058-probe is no longer listed: the plain remove (no --force) removed a worktree holding the untracked reviewer log
+agent-team/evidence/T-058-review/run/run-config.log.

@@ -1,0 +1,11 @@
+T-058 Done-when 6: scope (BASE a91b1a3, code commit 1b8076f)
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 diff --stat a91b1a3..1b8076f
+ agent-team/FEATURE_MAP.md    |   2 +-
+ tests/review-exclude.test.js | 110 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 111 insertions(+), 1 deletion(-)
+exit code: 0
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 ls-files .gitignore
+(no output)
+exit code: 0
