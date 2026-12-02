@@ -4,7 +4,7 @@ Status: APPROVED by human, 2026-11-26 (written by /triage via /plan-phase next, 
 
 Sources read: agent-team/design/DESIGN.md, docs/ARCHITECTURE.md, agent-team/ROADMAP.md, agent-team/design/IDEAS.md (no rows, so no accepted ideas), agent-team/DECISIONS.md (playtest answers P1 to P11 of 2026-11-19, lines 177-178; exit-gate decision of 2026-11-24, lines 212-213), agent-team/BACKLOG.md (Phase 2 lines at 134, 153, 154 and note (42j) at 129), src/config.js, src/render.js (COLORS). design-scout was not run (optional step).
 
-Note on timing: the human's 2026-11-24 words were "continuing with the current design but still tightening up loose ends". Phase 1 briefs T-049 to T-054 are READY and unbuilt. Human answer, 2026-11-26: Phase 2 starts after the Phase 1 cleanup is finished.
+Note on timing: the human's 2026-11-24 words were "continuing with the current design but still tightening up loose ends". Phase 1 briefs T-049 to T-054 are READY and unbuilt (UPDATE 2026-12-02: all six are now closed). Human answer, 2026-11-26: Phase 2 starts after the Phase 1 cleanup is finished.
 
 ## Goal
 Make the hot-seat prototype easier to read and nicer to watch, using only the Phase 1 playtest notes and the DESIGN.md visual style, without changing any game rule or number in balance-targets.json.
