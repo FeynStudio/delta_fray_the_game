@@ -42,10 +42,12 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | owner ran commands outside the brief's command list (launcher's `cd <worktree> && ...` form conflicts with the brief's no-cd, no-&& rule; disclosed) | 3 | T-052, T-055, T-056 |
 | round 1 fix closes the reported example but not a near variant of the same construct (computed data key fixed, computed accessor key not) | 2 | T-049, T-056 |
 | hand-written tokenizer guard misses a JavaScript lexical edge case (regex read as division, division read as regex, lone CR or U+2028 line ends, getter keys, HTML-style comments) | 3 | T-025, T-049 (round 1), T-049 (round 2) |
-| owner writes the Handoff only in the evidence file and leaves the brief's Status/Handoff unfilled, so verify.sh's stale-handoff check skips (night-shift note: by design, run-task step 7 writes them on master) | 7 | T-050, T-051, T-053, T-055, T-056, T-054, T-057 |
+| owner writes the Handoff only in the evidence file and leaves the brief's Status/Handoff unfilled, so verify.sh's stale-handoff check skips (night-shift note: by design, run-task step 7 writes them on master) | 8 | T-050, T-051, T-053, T-055, T-056, T-054, T-057, T-058 (variant: the branch brief Handoff went stale after the human merged master in, so the check failed instead of skipping) |
 | reviewer session has no Bash permission; verify.sh, guards.sh and git checks cannot be rerun independently | 2 | T-050, T-053 (round 1) |
 | reviewer cannot make a brief's scratch edit for a negative control (no Edit tool; sed needs approval), so the control is checked only from the owner's logs | 2 | T-053 (round 2), T-057 |
 | READY set on a brief whose approval check failed, with no tagged human go-ahead recorded in the brief or DECISIONS.md | 4 | T-053, T-055, T-056, T-054 |
 | brief Done-when demands a saved-output property that the program's own fixed output breaks (no `/` in saved lines vs the usage line; brief's fixed lines break its own checks c and d) | 2 | T-055, T-057 |
 | investigation generalises a runtime mechanism from a probe whose timing differs from the real code (synchronous exit right after a pass vs async tests), and the conclusion's ranking rests on it | 1 | T-056 |
 | negative-control scratch state rebuilt by hand edit instead of from a clean checkout, with no saved diff of the state | 1 | T-054 |
+| brief requires a new child_process call without naming the protected pinned call list in tests/child-process.test.js, so the build blocks until the human edits it | 1 | T-058 |
+| human answer written in a brief's ## Decisions not copied to agent-team/DECISIONS.md | 1 | T-058 |

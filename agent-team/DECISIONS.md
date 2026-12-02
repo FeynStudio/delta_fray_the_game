@@ -248,3 +248,7 @@ Merged by the human (as above): task/T-050-semgrep-tests (pull request #25, merg
 Merged by the human (as above): task/T-056-serve-test-flake (pull request #26, merge commit b94dc80)
 Merged by the human (as above): task/T-054-smoke-page-helper (pull request #27, merge commit 762face)
 Merged by the human (as above): task/T-057-owner-command-rule (pull request #28, merge commit 95df7b1)
+Human answer, 2026-12-01: "Confirmed: product-a/.gitignore stays untracked; T-058 uses route 2 (rule in .git/info/exclude, already added). Go-ahead to build T-058."
+Context: T-058; written by the human in agent-team/tasks/T-058.md ## Decisions, commit 3b6aba9 (author FeynStudio). Acted on in the 2026-12-01 night shift and the 2026-12-02 run-task resume. Not a merge approval.
+Human answer, 2026-12-01: "I added tests/review-exclude.test.js spawnSync to the child-process list on the T-058 branch myself. Owner: rerun Done-when 4 and 7 and name my commit in the Handoff."
+Context: T-058; written by the human in agent-team/tasks/T-058.md ## Decisions, commit 0c8fa6f (author FeynStudio). The list edit itself is commit 16c05e6 (FeynStudio), made on master, not on the branch; the human merged master into task/T-058-ignore-review-logs as 088f6e9 on 2026-12-02 (git author shows the machine's git user). Acted on in the 2026-12-02 run-task resume: the owner reran Done-when 2, 4, 6 and 7 and the handoff names 16c05e6 and 088f6e9. Not a merge approval.
