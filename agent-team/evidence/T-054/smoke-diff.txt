@@ -1,0 +1,108 @@
+T-054 Done-when 9: scope. BASE = 0230498037ad2cd3108483ce9b58a8e4b69f3e89, code commit = 9e82551. Taken before the evidence commit.
+
+$ git diff --stat 0230498 -- src/ tests/ expected/ scenarios/ index.html docs/ package.json
+(empty output)
+
+$ git diff --numstat 0230498 -- scripts/smoke.mjs
+18	28	scripts/smoke.mjs
+-> 18 added, 28 deleted: fewer added than deleted.
+
+$ git diff --stat 0230498..9e82551
+ agent-team/FEATURE_MAP.md |  2 +-
+ scripts/smoke.mjs         | 46 ++++++++++++++++++----------------------------
+ 2 files changed, 19 insertions(+), 29 deletions(-)
+
+FEATURE_MAP: one line changed, section 9 "Time limit and closed capture pages (T-030)". In its T-047 sentence,
+"(T-047): their work after browser.open sits in try / finally with p.close() in the finally block, so"
+became
+"(T-047) through the one shared helper withPage(browser, url, size, work) next to them (T-054): withPage opens the page, runs the caller's work in try / finally with p.close() in the finally block and returns the work's value (scoreShot's work returns the scorePixelsProbe problems, thrown after the close as before), so".
+The rest of the line, including the error rule ("when the work threw and p.close() then fails too, the first error is kept ... `page close failed after an earlier error: <message>`, and when only p.close() fails its error reaches the caller as before"), is unchanged.
+
+The scripts/smoke.mjs diff has a single hunk (@@ -565,57 +565,47 @@), touching only scoreShot, stateShot, phaseShot and the new withPage placed directly above them, after steadyShot.
+
+$ git diff 0230498 -- scripts/smoke.mjs
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 87ed843..6d56b12 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -565,57 +565,47 @@ async function steadyShot(p, shots) {
+   await fixedShot(p, shots, '');
+ }
+
+-async function scoreShot(browser, url, shots, suffix, size, scores) {
++async function withPage(browser, url, size, work) {
+   const p = await browser.open(url, size);
+   let failed = true;
+-  let problems;
+   try {
+-    await p.eval(freezeLoopProbe);
+-    await p.eval(scoreSetupProbe, scores);
+-    await p.eval(steadyProbe, GAUGE.power);
+-    await fixedShot(p, shots, suffix, (s) => (JSON.stringify(s.scores) === JSON.stringify(scores) ? null
+-      : `wanted scores ${JSON.stringify(scores)}, got ${JSON.stringify(s.scores)}`));
+-    problems = await p.eval(scorePixelsProbe, scores);
++    const result = await work(p);
+     failed = false;
++    return result;
+   } finally {
+     await p.close().catch((e) => {
+       if (!failed) throw e;
+       process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+     });
+   }
++}
++
++async function scoreShot(browser, url, shots, suffix, size, scores) {
++  const problems = await withPage(browser, url, size, async (p) => {
++    await p.eval(freezeLoopProbe);
++    await p.eval(scoreSetupProbe, scores);
++    await p.eval(steadyProbe, GAUGE.power);
++    await fixedShot(p, shots, suffix, (s) => (JSON.stringify(s.scores) === JSON.stringify(scores) ? null
++      : `wanted scores ${JSON.stringify(scores)}, got ${JSON.stringify(s.scores)}`));
++    return p.eval(scorePixelsProbe, scores);
++  });
+   if (problems.length) throw new Error(`${basename(out).replace(/\.json$/, '')}${suffix}.png: ${problems.join('; ')}`);
+ }
+
+ async function stateShot(browser, url, shots, suffix, setup, setupArgs, wrong) {
+-  const p = await browser.open(url, FULL_HD);
+-  let failed = true;
+-  try {
++  await withPage(browser, url, FULL_HD, async (p) => {
+     await p.eval(freezeLoopProbe);
+     const want = await p.eval(setup, ...setupArgs);
+     await fixedShot(p, shots, suffix, (s) => wrong(s, want));
+-    failed = false;
+-  } finally {
+-    await p.close().catch((e) => {
+-      if (!failed) throw e;
+-      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+-    });
+-  }
++  });
+ }
+
+ async function phaseShot(browser, url, shots, suffix, keys, want) {
+-  const p = await browser.open(url, FULL_HD);
+-  let failed = true;
+-  try {
++  await withPage(browser, url, FULL_HD, async (p) => {
+     await p.eval(freezeLoopProbe);
+     await p.eval(phaseSetupProbe, keys, GAUGE);
+     await fixedShot(p, shots, suffix, (s) => phaseWrong(s, want));
+-    failed = false;
+-  } finally {
+-    await p.close().catch((e) => {
+-      if (!failed) throw e;
+-      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+-    });
+-  }
++  });
+ }
+
+ const FEATURES = {
+
+Note for the security reviewer: in withPage, `await work(p)` awaits the callback's promise inside try, so a rejection from
+scoreShot's `return p.eval(scorePixelsProbe, scores)` (an un-awaited promise returned from an async callback) is still caught by the
+same try / finally, with failed still true. negative-scorePixelsProbe shows this: the page is closed and the probe error reaches
+the caller unchanged. No new import, child_process call, p.screenshot() call or comment. The order of page opens and closes is unchanged.

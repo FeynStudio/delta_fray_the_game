@@ -1,0 +1,66 @@
+T-054 Done-when 5 to 8: scratch changes for the negative controls. They were applied to scripts/smoke.mjs with the Edit tool,
+run through ./scripts/verify.sh (so every log says "dirty: yes"), and are never committed. Text copied from
+agent-team/evidence/T-047/scratch-changes.diff.
+
+1. Instrumentation, applied in every negative-* run (the same text on BASE 0230498 and on the code commit 9e82551):
+
+@@ -89,6 +89,7 @@ async function launchBrowser(exe, profile) {
+   return {
+     async open(url, { width, height, dpr }) {
+       const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
++      process.stderr.write(`SCRATCH open ${targetId}\n`);
+       const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+@@ -122,7 +123,8 @@ async function launchBrowser(exe, profile) {
+         async close() {
++          process.stderr.write(`SCRATCH closeTarget ${targetId}\n`);
+           await cdp.send('Target.closeTarget', { targetId });
+         },
+@@ -138,6 +140,9 @@ async function launchBrowser(exe, profile) {
+     async close() {
++      const { targetInfos } = await cdp.send('Target.getTargets');
++      const pages = targetInfos.filter((t) => t.type === 'page');
++      process.stderr.write(`SCRATCH page targets open before Browser.close: ${pages.length}: ${pages.map((t) => t.targetId).join(' ')}\n`);
+       const closing = cdp.send('Browser.close').then(() => null, (err) => err);
+
+2. One fault per run:
+
+negative-scoreShot (feature render, 9e82551), in scoreShot's check passed to fixedShot:
+-    await fixedShot(p, shots, suffix, (s) => (JSON.stringify(s.scores) === JSON.stringify(scores) ? null
++    await fixedShot(p, shots, suffix, (s) => (false ? null
+
+negative-scorePixelsProbe (feature render, 9e82551), first line of scorePixelsProbe:
+ async function scorePixelsProbe(scores) {
++  throw new Error('scratch: scorePixelsProbe forced to throw');
+
+negative-stateShot (feature turns, 9e82551), in stateShot's work:
+-    await fixedShot(p, shots, suffix, (s) => wrong(s, want));
++    await fixedShot(p, shots, suffix, (s) => 'scratch: stateShot check forced to fail');
+
+negative-phaseShot (feature input, 9e82551), in phaseShot's work:
+-    await fixedShot(p, shots, suffix, (s) => phaseWrong(s, want));
++    await fixedShot(p, shots, suffix, (s) => 'scratch: phaseShot check forced to fail');
+
+negative-phaseShot-close-fails (feature input, 9e82551): the phaseShot fault above plus, in page.close():
+-          await cdp.send('Target.closeTarget', { targetId });
++          await cdp.send('Target.closeTarget', { targetId: 'scratch-bad-id' });
+
+negative-close-only (feature input, 9e82551) and negative-close-only-before / negative-close-only-before-rerun (feature input, BASE 0230498):
+the instrumentation plus only the bad-id change, no fault:
+-          await cdp.send('Target.closeTarget', { targetId });
++          process.stderr.write(`SCRATCH closeTarget ${targetId}\n`);
++          await cdp.send('Target.closeTarget', { targetId: 'scratch-bad-id' });
+
+3. Undo. Order of runs and undos:
+- BASE: instrumentation + bad-id -> negative-close-only-before (stopped earlier on a blank-capture failure of input-smoke.png, see the handoff)
+  and negative-close-only-before-rerun (reached the close); then `git checkout -- scripts/smoke.mjs`.
+- 9e82551: instrumentation + scoreShot fault -> negative-scoreShot; `git checkout -- scripts/smoke.mjs`.
+- 9e82551: instrumentation + scorePixelsProbe fault -> negative-scorePixelsProbe; `git checkout -- scripts/smoke.mjs`.
+- 9e82551: instrumentation + stateShot fault -> negative-stateShot; `git checkout -- scripts/smoke.mjs`.
+- 9e82551: instrumentation + phaseShot fault -> negative-phaseShot; `git checkout -- scripts/smoke.mjs`.
+- 9e82551: instrumentation + phaseShot fault + bad-id -> negative-phaseShot-close-fails. For the next run the phaseShot fault line was
+  put back with the Edit tool instead of a full checkout; `git diff scripts/smoke.mjs` then showed exactly the instrumentation + bad-id
+  hunks of the close-only scratch above and nothing else.
+- 9e82551: instrumentation + bad-id -> negative-close-only; `git checkout -- scripts/smoke.mjs`.
+
+`git status --short` after the last undo (scripts/smoke.mjs unchanged against the code commit 9e82551; only the untracked evidence folder):
+?? agent-team/evidence/T-054/
