@@ -18,6 +18,14 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
 ## Out of scope
 - [Things not to touch]
 
+## Commands the owner runs
+Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
+Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
+No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
+Give every other command with an absolute worktree path (for example `node --test <your worktree path>/tests/<name>.test.js`), and list each one below with the .claude/settings.json allow rule that covers it.
+- [command]: rule `[allow rule]`
+
 ## Finish line
 Done means ALL of:
 - Every "Done when" item above is checked
