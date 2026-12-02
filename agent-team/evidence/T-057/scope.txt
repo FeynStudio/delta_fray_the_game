@@ -1,0 +1,24 @@
+Command: git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-057 diff --stat ed476ce
+Run at 21c099a (BASE ed476ce). scope.txt and handoff.md are added in the next commit, also under agent-team/evidence/T-057/.
+
+ agent-team/FEATURE_MAP.md                          |   1 +
+ agent-team/evidence/T-057/after/after-config.log   | 516 ++++++++++++++++++
+ agent-team/evidence/T-057/after/config.json        |  11 +
+ agent-team/evidence/T-057/before.txt               |  14 +
+ agent-team/evidence/T-057/before/before-config.log | 512 ++++++++++++++++++
+ agent-team/evidence/T-057/before/config.json       |  11 +
+ agent-team/evidence/T-057/guards.txt               |   3 +
+ .../evidence/T-057/negative-no-section/config.json |  11 +
+ .../negative-no-section-config.log                 | 559 +++++++++++++++++++
+ .../evidence/T-057/negative-old-ban/config.json    |  11 +
+ .../negative-old-ban/negative-old-ban-config.log   | 590 +++++++++++++++++++++
+ .../evidence/T-057/negative-other-cd/config.json   |  11 +
+ .../negative-other-cd/negative-other-cd-config.log | 568 ++++++++++++++++++++
+ agent-team/evidence/T-057/scratch-changes.txt      |  59 +++
+ agent-team/evidence/T-057/template-diff.txt        |  22 +
+ agent-team/tasks/_TEMPLATE.md                      |   8 +
+ tests/brief-template.test.js                       |  59 +++
+ 17 files changed, 2966 insertions(+)
+
+Only agent-team/tasks/_TEMPLATE.md, tests/brief-template.test.js, agent-team/FEATURE_MAP.md and agent-team/evidence/T-057/ files.
+The first three together add 8 + 59 + 1 = 68 lines (limit 120), with no line removed.
