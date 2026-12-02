@@ -1,0 +1,34 @@
+T-058 Done-when 4: excerpt of C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058-probe/agent-team/evidence/T-058-review/run/run-config.log
+Copied with Read and Write before the plain remove (rerun 2026-12-02 on branch HEAD 088f6e9). The full log had 528 lines (506 tests, 505 pass, 0 fail, 1 skipped); kept here: lines 1-4, 59, 272, 450-461, 516-528, word for word.
+
+1	commit: 088f6e9  branch:   2026-12-02T05:14:07Z
+2	dirty: no
+3	PASS guards
+4	PASS lint
+59	✔ every child_process call in scripts/ and tests/ of this repo follows the rules (116.7371ms)
+272	﹣ the Handoff of the brief for the current task branch names the latest code commit in this repo (35.37ms) # no task: not on a task branch
+450	✔ rule ignores reviewer output agent-team/evidence/T-001-review/run/run-config.log (1042.8675ms)
+451	✔ rule ignores reviewer output agent-team/evidence/T-058-review/run/run-config.log (633.7952ms)
+452	✔ rule ignores reviewer output agent-team/evidence/T-1234-review/x.log (466.2304ms)
+453	✔ rule does not ignore agent-team/evidence/T-001/run/run-config.log (397.3371ms)
+454	✔ rule does not ignore agent-team/evidence/T-001/before/before-config.log (318.1875ms)
+455	✔ rule does not ignore agent-team/evidence/T-001-reviewer/x.log (399.9461ms)
+456	✔ rule does not ignore agent-team/evidence/T-001/T-001-review/x.log (267.443ms)
+457	✔ rule does not ignore T-001-review/x.log (340.9058ms)
+458	✔ rule does not ignore agent-team/tasks/T-001.md (240.9186ms)
+459	✔ plain worktree remove removes a review worktree holding an untracked reviewer log (395.0391ms)
+460	✔ control: plain worktree remove refuses a worktree holding an untracked owner log (294.6197ms)
+461	✔ fresh-clone control: without the exclude line plain worktree remove refuses a review worktree (324.0233ms)
+516	ℹ tests 506
+517	ℹ suites 1
+518	ℹ pass 505
+519	ℹ fail 0
+520	ℹ cancelled 0
+521	ℹ skipped 1
+522	ℹ todo 0
+523	ℹ duration_ms 14153.2827
+524	PASS unit tests
+525	PASS config: no magic numbers
+526	PASS config: override honored
+527	PASS config output
+528	RESULT: PASS

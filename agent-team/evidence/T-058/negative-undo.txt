@@ -1,0 +1,33 @@
+T-058 Done-when 3: negative control (run 2026-12-02 UTC, on code commit 1b8076f plus an uncommitted scratch change)
+
+Scratch change in tests/review-exclude.test.js only:
+  const RULE = '/agent-team/evidence/T-[0-9]*-review/';  ->  const RULE = '/agent-team/evidence/none/';
+
+$ cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 && ./scripts/verify.sh T-058 --feature config --label negative
+commit: 1b8076f  branch: task/T-058-ignore-review-logs  2026-12-02T03:23:08Z
+dirty: yes
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+exit code: 1
+
+Failing tests named in agent-team/evidence/T-058/negative/negative-config.log (ℹ pass 496, ℹ fail 5):
+  test at tests\review-exclude.test.js:68:3  ✖ rule ignores reviewer output agent-team/evidence/T-001-review/run/run-config.log   (2 a)
+  test at tests\review-exclude.test.js:68:3  ✖ rule ignores reviewer output agent-team/evidence/T-058-review/run/run-config.log   (2 a)
+  test at tests\review-exclude.test.js:68:3  ✖ rule ignores reviewer output agent-team/evidence/T-1234-review/x.log              (2 a)
+  test at tests\review-exclude.test.js:85:1  ✖ plain worktree remove removes a review worktree holding an untracked reviewer log  (2 b)
+  test at tests\child-process.test.js:152:1  ✖ every child_process call in scripts/ and tests/ of this repo follows the rules   (fails with the real rule too; see handoff)
+The six not-ignored checks of 2 (a) and the controls 2 (c) and 2 (d) passed, as expected.
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 checkout -- tests/review-exclude.test.js
+(no output)
+exit code: 0
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 status --short
+?? agent-team/evidence/T-058/
+exit code: 0
+tests/review-exclude.test.js shows no change.
