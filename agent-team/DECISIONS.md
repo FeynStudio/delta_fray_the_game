@@ -230,3 +230,5 @@ Decided by human in session, 2026-11-27: "Rename in brief (Recommended)"
 Context: T-056; the owner's Write tool refuses the file name agent-team/evidence/T-056/findings.md. The brief now names that file report.md (all 11 mentions); the owner resumes and commits it on task/T-056-serve-test-flake. Not a merge approval.
 Decided by human in session, 2026-11-27: "You commit it"
 Context: T-056; the owner's Write tool also refused report.md. One-time exception to the run-task rule that only the owner commits on the task branch: the main session committed the owner's write-up unchanged (one findings.md mention renamed) as agent-team/evidence/T-056/report.md in d3c61bf, and the after-3 verify.sh run (PASS, dirty: no) in c3a73b8. Not a merge approval.
+Human answer, 2026-12-01: "Confirmed: T-057 owners run guards.sh as well, using the cd <worktree> form. Go-ahead to build T-057."
+Context: T-057; written by the human in agent-team/tasks/T-057.md ## Decisions, commit 182056c (author FeynStudio). Acted on in the 2026-12-01 night shift: the template keeps the guards.sh form in fixed line 2. Not a merge approval.
