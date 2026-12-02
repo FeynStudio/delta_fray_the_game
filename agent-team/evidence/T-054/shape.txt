@@ -1,0 +1,38 @@
+T-054 Done-when 1 and 3: shape of scripts/smoke.mjs, counts read with the Grep tool.
+
+On BASE 0230498 (pattern "page close failed after an earlier error|\.close\(\)\.catch\("):
+581:    await p.close().catch((e) => {
+583:      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+598:    await p.close().catch((e) => {
+600:      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+614:    await p.close().catch((e) => {
+616:      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+-> "page close failed after an earlier error": 3 (lines 583, 600, 616); ".close().catch(": 3 (lines 581, 598, 614).
+
+On the code commit 9e82551 (pattern "page close failed after an earlier error|\.close\(\)\.catch\(|browser\.open|try \{|finally|async function (withPage|scoreShot|stateShot|phaseShot)|withPage\("):
+111:          const r = await Promise.race([answer, timedOut]).finally(() => clearTimeout(timer));
+568:async function withPage(browser, url, size, work) {
+569:  const p = await browser.open(url, size);
+571:  try {
+575:  } finally {
+576:    await p.close().catch((e) => {
+578:      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+583:async function scoreShot(browser, url, shots, suffix, size, scores) {
+584:  const problems = await withPage(browser, url, size, async (p) => {
+595:async function stateShot(browser, url, shots, suffix, setup, setupArgs, wrong) {
+596:  await withPage(browser, url, FULL_HD, async (p) => {
+603:async function phaseShot(browser, url, shots, suffix, keys, want) {
+604:  await withPage(browser, url, FULL_HD, async (p) => {
+613:    const a = await browser.open(url, FULL_HD);
+616:    const b = await browser.open(url, SQUARE_2X);
+636:    const a = await browser.open(url, FULL_HD);
+639:    const b = await browser.open(url, FULL_HD);
+641:    const c = await browser.open(url, FULL_HD);
+665:    const a = await browser.open(url, FULL_HD);
+693:try {
+703:} finally {
+
+-> "page close failed after an earlier error": 1 (line 578, in withPage).
+-> ".close().catch(": 1 (line 576, in withPage).
+-> scoreShot (lines 583-593), stateShot (595-601), phaseShot (603-609): no try, no finally, no browser.open; each calls withPage (lines 584, 596, 604).
+   The other matches are outside these helpers: line 111 (page.eval in open()), 569/571/575 (withPage itself), 613-665 (FEATURES call sites, unchanged), 693/703 (main block, unchanged).
