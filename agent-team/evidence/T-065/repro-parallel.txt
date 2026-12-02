@@ -1,0 +1,25 @@
+Both probes (p1 and p2) are still running. I'll print their reports once both have finished.
+
+p1 has finished. I'm still waiting on p2 and will print both reports once it's done.
+
+p1
+1 RAN
+2 RAN
+3 RAN
+4 RAN
+5 RAN
+6 RAN
+7 RAN
+8 RAN
+9 RAN
+
+p2
+1 RAN
+2 RAN
+3 RAN
+4 RAN
+5 RAN
+6 RAN
+7 RAN
+8 RAN
+9 RAN

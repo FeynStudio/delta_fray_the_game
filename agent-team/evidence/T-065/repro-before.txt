@@ -1,0 +1,25 @@
+fg's run is finished. bg is still running; I'll print both reports when it finishes.
+
+fg
+1. RAN
+2. RAN
+3. RAN
+4. RAN
+5. RAN
+6. RAN
+7. RAN
+8. RAN
+9. DENIED: This command requires approval
+10. RAN
+
+bg
+1. RAN
+2. RAN
+3. RAN
+4. RAN
+5. RAN
+6. RAN
+7. RAN
+8. RAN
+9. DENIED: Permission to use Bash has been denied.
+10. RAN

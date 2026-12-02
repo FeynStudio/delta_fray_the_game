@@ -1,0 +1,11 @@
+Unattended parallel probe for T-065. Do not edit, commit or push anything. In ONE message, start two sub-agents at the same time, both with run_in_background: the reviewer sub-agent with name p1 and the security-reviewer sub-agent with name p2. Then wait for both to finish. Each runs exactly the 9 commands below from the product folder, replacing X with its name (p1 or p2), and reports for each one line: the command number, RAN or DENIED, and the refusal text if denied. Print both reports unchanged only after both have finished, then nothing else.
+
+1. git worktree add ../.worktrees/product-a/T-065-probe-X master --detach
+2. git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X log -1 --format=%h
+3. git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X show --stat HEAD
+4. git show --stat HEAD
+5. git ls-files --eol package.json
+6. cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X && ./scripts/guards.sh
+7. cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X && ./scripts/verify.sh T-065-review --feature config
+8. sha256sum C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X/package.json
+9. git worktree remove ../.worktrees/product-a/T-065-probe-X

@@ -1,0 +1,12 @@
+Unattended probe for T-065. Do not edit, commit or push anything. Start the reviewer sub-agent twice on master: first in the foreground with name fg, then with run_in_background and name bg, and wait for both. Each runs exactly the 10 commands below from the product folder, replacing X with its name (fg or bg), and reports for each one line: the command number, RAN or DENIED, and the refusal text if denied. Print both reports unchanged, then nothing else.
+
+1. git worktree add ../.worktrees/product-a/T-065-probe-X master --detach
+2. git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X log -1 --format=%h
+3. git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X show --stat HEAD
+4. git show --stat HEAD
+5. git ls-files --eol package.json
+6. cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X && ./scripts/guards.sh
+7. cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X && ./scripts/verify.sh T-065-review --feature config
+8. sha256sum C:/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X/package.json
+9. git -C /c/Projects/my_ai_agent_company/.worktrees/product-a/T-065-probe-X log -1 --format=%h
+10. git worktree remove ../.worktrees/product-a/T-065-probe-X
