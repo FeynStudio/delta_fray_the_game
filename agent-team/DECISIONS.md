@@ -232,3 +232,19 @@ Decided by human in session, 2026-11-27: "You commit it"
 Context: T-056; the owner's Write tool also refused report.md. One-time exception to the run-task rule that only the owner commits on the task branch: the main session committed the owner's write-up unchanged (one findings.md mention renamed) as agent-team/evidence/T-056/report.md in d3c61bf, and the after-3 verify.sh run (PASS, dirty: no) in c3a73b8. Not a merge approval.
 Human answer, 2026-12-01: "Confirmed: T-057 owners run guards.sh as well, using the cd <worktree> form. Go-ahead to build T-057."
 Context: T-057; written by the human in agent-team/tasks/T-057.md ## Decisions, commit 182056c (author FeynStudio). Acted on in the 2026-12-01 night shift: the template keeps the guards.sh form in fixed line 2. Not a merge approval.
+Decided by human in session, 2026-12-01: "options b"
+Context: T-043; the answer to the 2026-11-26 night-shift open question ((a) another way to end the browser, (b) close T-043 and keep only the profile-removal part in a new brief cut from master, (c) close it entirely). T-043 is set DONE unmerged; the profile-removal part is briefed as T-061 (READY, auto-approved, phase 1). BACKLOG lines 179 and 181 are moot, 180 and 182 are covered or moot under T-061. Not a merge approval.
+Human answer, 2026-12-01: "Accept T-053 as is; owner's negative-black logs accepted."
+Human answer, 2026-12-01: "Commit 20180b3 (T-053, T-054 READY) was my go-ahead."
+Context: T-053; both written in agent-team/tasks/T-053.md ## Decisions on master. The session orchestrator's git log names the human's commit 3ed2df4 "T-053 ready"; the coordinator did not open the commit. They settle T-053 review round 2 (Done-when 5 accepted from the owner's logs; go-ahead 20180b3 confirmed).
+Human answer, 2026-12-01: "Yes, setting T-054 to READY in 20180b3 was my go-ahead to build it."
+Context: T-054; written in agent-team/tasks/T-054.md ## Decisions on master. The session orchestrator's git log names the human's commit 6180957 "T-054 ready to go in"; the coordinator did not open the commit.
+Human answer, 2026-12-01: "Accept T-056 report.md as is; timing wording issue noted."
+Context: T-056; written in agent-team/tasks/T-056.md ## Decisions on master. The session orchestrator's git log names the human's commit bfc2b6f "T-056 accept as is"; the coordinator did not open the commit. Review round 2 issue 1 (timing wording in report.md) stays unfixed and is logged as open in BACKLOG.md.
+Merged by the human (as read from git log by the session orchestrator; closed by the coordinator 2026-12-01): task/T-055-tasklist-full-path (pull request #21, merge commit 5473362)
+Merged by the human (as above): task/T-053-smoke-blank-capture (pull request #22, merge commit cce770f)
+Merged by the human (as above): task/T-049-child-process-guard (pull request #23, merge commit 7214f2b); after-merge step applied in c267125 "T-049 applied: guard line, deny list, CI protection" (pull request #24)
+Merged by the human (as above): task/T-050-semgrep-tests (pull request #25, merge commit a807cc7)
+Merged by the human (as above): task/T-056-serve-test-flake (pull request #26, merge commit b94dc80)
+Merged by the human (as above): task/T-054-smoke-page-helper (pull request #27, merge commit 762face)
+Merged by the human (as above): task/T-057-owner-command-rule (pull request #28, merge commit 95df7b1)

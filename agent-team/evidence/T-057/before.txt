@@ -1,0 +1,14 @@
+T-057 before state
+BASE: ed476ce (master HEAD when the build started; branch task/T-057-owner-command-rule created from it)
+
+1. cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-057 && ./scripts/verify.sh T-057 --feature config --label before
+   Printed: commit: ed476ce, dirty: no, PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output, RESULT: PASS
+   Log: agent-team/evidence/T-057/before/before-config.log
+
+2. Grep tool, pattern "## Commands the owner runs|git -C", path agent-team/tasks/_TEMPLATE.md (worktree, at ed476ce), output mode count:
+   "No matches found. Found 0 total occurrences across 0 files."
+   So the template has no "## Commands the owner runs" heading and no `git -C` text.
+
+3. Glob tool, pattern tests/brief-template*, path the worktree root (at ed476ce):
+   "No files found"
+   So tests/brief-template.test.js does not exist.
