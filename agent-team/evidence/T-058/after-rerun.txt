@@ -1,0 +1,40 @@
+T-058 Done-when 2 and 7: rerun 2026-12-02 UTC on branch HEAD 088f6e9 (worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058)
+
+List entry on the branch:
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 merge-base --is-ancestor 16c05e6 HEAD
+exit code: 0 (16c05e6 is in the branch, through the merge 088f6e9)
+tests/child-process.test.js line 160 on the branch:
+    'tests/home-paths.test.js execFileSync', 'tests/review-exclude.test.js spawnSync', 'tests/syntax-check.test.js execFileSync',
+16c05e6: author FeynStudio, 2026-12-01 23:34 -0500, "T-058: add review-exclude spawnSync to the pinned call list (human)", made on master.
+088f6e9: "Merge branch 'master' into task/T-058-ignore-review-logs", parents 48aa4b1 and 4037890; git author recorded as Agent Echo (the machine's git user name), 2026-12-02 00:11 -0500.
+
+$ cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 && ./scripts/verify.sh T-058 --feature config --label after
+commit: 088f6e9  branch: task/T-058-ignore-review-logs  2026-12-02T05:13:15Z
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Full log: agent-team/evidence/T-058/after/after-config.log (506 tests, 505 pass, 1 fail).
+Line 59: ✔ every child_process call in scripts/ and tests/ of this repo follows the rules (now passes).
+Lines 450-461: all 12 tests of tests/review-exclude.test.js pass.
+The one failure (log lines 525-544), tests/handoff-check.test.js:589:
+  "the Handoff of the brief for the current task branch names the latest code commit in this repo"
+  AssertionError: Handoff does not name 088f6e9; latest code commit is 088f6e9 (Merge branch 'master' into
+  task/T-058-ignore-review-logs). Update the Handoff in the brief, then run verify.sh again
+
+Cause, files read: scripts/handoff-check.mjs lines 85-117 (latestCodeCommit walks first parents and takes the first
+commit whose diff to its first parent touches a path outside agent-team/; the merge 088f6e9 brings in
+scripts/smoke.mjs, tests/brief-template.test.js and tests/child-process.test.js, so it is the latest code commit;
+checkHandoff then needs that hash in the ## Handoff section of agent-team/tasks/T-058.md, read from
+the working tree); tests/handoff-check.test.js lines 589-596; agent-team/tasks/T-058.md on the branch (its ## Handoff
+holds the previous round's BLOCKED handoff naming 1b8076f, not 088f6e9). Owners never edit the brief, so this run
+cannot pass until the main session writes a Handoff naming 088f6e9 into the brief and that brief reaches the branch.
+NOT MET (only because of the brief's stale Handoff; no code failure).
+
+$ cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 && ./scripts/guards.sh
+(no output)
+guards exit code: 0

@@ -1,10 +1,33 @@
-T-058 Done-when 6: scope (BASE a91b1a3, code commit 1b8076f)
+T-058 Done-when 6: scope, rerun 2026-12-02 UTC
+BASE a91b1a3 (master HEAD when the build started). Owner code commit 1b8076f. Branch HEAD 088f6e9 =
+merge of master 4037890 into the branch (parents 48aa4b1 and 4037890), which brings in the human's commit
+16c05e6 (tests/child-process.test.js list entry) and other master work.
 
 $ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 diff --stat a91b1a3..1b8076f
  agent-team/FEATURE_MAP.md    |   2 +-
  tests/review-exclude.test.js | 110 +++++++++++++++++++++++++++++++++++++++++++
  2 files changed, 111 insertions(+), 1 deletion(-)
 exit code: 0
+Owner's change: 2 files, 112 changed lines (under 400). MET.
+
+What 088f6e9 brought in (code paths only, first parent 48aa4b1 to the merge):
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 diff --stat 48aa4b1..088f6e9 -- . ":(exclude)agent-team"
+ scripts/smoke.mjs            | 46 ++++++++++++++--------------------
+ tests/brief-template.test.js | 59 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/child-process.test.js  |  2 +-
+ 3 files changed, 78 insertions(+), 29 deletions(-)
+exit code: 0
+tests/child-process.test.js is the human's 16c05e6 (one line: adds 'tests/review-exclude.test.js spawnSync');
+scripts/smoke.mjs and tests/brief-template.test.js come from master (T-054 and T-057 merges), not from T-058.
+The merge also brought in agent-team/ files from master (BACKLOG, DECISIONS, FEATURE_MAP lines of other tasks, briefs, evidence).
+
+Branch against current master (what merging the branch would add):
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 diff --stat 4037890..088f6e9
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-058/... (evidence files only)
+ tests/review-exclude.test.js                       | 110 ++++
+exit code: 0
+Outside evidence: only agent-team/FEATURE_MAP.md (the one T-058 sentence) and tests/review-exclude.test.js.
 
 $ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-058 ls-files .gitignore
 (no output)
