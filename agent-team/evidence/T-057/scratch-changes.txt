@@ -1,0 +1,59 @@
+T-057 negative controls: three scratch edits of agent-team/tasks/_TEMPLATE.md only, never committed.
+Each was made on top of the committed change e993ba3, shown with `git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-057 diff -- agent-team/tasks/_TEMPLATE.md`,
+run with `cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-057 && ./scripts/verify.sh T-057 --feature config --label negative-<name>`,
+and undone with `git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-057 checkout -- agent-team/tasks/_TEMPLATE.md` before the next.
+(verify.sh printed `dirty: no` for these runs because its dirty rule ignores changes under agent-team/; the diffs below show the template was changed.)
+
+1. negative-no-section (check a)
+@@ -18,14 +18,6 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+ ## Out of scope
+ - [Things not to touch]
+
+-## Commands the owner runs
+-Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
+-Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+-Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
+-No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
+-Give every other command with an absolute worktree path (for example `node --test <your worktree path>/tests/<name>.test.js`), and list each one below with the .claude/settings.json allow rule that covers it.
+-- [command]: rule `[allow rule]`
+-
+ ## Finish line
+ Done means ALL of:
+ - Every "Done when" item above is checked
+Result: PASS guards, PASS lint, FAIL unit tests, PASS config x3, RESULT: FAIL (exit 1).
+Failing tests named in agent-team/evidence/T-057/negative-no-section/negative-no-section-config.log (lines 5, 6, 515, 538):
+  test at tests\brief-template.test.js:30:1  "the template has each of the twelve headings once, at a line start, in order" (check a)
+  test at tests\brief-template.test.js:37:1  "the Commands the owner runs section holds every worktree command form" (check b)
+
+2. negative-old-ban (checks b, c and d)
+@@ -20,7 +20,7 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+
+ ## Commands the owner runs
+ Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
+-Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
++run from the worktree root, exactly as written, with no `cd`, pipe, `&&` or redirection
+ Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
+Result: PASS guards, PASS lint, FAIL unit tests, PASS config x3, RESULT: FAIL (exit 1).
+Failing tests named in agent-team/evidence/T-057/negative-old-ban/negative-old-ban-config.log (lines 6 to 8, 515, 541, 562):
+  test at tests\brief-template.test.js:37:1  "the Commands the owner runs section holds every worktree command form" (check b)
+  test at tests\brief-template.test.js:45:1  "the template never bans cd outright" (check c)
+  test at tests\brief-template.test.js:49:1  "every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it" (check d)
+
+3. negative-other-cd (checks b and d)
+@@ -20,7 +20,7 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+
+ ## Commands the owner runs
+ Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
+-Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
++Run verify.sh in one command as `cd <worktree> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+ Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
+Result: PASS guards, PASS lint, FAIL unit tests, PASS config x3, RESULT: FAIL (exit 1).
+Failing tests named in agent-team/evidence/T-057/negative-other-cd/negative-other-cd-config.log (lines 6, 8, 515, 540):
+  test at tests\brief-template.test.js:37:1  "the Commands the owner runs section holds every worktree command form" (check b)
+  test at tests\brief-template.test.js:49:1  "every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it" (check d)
+
+After the last undo, `git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-057 status --short` printed:
+?? agent-team/evidence/T-057/negative-no-section/
+?? agent-team/evidence/T-057/negative-old-ban/
+?? agent-team/evidence/T-057/negative-other-cd/
+No line for agent-team/tasks/_TEMPLATE.md: the template is clean (equal to e993ba3).
