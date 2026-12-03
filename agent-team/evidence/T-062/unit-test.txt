@@ -1,0 +1,12 @@
+Copied from the tool output of `node --test <your worktree path>/tests/template-child-process.test.js` (exit 0), run on the change before commit 4833dad.
+
+✔ the Out of scope section holds the child-process line exactly once (0.6671ms)
+✔ the whole template holds the child-process line exactly once (0.0952ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.183
