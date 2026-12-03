@@ -1,0 +1,55 @@
+Copied from the tool output, taken as the last evidence step, after every other fix1 file and the fix1-after log were committed (branch head ecfbc8d). fix1-scope.txt and fix1-handoff.md are not in the second list because they did not exist yet; both are under agent-team/evidence/T-063/.
+
+1. git -C <your worktree path> diff --stat d4a2c1d -- scripts/merge-eligibility.mjs tests/merge-eligibility.test.js agent-team/FEATURE_MAP.md
+ agent-team/FEATURE_MAP.md       |   2 +-
+ scripts/merge-eligibility.mjs   | 129 +++++++++++++++++++++++++++-------------
+ tests/merge-eligibility.test.js | 109 ++++++++++++++++++++++++++++++++-
+ 3 files changed, 198 insertions(+), 42 deletions(-)
+   240 changed lines (198 added plus 42 deleted), under 300.
+
+2. git -C <your worktree path> diff --stat 5e055a8   (BASE)
+ agent-team/FEATURE_MAP.md                          |   1 +
+ agent-team/evidence/T-063/after/after-config.log   | 545 ++++++++++++++++++
+ agent-team/evidence/T-063/after/config.json        |  11 +
+ agent-team/evidence/T-063/before.txt               |  15 +
+ agent-team/evidence/T-063/before/before-config.log | 528 ++++++++++++++++++
+ agent-team/evidence/T-063/before/config.json       |  11 +
+ agent-team/evidence/T-063/cli-runs.probe.mjs       |  83 +++
+ agent-team/evidence/T-063/cli-runs.txt             |  30 +
+ agent-team/evidence/T-063/code-check.txt           |  15 +
+ agent-team/evidence/T-063/featuremap-diff.txt      |  15 +
+ agent-team/evidence/T-063/fix1-after/config.json   |  11 +
+ .../T-063/fix1-after/fix1-after-config.log         | 555 +++++++++++++++++++
+ agent-team/evidence/T-063/fix1-before/config.json  |  11 +
+ .../T-063/fix1-before/fix1-before-config.log       | 545 ++++++++++++++++++
+ agent-team/evidence/T-063/fix1-cli-runs.probe.mjs  | 114 ++++
+ agent-team/evidence/T-063/fix1-cli-runs.txt        |  37 ++
+ agent-team/evidence/T-063/fix1-code-check.txt      |  16 +
+ agent-team/evidence/T-063/fix1-featuremap-diff.txt |  13 +
+ .../evidence/T-063/fix1-negative-case/config.json  |  11 +
+ .../fix1-negative-case-config.log                  | 607 +++++++++++++++++++++
+ .../T-063/fix1-negative-drop-unknown/config.json   |  11 +
+ .../fix1-negative-drop-unknown-config.log          | 575 +++++++++++++++++++
+ .../T-063/fix1-negative-first-word/config.json     |  11 +
+ .../fix1-negative-first-word-config.log            | 582 ++++++++++++++++++++
+ .../T-063/fix1-negative-tasks-allowed/config.json  |  11 +
+ .../fix1-negative-tasks-allowed-config.log         | 575 +++++++++++++++++++
+ agent-team/evidence/T-063/fix1-scratch-changes.txt |  67 +++
+ agent-team/evidence/T-063/fix1-t057-tooling.txt    |  17 +
+ agent-team/evidence/T-063/fix1-unit-test.txt       |  37 ++
+ agent-team/evidence/T-063/handoff.md               |  37 ++
+ .../evidence/T-063/negative-no-deny/config.json    |  11 +
+ .../negative-no-deny/negative-no-deny-config.log   | 594 ++++++++++++++++++++
+ .../T-063/negative-no-security/config.json         |  11 +
+ .../negative-no-security-config.log                | 601 ++++++++++++++++++++
+ .../T-063/negative-src-allowed/config.json         |  11 +
+ .../negative-src-allowed-config.log                | 596 ++++++++++++++++++++
+ agent-team/evidence/T-063/scope.txt                |  28 +
+ agent-team/evidence/T-063/scratch-changes.txt      |  58 ++
+ agent-team/evidence/T-063/t057-changed.txt         |  19 +
+ agent-team/evidence/T-063/unit-test.txt            |  27 +
+ scripts/merge-eligibility.mjs                      | 216 ++++++++
+ tests/merge-eligibility.test.js                    | 275 ++++++++++
+ 42 files changed, 7544 insertions(+)
+   Only scripts/merge-eligibility.mjs, tests/merge-eligibility.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-063/.
+   The three code and map files add 492 lines against BASE (1 + 216 + 275), the about 500 the brief's Q4 names and the human accepted.
