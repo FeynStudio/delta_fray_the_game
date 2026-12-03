@@ -1,0 +1,14 @@
+Done-when 3, size. Counted by hand from the two git diff --no-index outputs in proposed.diff (BASE 029897e file against proposed file).
+
+tests/serve.test.js: 5 added, 1 deleted (6)
+  - the node:fs import line replaced (1 added, 1 deleted): gains writeSync
+  - 3 lines of process.on('exit', ...) hook and 1 blank line added (4 added)
+scripts/serve.mjs: 3 added, 2 deleted (5)
+  - "let own;" added in startServer before createServer (1 added)
+  - "const own = server.address().port;" removed from the request handler (1 deleted)
+  - "own = server.address().port;" added in the listen callback before ok(...) (1 added)
+  - url template now uses own instead of server.address().port (1 added, 1 deleted)
+
+Total: 8 added, 3 deleted, 11 changed lines. Limit: 20 or fewer. Within the limit.
+
+The test-file diff is exactly the T-056 hunk quoted in the brief (same import line, same 3 hook lines, same blank line after them). The serve.mjs diff touches only the port read (Change 2); the eight request steps after the Host check, the allow-list, close and the run-directly block are unchanged.

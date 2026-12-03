@@ -1,0 +1,47 @@
+diff --git a/tests/serve.test.js b/agent-team/evidence/T-060/proposed/tests/serve.test.js
+index 2e63ceb..52eec93 100644
+--- a/tests/serve.test.js
++++ b/agent-team/evidence/T-060/proposed/tests/serve.test.js
+@@ -1,12 +1,16 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+-import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
++import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
+ import { request } from 'node:http';
+ import { connect } from 'node:net';
+ import { tmpdir } from 'node:os';
+ import { dirname, join, resolve } from 'node:path';
+ import { startServer } from '../scripts/serve.mjs';
+
++process.on('exit', (code) => {
++  if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);
++});
++
+ const FILES = {
+   'index.html': 'fake-index',
+   'src/game.js': 'fake-game',
+diff --git a/scripts/serve.mjs b/agent-team/evidence/T-060/proposed/scripts/serve.mjs
+index 5795b5f..c1160d5 100644
+--- a/scripts/serve.mjs
++++ b/agent-team/evidence/T-060/proposed/scripts/serve.mjs
+@@ -36,8 +36,8 @@ async function realFile(base, path) {
+
+ export function startServer(root, port = 0, host = '127.0.0.1') {
+   const ready = realpath(resolve(root));
++  let own;
+   const server = createServer({ requireHostHeader: false }, async (req, res) => {
+-    const own = server.address().port;
+     const sent = String(req.headers.host ?? '').toLowerCase();
+     if (sent !== `127.0.0.1:${own}` && sent !== `localhost:${own}`) {
+       res.writeHead(421).end('Misdirected request');
+@@ -70,8 +70,9 @@ export function startServer(root, port = 0, host = '127.0.0.1') {
+   return ready.then(() => new Promise((ok, fail) => {
+     server.once('error', fail);
+     server.listen(port, host, () => {
++      own = server.address().port;
+       ok({
+-        url: `http://${host}:${server.address().port}`,
++        url: `http://${host}:${own}`,
+         close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }),
+       });
+     });

@@ -1,0 +1,26 @@
+Done-when 2, before run on BASE 029897e. Lines copied unchanged from before/before-config.log; the labels are mine. (The brief asks for these counts in report.md; the owner's file-writing tool refused to create a report.md, so they are here.)
+
+$ ./scripts/verify.sh T-060 --feature config --label before
+commit: 029897e  branch: task/T-060-serve-exit-hook  2026-12-03T03:08:51Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test counts (before-config.log lines 516-522):
+ℹ tests 506
+ℹ suites 1
+ℹ pass 505
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+
+The one skip (before-config.log line 272):
+﹣ the Handoff of the brief for the current task branch names the latest code commit in this repo (33.609ms) # handoff not filled in
+
+All 12 tests of tests/serve.test.js passed in this run, including "f: a file symlink src/env.js to .env gets 404" (line 486), so serve.test.js has no skip on this machine.
