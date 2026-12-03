@@ -39,7 +39,7 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | Handoff says it quotes source lines but gives line numbers only (seen in the main session's shortened copy given to the reviewer, not in the owner's handoff) | 1 | T-046 |
 | Handoff Follow-ups item not added to agent-team/BACKLOG.md | 2 | T-047, T-057 |
 | smoke capture blank (all-black) on one run of a fixed-clock commit (before T-053: verify.sh passed silently, fixedShot checked state, not pixels; since T-053: the intermittent blank first capture of a feature fails verify.sh, and a rerun passes) | 2 | T-047, T-054 |
-| owner ran commands outside the brief's command list (launcher's `cd <worktree> && ...` form conflicts with the brief's no-cd, no-&& rule; disclosed) | 5 | T-052, T-055, T-056, T-063 (shell redirect for featuremap-diff.txt), T-062 (`cd <product folder> && git worktree add`) |
+| owner ran commands outside the brief's command list (launcher's `cd <worktree> && ...` form conflicts with the brief's no-cd, no-&& rule; disclosed) | 6 | T-052, T-055, T-056, T-063 (shell redirect for featuremap-diff.txt), T-062 (`cd <product folder> && git worktree add`), T-063 fix round 1 (`node -e`) |
 | round 1 fix closes the reported example but not a near variant of the same construct (computed data key fixed, computed accessor key not) | 2 | T-049, T-056 |
 | hand-written tokenizer guard misses a JavaScript lexical edge case (regex read as division, division read as regex, lone CR or U+2028 line ends, getter keys, HTML-style comments) | 3 | T-025, T-049 (round 1), T-049 (round 2) |
 | owner writes the Handoff only in the evidence file and leaves the brief's Status/Handoff unfilled, so verify.sh's stale-handoff check skips (night-shift note: by design, run-task step 7 writes them on master) | 13 | T-050, T-051, T-053, T-055, T-056, T-054, T-057, T-058, T-063, T-059, T-060, T-062, T-064 (variant: the branch brief Handoff went stale after the human merged master in, so the check failed instead of skipping) |
@@ -55,6 +55,8 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | verify.sh log hand-edited after the run to replace absolute paths from Node stack traces (disclosed; brief's no-machine-path rule) | 3 | T-059, T-062, T-064 |
 | brief requires an action (deleting scratch/controls files) but lists no command for it; owner used an allowed runner (node --test) to do a non-test action (disclosed, contained) | 1 | T-060 |
 | brief Done-when asks for a report.md file the agent's file tool refuses to create; evidence moved to another file name | 1 | T-060 |
-| rule listed in the brief has no test that fails when it is removed (money terms coin and stripe; P1 quote rule masked by a backslash in the same fixture) | 1 | T-063 |
+| rule listed in the brief has no test that fails when it is removed (money terms coin and stripe; P1 quote rule masked by a backslash in the same fixture) | 2 | T-063, T-063 fix round 1 (`## decisions` in any case) |
 | verify.sh dirty line ignores uncommitted changes under agent-team/ even when a unit test reads them (template scratch edits printed dirty: no) | 2 | T-062, T-064 |
 | brief's undo command for a negative-control scratch edit would also discard the uncommitted real change (git checkout -- restores the index copy); owner committed first | 1 | T-064 |
+| verdict or blocker phrase read in one literal form, so a variant fails open (case, list marker, bold, plural, later `## ` heading) | 2 | T-063 security round 1, T-063 security round 2 |
+| server-side gate can be passed by a label, and the agent account can apply labels | 1 | T-063 |
