@@ -1,0 +1,16 @@
+Copied from the Grep tool output (fix round 2, FR2-1), on code commit 4a5ef55.
+
+Grep pattern `RegExp\(` in scripts/merge-eligibility.mjs:
+No matches found
+
+Grep pattern `new RegExp` in scripts/merge-eligibility.mjs:
+No matches found
+
+Grep pattern `RegExp|escape|GLOB\b|new Map` in scripts/merge-eligibility.mjs (escape and the GLOB map are gone too):
+No matches found
+
+Negative control fix2-negative-star (scratch edit on 4a5ef55, never committed, undone with `git -C <your worktree path> checkout -- scripts/merge-eligibility.mjs`):
+-    else if (token === '*') to[q] = from[q] || (q > 0 && to[q - 1] && before !== '/');
++    else if (token === '*') to[q] = from[q] || (q > 0 && to[q - 1]);
+Result: FAIL unit tests, RESULT: FAIL; failing test "d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased" (tests/merge-eligibility.test.js line 57: `Edit(./tests/*.test.js)` must not protect tests/sub/a.test.js).
+`git -C <your worktree path> status --short` after the undo listed only the untracked fix2-after/ and fix2-negative-star/ evidence folders, no change to the script.
