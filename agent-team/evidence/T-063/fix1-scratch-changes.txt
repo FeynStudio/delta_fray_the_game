@@ -1,0 +1,67 @@
+Copied from the tool output (git -C <your worktree path> diff -- scripts/merge-eligibility.mjs before each run, verify.sh output, the Grep tool on each log for lines starting with the cross mark, and status after the last undo)
+All four runs were made after the fix-round code commit ce4f803; each log header shows commit: ce4f803 and dirty: yes (the scratch edit).
+Each scratch edit was undone with git -C <your worktree path> checkout -- scripts/merge-eligibility.mjs before the next one; none was committed.
+
+1. fix1-negative-first-word (B2 and B3 back to the first-word check)
+@@ -120,7 +120,7 @@ function sectionOf(lines) {
+
+ function passes(form, label) {
+   const value = form.slice(label.length).trim();
+-  return value === 'APPROVE' || value.startsWith('APPROVE (');
++  return value.split(/\s+/)[0] === 'APPROVE';
+ }
+
+ const approved = (round) => round.verdicts.length > 0 && round.verdicts.every(Boolean);
+   verify.sh: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL
+   Log (agent-team/evidence/T-063/fix1-negative-first-word/fix1-negative-first-word-config.log):
+   ✖ s. only APPROVE or APPROVE (notes) passes as a verdict value
+
+2. fix1-negative-case (round headings matched case-sensitively again: only the first letter after the hashes is lower-cased, as round 1's "[Rr]eview" did)
+@@ -143,7 +143,7 @@ export function checkBrief(text, paths) {
+   let handoffFailed = false;
+   lowers.forEach((lower, index) => {
+     if (sections[index] !== 'review') return;
+-    const round = lower.match(ROUND);
++    const round = forms[index].replace(/^(#+ )(\w)/, (all, hashes, first) => hashes + first.toLowerCase()).match(ROUND);
+     if (round) {
+       heading = { kind: round[1] ?? 'review', verdicts: [] };
+       rounds[heading.kind].push(heading);
+   verify.sh: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL
+   Log (agent-team/evidence/T-063/fix1-negative-case/fix1-negative-case-config.log):
+   ✖ l. a recorded design review makes the change human-merged
+   ✖ t. round headings in any case or indented, and verdicts with any list marker
+
+3. fix1-negative-tasks-allowed (agent-team/tasks/ taken off the human-merge list)
+@@ -7,7 +7,7 @@ const NEWLINE = '\n';
+ const OPTIONS = ['--changed', '--brief', '--settings'];
+ const DEFAULT_SETTINGS = resolve(dirname(fileURLToPath(import.meta.url)), '..', '.claude', 'settings.json');
+ const SELF = ['scripts/merge-eligibility.mjs', 'tests/merge-eligibility.test.js'];
+-const HUMAN_ONLY_FOLDERS = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/', 'agent-team/tasks/'];
++const HUMAN_ONLY_FOLDERS = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/'];
+ const GAME_TESTS = ['config', 'flash-rate', 'game', 'hits', 'input', 'movement', 'render', 'rules', 'score', 'spawn', 'turns'].map((name) => 'tests/' + name + '.test.js');
+ const HUMAN_ONLY_FILES = ['agent-team/roadmap.md', 'agent-team/decisions.md', 'agent-team/repeats.md', 'scripts/run-scenario.mjs', 'scripts/smoke.mjs', 'tests/brief-template.test.js', 'tests/review-exclude.test.js', ...GAME_TESTS];
+ const PART = /^[A-Za-z0-9_-](?:[A-Za-z0-9._ -]*[A-Za-z0-9_-])?$/;
+   verify.sh: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL
+   Log (agent-team/evidence/T-063/fix1-negative-tasks-allowed/fix1-negative-tasks-allowed-config.log):
+   ✖ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged
+
+4. fix1-negative-drop-unknown (untranslatable deny entries skipped, as a never-matching pattern, instead of thrown)
+@@ -42,7 +42,7 @@ function translate(pattern) {
+   const body = pattern.replace(/^\.?\//, '');
+   const folder = body.endsWith('/');
+   const core = folder ? body.slice(0, -1) : body;
+-  if (pattern === '' || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
++  if (pattern === '' || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) return /$^/;
+   const source = core.toLowerCase().match(GLOB_TOKEN).map((token) => GLOB.get(token) ?? escape(token)).join('');
+   return new RegExp('^' + (core.includes('/') ? '' : '(?:.*/)?') + source + (folder ? '/.*' : '') + '$', 's');
+ }
+   verify.sh: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL
+   Log (agent-team/evidence/T-063/fix1-negative-drop-unknown/fix1-negative-drop-unknown-config.log):
+   ✖ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings
+
+git -C <your worktree path> status --short, after the last undo:
+?? agent-team/evidence/T-063/fix1-negative-case/
+?? agent-team/evidence/T-063/fix1-negative-drop-unknown/
+?? agent-team/evidence/T-063/fix1-negative-first-word/
+?? agent-team/evidence/T-063/fix1-negative-tasks-allowed/
+   No change to scripts/merge-eligibility.mjs (only the four new, untracked log folders).

@@ -1,0 +1,30 @@
+Copied from the tool output of: node --test <your worktree path>/agent-team/evidence/T-063/cli-runs.probe.mjs (exit 0)
+Each ℹ exit line is the script's own exit code and output (lines joined with " | "), printed by the probe with t.diagnostic.
+The real-repo runs (last test) use agent-team/evidence/T-063/t057-changed.txt, the output of
+git -C <your worktree path> diff --name-only --no-renames 95df7b1^1 95df7b1, copied with the Write tool as the bare list
+(no header line, since a header would itself be read as a changed path), and the worktree's agent-team/tasks/T-057.md.
+Both real-repo results match the coordinator's expectation, so no real-runs-differ.txt was written.
+
+✔ no arguments gives the usage line and exit 2 (46.7618ms)
+ℹ exit 2: usage: node scripts/merge-eligibility.mjs --changed <file> [--brief <file>] [--settings <file>]
+✔ a missing changed file gives the ENOENT line and exit 2 (44.8534ms)
+ℹ exit 2: merge-eligibility: cannot read --changed file (ENOENT)
+✔ an eligible brief and list give ELIGIBLE, and the list alone gives the paths-only line (95.7483ms)
+ℹ exit 0: ELIGIBLE
+ℹ exit 0: ELIGIBLE (paths only, review records not checked)
+✔ a list with src/game.js is not eligible, and a lone copy of the script with --settings agrees (96.5823ms)
+ℹ exit 1: NOT ELIGIBLE | - src/game.js: not on the auto-merge path list (human merge)
+ℹ exit 1: NOT ELIGIBLE | - src/game.js: not on the auto-merge path list (human merge)
+✔ the default settings protect tests/serve.test.js (48.8075ms)
+ℹ exit 1: NOT ELIGIBLE | - tests/serve.test.js: protected (deny list in .claude/settings.json)
+✔ real repo: the T-057 merge list with the T-057 brief, and without it (97.2038ms)
+ℹ exit 1: NOT ELIGIBLE | - brief Status is DONE, not IN REVIEW
+ℹ exit 0: ELIGIBLE (paths only, review records not checked)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 501.6154
