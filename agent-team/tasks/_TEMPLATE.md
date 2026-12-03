@@ -13,6 +13,7 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
 ## Done when
 - [ ] [Observable check 1, e.g. verify.sh --feature export passes on a double click]
 - [ ] [Observable check 2]
+- [ ] [Only if the task saves program output: name the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash; text the program prints the same on every machine (its usage line, fixed error lines) is exempt and is saved unchanged]
 - [ ] Before/after evidence saved; ./scripts/verify.sh and guards pass
 
 ## Out of scope
