@@ -703,7 +703,12 @@ try {
 } finally {
   await browser?.close();
   await server?.close();
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  } catch (e) {
+    code = 1;
+    process.stderr.write(`smoke: browser profile folder ${basename(profile)} not removed (${e.code})\n`);
+  }
 }
 
 mkdirSync(dirname(resolve(out)), { recursive: true });
