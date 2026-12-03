@@ -1,0 +1,16 @@
+Copied from the tool output (Grep tool and git), worktree of task/T-063-merge-eligibility at the fix-round code commit ce4f803
+
+1. Grep tool, pattern "^import ", path scripts/merge-eligibility.mjs, output mode content:
+1:import { readFileSync } from 'node:fs';
+2:import { dirname, resolve } from 'node:path';
+3:import { fileURLToPath, pathToFileURL } from 'node:url';
+   Every import line names a node: module (node:fs, node:path, node:url).
+
+2. Grep tool, pattern "child_process|fetch\(|http|WebSocket|console\.|import\(|require\(", path scripts/merge-eligibility.mjs, output mode count:
+   "No matches found. Found 0 total occurrences across 0 files."
+   So no child_process, fetch(, http, WebSocket, console. call, dynamic import or require in the file.
+
+3. git -C <your worktree path> diff 5e055a8 -- tests/child-process.test.js
+   (printed nothing; exit 0)
+   So tests/child-process.test.js is unchanged against BASE 5e055a8. The fix1-after log (commit ce4f803, dirty: no) shows PASS guards and
+   PASS unit tests, with the child-process guard's tests among the 532 passing.
