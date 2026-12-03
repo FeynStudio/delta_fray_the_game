@@ -273,3 +273,9 @@ test('aa. an empty option value or one starting -- is a usage error, and an empt
     assert.deepEqual(checkBrief(brief({ status, review: APPROVED }), TESTS_ONLY), ['brief Status is missing, not IN REVIEW'], JSON.stringify(status));
   }
 });
+
+test('ab. a deny pattern of many ** folders against a deep path gives no match and finishes', () => {
+  const path = 'a/'.repeat(60) + 'y.js';
+  const reasons = one(path, denyPatterns(deny('Edit(./**/**/**/**/**/**/**/**/x.js)')));
+  assert.ok(!reasons.includes(path + PROTECTED));
+});

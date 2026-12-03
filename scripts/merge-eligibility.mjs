@@ -34,17 +34,37 @@ export function parseArgs(argv) {
   return { changed: found['--changed'], brief: found['--brief'], settings: found['--settings'] };
 }
 
-const escape = (text) => text.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
 const badSettings = () => new Error('bad settings');
-const GLOB = new Map([['**/', '(?:.*/)?'], ['**', '.*'], ['*', '[^/]*'], ['?', '[^/]']]);
+
+function step(token, from, path) {
+  const to = new Array(from.length).fill(false);
+  let seen = false;
+  for (let q = 0; q < from.length; q += 1) {
+    const before = path[q - 1];
+    if (token === '**/') to[q] = from[q] || (seen && before === '/');
+    else if (token === '**') to[q] = from[q] || (q > 0 && to[q - 1]);
+    else if (token === '*') to[q] = from[q] || (q > 0 && to[q - 1] && before !== '/');
+    else if (token === '?') to[q] = q > 0 && from[q - 1] && before !== '/';
+    else to[q] = q >= token.length && from[q - token.length] && path.startsWith(token, q - token.length);
+    seen = seen || from[q];
+  }
+  return to;
+}
+
+function matchAll(tokens, path) {
+  let reach = new Array(path.length + 1).fill(false);
+  reach[0] = true;
+  for (const token of tokens) reach = step(token, reach, path);
+  return reach[path.length];
+}
 
 function translate(pattern) {
   const body = pattern.replace(/^\.?\//, '');
   const folder = body.endsWith('/');
   const core = folder ? body.slice(0, -1) : body;
   if (pattern === '' || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
-  const source = core.toLowerCase().match(GLOB_TOKEN).map((token) => GLOB.get(token) ?? escape(token)).join('');
-  return new RegExp('^' + (core.includes('/') ? '' : '(?:.*/)?') + source + (folder ? '/.*' : '') + '$', 's');
+  const tokens = [...(core.includes('/') ? [] : ['**/']), ...core.toLowerCase().match(GLOB_TOKEN), ...(folder ? ['/', '**'] : [])];
+  return (path) => matchAll(tokens, path);
 }
 
 export function denyPatterns(settingsText) {
@@ -59,7 +79,7 @@ export function denyPatterns(settingsText) {
       if (FILE_TOOLS.some((tool) => tool.toLowerCase() === match[1].toLowerCase())) throw badSettings();
       continue;
     }
-    patterns.push(match[2] === undefined ? /^/ : translate(match[2]));
+    patterns.push(match[2] === undefined ? () => true : translate(match[2]));
   }
   return patterns;
 }
@@ -97,7 +117,7 @@ export function checkPaths(text, patterns) {
     }
     const lower = line.toLowerCase();
     if (!onPathList(line)) reasons.push(line + ': not on the auto-merge path list (human merge)');
-    if (patterns.some((pattern) => pattern.test(lower))) reasons.push(line + ': protected (deny list in .claude/settings.json)');
+    if (patterns.some((matches) => matches(lower))) reasons.push(line + ': protected (deny list in .claude/settings.json)');
     if (SELF.includes(lower)) reasons.push(line + ': the eligibility check itself (human merge)');
     if (MONEY.test(lower)) reasons.push(line + ': payment or money related (human merge)');
   });
