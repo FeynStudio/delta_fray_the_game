@@ -39,13 +39,15 @@ Done means ALL of:
 - Edit guards, CI, evals, settings, DESIGN.md or ROADMAP.md
 
 ## Stop rule
-- Blocked by access, a missing dependency or a human decision: set Status: BLOCKED, write the exact need, and stop.
+- A judgment call or open question that is not a hard stop: pick the most reversible option, record it as an Agent decision line (format under ## Decisions; owners put it in the handoff and the main session copies it into this brief), and continue. Agent decisions do not block auto-merge.
+- A hard stop (credentials or accounts, money or pricing, deleting data, sending anything external, edits to protected or deny-listed files, changes to the DESIGN.md pillars, an unverified feedback line, anything that cannot be undone), missing access or a missing dependency: report BLOCKED with the exact need (the main session writes it under ## Decisions as an Open question for the human line and sets Status: BLOCKED), and stop.
 - verify.sh fails 3 times on the same error: stop and write what you tried.
 - Hard stop after 2 review rounds.
 
 ## Decisions
-(human answers only, one line each, also copied to agent-team/DECISIONS.md)
+(one line each, also copied to agent-team/DECISIONS.md. Human lines hold only the human's own words, tagged as below. Agents write an Agent decision line, in the format below, for a judgment call or open question that is not a hard stop, and an Open question for the human line only for a hard stop (see ## Stop rule). Agents never write Human feedback or Human answer lines.)
 - Decided by human in session, YYYY-MM-DD: "[the human's answer, word for word]"
+- Agent decision, YYYY-MM-DD: [choice]. Options: [the options considered]. Why: [the reason]. Undo: [how to reverse it].
 
 ## Handoff
 (owner fills in)
