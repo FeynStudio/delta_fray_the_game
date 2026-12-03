@@ -1,0 +1,33 @@
+Scope check on 52c79f9, just before the handoff commit. git and Grep outputs below are copied unchanged from the tool output.
+
+git diff --stat f4f568d:
+ agent-team/evidence/T-061/after/after-turns.log    | 569 +++++++++++++++++++++
+ agent-team/evidence/T-061/after/turns-smoke.json   |   3 +
+ agent-team/evidence/T-061/after/turns.json         |  30 ++
+ agent-team/evidence/T-061/before-gaps.txt          |  23 +
+ agent-team/evidence/T-061/before/before-turns.log  | 557 ++++++++++++++++++++
+ .../T-061/before/turns-smoke-backward-end.png      | Bin 0 -> 25593 bytes
+ .../T-061/before/turns-smoke-backward-mid.png      | Bin 0 -> 25422 bytes
+ .../T-061/before/turns-smoke-explosion.png         | Bin 0 -> 25382 bytes
+ agent-team/evidence/T-061/before/turns-smoke.json  |   7 +
+ agent-team/evidence/T-061/before/turns-smoke.png   | Bin 0 -> 24565 bytes
+ agent-team/evidence/T-061/before/turns.json        |  30 ++
+ agent-team/evidence/T-061/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-061/leftover-counts.txt      |  15 +
+ agent-team/evidence/T-061/negative-after.txt       |  39 ++
+ .../T-061/negative-after/negative-after-turns.log  | 558 ++++++++++++++++++++
+ .../negative-after/turns-smoke-backward-end.png    | Bin 0 -> 25593 bytes
+ .../negative-after/turns-smoke-backward-mid.png    | Bin 0 -> 25422 bytes
+ .../T-061/negative-after/turns-smoke-explosion.png | Bin 0 -> 25382 bytes
+ .../evidence/T-061/negative-after/turns-smoke.json |   7 +
+ .../evidence/T-061/negative-after/turns-smoke.png  | Bin 0 -> 24565 bytes
+ .../evidence/T-061/negative-after/turns.json       |  30 ++
+ agent-team/evidence/T-061/precheck.txt             |  36 ++
+ agent-team/evidence/T-061/scratch-changes.txt      |  14 +
+ agent-team/evidence/T-061/smoke-diff.txt           |  20 +
+ scripts/smoke.mjs                                  |   7 +-
+ 25 files changed, 1947 insertions(+), 1 deletion(-)
+
+Only scripts/smoke.mjs and agent-team/evidence/T-061/ are listed. The brief is not changed on this branch (the main session writes its Handoff and Status on master).
+
+Grep of agent-team/evidence/T-061 for an account name or a home-directory path (pattern: the account name, a drive letter followed by Users, /home/, AppData; any case): the only hits are unit-test names in the three logs ("findHomePaths flags home for /home/ ..." and "findHomePaths does not flag example.com/home/page") and the sentence in negative-after.txt that names the search. No user name and no home-directory path.
