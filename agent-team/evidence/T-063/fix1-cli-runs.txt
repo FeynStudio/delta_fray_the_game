@@ -1,0 +1,37 @@
+Copied from the tool output of: node --test <your worktree path>/agent-team/evidence/T-063/fix1-cli-runs.probe.mjs (exit 0), on the fix-round code.
+Each ℹ exit line is the script's own exit code and output (lines joined with " | "), printed by the probe with t.diagnostic.
+The real-repo runs (last test) use agent-team/evidence/T-063/t057-changed.txt (round 1's T-057 merge list, unchanged), the worktree's
+agent-team/tasks/T-057.md, and agent-team/evidence/T-063/fix1-t057-tooling.txt (the same list without agent-team/tasks/_TEMPLATE.md and
+tests/brief-template.test.js, written with the Write tool as a bare list). All three results match the coordinator's expectation in
+Done-when 5, so no fix1-real-runs-differ.txt was written.
+
+✔ no arguments gives the usage line and exit 2 (49.0569ms)
+ℹ exit 2: usage: node scripts/merge-eligibility.mjs --changed <file> [--brief <file>] [--settings <file>]
+✔ a missing changed file gives the ENOENT line and exit 2 (45.8504ms)
+ℹ exit 2: merge-eligibility: cannot read --changed file (ENOENT)
+✔ an eligible brief and list give ELIGIBLE, and the list alone gives the paths-only line (108.5551ms)
+ℹ exit 0: ELIGIBLE
+ℹ exit 0: ELIGIBLE (paths only, review records not checked)
+✔ a list with src/game.js is not eligible, and a lone copy of the script with --settings agrees (104.8008ms)
+ℹ exit 1: NOT ELIGIBLE | - src/game.js: not on the auto-merge path list (human merge)
+ℹ exit 1: NOT ELIGIBLE | - src/game.js: not on the auto-merge path list (human merge)
+✔ the default settings protect tests/serve.test.js (52.175ms)
+ℹ exit 1: NOT ELIGIBLE | - tests/serve.test.js: protected (deny list in .claude/settings.json)
+✔ fix1: an untranslatable deny entry gives the bad-settings line and exit 2 (49.6717ms)
+ℹ exit 2: merge-eligibility: cannot read --settings file (bad settings)
+✔ fix1: another brief and the scenario runner are human-merged (49.5528ms)
+ℹ exit 1: NOT ELIGIBLE | - agent-team/tasks/T-060.md: not on the auto-merge path list (human merge) | - scripts/run-scenario.mjs: not on the auto-merge path list (human merge)
+✔ fix1: an unfilled template verdict is not APPROVE (50.6633ms)
+ℹ exit 1: NOT ELIGIBLE | - last review round is not APPROVE
+✔ fix1 real repo: the T-057 merge list with the T-057 brief, without it, and without its two human-merge paths (146.7489ms)
+ℹ exit 1: NOT ELIGIBLE | - agent-team/tasks/_TEMPLATE.md: not on the auto-merge path list (human merge) | - tests/brief-template.test.js: not on the auto-merge path list (human merge) | - brief Status is DONE, not IN REVIEW
+ℹ exit 1: NOT ELIGIBLE | - agent-team/tasks/_TEMPLATE.md: not on the auto-merge path list (human merge) | - tests/brief-template.test.js: not on the auto-merge path list (human merge)
+ℹ exit 0: ELIGIBLE (paths only, review records not checked)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 726.1939

@@ -7,14 +7,19 @@ const NEWLINE = '\n';
 const OPTIONS = ['--changed', '--brief', '--settings'];
 const DEFAULT_SETTINGS = resolve(dirname(fileURLToPath(import.meta.url)), '..', '.claude', 'settings.json');
 const SELF = ['scripts/merge-eligibility.mjs', 'tests/merge-eligibility.test.js'];
-const HUMAN_ONLY = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/'];
-const ROADMAP = 'agent-team/roadmap.md';
+const HUMAN_ONLY_FOLDERS = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/', 'agent-team/tasks/'];
+const GAME_TESTS = ['config', 'flash-rate', 'game', 'hits', 'input', 'movement', 'render', 'rules', 'score', 'spawn', 'turns'].map((name) => 'tests/' + name + '.test.js');
+const HUMAN_ONLY_FILES = ['agent-team/roadmap.md', 'agent-team/decisions.md', 'agent-team/repeats.md', 'scripts/run-scenario.mjs', 'scripts/smoke.mjs', 'tests/brief-template.test.js', 'tests/review-exclude.test.js', ...GAME_TESTS];
 const PART = /^[A-Za-z0-9_-](?:[A-Za-z0-9._ -]*[A-Za-z0-9_-])?$/;
 const UNSAFE = /[\\\u0000-\u001f\u007f]/;
 const MONEY = /(?:^|[^a-z])(?:pay|money|currenc|price|pricing|billing|purchas|wallet|coin|stripe)/;
-const EDIT = /^Edit\((.*)\)$/s;
+const FILE_TOOLS = ['Edit', 'Write', 'MultiEdit', 'NotebookEdit'];
+const ENTRY = /^([A-Za-z]+)(?:\((.*)\))?$/s;
+const UNTRANSLATABLE = /[[\]{}!\\:\u0000-\u001f\u007f]|\.\.|\/\//;
+const GLOB_TOKEN = /\*\*\/|\*\*|\*|\?|[^*?]+/g;
 const READY_STATUS = 'Status: IN REVIEW';
-const APPROVE = 'APPROVE';
+const ROUND = /^#{2,6} (?:(security|design) )?review round [0-9]/;
+const LIST_MARKERS = /^(?:[-*+]\s+)+/;
 
 export function parseArgs(argv) {
   const found = {};
@@ -30,17 +35,33 @@ export function parseArgs(argv) {
 }
 
 const escape = (text) => text.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+const badSettings = () => new Error('bad settings');
+const GLOB = new Map([['**/', '(?:.*/)?'], ['**', '.*'], ['*', '[^/]*'], ['?', '[^/]']]);
 
-function toRegExp(glob) {
-  const body = glob.replace(/^\.\//, '').toLowerCase().split('**').map((piece) => piece.split('*').map(escape).join('[^/]*')).join('.*');
-  return new RegExp('^' + body + '$', 's');
+function translate(pattern) {
+  const body = pattern.replace(/^\.?\//, '');
+  const folder = body.endsWith('/');
+  const core = folder ? body.slice(0, -1) : body;
+  if (pattern === '' || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
+  const source = core.toLowerCase().match(GLOB_TOKEN).map((token) => GLOB.get(token) ?? escape(token)).join('');
+  return new RegExp('^' + (core.includes('/') ? '' : '(?:.*/)?') + source + (folder ? '/.*' : '') + '$', 's');
 }
 
 export function denyPatterns(settingsText) {
   const settings = JSON.parse(settingsText);
   const deny = settings && settings.permissions && settings.permissions.deny;
-  if (!Array.isArray(deny)) throw new Error('bad settings');
-  return deny.filter((entry) => typeof entry === 'string' && EDIT.test(entry)).map((entry) => toRegExp(entry.match(EDIT)[1]));
+  if (!Array.isArray(deny)) throw badSettings();
+  const patterns = [];
+  for (const entry of deny) {
+    const match = typeof entry === 'string' ? entry.match(ENTRY) : null;
+    if (match === null) throw badSettings();
+    if (!FILE_TOOLS.includes(match[1])) {
+      if (FILE_TOOLS.some((tool) => tool.toLowerCase() === match[1].toLowerCase())) throw badSettings();
+      continue;
+    }
+    patterns.push(match[2] === undefined ? /^/ : translate(match[2]));
+  }
+  return patterns;
 }
 
 function splitLines(text) {
@@ -56,12 +77,12 @@ const isUnsafe = (line) => line.startsWith('"') || UNSAFE.test(line) || line.sta
 function onPathList(path) {
   const parts = path.split('/');
   if (!parts.every((part) => PART.test(part) && !part.endsWith('.'))) return false;
+  const lower = path.toLowerCase();
+  if (HUMAN_ONLY_FILES.includes(lower) || HUMAN_ONLY_FOLDERS.some((prefix) => lower.startsWith(prefix))) return false;
   const last = parts[parts.length - 1];
   if (parts[0] === 'scripts') return parts.length === 2 && (last.endsWith('.mjs') || last.endsWith('.js'));
   if (parts[0] === 'tests') return parts.length >= 2 && (last.endsWith('.js') || last.endsWith('.mjs'));
-  if (parts[0] !== 'agent-team' || parts.length < 2) return false;
-  const lower = path.toLowerCase();
-  return lower !== ROADMAP && !HUMAN_ONLY.some((prefix) => lower.startsWith(prefix));
+  return parts[0] === 'agent-team' && parts.length >= 2;
 }
 
 export function checkPaths(text, patterns) {
@@ -83,43 +104,71 @@ export function checkPaths(text, patterns) {
   return listed === 0 ? ['no changed files listed'] : reasons;
 }
 
-function section(lines, name) {
-  const start = lines.findIndex((line) => line.trimEnd() === '## ' + name);
-  if (start === -1) return [];
-  const rest = lines.slice(start + 1);
-  const next = rest.findIndex((line) => line.startsWith('## '));
-  return next === -1 ? rest : rest.slice(0, next);
+const normal = (line) => line.trim().replace(LIST_MARKERS, '');
+
+function sectionOf(lines) {
+  let current = null;
+  return lines.map((line) => {
+    const trimmed = line.trim();
+    const lower = trimmed.toLowerCase();
+    if (lower === '## review') current = 'review';
+    else if (lower === '## decisions') current = 'decisions';
+    else if (trimmed.startsWith('## ') && !(current === 'review' && ROUND.test(normal(line).toLowerCase()))) current = null;
+    return current;
+  });
 }
 
-function lastVerdict(lines, heading, label) {
-  const starts = lines.map((line, index) => (heading.test(line) ? index : -1)).filter((index) => index !== -1);
-  if (starts.length === 0) return null;
-  const after = lines.slice(starts[starts.length - 1] + 1);
-  const end = after.findIndex((line) => line.startsWith('### '));
-  const line = (end === -1 ? after : after.slice(0, end)).find((text) => text.startsWith(label));
-  return line !== undefined && line.slice(label.length).trim().split(/\s+/)[0] === APPROVE;
+function passes(form, label) {
+  const value = form.slice(label.length).trim();
+  return value === 'APPROVE' || value.startsWith('APPROVE (');
 }
 
-const dropDash = (line) => (line.startsWith('- ') ? line.slice(2) : line);
+const approved = (round) => round.verdicts.length > 0 && round.verdicts.every(Boolean);
+const last = (list) => list[list.length - 1];
 
 export function checkBrief(text, paths) {
   const reasons = [];
   const lines = splitLines(text);
-  const status = lines.find((line) => line.startsWith('Status:'));
-  if (status === undefined || status.trimEnd() !== READY_STATUS) {
-    const value = status === undefined ? '' : status.slice('Status:'.length).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  const sections = sectionOf(lines);
+  const forms = lines.map(normal);
+  const lowers = forms.map((form) => form.toLowerCase());
+  const statusAt = lowers.findIndex((line) => line.startsWith('status:'));
+  if (statusAt === -1 || forms[statusAt] !== READY_STATUS) {
+    const value = statusAt === -1 ? '' : forms[statusAt].slice('status:'.length).replace(/[\u0000-\u001f\u007f]/g, '').trim();
     reasons.push('brief Status is ' + (value === '' ? 'missing' : value) + ', not IN REVIEW');
   }
-  const review = section(lines, 'Review');
-  const verdict = lastVerdict(review, /^### Review round [0-9]+/, '- Verdict:');
-  if (verdict === null) reasons.push('no review round recorded');
-  else if (!verdict) reasons.push('last review round is not APPROVE');
-  const security = lastVerdict(review, /^### Security review round [0-9]+/, '- Security verdict:');
-  if (security === false) reasons.push('last security review is not APPROVE');
-  if (security === null && paths.some((path) => path.startsWith('scripts/'))) reasons.push('security review required (the diff changes scripts/) but none recorded');
-  if (review.some((line) => /^### Design [Rr]eview round/.test(line))) reasons.push('a design review is recorded, so the change is player-facing (human merge)');
-  if (review.some((line) => dropDash(line).startsWith('Handoff check') && line.includes('FAIL'))) reasons.push('handoff check failed');
-  if (section(lines, 'Decisions').some((line) => dropDash(line).startsWith('Open question for the human'))) reasons.push('the brief has a question for the human (human merge)');
+  const rounds = { review: [], security: [], design: [] };
+  let heading = null;
+  let stray = false;
+  let handoffFailed = false;
+  lowers.forEach((lower, index) => {
+    if (sections[index] !== 'review') return;
+    const round = lower.match(ROUND);
+    if (round) {
+      heading = { kind: round[1] ?? 'review', verdicts: [] };
+      rounds[heading.kind].push(heading);
+      return;
+    }
+    if (lower.startsWith('#')) {
+      heading = null;
+      return;
+    }
+    const label = ['verdict:', 'security verdict:'].find((text) => lower.startsWith(text));
+    if (label !== undefined) {
+      const kind = label === 'verdict:' ? 'review' : 'security';
+      if (heading === null || heading.kind !== kind) stray = true;
+      else heading.verdicts.push(passes(forms[index], label));
+    }
+    if (lower.startsWith('handoff check') && /\bfail/.test(lower)) handoffFailed = true;
+  });
+  if (rounds.review.length === 0) reasons.push('no review round recorded');
+  else if (!approved(last(rounds.review))) reasons.push('last review round is not APPROVE');
+  if (rounds.security.length > 0 && !approved(last(rounds.security))) reasons.push('last security review is not APPROVE');
+  if (rounds.security.length === 0 && paths.some((path) => path.toLowerCase().startsWith('scripts/'))) reasons.push('security review required (the diff changes scripts/) but none recorded');
+  if (rounds.design.length > 0) reasons.push('a design review is recorded, so the change is player-facing (human merge)');
+  if (handoffFailed) reasons.push('handoff check failed');
+  if (lowers.some((lower, index) => sections[index] === 'decisions' && lower.startsWith('open question for the human'))) reasons.push('the brief has a question for the human (human merge)');
+  if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
   return reasons;
 }
 

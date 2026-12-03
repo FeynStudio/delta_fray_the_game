@@ -1,0 +1,17 @@
+agent-team/FEATURE_MAP.md
+agent-team/evidence/T-057/after/after-config.log
+agent-team/evidence/T-057/after/config.json
+agent-team/evidence/T-057/before.txt
+agent-team/evidence/T-057/before/before-config.log
+agent-team/evidence/T-057/before/config.json
+agent-team/evidence/T-057/guards.txt
+agent-team/evidence/T-057/handoff.md
+agent-team/evidence/T-057/negative-no-section/config.json
+agent-team/evidence/T-057/negative-no-section/negative-no-section-config.log
+agent-team/evidence/T-057/negative-old-ban/config.json
+agent-team/evidence/T-057/negative-old-ban/negative-old-ban-config.log
+agent-team/evidence/T-057/negative-other-cd/config.json
+agent-team/evidence/T-057/negative-other-cd/negative-other-cd-config.log
+agent-team/evidence/T-057/scope.txt
+agent-team/evidence/T-057/scratch-changes.txt
+agent-team/evidence/T-057/template-diff.txt

@@ -16,6 +16,8 @@ const TESTS_ONLY = ['tests/a.test.js'];
 const SCRIPTS = ['scripts/x.mjs'];
 
 const one = (path, patterns = EMPTY) => checkPaths(path + '\n', patterns);
+const deny = (...entries) => JSON.stringify({ permissions: { deny: entries } });
+const BAD_SETTINGS = { lines: ['merge-eligibility: cannot read --settings file (bad settings)'], code: 2 };
 const fixture = (texts) => (file) => {
   if (file in texts) return texts[file];
   throw Object.assign(new Error('missing'), { code: 'ENOENT' });
@@ -49,7 +51,7 @@ test('d. the deny list in .claude/settings.json protects its Edit entries, compa
   for (const path of ['tests/serve.test.js', 'tests/child-process.test.js', 'scripts/handoff-check.mjs', 'TESTS/Serve.test.js']) {
     assert.ok(one(path, REAL).includes(path + PROTECTED), path);
   }
-  assert.deepEqual(one('tests/brief-template.test.js', REAL), []);
+  assert.deepEqual(one('tests/brief-template.test.js', REAL), ['tests/brief-template.test.js' + OFF_LIST]);
   const star = denyPatterns('{"permissions":{"deny":["Edit(./tests/*.test.js)"]}}');
   assert.deepEqual(one('tests/a.test.js', star), ['tests/a.test.js' + PROTECTED]);
   assert.deepEqual(one('tests/sub/a.test.js', star), []);
@@ -102,6 +104,7 @@ test('j. the last review round must start with APPROVE', () => {
 test('k. security review: required for scripts/, and its last round must start with APPROVE', () => {
   const check = (review, paths) => checkBrief(brief({ review: APPROVED + review }), paths);
   assert.deepEqual(check('', SCRIPTS), ['security review required (the diff changes scripts/) but none recorded']);
+  assert.deepEqual(check('', ['Scripts/x.mjs']), ['security review required (the diff changes scripts/) but none recorded']);
   assert.deepEqual(check('\n' + security(1, 'CHANGES NEEDED'), SCRIPTS), ['last security review is not APPROVE']);
   assert.deepEqual(check('\n' + security(1, 'APPROVE'), SCRIPTS), []);
   assert.deepEqual(check('', TESTS_ONLY), []);
@@ -165,4 +168,108 @@ test('q. parseArgs and run: usage errors, unreadable files, bad settings and ful
     lines: ['NOT ELIGIBLE', '- tests/serve.test.js' + PROTECTED, '- security review required (the diff changes scripts/) but none recorded'],
     code: 1,
   });
+});
+
+test('r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged', () => {
+  const games = ['config', 'flash-rate', 'game', 'hits', 'input', 'movement', 'render', 'rules', 'score', 'spawn', 'turns'].map((name) => 'tests/' + name + '.test.js');
+  const paths = ['agent-team/tasks/T-060.md', 'agent-team/tasks/T-063.md', 'agent-team/tasks/_TEMPLATE.md', 'agent-team/DECISIONS.md', 'agent-team/REPEATS.md', 'agent-team/decisions.md', 'scripts/run-scenario.mjs', 'scripts/smoke.mjs', 'tests/brief-template.test.js', 'tests/review-exclude.test.js', ...games];
+  for (const path of paths) assert.ok(one(path, REAL).includes(path + OFF_LIST), path);
+  assert.deepEqual(one('agent-team/BACKLOG.md', REAL), []);
+  assert.deepEqual(one('agent-team/FEATURE_MAP.md', REAL), []);
+  const texts = { c: 'agent-team/tasks/T-060.md\nscripts/run-scenario.mjs\n', settings: deny() };
+  assert.deepEqual(run(['--changed', 'c'], fixture(texts), 'settings'), {
+    lines: ['NOT ELIGIBLE', '- agent-team/tasks/T-060.md' + OFF_LIST, '- scripts/run-scenario.mjs' + OFF_LIST],
+    code: 1,
+  });
+});
+
+test('s. only APPROVE or APPROVE (notes) passes as a verdict value', () => {
+  const NOT_APPROVE = ['last review round is not APPROVE'];
+  const check = (review) => checkBrief(brief({ review }), TESTS_ONLY);
+  assert.deepEqual(check(round(1, 'APPROVE | CHANGES NEEDED | REJECT')), NOT_APPROVE);
+  assert.deepEqual(check(APPROVED + '\n' + security(1, 'APPROVE | CHANGES NEEDED | REJECT')), ['last security review is not APPROVE']);
+  for (const value of ['APPROVE.', 'approve', 'APPROVE(notes)']) assert.deepEqual(check(round(1, value)), NOT_APPROVE, value);
+  assert.deepEqual(check(round(1, 'APPROVE   ')), []);
+  assert.deepEqual(check(round(1, 'APPROVE (notes)')), []);
+  assert.deepEqual(check(round(1, 'APPROVE') + '\n- Verdict: CHANGES NEEDED'), NOT_APPROVE);
+});
+
+test('t. round headings in any case or indented, and verdicts with any list marker', () => {
+  const NOT_APPROVE = ['last review round is not APPROVE'];
+  const check = (review) => checkBrief(brief({ review }), TESTS_ONLY);
+  assert.deepEqual(check(round(1, 'APPROVE') + '\n### Review Round 2\n- Verdict: CHANGES NEEDED'), NOT_APPROVE);
+  assert.deepEqual(check(APPROVED + '\n### Security Review round 1\n- Security verdict: REJECT'), ['last security review is not APPROVE']);
+  assert.deepEqual(check('### REVIEW ROUND 1\n- Verdict: APPROVE'), []);
+  assert.deepEqual(check('  ### Review round 1\n- Verdict: APPROVE'), []);
+  for (const line of ['* Verdict: CHANGES NEEDED', '  - verdict: CHANGES NEEDED']) assert.deepEqual(check(round(1, 'APPROVE') + '\n' + line), NOT_APPROVE, line);
+});
+
+test('u. a verdict line not under its own review round heading blocks', () => {
+  const STRAY = ['a verdict line in ## Review is not under its own review round heading'];
+  const check = (review) => checkBrief(brief({ review }), TESTS_ONLY);
+  assert.deepEqual(check('- Verdict: APPROVE\n' + APPROVED), STRAY);
+  assert.deepEqual(check(round(1, 'APPROVE') + '\n- Security verdict: APPROVE'), STRAY);
+  assert.deepEqual(check(APPROVED + '\n### Notes\n- Verdict: APPROVE'), STRAY);
+  assert.deepEqual(checkBrief(brief({ review: APPROVED }) + '\n## Review\n- Verdict: APPROVE\n', TESTS_ONLY), STRAY);
+});
+
+test('v. every Review section is read, a lower-case heading too, and a ## round heading stays inside Review', () => {
+  const NOT_APPROVE = ['last review round is not APPROVE'];
+  const second = brief({ review: APPROVED }) + '\n## Notes\nx\n\n## Review\n### Review round 3\n- Verdict: CHANGES NEEDED\n';
+  assert.deepEqual(checkBrief(second, TESTS_ONLY), NOT_APPROVE);
+  const lower = brief({ review: round(1, 'CHANGES NEEDED') }).replace('## Review', '## review');
+  assert.deepEqual(checkBrief(lower, TESTS_ONLY), NOT_APPROVE);
+  assert.deepEqual(checkBrief(brief({ review: APPROVED + '\n## Review round 3\n- Verdict: CHANGES NEEDED' }), TESTS_ONLY), NOT_APPROVE);
+});
+
+test('w. blockers in any case and list form, and in every Decisions section', () => {
+  const QUESTION = ['the brief has a question for the human (human merge)'];
+  const design = brief({ review: APPROVED + '\n### design review round 1\n- Design verdict: APPROVE' });
+  assert.deepEqual(checkBrief(design, TESTS_ONLY), ['a design review is recorded, so the change is player-facing (human merge)']);
+  for (const line of ['- Handoff check: fail', 'Handoff check: failed']) assert.deepEqual(checkBrief(brief({ review: APPROVED + '\n' + line }), TESTS_ONLY), ['handoff check failed'], line);
+  for (const line of ['* Open question for the human: x', '  - Open question for the human: x', 'Open Question for the human: x']) {
+    assert.deepEqual(checkBrief(brief({ review: APPROVED, decisions: line }), TESTS_ONLY), QUESTION, line);
+  }
+  assert.deepEqual(checkBrief(brief({ review: APPROVED }) + '\n## Decisions\n- Open question for the human: x\n', TESTS_ONLY), QUESTION);
+});
+
+test('x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings', () => {
+  const protects = (entry, path) => one(path, denyPatterns(deny(entry))).includes(path + PROTECTED);
+  for (const entry of ['Write(./a.js)', 'MultiEdit(./a.js)', 'NotebookEdit(./a.js)']) assert.ok(protects(entry, 'a.js'), entry);
+  assert.ok(protects('Edit', 'tests/a.js'));
+  assert.ok(protects('Edit', 'agent-team/x.md'));
+  assert.ok(protects('Edit(/scripts/x.mjs)', 'scripts/x.mjs'));
+  assert.ok(protects('Edit(*.mjs)', 'scripts/x.mjs'));
+  assert.ok(protects('Edit(*.mjs)', 'tests/deep/y.mjs'));
+  assert.ok(protects('Edit(./scripts/)', 'scripts/x.mjs'));
+  assert.ok(protects('Edit(./scripts/x?.mjs)', 'scripts/xa.mjs'));
+  assert.ok(!protects('Edit(./scripts/x?.mjs)', 'scripts/xab.mjs'));
+  assert.ok(protects('Edit(tests/a.js)', 'tests/a.js'));
+  assert.ok(protects('Edit(./tests/**/a.js)', 'tests/a.js'));
+  assert.ok(protects('Edit(./tests/**/a.js)', 'tests/x/y/a.js'));
+  assert.ok(!protects('Edit(./scripts/constructor)', 'scripts/x.mjs'));
+  const bad = ['Edit(./scripts/[xy].mjs)', 'Edit(./scripts/{a,b}.mjs)', 'Edit(//c/x)', 'Edit(~/x)', 'Edit()', 'Edit(./a\\b)', 'Edit(!x)', 'Edit(C:/x)', 'edit(./x)', 'Edit(./x', 7, 'Edit(./a//b)', 'Edit(./a/./b)', 'Edit(./)'];
+  for (const entry of bad) {
+    assert.throws(() => denyPatterns(deny(entry)), /bad settings/, String(entry));
+    assert.deepEqual(run(['--changed', 'c'], fixture({ c: 'tests/a.js\n', settings: deny(entry) }), 'settings'), BAD_SETTINGS, String(entry));
+  }
+  assert.doesNotThrow(() => denyPatterns(readFileSync(join(ROOT, '.claude', 'settings.json'), 'utf8')));
+});
+
+test('y. the money terms coin and stripe are human-merged', () => {
+  for (const path of ['tests/coin.test.js', 'scripts/Coins.mjs', 'agent-team/evidence/T-1/stripe-log.txt']) assert.deepEqual(one(path), [path + MONEY], path);
+});
+
+test('z. a quoted line alone cannot be read safely', () => {
+  assert.deepEqual(checkPaths('"tests/a.js"\n', EMPTY), ['path cannot be read safely: line 1']);
+});
+
+test('aa. an empty option value or one starting -- is a usage error, and an empty Status is missing', () => {
+  for (const argv of [['--changed', '--brief'], ['--changed', '--x'], ['--changed', '']]) {
+    assert.equal(parseArgs(argv), null, argv.join(' '));
+    assert.deepEqual(run(argv, fixture({}), 'settings'), { lines: [USAGE], code: 2 });
+  }
+  for (const status of ['Status:', 'Status:   ']) {
+    assert.deepEqual(checkBrief(brief({ status, review: APPROVED }), TESTS_ONLY), ['brief Status is missing, not IN REVIEW'], JSON.stringify(status));
+  }
 });
