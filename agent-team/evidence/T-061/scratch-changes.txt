@@ -1,0 +1,14 @@
+Scratch change for the negative control, never committed. Output of `git diff -- scripts/smoke.mjs` with the scratch edit in place on fdfccc9, copied unchanged from the tool output. It was undone with `git checkout -- scripts/smoke.mjs` right after the negative-after run.
+
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index a4af6d1..d3af035 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -705,6 +705,7 @@ try {
+   await server?.close();
+   try {
+     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
++    throw Object.assign(new Error('EPERM: operation not permitted, rmdir ' + profile), { code: 'EPERM' });
+   } catch (e) {
+     code = 1;
+     process.stderr.write(`smoke: browser profile folder ${basename(profile)} not removed (${e.code})\n`);

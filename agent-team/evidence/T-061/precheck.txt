@@ -1,0 +1,36 @@
+Preconditions for T-061. Grep and git outputs below are copied unchanged from the tool output.
+
+BASE: f4f568d17cd9b445f7d06f967d2d7d93c7bded8b (master HEAD, "T-060: CHANGES NEEDED")
+
+Grep of scripts/smoke.mjs on BASE for `mkdtempSync\(|finally|rmSync\(`:
+111:          const r = await Promise.race([answer, timedOut]).finally(() => clearTimeout(timer));
+575:  } finally {
+687:const profile = mkdtempSync(join(tmpdir(), 'galaxy-smoke-'));
+703:} finally {
+706:  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+
+Line 111 and line 575 are inside functions, not the top-level block. The top-level try / catch / finally on BASE (Read tool):
+693	try {
+...
+699	} catch (e) {
+700	  result = { error: e.message };
+701	  code = 1;
+702	  process.stderr.write(`smoke ${feature}: ${e.message}\n`);
+703	} finally {
+704	  await browser?.close();
+705	  await server?.close();
+706	  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+707	}
+708
+709	mkdirSync(dirname(resolve(out)), { recursive: true });
+710	writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
+711	for (const { suffix, png } of shots) writeFileSync(`${out.replace(/\.json$/, '')}${suffix}.png`, png);
+712	process.exit(code);
+
+Imports on BASE: line 3 imports rmSync from node:fs; line 5 imports basename from node:path. smoke.mjs has 713 lines on BASE (the brief read 722 on 65a08eb).
+
+git diff --stat 65a08eb f4f568d -- scripts/smoke.mjs:
+ scripts/smoke.mjs | 46 ++++++++++++++++++----------------------------
+ 1 file changed, 18 insertions(+), 28 deletions(-)
+
+The diff is not empty, so the lines are re-quoted above: mkdtempSync is line 687 (was 697), the top-level finally is line 703, the rmSync call is line 706 (was 716), still the last statement of the finally and outside any try. The result file, screenshots and process.exit are lines 709-712 (were 719-722).

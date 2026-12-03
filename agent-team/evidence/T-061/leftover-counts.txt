@@ -1,0 +1,15 @@
+Output lines of node scripts/count-leftovers.mjs, copied unchanged from the tool output, in run order.
+
+baseline, before the first run (`node scripts/count-leftovers.mjs`):
+counted 2026-12-03T03:24:58.595Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 48
+
+after verify.sh --label before (`node scripts/count-leftovers.mjs 15`):
+counted 2026-12-03T03:25:38.185Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 48
+
+after verify.sh --label negative-after and the undo (`node scripts/count-leftovers.mjs 15`):
+counted 2026-12-03T03:27:22.315Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 48
+
+after verify.sh --label after (`node scripts/count-leftovers.mjs 15`):
+counted 2026-12-03T03:28:04.690Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 48
+
+Every line after a run equals the baseline (0 folders, 95 chrome.exe, 48 msedge.exe).
