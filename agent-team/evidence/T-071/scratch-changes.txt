@@ -1,0 +1,77 @@
+Negative controls for T-071 (Done-when 6). The real change was committed first (code commit ffd3927). Each scratch edit touched scripts/merge-eligibility.mjs only, was never committed, and was undone with `git -C <your worktree path> checkout -- scripts/merge-eligibility.mjs` before the next. Each hunk below is copied with the Write tool from `git -C <your worktree path> diff HEAD -- scripts/merge-eligibility.mjs` taken while the edit was in place.
+Test letters are the owner's shifted letters (brief ab to ai = branch ac to aj; see handoff.md).
+
+1. negative-outside (B8 removed; brief expects ab = branch ac). Log: negative-outside/negative-outside-config.log: commit ffd3927, dirty: yes, FAIL unit tests, RESULT: FAIL. Failing tests: o, ac.
+@@ -223,7 +223,6 @@ export function checkBrief(text, paths) {
+   if (handoffFailed) reasons.push('handoff check failed');
+   if (lowers.some((lower, index) => sections[index] === 'decisions' && /^open questions? for the human/.test(lower))) reasons.push('the brief has a question for the human (human merge)');
+   if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
+-  if (outside) reasons.push(OUTSIDE);
+   if (notReview) reasons.push(NOT_REVIEW);
+   if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+   if (unread) reasons.push(UNREAD);
+
+2. negative-review-heading (B9 removed; brief expects ac = branch ad). Log: negative-review-heading/negative-review-heading-config.log: commit ffd3927, dirty: yes, FAIL unit tests, RESULT: FAIL. Failing test: ad.
+@@ -224,7 +224,6 @@ export function checkBrief(text, paths) {
+   if (lowers.some((lower, index) => sections[index] === 'decisions' && /^open questions? for the human/.test(lower))) reasons.push('the brief has a question for the human (human merge)');
+   if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
+   if (outside) reasons.push(OUTSIDE);
+-  if (notReview) reasons.push(NOT_REVIEW);
+   if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+   if (unread) reasons.push(UNREAD);
+   return reasons;
+
+3. negative-space (the P3 space check removed; brief expects ad = branch ae). Log: negative-space/negative-space-config.log: commit ffd3927, dirty: yes, FAIL unit tests, RESULT: FAIL. Failing test: ae.
+@@ -67,7 +67,7 @@ function translate(pattern) {
+   const body = pattern.replace(/^\.?\//, '');
+   const folder = body.endsWith('/');
+   const core = folder ? body.slice(0, -1) : body;
+-  if (pattern === '' || /^\s|\s$/.test(pattern) || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
++  if (pattern === '' || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
+   const tokens = [...(core.includes('/') ? [] : ['**/']), ...core.toLowerCase().match(GLOB_TOKEN), ...(folder ? ['/', '**'] : [])];
+   return (path) => matchAll(tokens, path);
+ }
+
+4. negative-emphasis (`*` and `_` kept in the normal form; brief expects ae = branch af). Log: negative-emphasis/negative-emphasis-config.log: commit ffd3927, dirty: yes, FAIL unit tests, RESULT: FAIL. Failing tests: t, w, af, ag, aj (t and w fail too because a `*` list marker is now only removed by the emphasis step).
+@@ -129,7 +129,7 @@ export function checkPaths(text, patterns) {
+   return listed === 0 ? ['no changed files listed'] : reasons;
+ }
+
+-const normal = (line) => line.trim().replace(/[*_]/g, '').trim().replace(LIST_MARKERS, '').trim();
++const normal = (line) => line.trim().replace(LIST_MARKERS, '').trim();
+ const letters = (lower) => lower.replace(/[^a-z]/g, '');
+ const isLevel2 = (line) => line.trim().startsWith('##') && line.trim()[2] !== '#';
+ const isFence = (line) => /^(?:`{3,}|~{3,})/.test(line.trim());
+
+5. negative-hidden (B10 removed; brief expects ag = branch ah). Log: negative-hidden/negative-hidden-config.log: commit ffd3927, dirty: yes, FAIL unit tests, RESULT: FAIL. Failing test: ah.
+@@ -225,7 +225,6 @@ export function checkBrief(text, paths) {
+   if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
+   if (outside) reasons.push(OUTSIDE);
+   if (notReview) reasons.push(NOT_REVIEW);
+-  if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+   if (unread) reasons.push(UNREAD);
+   return reasons;
+ }
+
+6. negative-unread-verdict (B11 removed; brief expects ah = branch ai). Log: negative-unread-verdict/negative-unread-verdict-config.log: commit ffd3927, dirty: yes, FAIL unit tests, RESULT: FAIL. Failing test: ai.
+@@ -226,7 +226,6 @@ export function checkBrief(text, paths) {
+   if (outside) reasons.push(OUTSIDE);
+   if (notReview) reasons.push(NOT_REVIEW);
+   if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+-  if (unread) reasons.push(UNREAD);
+   return reasons;
+ }
+
+`git -C <your worktree path> status --short` after the last undo (no change to the script; only untracked evidence under agent-team/evidence/T-071/):
+?? agent-team/evidence/T-071/after-repro.txt
+?? agent-team/evidence/T-071/after/
+?? agent-team/evidence/T-071/before/config.json
+?? agent-team/evidence/T-071/code-check.txt
+?? agent-team/evidence/T-071/handoff.md
+?? agent-team/evidence/T-071/negative-emphasis/
+?? agent-team/evidence/T-071/negative-hidden/
+?? agent-team/evidence/T-071/negative-outside/
+?? agent-team/evidence/T-071/negative-review-heading/
+?? agent-team/evidence/T-071/negative-space/
+?? agent-team/evidence/T-071/negative-unread-verdict/
+?? agent-team/evidence/T-071/unit-test.txt

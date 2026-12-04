@@ -1,0 +1,41 @@
+Copied with the Write tool from the tool output of `node --test <your worktree path>/agent-team/evidence/T-071/repro.probe.mjs`, run on code commit ffd3927:
+
+✔ repro (4.4709ms)
+ℹ R1 ["a review round heading or verdict line is outside ## Review"]
+ℹ R2 ["a review round heading or verdict line is outside ## Review","a heading reads Review but is not exactly ## Review"]
+ℹ R3 {"throws":true,"message":"bad settings"}
+ℹ R4 {"throws":true,"message":"bad settings"}
+ℹ R5 ["the brief has a question for the human (human merge)"]
+ℹ R6 ["the brief has a question for the human (human merge)"]
+ℹ R7 ["the brief has a question for the human (human merge)"]
+ℹ R8 ["a design review is recorded, so the change is player-facing (human merge)"]
+ℹ R9 ["handoff check failed"]
+ℹ R10 ["last review round is not APPROVE"]
+ℹ R11 ["last review round is not APPROVE"]
+ℹ R12 ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ R13 ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ R14 ["brief Status label is not exactly \"Status:\""]
+✔ briefs (39.1008ms)
+ℹ briefs scanned: 76
+ℹ T-016.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-018.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-022.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-023.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-025.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-029.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-036.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-049.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-063.md ["the brief has an HTML comment or a review record inside a code fence","a verdict line in ## Review cannot be read"]
+ℹ T-066.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-071.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.0262
+
+Against Done-when 4: R1 includes the B8 reason; R2 includes the B9 reason; R3 and R4 throw `bad settings`; R5, R6 and R7 give exactly the B6 reason; R8 exactly the B4 reason; R9 exactly `handoff check failed`; R10 and R11 exactly `last review round is not APPROVE`; R12 and R13 include the B10 reason; R14 exactly the B1 label reason. Exit 0, 0 fail.
+The 'briefs' scan reads the briefs as they are on the branch (BASE 0bead25); 11 of 76 give a B8 to B11 reason (listed above).

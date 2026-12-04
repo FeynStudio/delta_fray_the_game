@@ -1,0 +1,47 @@
+Copied with the Write tool from the tool output of `node --test <your worktree path>/tests/merge-eligibility.test.js`, run on code commit ffd3927.
+Owner note: on BASE the file already held 28 tests (a to ab; ab added by T-063 fix round 2), so the eight new tests are ac to aj (brief letters ab to ai, shifted by one) and the total is 36 (28 + 8), not 35.
+
+✔ a. allowed paths give no reason (2.1942ms)
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list (0.8862ms)
+✔ c. path probes each give at least one reason (0.4238ms)
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased (0.4735ms)
+✔ e. the check itself is human-merged even with an empty deny list (0.1635ms)
+✔ f. payment and money paths are human-merged; display and replay are not (0.1461ms)
+✔ g. unreadable lines, an empty list and CRLF line ends (0.1556ms)
+✔ h. an approved brief in review with tests-only paths gives no reason (1.1142ms)
+✔ i. a Status other than IN REVIEW is named in the reason (0.3381ms)
+✔ j. the last review round must start with APPROVE (0.3597ms)
+✔ k. security review: required for scripts/, and its last round must start with APPROVE (0.3156ms)
+✔ l. a recorded design review makes the change human-merged (0.1808ms)
+✔ m. a failed handoff check in Review blocks; a pass or a FAIL line elsewhere does not (0.2358ms)
+✔ n. an open question for the human in Decisions blocks; an agent decision does not (0.2365ms)
+✔ o. a review round heading outside the Review section does not count (0.2222ms)
+✔ p. report gives the result lines and exit code (0.2433ms)
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs (0.9908ms)
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged (1.0632ms)
+✔ s. only APPROVE or APPROVE (notes) passes as a verdict value (0.2614ms)
+✔ t. round headings in any case or indented, and verdicts with any list marker (0.2187ms)
+✔ u. a verdict line not under its own review round heading blocks (0.1512ms)
+✔ v. every Review section is read, a lower-case heading too, and a ## round heading stays inside Review (0.1851ms)
+✔ w. blockers in any case and list form, and in every Decisions section (0.2685ms)
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings (1.882ms)
+✔ y. the money terms coin and stripe are human-merged (0.0856ms)
+✔ z. a quoted line alone cannot be read safely (0.0525ms)
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing (0.2065ms)
+✔ ab. a deny pattern of many ** folders against a deep path gives no match and finishes (0.2308ms)
+✔ ac. a review round heading or verdict line outside ## Review blocks (0.1891ms)
+✔ ad. a heading that reads Review but is not exactly ## Review blocks (0.2837ms)
+✔ ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed (0.2451ms)
+✔ af. open questions in plural, emphasis and every Decisions heading form block (0.2771ms)
+✔ ag. emphasis, numbered markers and label spacing in Review are read (0.2389ms)
+✔ ah. an HTML comment or a review record inside a code fence blocks (1.6391ms)
+✔ ai. a line in Review that holds verdict: but is not a verdict line blocks (0.1816ms)
+✔ aj. a Status label in another case blocks; an emphasised Status label does not (0.187ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.8653
