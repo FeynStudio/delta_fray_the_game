@@ -59,7 +59,7 @@ function connect(url) {
 async function launchBrowser(exe, profile) {
   const proc = spawn(exe, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank',
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-accelerated-2d-canvas', 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
   const exited = new Promise((done) => proc.once('exit', done));
   const portFile = join(profile, 'DevToolsActivePort');
