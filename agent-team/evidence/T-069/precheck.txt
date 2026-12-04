@@ -1,0 +1,45 @@
+T-069 precheck (Done-when 1)
+
+BASE: cd8ef1a (master HEAD when the worktree was cut; "T-068: BLOCKED")
+Worktree: C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069, branch task/T-069-first-capture
+Created with: git worktree add ../.worktrees/product-a/T-069 -b task/T-069-first-capture master
+
+scripts/smoke.mjs on BASE, Grep tool (pattern: p\.screenshot\(\)|function blankCaptureProbe|function freezeLoopProbe|function steadyShot|function fixedShot|await steadyShot\(a, shots\);):
+281:function freezeLoopProbe() {
+514:async function blankCaptureProbe(base64) {
+543:async function fixedShot(p, shots, suffix, wrong = () => null) {
+548:  const png = await p.screenshot();
+562:async function steadyShot(p, shots) {
+615:    await steadyShot(a, shots);
+638:    await steadyShot(a, shots);
+667:    await steadyShot(a, shots);
+
+p.screenshot() text: exactly 1 (line 548). blankCaptureProbe present (line 514). Stop rule not triggered.
+The line numbers match the brief's (master 3fe6668) because no commit between 3fe6668 and cd8ef1a touched scripts/smoke.mjs.
+FEATURE_MAP "Fixed-clock captures (T-027)" line: line 111 on BASE (the brief quoted line 110 on 3fe6668).
+
+T-068 merge in BASE? No. The last 20 commits hold no T-068 merge or code commit, only the status commit cd8ef1a "T-068: BLOCKED".
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 log --oneline -20 cd8ef1a
+cd8ef1a T-068: BLOCKED
+2a72e68 T-067: IN REVIEW (replace home-folder path in review record)
+cbceac1 T-067: IN REVIEW
+49b1b8d T-066: IN REVIEW
+0bead25 Merge pull request #31 from FeynStudio/bookkeeping/2026-12-03
+78ad8e7 triage: T-072 T-073 T-074 T-075 T-076
+fb0441f Merge branch 'master' of https://github.com/FeynStudio/delta_fray_the_game
+fa0cc8a Merge pull request #30 from FeynStudio/task/T-063-merge-eligibility
+de75b1a T-063: IN REVIEW
+21cdb81 T-063 fix round 2: after, negative and check evidence on 4a5ef55, and handoff
+4a5ef55 T-063 fix round 2: hand-written deny-pattern matcher instead of RegExp, test ab, fix2-before evidence
+2ad8761 backlog: run the CI semgrep scan before review (from T-063)
+aae9682 T-063: READY for fix round 2 (semgrep finding)
+e2abac8 T-071: brief (DRAFT), follow-up to T-063 security review round 2
+7c00dcf T-063: record the human's choice after review round 2
+956108c T-063: CHANGES NEEDED
+e6ee332 T-063 fix round 1: scope and handoff
+ecfbc8d T-063 fix round 1: after, negative and check evidence on ce4f803
+ce4f803 T-063 fix round 1: verdict, heading, section, deny-list and human-merge list rules
+5f0a141 T-063: READY (human, fix round 1)
+
+node scripts/count-leftovers.mjs 0 (run from the product folder), just before the first run (before):
+counted 2026-12-04T03:17:47.921Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58

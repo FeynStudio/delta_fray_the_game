@@ -1,0 +1,26 @@
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 hash-object --no-filters <files>
+before/ (BASE cd8ef1a) holds 8 PNGs: its input feature failed with the signature, so the 4 input PNGs were never saved.
+before-2/ (BASE cd8ef1a, the rerun of Done-when 2) holds all 12 and is the full before set.
+after/ is the fix commit d1e1e31.
+
+file                                   | before/ (cd8ef1a)                          | before-2/ (cd8ef1a)                        | after/ (d1e1e31)                           | same?
+render-smoke.png                       | d5594e21d02f0246da034ea44550dab1051bafb8 | d5594e21d02f0246da034ea44550dab1051bafb8 | d5594e21d02f0246da034ea44550dab1051bafb8 | yes
+render-smoke-negative-score.png        | e5eafdd333fd786de6d49ef740ca2ce769ef3a59 | e5eafdd333fd786de6d49ef740ca2ce769ef3a59 | e5eafdd333fd786de6d49ef740ca2ce769ef3a59 | yes
+render-smoke-negative-score-1000.png   | cc37d16be8e32eadfd596c4351890f8a1fb8f94a | cc37d16be8e32eadfd596c4351890f8a1fb8f94a | cc37d16be8e32eadfd596c4351890f8a1fb8f94a | yes
+render-smoke-title-ship.png            | 160f3503c6f831092b0212be710ceb928be2c4eb | 160f3503c6f831092b0212be710ceb928be2c4eb | 160f3503c6f831092b0212be710ceb928be2c4eb | yes
+input-smoke.png                        | (not saved: signature failure)           | c0cd86eff3926cb45e548200ae446f39f6226cfd | c0cd86eff3926cb45e548200ae446f39f6226cfd | yes
+input-smoke-power.png                  | (not saved: signature failure)           | d5594e21d02f0246da034ea44550dab1051bafb8 | d5594e21d02f0246da034ea44550dab1051bafb8 | yes
+input-smoke-direction.png              | (not saved: signature failure)           | cf40695b97ee5d5fa319499e7e624e6b826a0b36 | cf40695b97ee5d5fa319499e7e624e6b826a0b36 | yes
+input-smoke-direction-backward.png     | (not saved: signature failure)           | f866d0c5a1df7a1785ad7f10f6d38670ae0dd7b4 | f866d0c5a1df7a1785ad7f10f6d38670ae0dd7b4 | yes
+turns-smoke.png                        | f5446a95e67bf145f4e728d45dad72020218c4a3 | f5446a95e67bf145f4e728d45dad72020218c4a3 | f5446a95e67bf145f4e728d45dad72020218c4a3 | yes
+turns-smoke-backward-mid.png           | 4dd1846c5f7b3ea9654e4c8c4b496992479a1440 | 4dd1846c5f7b3ea9654e4c8c4b496992479a1440 | 4dd1846c5f7b3ea9654e4c8c4b496992479a1440 | yes
+turns-smoke-backward-end.png           | 02a227eb8a9b743387260722c7485e6ad7c02a22 | 02a227eb8a9b743387260722c7485e6ad7c02a22 | 02a227eb8a9b743387260722c7485e6ad7c02a22 | yes
+turns-smoke-explosion.png              | c2467c6011183949b470609d12a44dd7a65b7c31 | c2467c6011183949b470609d12a44dd7a65b7c31 | c2467c6011183949b470609d12a44dd7a65b7c31 | yes
+
+All 12 after/ files have the same blob id as before-2/, and the 8 present in before/ match too.
+The uncommitted fix trial fixtry1-all/ gave the same 12 blob ids.
+(render-smoke.png and input-smoke-power.png share a blob id: both are the steady power-gauge picture at power 0.6 on the start state.)
+
+Blank captures saved by the scratch batches (not part of the 12):
+scratch1-render-03/render-smoke-blank.png  f0f81041dac755beff1ea5d93b55c813a8e552e7  all black
+scratch3-render-15/render-smoke-blank.png  f0f81041dac755beff1ea5d93b55c813a8e552e7  all black
