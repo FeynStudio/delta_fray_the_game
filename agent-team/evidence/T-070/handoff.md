@@ -1,7 +1,7 @@
 # T-070 Handoff (owner)
 
 - Status: DONE
-- Branch: task/T-070-pin-no-pipe-line, worktree <your worktree path> (C:/Projects/my_ai_agent_company/.worktrees/product-a/T-070 is the brief's placeholder value), BASE 696493b (master HEAD when the build started). Not pushed.
+- Branch: task/T-070-pin-no-pipe-line, worktree <your worktree path>, BASE 696493b (master HEAD when the build started). Not pushed.
 - What changed:
   - tests/brief-template.test.js: new string constant RULE (the template's whole "No pipe, no `;`, no redirection and no `echo`: ..." line); test b ('the Commands the owner runs section holds every worktree command form', name unchanged) now also asserts that the section lines hold RULE exactly once as a whole line. +4 -1; tests a, c, d and every other constant are unchanged; no comment added.
   - agent-team/FEATURE_MAP.md: the "Brief template check (T-057)" line, item (b), gains `, and holds the whole line starting "No pipe, no `;`, no redirection and no `echo`:" exactly once (T-070)`. +1 -1.
@@ -16,4 +16,7 @@
 - Evidence edits: in the three negative-* logs, node's stack-trace line held the absolute file:/// URL of the worktree test file; it was replaced by file:///<your worktree path>/tests/brief-template.test.js:45:10 to meet the no-machine-path rule of Done-when 6. Nothing else in the verify.sh logs was changed. featuremap-diff.txt shortens the six long unchanged context lines of the diff hunk (marked "[unchanged context line, shortened]"); the - and + lines are full.
 - Owner choice: the code went in two commits (46f5bcc, then a7309ad). The first edit dropped the space in `const PREFIX = '...'` by mistake, and a7309ad puts it back, so the diff against BASE leaves that line unchanged.
 - Follow-ups: none new. The brief's Out of scope already names pinning the full wording of the section's other fixed lines (22 to 24, 26) as a separate BACKLOG item if wanted.
+- Fix round 1 (review round 1, CHANGES NEEDED; code a7309ad unchanged):
+  - Issue 1: removed the bracketed text after the worktree placeholder on the Branch line of this handoff, which spelled out a local machine path.
+  - Issue 6: scope.txt re-taken. It now states the commit it was taken on, covers every file under agent-team/evidence/T-070/ (after/, scope.txt and handoff.md included), and records a new machine-path Grep over the whole folder. The only later commit changes scope.txt alone; scope.txt says so.
 - FEATURE_MAP merge note (from the brief): T-062, T-063 and T-065 insert lines next to the edited FEATURE_MAP line; whichever merges later may need a rebase.
