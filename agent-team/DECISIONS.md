@@ -281,3 +281,5 @@ Decided by human in session, 2026-12-04: "Q1 = yes" (answer to T-071 Q1: should 
 Context: T-071. The human also set T-071 Status: READY in session and asked for a run-task run. Q2 (H4b bypass list) stays open. Not a merge approval.
 Decided by human in session, 2026-12-04: "Q1 = yes. real automation item 1 done. please run it through run-task"
 Context: T-071. The human's go-ahead to build: Status READY set by the human and the run-task run requested. Not a merge or push approval.
+Decided by human in session, 2026-12-04: "A, write the follow-up brief for the rebuild"
+Context: T-071 after review round 2 (both CHANGES NEEDED, round limit reached). Option A: the human merges task/T-071-eligibility-fail-closed as it is with auto-merge left off (T-063 H5 and H6 not done), and the coordinator writes a follow-up brief rebuilding the review-record reader as an allow-list parser. Not a merge or push approval.
