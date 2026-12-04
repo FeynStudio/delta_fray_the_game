@@ -277,3 +277,5 @@ Decided by human in session, 2026-12-03: "lets do all changes go through PR. wha
 Context: T-077. Relayed to the coordinator by the main session; the coordinator did not see the session. The repo-file part (AGENTS.md rules, .claude/settings.json entries) is briefed as T-077 (DRAFT, route A); the GitHub-settings part is in T-071 H3a and H4b. Not a build go-ahead, merge or push approval for T-077.
 Decided by human in session, 2026-12-04: "agents" (answer to: who pushes the bookkeeping branch and opens its pull request, the agents or the human)
 Context: T-077. Relayed by the main session. Agents push bookkeeping/* (and task/*) branches and open their pull requests; the human still merges. Not a merge approval.
+Decided by human in session, 2026-12-04: "Q1 = yes" (answer to T-071 Q1: should the `human-merge` label skip the auto-merge-paths check only on pull requests the human opened (H5b))
+Context: T-071. The human also set T-071 Status: READY in session and asked for a run-task run. Q2 (H4b bypass list) stays open. Not a merge approval.
