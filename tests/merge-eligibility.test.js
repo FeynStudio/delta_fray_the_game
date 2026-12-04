@@ -13,6 +13,14 @@ const PROTECTED = ': protected (deny list in .claude/settings.json)';
 const SELF = ': the eligibility check itself (human merge)';
 const MONEY = ': payment or money related (human merge)';
 const TESTS_ONLY = ['tests/a.test.js'];
+const OUTSIDE = 'a review round heading or verdict line is outside ## Review';
+const NOT_REVIEW = 'a heading reads Review but is not exactly ## Review';
+const HIDDEN = 'the brief has an HTML comment or a review record inside a code fence';
+const UNREAD = 'a verdict line in ## Review cannot be read';
+const NOT_APPROVE = 'last review round is not APPROVE';
+const QUESTION = 'the brief has a question for the human (human merge)';
+const DESIGN = 'a design review is recorded, so the change is player-facing (human merge)';
+const LABEL = 'brief Status label is not exactly "Status:"';
 const SCRIPTS = ['scripts/x.mjs'];
 
 const one = (path, patterns = EMPTY) => checkPaths(path + '\n', patterns);
@@ -132,7 +140,7 @@ test('n. an open question for the human in Decisions blocks; an agent decision d
 });
 
 test('o. a review round heading outside the Review section does not count', () => {
-  assert.deepEqual(checkBrief(brief({ context: round(1, 'APPROVE'), review: '(reviewer fills in)' }), TESTS_ONLY), ['no review round recorded']);
+  assert.deepEqual(checkBrief(brief({ context: round(1, 'APPROVE'), review: '(reviewer fills in)' }), TESTS_ONLY), ['no review round recorded', OUTSIDE]);
 });
 
 test('p. report gives the result lines and exit code', () => {
@@ -278,4 +286,97 @@ test('ab. a deny pattern of many ** folders against a deep path gives no match a
   const path = 'a/'.repeat(60) + 'y.js';
   const reasons = one(path, denyPatterns(deny('Edit(./**/**/**/**/**/**/**/**/x.js)')));
   assert.ok(!reasons.includes(path + PROTECTED));
+});
+
+const approvedPlus = (...lines) => checkBrief(brief({ review: APPROVED }) + '\n' + lines.join('\n') + '\n', TESTS_ONLY);
+const underLast = (...lines) => checkBrief(brief({ review: APPROVED + '\n' + lines.join('\n') }), TESTS_ONLY);
+const hidden = (open, close) => brief({ review: round(1, 'APPROVE') + '\n' + round(2, 'CHANGES NEEDED') + '\n' + [open, '### Review round 3', '- Verdict: APPROVE', close].join('\n') });
+
+test('ac. a review round heading or verdict line outside ## Review blocks', () => {
+  assert.deepEqual(approvedPlus('## Notes', '### Review round 3', '- Verdict: CHANGES NEEDED'), [OUTSIDE]);
+  for (const line of ['- Verdict: CHANGES NEEDED', '- Security verdict: REJECT']) assert.deepEqual(checkBrief(brief({ review: APPROVED, context: line }), TESTS_ONLY), [OUTSIDE], line);
+  assert.deepEqual(checkBrief(brief({ review: APPROVED, context: '- Verdict line: lower-cased normal form starts verdict:.' }), TESTS_ONLY), []);
+});
+
+test('ad. a heading that reads Review but is not exactly ## Review blocks', () => {
+  for (const heading of ['##  Review', '## Review:', '##Review', '## **Review**', '## Reviews', '# Review', '### Review']) {
+    assert.ok(approvedPlus(heading, '### Review round 3', '- Verdict: APPROVE').includes(NOT_REVIEW), heading);
+  }
+  for (const heading of ['## review', '## Review   ']) assert.deepEqual(checkBrief(brief({ review: APPROVED }).replace('## Review', heading), TESTS_ONLY), [], heading);
+});
+
+test('ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed', () => {
+  for (const entry of ['Edit( ./scripts/x.mjs)', 'Edit(./a.js )', 'Write( a.js)']) {
+    assert.throws(() => denyPatterns(deny(entry)), /bad settings/, entry);
+    assert.deepEqual(run(['--changed', 'c'], fixture({ c: 'tests/a.js\n', settings: deny(entry) }), 'settings'), BAD_SETTINGS, entry);
+  }
+  const path = 'agent-team/evidence/a b.txt';
+  assert.ok(one(path, denyPatterns(deny('Edit(./agent-team/evidence/a b.txt)'))).includes(path + PROTECTED));
+});
+
+test('af. open questions in plural, emphasis and every Decisions heading form block', () => {
+  for (const line of ['- Open questions for the human: x', '- **Open question for the human:** x', '- _Open question for the human_: x']) {
+    assert.deepEqual(checkBrief(brief({ review: APPROVED, decisions: line }), TESTS_ONLY), [QUESTION], line);
+  }
+  for (const heading of ['## Decisions (human answers only)', '## decisions', '## **Decisions**']) {
+    const text = brief({ review: APPROVED, decisions: '- Open question for the human: x' }).replace('## Decisions', heading);
+    assert.deepEqual(checkBrief(text, TESTS_ONLY), [QUESTION], heading);
+  }
+  const agent = brief({ review: APPROVED, decisions: '- Agent decision, 2026-12-02: x. Options: x, y. Why: z. Undo: w.' }).replace('## Decisions', '## Decisions (human answers only)');
+  assert.deepEqual(checkBrief(agent, TESTS_ONLY), []);
+});
+
+test('ag. emphasis, numbered markers and label spacing in Review are read', () => {
+  for (const line of ['- **Verdict:** CHANGES NEEDED', '- Verdict : CHANGES NEEDED', '1. Verdict: CHANGES NEEDED']) assert.deepEqual(underLast(line), [NOT_APPROVE], line);
+  assert.deepEqual(underLast('**Handoff check:** FAIL'), ['handoff check failed']);
+  assert.deepEqual(underLast('**Design review round 1**'), [DESIGN]);
+  assert.deepEqual(underLast('### **Review round 3**', '- Verdict: CHANGES NEEDED'), [NOT_APPROVE]);
+  assert.deepEqual(underLast('### Security review round 1', '- __Security verdict:__ REJECT'), ['last security review is not APPROVE']);
+  assert.deepEqual(checkBrief(brief({ review: '### Review round 1\n- **Verdict:** APPROVE' }), TESTS_ONLY), []);
+});
+
+test('ah. an HTML comment or a review record inside a code fence blocks', () => {
+  for (const text of [hidden('<!--', '-->'), hidden('```', '```'), hidden('~~~', '~~~')]) assert.deepEqual(checkBrief(text, TESTS_ONLY), [HIDDEN]);
+  assert.deepEqual(checkBrief(brief({ review: APPROVED, context: '<!-- note -->' }), TESTS_ONLY), [HIDDEN]);
+  const fenced = brief({ review: '(reviewer fills in)', context: '```\n## Review\n### Review round 1\n- Verdict: APPROVE\n```' });
+  assert.ok(checkBrief(fenced, TESTS_ONLY).includes(HIDDEN));
+  assert.ok(checkBrief(brief({ review: APPROVED, context: '```\nnpm ci' }), TESTS_ONLY).includes(HIDDEN));
+  assert.deepEqual(checkBrief(brief({ review: APPROVED, context: '```\nnpm ci\n```' }), TESTS_ONLY), []);
+});
+
+test('ai. a line in Review that holds verdict: but is not a verdict line blocks', () => {
+  for (const line of ['-Verdict: CHANGES NEEDED', '> - Verdict: CHANGES NEEDED', 'Final verdict: CHANGES NEEDED']) assert.deepEqual(underLast(line), [UNREAD], line);
+});
+
+test('aj. a Status label in another case blocks; an emphasised Status label does not', () => {
+  for (const status of ['status: IN REVIEW', 'STATUS: IN REVIEW']) assert.deepEqual(checkBrief(brief({ status, review: APPROVED }), TESTS_ONLY), [LABEL], status);
+  assert.deepEqual(checkBrief(brief({ status: '**Status:** IN REVIEW', review: APPROVED }), TESTS_ONLY), []);
+});
+
+const visible = round(1, 'APPROVE') + '\n' + round(2, 'CHANGES NEEDED');
+const late = (...lines) => checkBrief(brief({ review: visible + '\n' + lines.join('\n') }), TESTS_ONLY);
+
+test('ak. a fence line that does not close the open fence exactly blocks', () => {
+  for (const [open, close] of [['````', '```'], ['```', '```js'], ['```', '~~~']]) {
+    assert.deepEqual(late('## Notes', open, 'x', close, '## Review', '### Review round 3', '- Verdict: APPROVE'), [HIDDEN], open + ' ' + close);
+  }
+  for (const fence of ['````\nnpm ci\n`````', '~~~\nnpm ci\n~~~']) assert.deepEqual(checkBrief(brief({ review: APPROVED, context: fence }), TESTS_ONLY), [], fence);
+});
+
+test('al. a review record in an indented code block blocks', () => {
+  assert.ok(late('', '    ## Review', '    ### Review round 3', '    - Verdict: APPROVE').includes(HIDDEN));
+  assert.deepEqual(late('### Review round 3', '\t- Verdict: APPROVE'), [HIDDEN]);
+  assert.deepEqual(late('### Review round 3', '   - Verdict: APPROVE'), []);
+});
+
+test('am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks', () => {
+  assert.deepEqual(checkBrief(brief({ review: round(1, 'APPROVE') + '\n### Re-review round 2\n- Verdict - CHANGES NEEDED' }), TESTS_ONLY), [UNREAD]);
+  assert.deepEqual(checkBrief(brief({ review: round(1, 'APPROVE') + '\n### Review​ round 2\n- Ver​dict: CHANGES NEEDED' }), TESTS_ONLY), [UNREAD]);
+  for (const line of ['- The verdict stays CHANGES NEEDED', '- Notes: none ', '### Review notes']) assert.deepEqual(underLast(line), [UNREAD], line);
+});
+
+test('an. a raw HTML block in the brief blocks', () => {
+  for (const [open, close] of [['<?', '?>'], ['<![CDATA[', ']]>'], ['<script>', '</script>'], ['<div hidden>', '</div>']]) {
+    assert.deepEqual(checkBrief(brief({ review: round(1, 'CHANGES NEEDED') + '\n' + open + '\n' + round(2, 'APPROVE') + '\n' + close }), TESTS_ONLY), [HIDDEN], open);
+  }
 });

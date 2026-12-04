@@ -1,0 +1,51 @@
+Copied with the Write tool from the tool output of `node --test <your worktree path>/tests/merge-eligibility.test.js`, run on code commit 0d1b100 (fix round 1).
+Owner note: on BASE the file already held 28 tests (a to ab; ab added by T-063 fix round 2), so the brief's eight new tests are ac to aj (brief letters ab to ai, shifted by one), and fix round 1 adds ak to an: 28 + 8 + 4 = 40. Test t is unchanged (its indents are two spaces, below the four-space indented-code rule of fix round 1); every existing test keeps its name and body, apart from test o, amended as the brief asks.
+
+✔ a. allowed paths give no reason (2.8968ms)
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list (0.2561ms)
+✔ c. path probes each give at least one reason (0.415ms)
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased (0.5184ms)
+✔ e. the check itself is human-merged even with an empty deny list (0.1322ms)
+✔ f. payment and money paths are human-merged; display and replay are not (0.1325ms)
+✔ g. unreadable lines, an empty list and CRLF line ends (0.1496ms)
+✔ h. an approved brief in review with tests-only paths gives no reason (2.3115ms)
+✔ i. a Status other than IN REVIEW is named in the reason (0.3226ms)
+✔ j. the last review round must start with APPROVE (0.3345ms)
+✔ k. security review: required for scripts/, and its last round must start with APPROVE (0.39ms)
+✔ l. a recorded design review makes the change human-merged (0.1087ms)
+✔ m. a failed handoff check in Review blocks; a pass or a FAIL line elsewhere does not (0.2737ms)
+✔ n. an open question for the human in Decisions blocks; an agent decision does not (0.2128ms)
+✔ o. a review round heading outside the Review section does not count (0.2088ms)
+✔ p. report gives the result lines and exit code (0.2426ms)
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs (0.8814ms)
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged (1.0052ms)
+✔ s. only APPROVE or APPROVE (notes) passes as a verdict value (0.3003ms)
+✔ t. round headings in any case or indented, and verdicts with any list marker (0.1939ms)
+✔ u. a verdict line not under its own review round heading blocks (0.1626ms)
+✔ v. every Review section is read, a lower-case heading too, and a ## round heading stays inside Review (0.1648ms)
+✔ w. blockers in any case and list form, and in every Decisions section (0.2955ms)
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings (1.5912ms)
+✔ y. the money terms coin and stripe are human-merged (0.0828ms)
+✔ z. a quoted line alone cannot be read safely (0.0479ms)
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing (0.1604ms)
+✔ ab. a deny pattern of many ** folders against a deep path gives no match and finishes (0.1482ms)
+✔ ac. a review round heading or verdict line outside ## Review blocks (0.1684ms)
+✔ ad. a heading that reads Review but is not exactly ## Review blocks (0.2689ms)
+✔ ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed (0.2224ms)
+✔ af. open questions in plural, emphasis and every Decisions heading form block (0.2926ms)
+✔ ag. emphasis, numbered markers and label spacing in Review are read (0.2966ms)
+✔ ah. an HTML comment or a review record inside a code fence blocks (0.3579ms)
+✔ ai. a line in Review that holds verdict: but is not a verdict line blocks (0.1406ms)
+✔ aj. a Status label in another case blocks; an emphasised Status label does not (0.1975ms)
+✔ ak. a fence line that does not close the open fence exactly blocks (0.2861ms)
+✔ al. a review record in an indented code block blocks (0.1201ms)
+✔ am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks (0.3935ms)
+✔ an. a raw HTML block in the brief blocks (0.1906ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.5942

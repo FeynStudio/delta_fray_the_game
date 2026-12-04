@@ -1,0 +1,124 @@
+Negative controls for T-071 (Done-when 6), redone in fix round 1 on code commit 0d1b100. The real change was committed first. Each scratch edit touched scripts/merge-eligibility.mjs only, was never committed, and was undone with `git -C <your worktree path> checkout -- scripts/merge-eligibility.mjs` before the next. Each hunk below is copied with the Write tool from `git -C <your worktree path> diff HEAD -- scripts/merge-eligibility.mjs` taken while the edit was in place. Every log header reads `commit: 0d1b100`, `dirty: yes`, and every run printed FAIL unit tests and RESULT: FAIL (guards, lint and the config checks passed).
+Test letters are the owner's shifted letters (brief ab to ai = branch ac to aj); ak to an are the fix round 1 tests. Controls 1 to 6 are the brief's; 7 to 10 are added for the fix round 1 tests. The round-0 runs of controls 1 to 6 on ffd3927 (same hunks, same failing tests) were overwritten by these runs, which use the same labels.
+
+1. negative-outside (B8 removed; brief expects ab = branch ac). Failing tests: o, ac.
+@@ -232,7 +232,6 @@ export function checkBrief(text, paths) {
+   if (handoffFailed) reasons.push('handoff check failed');
+   if (lowers.some((lower, index) => sections[index] === 'decisions' && /^open questions? for the human/.test(lower))) reasons.push('the brief has a question for the human (human merge)');
+   if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
+-  if (outside) reasons.push(OUTSIDE);
+   if (notReview) reasons.push(NOT_REVIEW);
+   if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+   if (unread) reasons.push(UNREAD);
+
+2. negative-review-heading (B9 removed; brief expects ac = branch ad). Failing test: ad.
+@@ -233,7 +233,6 @@ export function checkBrief(text, paths) {
+   if (lowers.some((lower, index) => sections[index] === 'decisions' && /^open questions? for the human/.test(lower))) reasons.push('the brief has a question for the human (human merge)');
+   if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
+   if (outside) reasons.push(OUTSIDE);
+-  if (notReview) reasons.push(NOT_REVIEW);
+   if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+   if (unread) reasons.push(UNREAD);
+   return reasons;
+
+3. negative-space (the P3 space check removed; brief expects ad = branch ae). Failing test: ae.
+@@ -67,7 +67,7 @@ function translate(pattern) {
+   const body = pattern.replace(/^\.?\//, '');
+   const folder = body.endsWith('/');
+   const core = folder ? body.slice(0, -1) : body;
+-  if (pattern === '' || /^\s|\s$/.test(pattern) || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
++  if (pattern === '' || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
+   const tokens = [...(core.includes('/') ? [] : ['**/']), ...core.toLowerCase().match(GLOB_TOKEN), ...(folder ? ['/', '**'] : [])];
+   return (path) => matchAll(tokens, path);
+ }
+
+4. negative-emphasis (`*` and `_` kept in the normal form; brief expects ae = branch af). Failing tests: t, w, af, ag, aj (t and w fail too because a `*` list marker is now only removed by the emphasis step).
+@@ -129,7 +129,7 @@ export function checkPaths(text, patterns) {
+   return listed === 0 ? ['no changed files listed'] : reasons;
+ }
+
+-const normal = (line) => line.trim().replace(/[*_]/g, '').trim().replace(LIST_MARKERS, '').trim();
++const normal = (line) => line.trim().replace(LIST_MARKERS, '').trim();
+ const letters = (lower) => lower.replace(/[^a-z]/g, '');
+ const isLevel2 = (line) => line.trim().startsWith('##') && line.trim()[2] !== '#';
+ const FENCE = /^(?:`{3,}|~{3,})/;
+
+5. negative-hidden (B10 removed; brief expects ag = branch ah). Failing tests: ah, ak, al, an.
+@@ -234,7 +234,6 @@ export function checkBrief(text, paths) {
+   if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
+   if (outside) reasons.push(OUTSIDE);
+   if (notReview) reasons.push(NOT_REVIEW);
+-  if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+   if (unread) reasons.push(UNREAD);
+   return reasons;
+ }
+
+6. negative-unread-verdict (B11 removed; brief expects ah = branch ai). Failing tests: ai, am.
+@@ -235,7 +235,6 @@ export function checkBrief(text, paths) {
+   if (outside) reasons.push(OUTSIDE);
+   if (notReview) reasons.push(NOT_REVIEW);
+   if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+-  if (unread) reasons.push(UNREAD);
+   return reasons;
+ }
+
+7. negative-fence-close (fix round 1: any same-character fence line closes the fence, with no B10 for a line that does not close it exactly). Failing test: ak.
+@@ -165,8 +165,7 @@ function hiddenRecord(lines, lowers, sections) {
+     if (run) {
+       if (sections[index] === 'review') found = true;
+       if (fence === null) fence = run[0];
+-      else if (closes(trimmed, fence)) fence = null;
+-      else found = true;
++      else if (closes(trimmed[0].repeat(trimmed.length), fence)) fence = null;
+       return;
+     }
+     if (fence !== null && (record || lower.startsWith('handoff check') || lower.startsWith('open question'))) found = true;
+
+8. negative-indented (fix round 1: the indented-code rule disabled). Failing test: al.
+@@ -135,7 +135,7 @@ const isLevel2 = (line) => line.trim().startsWith('##') && line.trim()[2] !== '#
+ const FENCE = /^(?:`{3,}|~{3,})/;
+ const RAW_HTML = /<!|<\?|\?>|-->|\]\]>/;
+ const HTML_START = /^<\/?[a-z]/i;
+-const INDENTED = /^(?: {0,3}\t| {4})/;
++const INDENTED = /(?!)/;
+ const closes = (trimmed, fence) => trimmed.length >= fence.length && trimmed === fence[0].repeat(trimmed.length);
+
+ function sectionOf(lines, lowers) {
+
+9. negative-raw-html (fix round 1: back to `<!--` and `-->` only, no raw HTML block start). Failing test: an.
+@@ -133,8 +133,8 @@ const normal = (line) => line.trim().replace(/[*_]/g, '').trim().replace(LIST_MA
+ const letters = (lower) => lower.replace(/[^a-z]/g, '');
+ const isLevel2 = (line) => line.trim().startsWith('##') && line.trim()[2] !== '#';
+ const FENCE = /^(?:`{3,}|~{3,})/;
+-const RAW_HTML = /<!|<\?|\?>|-->|\]\]>/;
+-const HTML_START = /^<\/?[a-z]/i;
++const RAW_HTML = /<!--|-->/;
++const HTML_START = /(?!)/;
+ const INDENTED = /^(?: {0,3}\t| {4})/;
+ const closes = (trimmed, fence) => trimmed.length >= fence.length && trimmed === fence[0].repeat(trimmed.length);
+
+10. negative-unread-wording (fix round 1: back to the round-0 B11 rule, `verdict` then `:` only, no heading or non-ASCII rule). Failing test: am.
+@@ -204,9 +204,7 @@ export function checkBrief(text, paths) {
+       return;
+     }
+     if (/^design\s+review\s+round\s+[0-9]/.test(lower.replace(/^[#\s]+/, ''))) designLine = true;
+-    if (!verdict && lower.includes('verdict')) unread = true;
+-    if (/[^\x20-\x7e\t]/.test(lines[index])) unread = true;
+-    if (lower.startsWith('#') && !round && lower.includes('review') && lines[index].trim().toLowerCase() !== '## review') unread = true;
++    if (!verdict && /verdict\s*:/.test(lower)) unread = true;
+     if (round) {
+       heading = { kind: round[1] ?? 'review', verdicts: [] };
+       rounds[heading.kind].push(heading);
+
+`git -C <your worktree path> status --short` after the last undo (no change to the script; only evidence under agent-team/evidence/T-071/):
+ M agent-team/evidence/T-071/after/after-config.log
+ M agent-team/evidence/T-071/negative-emphasis/negative-emphasis-config.log
+ M agent-team/evidence/T-071/negative-hidden/negative-hidden-config.log
+ M agent-team/evidence/T-071/negative-outside/negative-outside-config.log
+ M agent-team/evidence/T-071/negative-review-heading/negative-review-heading-config.log
+ M agent-team/evidence/T-071/negative-space/negative-space-config.log
+ M agent-team/evidence/T-071/negative-unread-verdict/negative-unread-verdict-config.log
+?? agent-team/evidence/T-071/negative-fence-close/
+?? agent-team/evidence/T-071/negative-indented/
+?? agent-team/evidence/T-071/negative-raw-html/
+?? agent-team/evidence/T-071/negative-unread-wording/
