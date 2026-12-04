@@ -1,6 +1,6 @@
-Copied with the Write tool from the tool output of `node --test <your worktree path>/agent-team/evidence/T-071/repro.probe.mjs`, run on code commit ffd3927:
+Copied with the Write tool from the tool output of `node --test <your worktree path>/agent-team/evidence/T-071/repro.probe.mjs`, run on code commit 0d1b100 (fix round 1; the round-0 run on ffd3927 gave the same R1 to R14 lines):
 
-✔ repro (4.4709ms)
+✔ repro (3.2407ms)
 ℹ R1 ["a review round heading or verdict line is outside ## Review"]
 ℹ R2 ["a review round heading or verdict line is outside ## Review","a heading reads Review but is not exactly ## Review"]
 ℹ R3 {"throws":true,"message":"bad settings"}
@@ -15,27 +15,62 @@ Copied with the Write tool from the tool output of `node --test <your worktree p
 ℹ R12 ["the brief has an HTML comment or a review record inside a code fence"]
 ℹ R13 ["the brief has an HTML comment or a review record inside a code fence"]
 ℹ R14 ["brief Status label is not exactly \"Status:\""]
-✔ briefs (39.1008ms)
+✔ fix1 (0.6523ms)
+ℹ F1a ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ F1b ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ F2 ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ F3a ["a verdict line in ## Review cannot be read"]
+ℹ F3b ["a verdict line in ## Review cannot be read"]
+ℹ F4a ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ F4b ["the brief has an HTML comment or a review record inside a code fence"]
+✔ briefs (37.4031ms)
 ℹ briefs scanned: 76
+ℹ T-001.md ["a verdict line in ## Review cannot be read"]
+ℹ T-009.md ["a verdict line in ## Review cannot be read"]
+ℹ T-010.md ["a verdict line in ## Review cannot be read"]
+ℹ T-015.md ["a verdict line in ## Review cannot be read"]
 ℹ T-016.md ["the brief has an HTML comment or a review record inside a code fence"]
-ℹ T-018.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-018.md ["the brief has an HTML comment or a review record inside a code fence","a verdict line in ## Review cannot be read"]
+ℹ T-019.md ["a verdict line in ## Review cannot be read"]
+ℹ T-020.md ["a verdict line in ## Review cannot be read"]
 ℹ T-022.md ["the brief has an HTML comment or a review record inside a code fence"]
 ℹ T-023.md ["the brief has an HTML comment or a review record inside a code fence"]
 ℹ T-025.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-026.md ["a verdict line in ## Review cannot be read"]
+ℹ T-027.md ["a verdict line in ## Review cannot be read"]
 ℹ T-029.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-030.md ["a verdict line in ## Review cannot be read"]
+ℹ T-031.md ["a verdict line in ## Review cannot be read"]
+ℹ T-032.md ["a verdict line in ## Review cannot be read"]
+ℹ T-034.md ["a verdict line in ## Review cannot be read"]
+ℹ T-035.md ["a verdict line in ## Review cannot be read"]
 ℹ T-036.md ["the brief has an HTML comment or a review record inside a code fence"]
-ℹ T-049.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-037.md ["a verdict line in ## Review cannot be read"]
+ℹ T-038.md ["a verdict line in ## Review cannot be read"]
+ℹ T-040.md ["a verdict line in ## Review cannot be read"]
+ℹ T-041.md ["a verdict line in ## Review cannot be read"]
+ℹ T-042.md ["a verdict line in ## Review cannot be read"]
+ℹ T-044.md ["a verdict line in ## Review cannot be read"]
+ℹ T-046.md ["a verdict line in ## Review cannot be read"]
+ℹ T-047.md ["a verdict line in ## Review cannot be read"]
+ℹ T-049.md ["the brief has an HTML comment or a review record inside a code fence","a verdict line in ## Review cannot be read"]
+ℹ T-052.md ["a verdict line in ## Review cannot be read"]
+ℹ T-054.md ["a verdict line in ## Review cannot be read"]
+ℹ T-056.md ["a verdict line in ## Review cannot be read"]
+ℹ T-060.md ["a verdict line in ## Review cannot be read"]
 ℹ T-063.md ["the brief has an HTML comment or a review record inside a code fence","a verdict line in ## Review cannot be read"]
+ℹ T-065.md ["a verdict line in ## Review cannot be read"]
 ℹ T-066.md ["the brief has an HTML comment or a review record inside a code fence"]
 ℹ T-071.md ["the brief has an HTML comment or a review record inside a code fence"]
-ℹ tests 2
+ℹ tests 3
 ℹ suites 0
-ℹ pass 2
+ℹ pass 3
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 120.0262
+ℹ duration_ms 116.8523
 
 Against Done-when 4: R1 includes the B8 reason; R2 includes the B9 reason; R3 and R4 throw `bad settings`; R5, R6 and R7 give exactly the B6 reason; R8 exactly the B4 reason; R9 exactly `handoff check failed`; R10 and R11 exactly `last review round is not APPROVE`; R12 and R13 include the B10 reason; R14 exactly the B1 label reason. Exit 0, 0 fail.
-The 'briefs' scan reads the briefs as they are on the branch (BASE 0bead25); 11 of 76 give a B8 to B11 reason (listed above).
+Fix round 1: F1a to F4b, which all gave [] on ffd3927 (fix1-before-repro.txt), now each give the B10 or B11 reason.
+Briefs scan (on the briefs as they are at BASE 0bead25): 37 of 76 briefs give a B8 to B11 reason (11 on ffd3927). The new B11 hits come from the Review-section rules of fix round 1; spot checks by Grep: T-001's Review holds `–` (en dash) and `≈`, and T-052.md holds two characters outside printable ASCII, while their verdict lines are plain `- Verdict: APPROVE`. So the B11 hits on older briefs are most likely the printable-ASCII rule, not a misread verdict.
