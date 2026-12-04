@@ -21,7 +21,7 @@ const FORMS = [
   '`git worktree remove ../.worktrees/<product>/<name>`',
 ];
 const RULE = 'No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.';
-const PREFIX ='cd <your worktree path> ';
+const PREFIX = 'cd <your worktree path> ';
 const AND = '&&';
 const FOLLOWERS = [' ./scripts/verify.sh', ' ./scripts/guards.sh', ' `'];
 const NAMED = ['the only `', '` allowed'];
