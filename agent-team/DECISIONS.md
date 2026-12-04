@@ -279,3 +279,5 @@ Decided by human in session, 2026-12-04: "agents" (answer to: who pushes the boo
 Context: T-077. Relayed by the main session. Agents push bookkeeping/* (and task/*) branches and open their pull requests; the human still merges. Not a merge approval.
 Decided by human in session, 2026-12-04: "Q1 = yes" (answer to T-071 Q1: should the `human-merge` label skip the auto-merge-paths check only on pull requests the human opened (H5b))
 Context: T-071. The human also set T-071 Status: READY in session and asked for a run-task run. Q2 (H4b bypass list) stays open. Not a merge approval.
+Decided by human in session, 2026-12-04: "Q1 = yes. real automation item 1 done. please run it through run-task"
+Context: T-071. The human's go-ahead to build: Status READY set by the human and the run-task run requested. Not a merge or push approval.
