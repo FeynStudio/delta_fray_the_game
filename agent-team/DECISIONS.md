@@ -273,3 +273,13 @@ Context: T-063 after review round 2 (review APPROVE, security review CHANGES NEE
 Decided by human in session, 2026-12-03: "choose a and go ahead with owner fix"
 Context: T-063. The CI security job (semgrep detect-non-literal-regexp, scripts/merge-eligibility.mjs line 47) failed when the human pushed task/T-063-merge-eligibility. Options shown by the main session: (A) fix round 2 on this branch: replace the RegExp built in translate() with a hand-written matcher, then a fresh review and security review; (B) fold the fix into T-071 and merge both as one change. The human chose A and set Status: READY (committed by the main session); this is the go-ahead for a third review round past the two-round limit. Not a merge or push approval.
 Merged by the human, 2026-12-03: task/T-063-merge-eligibility at fa0cc8a (pull request #30)
+Decided by human in session, 2026-12-03: "lets do all changes go through PR. what needs to change?"
+Context: T-077. Relayed to the coordinator by the main session; the coordinator did not see the session. The repo-file part (AGENTS.md rules, .claude/settings.json entries) is briefed as T-077 (DRAFT, route A); the GitHub-settings part is in T-071 H3a and H4b. Not a build go-ahead, merge or push approval for T-077.
+Decided by human in session, 2026-12-04: "agents" (answer to: who pushes the bookkeeping branch and opens its pull request, the agents or the human)
+Context: T-077. Relayed by the main session. Agents push bookkeeping/* (and task/*) branches and open their pull requests; the human still merges. Not a merge approval.
+Decided by human in session, 2026-12-04: "Q1 = yes" (answer to T-071 Q1: should the `human-merge` label skip the auto-merge-paths check only on pull requests the human opened (H5b))
+Context: T-071. The human also set T-071 Status: READY in session and asked for a run-task run. Q2 (H4b bypass list) stays open. Not a merge approval.
+Decided by human in session, 2026-12-04: "Q1 = yes. real automation item 1 done. please run it through run-task"
+Context: T-071. The human's go-ahead to build: Status READY set by the human and the run-task run requested. Not a merge or push approval.
+Decided by human in session, 2026-12-04: "A, write the follow-up brief for the rebuild"
+Context: T-071 after review round 2 (both CHANGES NEEDED, round limit reached). Option A: the human merges task/T-071-eligibility-fail-closed as it is with auto-merge left off (T-063 H5 and H6 not done), and the coordinator writes a follow-up brief rebuilding the review-record reader as an allow-list parser. Not a merge or push approval.
