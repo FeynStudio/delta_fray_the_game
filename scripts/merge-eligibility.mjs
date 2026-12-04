@@ -18,8 +18,13 @@ const ENTRY = /^([A-Za-z]+)(?:\((.*)\))?$/s;
 const UNTRANSLATABLE = /[[\]{}!\\:\u0000-\u001f\u007f]|\.\.|\/\//;
 const GLOB_TOKEN = /\*\*\/|\*\*|\*|\?|[^*?]+/g;
 const READY_STATUS = 'Status: IN REVIEW';
-const ROUND = /^#{2,6} (?:(security|design) )?review round [0-9]/;
-const LIST_MARKERS = /^(?:[-*+]\s+)+/;
+const ROUND = /^#{2,6}\s+(?:(security|design)\s+)?review\s+round\s+[0-9]/;
+const VERDICT = /^(?:(security|design)\s+)?verdict\s*:/;
+const LIST_MARKERS = /^(?:(?:[-+]|[0-9]+[.)])\s+)+/;
+const OUTSIDE = 'a review round heading or verdict line is outside ## Review';
+const NOT_REVIEW = 'a heading reads Review but is not exactly ## Review';
+const HIDDEN = 'the brief has an HTML comment or a review record inside a code fence';
+const UNREAD = 'a verdict line in ## Review cannot be read';
 
 export function parseArgs(argv) {
   const found = {};
@@ -62,7 +67,7 @@ function translate(pattern) {
   const body = pattern.replace(/^\.?\//, '');
   const folder = body.endsWith('/');
   const core = folder ? body.slice(0, -1) : body;
-  if (pattern === '' || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
+  if (pattern === '' || /^\s|\s$/.test(pattern) || pattern.startsWith('//') || pattern.startsWith('~') || UNTRANSLATABLE.test(pattern) || core === '' || core.startsWith('/') || core.split('/').includes('.')) throw badSettings();
   const tokens = [...(core.includes('/') ? [] : ['**/']), ...core.toLowerCase().match(GLOB_TOKEN), ...(folder ? ['/', '**'] : [])];
   return (path) => matchAll(tokens, path);
 }
@@ -124,23 +129,42 @@ export function checkPaths(text, patterns) {
   return listed === 0 ? ['no changed files listed'] : reasons;
 }
 
-const normal = (line) => line.trim().replace(LIST_MARKERS, '');
+const normal = (line) => line.trim().replace(/[*_]/g, '').trim().replace(LIST_MARKERS, '').trim();
+const letters = (lower) => lower.replace(/[^a-z]/g, '');
+const isLevel2 = (line) => line.trim().startsWith('##') && line.trim()[2] !== '#';
+const isFence = (line) => /^(?:`{3,}|~{3,})/.test(line.trim());
 
-function sectionOf(lines) {
+function sectionOf(lines, lowers) {
   let current = null;
-  return lines.map((line) => {
-    const trimmed = line.trim();
-    const lower = trimmed.toLowerCase();
-    if (lower === '## review') current = 'review';
-    else if (lower === '## decisions') current = 'decisions';
-    else if (trimmed.startsWith('## ') && !(current === 'review' && ROUND.test(normal(line).toLowerCase()))) current = null;
+  return lines.map((line, index) => {
+    if (line.trim().toLowerCase() === '## review') current = 'review';
+    else if (isLevel2(line) && letters(lowers[index]).startsWith('decision')) current = 'decisions';
+    else if (isLevel2(line) && !(current === 'review' && ROUND.test(lowers[index]))) current = null;
     return current;
   });
 }
 
-function passes(form, label) {
-  const value = form.slice(label.length).trim();
+function passes(form) {
+  const value = form.slice(form.indexOf(':') + 1).trim();
   return value === 'APPROVE' || value.startsWith('APPROVE (');
+}
+
+function hiddenRecord(lines, lowers, sections) {
+  let fence = null;
+  let found = false;
+  lines.forEach((line, index) => {
+    const lower = lowers[index];
+    if (line.includes('<!--') || line.includes('-->')) found = true;
+    if (isFence(line)) {
+      const mark = line.trim()[0];
+      if (sections[index] === 'review') found = true;
+      if (fence === null) fence = mark;
+      else if (fence === mark) fence = null;
+      return;
+    }
+    if (fence !== null && (isLevel2(line) || ROUND.test(lower) || VERDICT.test(lower) || lower.startsWith('handoff check') || lower.startsWith('open question'))) found = true;
+  });
+  return found || fence !== null;
 }
 
 const approved = (round) => round.verdicts.length > 0 && round.verdicts.every(Boolean);
@@ -149,11 +173,12 @@ const last = (list) => list[list.length - 1];
 export function checkBrief(text, paths) {
   const reasons = [];
   const lines = splitLines(text);
-  const sections = sectionOf(lines);
   const forms = lines.map(normal);
   const lowers = forms.map((form) => form.toLowerCase());
+  const sections = sectionOf(lines, lowers);
   const statusAt = lowers.findIndex((line) => line.startsWith('status:'));
-  if (statusAt === -1 || forms[statusAt] !== READY_STATUS) {
+  if (statusAt !== -1 && !forms[statusAt].startsWith('Status:')) reasons.push('brief Status label is not exactly "Status:"');
+  else if (statusAt === -1 || forms[statusAt] !== READY_STATUS) {
     const value = statusAt === -1 ? '' : forms[statusAt].slice('status:'.length).replace(/[\u0000-\u001f\u007f]/g, '').trim();
     reasons.push('brief Status is ' + (value === '' ? 'missing' : value) + ', not IN REVIEW');
   }
@@ -161,9 +186,18 @@ export function checkBrief(text, paths) {
   let heading = null;
   let stray = false;
   let handoffFailed = false;
+  let designLine = false;
+  let outside = false;
+  let unread = false;
   lowers.forEach((lower, index) => {
-    if (sections[index] !== 'review') return;
     const round = lower.match(ROUND);
+    const verdict = lower.match(VERDICT);
+    if (sections[index] !== 'review') {
+      if (round || verdict) outside = true;
+      return;
+    }
+    if (/^design\s+review\s+round\s+[0-9]/.test(lower.replace(/^[#\s]+/, ''))) designLine = true;
+    if (!verdict && /verdict\s*:/.test(lower)) unread = true;
     if (round) {
       heading = { kind: round[1] ?? 'review', verdicts: [] };
       rounds[heading.kind].push(heading);
@@ -173,22 +207,26 @@ export function checkBrief(text, paths) {
       heading = null;
       return;
     }
-    const label = ['verdict:', 'security verdict:'].find((text) => lower.startsWith(text));
-    if (label !== undefined) {
-      const kind = label === 'verdict:' ? 'review' : 'security';
+    if (verdict) {
+      const kind = verdict[1] ?? 'review';
       if (heading === null || heading.kind !== kind) stray = true;
-      else heading.verdicts.push(passes(forms[index], label));
+      else heading.verdicts.push(passes(forms[index]));
     }
     if (lower.startsWith('handoff check') && /\bfail/.test(lower)) handoffFailed = true;
   });
+  const notReview = lines.some((line, index) => /^#{1,6}/.test(forms[index]) && /^reviews?$/.test(letters(lowers[index])) && line.trim().toLowerCase() !== '## review');
   if (rounds.review.length === 0) reasons.push('no review round recorded');
   else if (!approved(last(rounds.review))) reasons.push('last review round is not APPROVE');
   if (rounds.security.length > 0 && !approved(last(rounds.security))) reasons.push('last security review is not APPROVE');
   if (rounds.security.length === 0 && paths.some((path) => path.toLowerCase().startsWith('scripts/'))) reasons.push('security review required (the diff changes scripts/) but none recorded');
-  if (rounds.design.length > 0) reasons.push('a design review is recorded, so the change is player-facing (human merge)');
+  if (rounds.design.length > 0 || designLine) reasons.push('a design review is recorded, so the change is player-facing (human merge)');
   if (handoffFailed) reasons.push('handoff check failed');
-  if (lowers.some((lower, index) => sections[index] === 'decisions' && lower.startsWith('open question for the human'))) reasons.push('the brief has a question for the human (human merge)');
+  if (lowers.some((lower, index) => sections[index] === 'decisions' && /^open questions? for the human/.test(lower))) reasons.push('the brief has a question for the human (human merge)');
   if (stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
+  if (outside) reasons.push(OUTSIDE);
+  if (notReview) reasons.push(NOT_REVIEW);
+  if (hiddenRecord(lines, lowers, sections)) reasons.push(HIDDEN);
+  if (unread) reasons.push(UNREAD);
   return reasons;
 }
 
