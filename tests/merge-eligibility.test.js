@@ -352,3 +352,31 @@ test('aj. a Status label in another case blocks; an emphasised Status label does
   for (const status of ['status: IN REVIEW', 'STATUS: IN REVIEW']) assert.deepEqual(checkBrief(brief({ status, review: APPROVED }), TESTS_ONLY), [LABEL], status);
   assert.deepEqual(checkBrief(brief({ status: '**Status:** IN REVIEW', review: APPROVED }), TESTS_ONLY), []);
 });
+
+const visible = round(1, 'APPROVE') + '\n' + round(2, 'CHANGES NEEDED');
+const late = (...lines) => checkBrief(brief({ review: visible + '\n' + lines.join('\n') }), TESTS_ONLY);
+
+test('ak. a fence line that does not close the open fence exactly blocks', () => {
+  for (const [open, close] of [['````', '```'], ['```', '```js'], ['```', '~~~']]) {
+    assert.deepEqual(late('## Notes', open, 'x', close, '## Review', '### Review round 3', '- Verdict: APPROVE'), [HIDDEN], open + ' ' + close);
+  }
+  for (const fence of ['````\nnpm ci\n`````', '~~~\nnpm ci\n~~~']) assert.deepEqual(checkBrief(brief({ review: APPROVED, context: fence }), TESTS_ONLY), [], fence);
+});
+
+test('al. a review record in an indented code block blocks', () => {
+  assert.ok(late('', '    ## Review', '    ### Review round 3', '    - Verdict: APPROVE').includes(HIDDEN));
+  assert.deepEqual(late('### Review round 3', '\t- Verdict: APPROVE'), [HIDDEN]);
+  assert.deepEqual(late('### Review round 3', '   - Verdict: APPROVE'), []);
+});
+
+test('am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks', () => {
+  assert.deepEqual(checkBrief(brief({ review: round(1, 'APPROVE') + '\n### Re-review round 2\n- Verdict - CHANGES NEEDED' }), TESTS_ONLY), [UNREAD]);
+  assert.deepEqual(checkBrief(brief({ review: round(1, 'APPROVE') + '\n### Review​ round 2\n- Ver​dict: CHANGES NEEDED' }), TESTS_ONLY), [UNREAD]);
+  for (const line of ['- The verdict stays CHANGES NEEDED', '- Notes: none ', '### Review notes']) assert.deepEqual(underLast(line), [UNREAD], line);
+});
+
+test('an. a raw HTML block in the brief blocks', () => {
+  for (const [open, close] of [['<?', '?>'], ['<![CDATA[', ']]>'], ['<script>', '</script>'], ['<div hidden>', '</div>']]) {
+    assert.deepEqual(checkBrief(brief({ review: round(1, 'CHANGES NEEDED') + '\n' + open + '\n' + round(2, 'APPROVE') + '\n' + close }), TESTS_ONLY), [HIDDEN], open);
+  }
+});

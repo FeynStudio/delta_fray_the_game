@@ -52,6 +52,21 @@ test('repro', (t) => {
   for (const [id, result] of cases) t.diagnostic(id + ' ' + JSON.stringify(result));
 });
 
+test('fix1', (t) => {
+  const visible = round(1, 'APPROVE') + '\n' + round(2, 'CHANGES NEEDED');
+  const late = (...lines) => checkBrief(brief({ review: visible + '\n' + lines.join('\n') }), TESTS_ONLY);
+  const cases = [
+    ['F1a', late('## Notes', '````', 'x', '```', '## Review', '### Review round 3', '- Verdict: APPROVE')],
+    ['F1b', late('## Notes', '```', 'x', '```js', '## Review', '### Review round 3', '- Verdict: APPROVE')],
+    ['F2', late('', '    ## Review', '    ### Review round 3', '    - Verdict: APPROVE')],
+    ['F3a', checkBrief(brief({ review: round(1, 'APPROVE') + '\n### Re-review round 2\n- Verdict - CHANGES NEEDED' }), TESTS_ONLY)],
+    ['F3b', checkBrief(brief({ review: round(1, 'APPROVE') + '\n### Review​ round 2\n- Ver​dict: CHANGES NEEDED' }), TESTS_ONLY)],
+    ['F4a', checkBrief(brief({ review: round(1, 'CHANGES NEEDED') + '\n<?\n' + round(2, 'APPROVE') + '\n?>' }), TESTS_ONLY)],
+    ['F4b', checkBrief(brief({ review: round(1, 'CHANGES NEEDED') + '\n<div hidden>\n' + round(2, 'APPROVE') + '\n</div>' }), TESTS_ONLY)],
+  ];
+  for (const [id, result] of cases) t.diagnostic(id + ' ' + JSON.stringify(result));
+});
+
 test('briefs', (t) => {
   const names = readdirSync(TASKS).filter((name) => name.startsWith('T-') && name.endsWith('.md')).sort();
   t.diagnostic('briefs scanned: ' + names.length);

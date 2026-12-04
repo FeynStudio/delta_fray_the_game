@@ -132,7 +132,11 @@ export function checkPaths(text, patterns) {
 const normal = (line) => line.trim().replace(/[*_]/g, '').trim().replace(LIST_MARKERS, '').trim();
 const letters = (lower) => lower.replace(/[^a-z]/g, '');
 const isLevel2 = (line) => line.trim().startsWith('##') && line.trim()[2] !== '#';
-const isFence = (line) => /^(?:`{3,}|~{3,})/.test(line.trim());
+const FENCE = /^(?:`{3,}|~{3,})/;
+const RAW_HTML = /<!|<\?|\?>|-->|\]\]>/;
+const HTML_START = /^<\/?[a-z]/i;
+const INDENTED = /^(?: {0,3}\t| {4})/;
+const closes = (trimmed, fence) => trimmed.length >= fence.length && trimmed === fence[0].repeat(trimmed.length);
 
 function sectionOf(lines, lowers) {
   let current = null;
@@ -154,15 +158,18 @@ function hiddenRecord(lines, lowers, sections) {
   let found = false;
   lines.forEach((line, index) => {
     const lower = lowers[index];
-    if (line.includes('<!--') || line.includes('-->')) found = true;
-    if (isFence(line)) {
-      const mark = line.trim()[0];
+    const trimmed = line.trim();
+    const record = isLevel2(line) || ROUND.test(lower) || VERDICT.test(lower);
+    if (RAW_HTML.test(line) || HTML_START.test(trimmed) || (record && INDENTED.test(line))) found = true;
+    const run = trimmed.match(FENCE);
+    if (run) {
       if (sections[index] === 'review') found = true;
-      if (fence === null) fence = mark;
-      else if (fence === mark) fence = null;
+      if (fence === null) fence = run[0];
+      else if (closes(trimmed, fence)) fence = null;
+      else found = true;
       return;
     }
-    if (fence !== null && (isLevel2(line) || ROUND.test(lower) || VERDICT.test(lower) || lower.startsWith('handoff check') || lower.startsWith('open question'))) found = true;
+    if (fence !== null && (record || lower.startsWith('handoff check') || lower.startsWith('open question'))) found = true;
   });
   return found || fence !== null;
 }
@@ -197,7 +204,9 @@ export function checkBrief(text, paths) {
       return;
     }
     if (/^design\s+review\s+round\s+[0-9]/.test(lower.replace(/^[#\s]+/, ''))) designLine = true;
-    if (!verdict && /verdict\s*:/.test(lower)) unread = true;
+    if (!verdict && lower.includes('verdict')) unread = true;
+    if (/[^\x20-\x7e\t]/.test(lines[index])) unread = true;
+    if (lower.startsWith('#') && !round && lower.includes('review') && lines[index].trim().toLowerCase() !== '## review') unread = true;
     if (round) {
       heading = { kind: round[1] ?? 'review', verdicts: [] };
       rounds[heading.kind].push(heading);
