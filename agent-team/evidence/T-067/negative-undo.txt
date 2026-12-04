@@ -1,0 +1,30 @@
+T-067 negative control (on code commit 4dae5e3)
+
+Scratch change (uncommitted, Edit tool): removed the line `.semgrepignore text eol=lf` from .gitattributes.
+
+$ cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 && ./scripts/verify.sh T-067 --feature config --label negative
+exit code: 1
+commit: 4dae5e3  branch: task/T-067-semgrepignore-eol  2026-12-04T03:10:02Z
+dirty: yes
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+
+From agent-team/evidence/T-067/negative/negative-config.log (lines 174, 558-559):
+✖ .gitattributes keeps .semgrepignore at LF with exactly one rule line (3.5074ms)
+  AssertionError [ERR_ASSERTION]: expected the line ".semgrepignore text eol=lf" once in .gitattributes, found 0
+The second test (four existing rules) passed; only test (a) failed.
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 checkout -- .gitattributes
+exit code: 0
+(no output)
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 status --short
+exit code: 0
+?? agent-team/evidence/T-067/
+
+No change to .gitattributes remains; it again ends with `.semgrepignore text eol=lf`.
