@@ -558,7 +558,7 @@ test at tests\brief-template.test.js:38:1
   
   0 !== 1
   
-      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-070/tests/brief-template.test.js:45:10)
+      at TestContext.<anonymous> (file:///<your worktree path>/tests/brief-template.test.js:45:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1201:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:831:18)

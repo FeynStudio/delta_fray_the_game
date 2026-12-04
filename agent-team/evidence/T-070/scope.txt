@@ -1,0 +1,48 @@
+Copied from the tool output of the three commands below (Done-when 6), run after evidence commit c004c5f, BASE 696493b. The after/ run folder and this file were added later in the same branch (see the handoff); they are under agent-team/evidence/T-070/ too.
+
+1. git -C <your worktree path> diff --stat 696493b
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ .../T-070/before-no-line/before-no-line-config.log | 556 ++++++++++++++++++++
+ .../evidence/T-070/before-no-line/config.json      |  11 +
+ agent-team/evidence/T-070/before.txt               |  40 ++
+ agent-team/evidence/T-070/before/before-config.log | 556 ++++++++++++++++++++
+ agent-team/evidence/T-070/before/config.json       |  11 +
+ agent-team/evidence/T-070/featuremap-diff.txt      |  15 +
+ .../evidence/T-070/negative-moved/config.json      |  11 +
+ .../T-070/negative-moved/negative-moved-config.log | 579 +++++++++++++++++++++
+ .../evidence/T-070/negative-no-echo/config.json    |  11 +
+ .../negative-no-echo/negative-no-echo-config.log   | 579 +++++++++++++++++++++
+ .../evidence/T-070/negative-no-line/config.json    |  11 +
+ .../negative-no-line/negative-no-line-config.log   | 579 +++++++++++++++++++++
+ agent-team/evidence/T-070/scratch-changes.txt      | 102 ++++
+ agent-team/evidence/T-070/test-diff.txt            |  26 +
+ agent-team/evidence/T-070/unit-test.txt            |  14 +
+ tests/brief-template.test.js                       |   5 +-
+ 17 files changed, 3106 insertions(+), 2 deletions(-)
+
+2. git -C <your worktree path> diff --numstat 696493b
+1	1	agent-team/FEATURE_MAP.md
+556	0	agent-team/evidence/T-070/before-no-line/before-no-line-config.log
+11	0	agent-team/evidence/T-070/before-no-line/config.json
+40	0	agent-team/evidence/T-070/before.txt
+556	0	agent-team/evidence/T-070/before/before-config.log
+11	0	agent-team/evidence/T-070/before/config.json
+15	0	agent-team/evidence/T-070/featuremap-diff.txt
+11	0	agent-team/evidence/T-070/negative-moved/config.json
+579	0	agent-team/evidence/T-070/negative-moved/negative-moved-config.log
+11	0	agent-team/evidence/T-070/negative-no-echo/config.json
+579	0	agent-team/evidence/T-070/negative-no-echo/negative-no-echo-config.log
+11	0	agent-team/evidence/T-070/negative-no-line/config.json
+579	0	agent-team/evidence/T-070/negative-no-line/negative-no-line-config.log
+102	0	agent-team/evidence/T-070/scratch-changes.txt
+26	0	agent-team/evidence/T-070/test-diff.txt
+14	0	agent-team/evidence/T-070/unit-test.txt
+4	1	tests/brief-template.test.js
+tests/brief-template.test.js and agent-team/FEATURE_MAP.md together: 5 added, 2 deleted (limit 12 and 2).
+
+3. git -C <your worktree path> diff 696493b -- agent-team/tasks/_TEMPLATE.md
+(no output: the template is unchanged)
+
+agent-team/tasks/T-070.md is not in the list: the owner did not edit the brief (the main session writes the Handoff and Status there).
+
+Path check: the three negative-* logs held one stack-trace line each with the absolute file:/// URL of the worktree test file (written by node in the verify.sh log). It was replaced with the Edit tool by file:///<your worktree path>/tests/brief-template.test.js:45:10; nothing else in those logs was changed. A Grep of agent-team/evidence/T-070 for drive paths, the account name, temp-dir names and process ids then found none.
