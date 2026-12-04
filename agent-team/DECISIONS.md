@@ -273,3 +273,7 @@ Context: T-063 after review round 2 (review APPROVE, security review CHANGES NEE
 Decided by human in session, 2026-12-03: "choose a and go ahead with owner fix"
 Context: T-063. The CI security job (semgrep detect-non-literal-regexp, scripts/merge-eligibility.mjs line 47) failed when the human pushed task/T-063-merge-eligibility. Options shown by the main session: (A) fix round 2 on this branch: replace the RegExp built in translate() with a hand-written matcher, then a fresh review and security review; (B) fold the fix into T-071 and merge both as one change. The human chose A and set Status: READY (committed by the main session); this is the go-ahead for a third review round past the two-round limit. Not a merge or push approval.
 Merged by the human, 2026-12-03: task/T-063-merge-eligibility at fa0cc8a (pull request #30)
+Decided by human in session, 2026-12-03: "lets do all changes go through PR. what needs to change?"
+Context: T-077. Relayed to the coordinator by the main session; the coordinator did not see the session. The repo-file part (AGENTS.md rules, .claude/settings.json entries) is briefed as T-077 (DRAFT, route A); the GitHub-settings part is in T-071 H3a and H4b. Not a build go-ahead, merge or push approval for T-077.
+Decided by human in session, 2026-12-04: "agents" (answer to: who pushes the bookkeeping branch and opens its pull request, the agents or the human)
+Context: T-077. Relayed by the main session. Agents push bookkeeping/* (and task/*) branches and open their pull requests; the human still merges. Not a merge approval.
