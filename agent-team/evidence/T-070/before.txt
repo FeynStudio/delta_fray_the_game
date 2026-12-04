@@ -1,0 +1,40 @@
+Copied from the tool output of the commands below (Done-when 1), on BASE 696493b (master HEAD when the build started), branch task/T-070-pin-no-pipe-line, nothing changed yet.
+
+1. cd <your worktree path> && ./scripts/verify.sh T-070 --feature config --label before
+   Log: agent-team/evidence/T-070/before/before-config.log
+   commit: 696493b  branch: task/T-070-pin-no-pipe-line
+   dirty: no
+   PASS guards
+   PASS lint
+   PASS unit tests
+   PASS config: no magic numbers
+   PASS config: override honored
+   PASS config output
+   RESULT: PASS
+   Unit-test count: tests 534, pass 533, fail 0, skipped 1 (the skipped one is "the Handoff of the brief for the current task branch names the latest code commit in this repo # handoff not filled in").
+   The four brief-template tests, all passing:
+   - the template has each of the twelve headings once, at a line start, in order
+   - the Commands the owner runs section holds every worktree command form
+   - the template never bans cd outright
+   - every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it
+
+2. Scratch edit of agent-team/tasks/_TEMPLATE.md only: line 25 deleted, the whole line
+   No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
+   cd <your worktree path> && ./scripts/verify.sh T-070 --feature config --label before-no-line
+   Log: agent-team/evidence/T-070/before-no-line/before-no-line-config.log
+   commit: 696493b  branch: task/T-070-pin-no-pipe-line
+   dirty: no
+   PASS guards
+   PASS lint
+   PASS unit tests
+   PASS config: no magic numbers
+   PASS config: override honored
+   PASS config output
+   RESULT: PASS
+   Unit-test count: tests 534, pass 533, fail 0, skipped 1. All four brief-template tests passed, including "the Commands the owner runs section holds every worktree command form". This is the gap of the BACKLOG line: the rule line can be deleted with no test failing.
+   (verify.sh printed "dirty: no" although the template was edited; its dirty check does not count this file.)
+   Undone with: git -C <your worktree path> checkout -- agent-team/tasks/_TEMPLATE.md (no output).
+
+3. Grep tool, pattern "No pipe", path tests/brief-template.test.js, output mode count:
+   No matches found
+   Found 0 total occurrences across 0 files.

@@ -1,0 +1,14 @@
+Copied from the tool output of: node --test <your worktree path>/tests/brief-template.test.js (Done-when 3; exit code 0, the Bash tool reported no error), run on the changed test with the template unchanged.
+
+✔ the template has each of the twelve headings once, at a line start, in order (1.8832ms)
+✔ the Commands the owner runs section holds every worktree command form (0.1983ms)
+✔ the template never bans cd outright (0.093ms)
+✔ every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it (0.1331ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.0703
