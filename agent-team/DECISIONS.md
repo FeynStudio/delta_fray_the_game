@@ -284,3 +284,5 @@ Context: T-071. The human's go-ahead to build: Status READY set by the human and
 Decided by human in session, 2026-12-04: "A, write the follow-up brief for the rebuild"
 Context: T-071 after review round 2 (both CHANGES NEEDED, round limit reached). Option A: the human merges task/T-071-eligibility-fail-closed as it is with auto-merge left off (T-063 H5 and H6 not done), and the coordinator writes a follow-up brief rebuilding the review-record reader as an allow-list parser. Not a merge or push approval.
 Merged by the human, 2026-12-04: task/T-071-eligibility-fail-closed at 3bb431c (pull request #33)
+Decided by human in session, 2026-12-05: "check on status. if all set, go for T-081"
+Context: T-081. The human's go-ahead to build (Status READY set by the main session on it); HR1 to HR3 stay the human's. Not a merge or push approval.
