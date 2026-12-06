@@ -289,3 +289,5 @@ Context: T-081. The human's go-ahead to build (Status READY set by the main sess
 Decided by human in session, 2026-12-06: "A with A1, write the follow-up brief"
 Context: T-081 after review round 2 (both CHANGES NEEDED, round limit reached). Option A: the human merges task/T-081-review-record-allow-list as it is with auto-merge left off, after the coordinator amends the T-081 rule text to match the code. Option A1 follow-up: run-task writes each verdict to a structured data file (for example agent-team/reviews/T-###.json) and the eligibility check reads that instead of parsing Markdown. Not a merge or push approval.
 Merged by the human, 2026-12-06: task/T-081-review-record-allow-list at a941e93 (pull request #36)
+Decided by human in session, 2026-12-06: "1. at or under 400. 2. later task automate that. 3. read from both record file and brief. T-082 ready."
+Context: T-081 size criterion (at or under 400 accepted), T-082 Q1 (re-run automation is a later task), T-082 Q2 (open questions read from both the record file and the brief), and the go-ahead to build T-082. Not a merge or push approval.
