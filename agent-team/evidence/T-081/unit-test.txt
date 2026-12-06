@@ -1,4 +1,4 @@
-Copied with the Write tool from tool output. Run on the working tree with the T-081 change (staged, not yet committed: the commit was refused, see handoff). Test timings removed.
+Copied with the Write tool from tool output. Run on the working tree with the T-081 change after ao rows A37 and A38 were added (committed in the second code commit, see handoff). Test timings removed.
 
 $ node --test <your worktree path>/tests/merge-eligibility.test.js
 ✔ a. allowed paths give no reason
@@ -51,5 +51,3 @@ $ node --test <your worktree path>/tests/merge-eligibility.test.js
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-
-Before the expected values were updated (only the HIDDEN and UNREAD constants changed), exactly these 15 tests failed and the other 25 passed: j, l, m, s, t, u, v, w, ac, ad, ag, ah, ak, al, an. They are the 15 the brief lists as allowed to change.

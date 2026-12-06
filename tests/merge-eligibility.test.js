@@ -448,6 +448,8 @@ test('ao. forms that can hide, join or fake a review line fail closed', () => {
     ['A34', checkBrief(brief({ review: round(1, 'APPROVE') + '\n### Round 2\n- Result: CHANGES NEEDED' }), TESTS_ONLY), UNREAD],
     ['A35', underLast('### Review round 3', '- Verdict: APPROVE (withdrawn; CHANGES NEEDED, see notes)'), UNREAD],
     ['A36', checkBrief(brief({ review: APPROVED }).replace('done\n\n## Review', 'done\n## Review'), TESTS_ONLY), HIDDEN, true],
+    ['A37', late('## Notes', '~~~', '## Review', '### Review round 3', '- Verdict: APPROVE', '~~~'), HIDDEN],
+    ['A38', underLast('  ### Review round 3', '  - Verdict: CHANGES NEEDED'), UNREAD, true],
   ];
   for (const [id, result, reason, exact] of rows) {
     if (exact) assert.deepEqual(result, [reason], id);
