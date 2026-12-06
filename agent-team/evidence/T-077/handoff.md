@@ -1,0 +1,23 @@
+## Handoff T-077 (owner, 2026-12-06)
+- Status: DONE
+- What changed:
+  - agent-team/evidence/T-077/proposed/AGENTS.md: replacement for AGENTS.md; step 2 replaced, steps 6 and 7 added after step 5, one Non-negotiables line added after "- Stop and write BLOCKED in the brief" (1 changed, 3 added lines; step 5 unchanged)
+  - agent-team/evidence/T-077/proposed/settings.json: replacement for .claude/settings.json; every existing entry kept in order, 3 allow entries and 29 deny entries appended exactly as in Coordinator choices
+  - agent-team/evidence/T-077/apply.probe.mjs: probe with tests 'settings' and 'agents' (82 lines, no comments, no console, no child process, writes nothing)
+  - agent-team/evidence/T-077/before.txt, probe.txt, negative.txt, scope.txt, before/, after/: evidence
+- Evidence: before (c491067 = BASE, origin/master after git fetch origin; verify.sh T-077 --feature config --label before: dirty: no, RESULT: PASS, tests 557 / pass 556 / skipped 1; Grep finds no "pull request" in AGENTS.md and no "gh pr create" or "git fetch origin" in .claude/settings.json) → after (d6d432c; verify.sh T-077 --feature config --label after: dirty: no, RESULT: PASS, tests 557 / pass 556 / skipped 1, same N; guards.sh exit 0; probe 2 pass 0 fail on 4db1366; neg-allow, neg-deny, neg-line5 each 1 fail in the expected test). Paths: agent-team/evidence/T-077/before.txt, before/before-config.log, probe.txt, negative.txt, after/after-config.log, scope.txt. Commits: 4db1366 (proposed files, probe, before evidence), c89cb30 (probe and negative evidence), d6d432c (after evidence); then this handoff and scope.txt. Every commit on the branch touches only agent-team/evidence/T-077/ (route A), so there is no commit outside agent-team/; the deliverables commit is 4db1366 and the latest verified commit is d6d432c.
+- Not verified:
+  - That Claude Code's permission matcher treats the new Bash deny patterns as the brief expects (for example that `git -C <path> push -u origin task/x` matches none of them and that `git push origin HEAD:master` matches `Bash(git push *:*)`). The probe checks only the file contents and the Edit-entry results of scripts/merge-eligibility.mjs; Bash entries take effect only after the human applies HA1 and restarts the sessions.
+  - Line endings: AGENTS.md is stored LF in git and checked out CRLF (core.autocrlf=true, no .gitattributes rule for *.md); proposed/AGENTS.md is the same (git ls-files --eol: i/lf w/crlf for both). The Write tool first wrote it with LF in the working copy, so the first probe run failed only the line-ending assertion; after the commit, a scratch edit and `git checkout --` rewrote it with CRLF and the probe passed (probe.txt). settings.json and proposed/settings.json are LF (eol=lf for *.json).
+- Brief references checked against origin/master (c491067):
+  - Match: AGENTS.md line 15 (step 2) and line 18 (step 5); .claude/settings.json allow and deny contents as quoted; tests/merge-eligibility.test.js line 9 (REAL); FEATURE_MAP lines 101 and 103; .github/workflows/agent-guards.yml line 19 (pattern holds .claude/settings\.json).
+  - Mismatch: tests/merge-eligibility.test.js test x is at line 247 and reads the real settings.json at line 267, not line 256. REAL is used by tests a, c, d and also r (lines 186-188), not only a, c and d. Neither changes the result: denyPatterns skips every Bash entry, and all new entries are Bash.
+  - agent-team/AUTO_MERGE_CHECKLIST.md is not on origin/master (bookkeeping branch only); the brief does not reference it, so nothing to reconcile.
+  - The brief's size estimate for proposed/settings.json was "about 35 lines"; the actual diff is 13 added lines (entries grouped several per line, as in the live file).
+- Owner choice: npm ci was run in the worktree before verify.sh (main-session instruction and AGENTS.md "run npm ci first"), although the brief's command list does not name it; it is on the allow list as `Bash(npm ci)`.
+- Owner choice: the worktree was created with an absolute path (`git worktree add C:/Projects/my_ai_agent_company/.worktrees/product-a/T-077 ...`) because the session started in the bookkeeping worktree, where the relative path would have pointed to a wrong folder; it is covered by `Bash(git worktree add *)`.
+- Human decisions passed on by the main session (recorded in the brief's ## Decisions):
+  - Decided by human in session, 2026-12-06: "Build T-077 first (Recommended)"
+  - Decided by human in session, 2026-12-06: "Admin, PRs only (Recommended)"
+- Follow-ups:
+  - The brief's Context names tests/merge-eligibility.test.js "line 256" and "tests a, c and d" for REAL; on master they are line 267 and tests a, c, d and r (brief text only, no code change).
