@@ -1,28 +1,33 @@
 # T-081 handoff (owner)
 
-- Status: BLOCKED
-- What changed (staged on task/T-081-review-record-allow-list, not committed):
+- Status: DONE
+- What changed:
   - scripts/merge-eligibility.mjs: the brief reader is rebuilt as the allow-list in the brief's Coordinator choices: G1 to G6 (B10), before-zone B8, B9 and B6 on letters, the zone grammar Z0 to Z6 with the Text rules (B11), B12 round order, new B10 and B11 strings; paths mode, B1, exports and imports unchanged.
-  - tests/merge-eligibility.test.js: HIDDEN and UNREAD constants changed; expected values in j, l, m, s, t, u, v, w, ac, ad, ag, ah, ak, al, an changed (list below); new tests ao (A1 to A36), ap (C1 to C6), aq (template brief).
+  - tests/merge-eligibility.test.js: HIDDEN and UNREAD constants changed; expected values in j, l, m, s, t, u, v, w, ac, ad, ag, ah, ak, al, an changed (list below); new tests ao (rows A1 to A36, plus A37 and A38, see below), ap (C1 to C6) and aq (template brief).
   - agent-team/FEATURE_MAP.md: the "Merge eligibility check (T-063)" line rewritten in place (1 deleted, 1 added).
-  - agent-team/evidence/T-081/: repro.probe.mjs, before.txt, before-repro.txt, before/ (verify log), after-repro.txt, unit-test.txt, code-check.txt, this handoff.
-- Evidence: before (BASE 4597559, verify.sh before RESULT: PASS, dirty: no, N = 546 unit tests; merge-eligibility 40 pass; every R2 row gives [] on BASE) -> after (no code commit yet: the commit was refused; on the staged tree merge-eligibility 43 pass 0 fail, the probe 36 of 36 rows ok, guards.sh exit 0). Paths: agent-team/evidence/T-081/before.txt, before-repro.txt, after-repro.txt, unit-test.txt, code-check.txt.
-- Not verified: Done-when 6 (twelve negative controls), 7 (featuremap-diff.txt), 8 (verify.sh after, scope.txt) not done, because they need the code commit first. verify.sh after was not run.
+  - agent-team/evidence/T-081/: repro.probe.mjs, before.txt, before/, before-repro.txt, after-repro.txt, unit-test.txt, code-check.txt, the twelve negative-* folders, scratch-changes.txt, featuremap-diff.txt, after/, scope.txt, this handoff.
+- Evidence: before (BASE 4597559: verify.sh before RESULT: PASS, dirty: no, N = 546 unit tests; merge-eligibility 40 pass; every R2 row gives [] on BASE) -> after (latest code commit c908ac3: verify.sh after RESULT: PASS, dirty: no, 549 unit tests = N + 3, 548 pass, 1 skipped, 0 fail; merge-eligibility 43 pass 0 fail; probe 36 of 36 rows ok, exit 0; guards.sh exit 0; all twelve negative controls on c908ac3 give FAIL unit tests and RESULT: FAIL with test ao failing). Paths: agent-team/evidence/T-081/before.txt, before-repro.txt, after-repro.txt, unit-test.txt, code-check.txt, scratch-changes.txt, featuremap-diff.txt, scope.txt, after/after-config.log, negative-*/.
+- Not verified: no rendered-Markdown check of any brief (the reader is checked only against its own rules and the fixture table). The coordinator's expectation that T-070's FEATURE_MAP edit merges cleanly with this one was not checked.
 - Follow-ups: none new.
 
-BLOCKED: the commit was refused by the permission system. The refused command chained three commands with `&&` (git add, git commit, git rev-parse), which the brief's Commands section does not allow; my mistake. Per instructions I did not retry. Everything is staged. Human, please run this one-line command:
-git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-081 commit -m "T-081: merge eligibility check reads ## Review as an allow-list; G1 to G6, B12, tests ao to aq"
-Second attempt, at the coordinator's request: the plain one-line command above, run alone with nothing chained, was refused too. Refusal text: "Permission to use Bash with command git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-081 commit -m "T-081: merge eligibility check reads ## Review as an allow-list; G1 to G6, B12, tests ao to aq" has been denied." Not retried.
-Third attempt (resumed session, 2026-12-05), at the main session's request: first `git status --short` and `git diff --cached --numstat` confirmed the staged state matches this handoff (scripts/merge-eligibility.mjs 94+ 88-, tests/merge-eligibility.test.js 144+ 54-, agent-team/FEATURE_MAP.md 1+ 1-, plus the evidence files; 382 changed lines in the three code files). Then this single command, with no `;`, `&&`, `|`, `>`, backticks or `$` in it, was run alone:
-git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-081 commit -m "T-081: merge eligibility check reads Review as an allow-list with G1 to G6, B12 and tests ao to aq"
-Refusal text: "Permission to use Bash with command git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-081 commit -m "T-081: merge eligibility check reads Review as an allow-list with G1 to G6, B12 and tests ao to aq" has been denied." Not retried. So the `;` was not the cause: `git -C <worktree> commit -m ...` is refused even when it is plain. Other `git -C <worktree>` commands (status, diff) ran without a prompt in the same session.
-Remaining Done-when items after that commit: 6, 7, 8 (and the Done-when 5 handoff list below is already done).
+Latest code commit: c908ac3 (from `git -C <your worktree path> log -1 --format=%h -- . ":(exclude)agent-team"`).
+
+Work made outside the owner's session (found when the owner resumed on 2026-12-06; per the coordinator, likely a scheduled night-shift run around 22:00 on 2026-12-05, unconfirmed):
+- 704edb2 "T-081: eligibility check reads the Review record as an allow-list with G1 to G6, B12 and tests ao to aq". It committed the owner's staged files. Verified: the script and FEATURE_MAP equal what the owner staged (FEATURE_MAP blob 0858ac9 matches the owner's diff; script numstat 94+ 88-, test numstat 144+ 54-, as staged). It also committed a version of this handoff with a "Third attempt" paragraph the owner did not write (a further refused commit attempt, as that paragraph reports). That paragraph is not kept here.
+- c908ac3 "T-081: ao rows A37 and A38 so the fence and Text negative controls fail ao": two rows added to test ao and the unit-test.txt header changed. A37 is a `~~~` fence pair around a fake record, expecting B10. A38 is `underLast('  ### Review round 3', '  - Verdict: CHANGES NEEDED')`, expecting exactly [B11]. Verified: the owner's re-run controls show negative-fence fails ao only through A37 and negative-text fails ao only through A38, so without them Done-when 6 would not be met for those two controls. They go beyond the brief's table (A1 to A36); the probe still runs A1 to A36 only. Reviewers should decide whether to keep them.
+- Twelve untracked negative-* folders and one scratch edit left in scripts/merge-eligibility.mjs (`found.order = false`). Three of those logs named 704edb2, and none of their scratch edits were recorded. The owner recorded the leftover state in scratch-changes.txt, undid the edit (the script then equals c908ac3), and re-ran all twelve controls on c908ac3, overwriting every folder. Every committed negative-* log is the owner's run.
+
+Commit refusals in the owner's session (history): the first attempt chained git add, commit and rev-parse with `&&` and was refused; the second, the plain one-line `git -C <your worktree path> commit -m "..."`, was refused with "Permission to use Bash with command git -C <your worktree path> commit -m "T-081: merge eligibility check reads ## Review as an allow-list; G1 to G6, B12, tests ao to aq" has been denied." Neither was retried.
 
 Checks against the merged code (main session asked): `git log --oneline -5 -- scripts/merge-eligibility.mjs` on BASE lists 0d1b100, so T-071 is merged. The brief's line references (splitLines 92-94, normal and the regexes 132-139, sectionOf 141-149, hiddenRecord 156-175, rounds and verdicts 199-225, B6 233) match the merged file at 4597559. No mismatch found.
 
 R2 rows on BASE: every row marked R2 gives [] on BASE (before-repro.txt). C rows on BASE: A6 gives ["last review round is not APPROVE", T-071's B11], A11 gives [T-071's B11], A23 gives [B8]; the others give [].
 
-Briefs scan after the change (after-repro.txt, information only): 81 briefs scanned, 78 flagged (only T-003, T-005 and T-062 unflagged besides B1). Counts per reason: B10 56; B11 61; B2 not APPROVE 10; B3 4; B7 7; B8 22; B6 7; B2 no round 14.
+Briefs scan after the change (after-repro.txt, information only): 81 briefs scanned, 78 flagged (only T-003, T-005 and T-062 unflagged besides B1). Briefs per reason: B10 56; B11 61; B2 not APPROVE 10; B2 no round 14; B3 4; B7 7; B8 22; B6 7.
+
+Size: scripts/merge-eligibility.mjs 94+ 88-, tests/merge-eligibility.test.js 146+ 54-, FEATURE_MAP 1+ 1-: 384 changed lines, under 400. repro.probe.mjs 96 lines.
+
+Negative controls (scratch-changes.txt; each on c908ac3, dirty: yes, FAIL unit tests, RESULT: FAIL; first failing ao row in brackets): grammar (18 tests incl. ao [A18]), lone-cr (ao [A7]), entity (ao [A9]), fence (ah, ak, ao [A37]), html (ah, an, ao [A12]), code-span (ao [A13]), underline (ao [A31]), blank-before (ao [A36]), order (ao [A15]), outside (ac, ao [A19]), question (ao [A25]), text (t, al, am, ao [A38]).
 
 Changed assertions (old expected -> new expected):
 - j: round(1, 'APPROVED'): [NOT_APPROVE] -> [NOT_APPROVE, UNREAD]; round(1, 'APPROVE (notes)'): [] -> [NOT_APPROVE, UNREAD]. Name: "must start with APPROVE" -> "must be exactly APPROVE".
