@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "additionalDirectories": ["C:/Projects/my_ai_agent_company/.worktrees/product-a"],
+    "allow": [
+      "Bash(./scripts/verify.sh *)", "Bash(./scripts/guards.sh *)",
+      "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)",
+      "Bash(git stash *)", "Bash(git switch *)", "Bash(git checkout *)",
+      "Bash(git add *)", "Bash(git commit *)", "Bash(git push origin task/*)",
+      "Read", "Edit", "Write", "Glob", "Grep", "Bash(npm test *)", "WebSearch", "WebFetch",
+      "Bash(git worktree add *)", "Bash(git worktree remove *)", "Bash(git worktree list*)",
+      "Bash(git symbolic-ref *)", "Bash(git rev-parse *)", "Bash(git branch *)",
+      "Bash(npm ci)", "Bash(node --test *)", "Bash(node scripts/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* *)",
+      "Bash(git fetch origin)", "Bash(gh pr list *)", "Bash(gh pr create *)"
+    ],
+    "deny": [
+      "Bash(git push * main)", "Bash(git push * master)", "Bash(git merge *)", "Bash(git reset --hard *)",
+      "Bash(rm -rf *)", "Bash(curl *)", "Bash(wget *)",
+      "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)",
+      "Edit(./scripts/guards.sh)", "Edit(./scripts/verify.sh)", "Edit(./.github/**)",
+      "Edit(./agent-team/evals/cases/**)", "Edit(./agent-team/evals/*-rubric.md)",
+      "Edit(./.claude/settings.json)", "Edit(./agent-team/design/DESIGN.md)",
+      "Edit(./agent-team/design/balance-targets.json)", "Edit(./agent-team/ROADMAP.md)",
+      "Edit(./scripts/no-comments.mjs)", "Edit(./tests/no-comments.test.js)",
+      "Edit(./scripts/handoff-check.mjs)", "Edit(./tests/handoff-check.test.js)",
+      "Edit(./scripts/conflict-markers.mjs)", "Edit(./tests/conflict-markers.test.js)",
+      "Edit(./tests/syntax-check.test.js)", "Edit(./scripts/home-paths.mjs)", "Edit(./tests/home-paths.test.js)",
+      "Edit(./scripts/child-process.mjs)", "Edit(./tests/child-process.test.js)",
+      "Edit(./scripts/serve.mjs)", "Edit(./tests/serve.test.js)",
+      "Bash(git -C * push * master)", "Bash(git -C * push * main)", "Bash(git -C * merge *)", "Bash(git -C * reset --hard *)",
+      "Bash(git -C * pull *)", "Bash(git -C * rebase *)",
+      "Bash(git push *:*)", "Bash(git -C * push *:*)",
+      "Bash(git push *--force*)", "Bash(git -C * push *--force*)",
+      "Bash(git push * -f*)", "Bash(git -C * push * -f*)",
+      "Bash(git push * +*)", "Bash(git -C * push * +*)",
+      "Bash(git push *--delete*)", "Bash(git -C * push *--delete*)",
+      "Bash(git push * -d*)", "Bash(git -C * push * -d*)",
+      "Bash(git push *--mirror*)", "Bash(git -C * push *--mirror*)",
+      "Bash(git push *--all*)", "Bash(git -C * push *--all*)",
+      "Bash(gh *--admin*)", "Bash(gh *--label*)", "Bash(gh * -l *)", "Bash(gh api*)",
+      "Bash(gh pr edit*)", "Bash(gh pr review*)", "Bash(gh label*)", "Bash(gh repo*)",
+      "Bash(gh workflow*)", "Bash(gh secret*)", "Bash(gh auth*)"
+    ]
+  }
+}
