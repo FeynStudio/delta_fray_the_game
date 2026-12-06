@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const USAGE = 'usage: node scripts/merge-eligibility.mjs --changed <file> [--brief <file>] [--settings <file>]';
+export const USAGE = 'usage: node scripts/merge-eligibility.mjs --changed <file> [--brief <file> [--record <file> --head <commit>]] [--settings <file>]';
 const NEWLINE = '\n';
-const OPTIONS = ['--changed', '--brief', '--settings'];
+const OPTIONS = ['--changed', '--brief', '--settings', '--record', '--head'];
 const DEFAULT_SETTINGS = resolve(dirname(fileURLToPath(import.meta.url)), '..', '.claude', 'settings.json');
 const SELF = ['scripts/merge-eligibility.mjs', 'tests/merge-eligibility.test.js'];
-const HUMAN_ONLY_FOLDERS = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/', 'agent-team/tasks/'];
+const HUMAN_ONLY_FOLDERS = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/', 'agent-team/reviews/', 'agent-team/tasks/'];
 const GAME_TESTS = ['config', 'flash-rate', 'game', 'hits', 'input', 'movement', 'render', 'rules', 'score', 'spawn', 'turns'].map((name) => 'tests/' + name + '.test.js');
 const HUMAN_ONLY_FILES = ['agent-team/roadmap.md', 'agent-team/decisions.md', 'agent-team/repeats.md', 'scripts/run-scenario.mjs', 'scripts/smoke.mjs', 'tests/brief-template.test.js', 'tests/review-exclude.test.js', ...GAME_TESTS];
 const PART = /^[A-Za-z0-9_-](?:[A-Za-z0-9._ -]*[A-Za-z0-9_-])?$/;
@@ -35,6 +35,15 @@ const ENTITY = /&#|&[A-Za-z][A-Za-z0-9]*;/;
 const FENCE = /```|~~~/;
 const TAG = /<[A-Za-z/!?]/;
 const UNDERLINE = /^ *(?:=+|-+)[ \t]*$/;
+const QUESTION = 'the brief has a question for the human (human merge)';
+const NO_RECORD = 'no review record given (--record); review rounds are not read from the brief';
+const KINDS = ['review', 'security', 'design'];
+const VERDICTS = ['APPROVE', 'CHANGES NEEDED', 'REJECT'];
+const RECORD_KEYS = ['schema', 'task', 'requiredKinds', 'rounds', 'openQuestions'];
+const ROUND_KEYS = ['kind', 'round', 'verdict', 'reviewedCommit', 'codeCommit', 'handoffCheck', 'date'];
+const COMMIT = /^[0-9a-f]{40}$/;
+const DATE = /^20[0-9]{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$/;
+const TASK_ID = /^T-[0-9]{3,}$/;
 
 export function parseArgs(argv) {
   const found = {};
@@ -45,8 +54,10 @@ export function parseArgs(argv) {
     if (typeof value !== 'string' || value === '' || value.startsWith('--')) return null;
     found[name] = value;
   }
-  if (!('--changed' in found)) return null;
-  return { changed: found['--changed'], brief: found['--brief'], settings: found['--settings'] };
+  if (!('--changed' in found) || '--record' in found !== '--head' in found) return null;
+  if ('--record' in found && !('--brief' in found)) return null;
+  if ('--head' in found && !COMMIT.test(found['--head'])) return null;
+  return { changed: found['--changed'], brief: found['--brief'], settings: found['--settings'], record: found['--record'], head: found['--head'] };
 }
 
 const badSettings = () => new Error('bad settings');
@@ -242,7 +253,7 @@ export function checkBrief(text, paths) {
   if (rounds.security.length === 0 && paths.some((path) => path.toLowerCase().startsWith('scripts/'))) reasons.push('security review required (the diff changes scripts/) but none recorded');
   if (rounds.design.length > 0) reasons.push('a design review is recorded, so the change is player-facing (human merge)');
   if (zone.failed) reasons.push('handoff check failed');
-  if (before.question) reasons.push('the brief has a question for the human (human merge)');
+  if (before.question) reasons.push(QUESTION);
   if (zone.stray) reasons.push('a verdict line in ## Review is not under its own review round heading');
   if (before.outside) reasons.push(OUTSIDE);
   if (before.notReview) reasons.push(NOT_REVIEW);
@@ -250,6 +261,62 @@ export function checkBrief(text, paths) {
   if (zone.unread) reasons.push(UNREAD);
   if (zone.order) reasons.push(ORDER);
   return reasons;
+}
+
+export function checkBriefQuestions(text) {
+  const lines = text.split(/\r\n|\r|\n/);
+  const start = lines.findIndex((line) => trailing(line) === '## Review');
+  const kept = start === -1 ? lines : lines.slice(0, start);
+  const before = readBefore(kept);
+  const reasons = before.question ? [QUESTION] : [];
+  if (/\r(?!\n)/.test(text) || kept.some(unsafe) || before.foreign) reasons.push(HIDDEN);
+  return reasons;
+}
+
+const is = (pattern, value) => typeof value === 'string' && pattern.test(value);
+const hasKeys = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value) && JSON.stringify(Object.keys(value)) === JSON.stringify(keys);
+
+function validRound(round) {
+  if (!hasKeys(round, ROUND_KEYS) || !KINDS.includes(round.kind) || !VERDICTS.includes(round.verdict)) return false;
+  if (!Number.isInteger(round.round) || round.round < 1 || round.round > 99) return false;
+  return is(COMMIT, round.reviewedCommit) && is(COMMIT, round.codeCommit) && ['PASS', 'FAIL'].includes(round.handoffCheck) && is(DATE, round.date);
+}
+
+function readRecord(text, name) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!hasKeys(data, RECORD_KEYS) || data.schema !== 1 || !is(TASK_ID, data.task) || name !== data.task + '.json') return null;
+  const kinds = data.requiredKinds;
+  if (!Array.isArray(kinds) || kinds[0] !== 'review' || kinds.join() !== KINDS.filter((kind) => kinds.includes(kind)).join()) return null;
+  if (!Array.isArray(data.rounds) || !data.rounds.every(validRound)) return null;
+  if (!Array.isArray(data.openQuestions) || !data.openQuestions.every((question) => is(/^[\x20-\x7e]+$/, question))) return null;
+  return text === JSON.stringify(data, null, 2) + '\n' ? data : null;
+}
+
+export function checkRecord({ record, name, brief, head, paths }) {
+  const lines = splitLines(brief);
+  const reasons = lines[1] === READY_STATUS ? [] : ['brief line 2 is not exactly "Status: IN REVIEW"'];
+  const data = readRecord(record, name);
+  if (data === null) return [...reasons, 'review record is not in the fixed form', ...checkBriefQuestions(brief)];
+  if (!lines[0].startsWith('# ' + data.task + ' ')) reasons.push("brief line 1 does not name the review record's task");
+  const byKind = Object.fromEntries(KINDS.map((kind) => [kind, data.rounds.filter((round) => round.kind === kind)]));
+  if (KINDS.some((kind) => byKind[kind].some((round, index) => round.round !== index + 1))) reasons.push('review record rounds of one kind are not numbered 1, 2, 3 in order');
+  const scripts = paths.some((path) => path.toLowerCase().startsWith('scripts/'));
+  for (const kind of KINDS) {
+    const required = kind === 'review' || data.requiredKinds.includes(kind) || (kind === 'security' && scripts);
+    if (required && byKind[kind].length === 0) reasons.push('review record has no ' + kind + ' round, and one is required');
+  }
+  const lasts = KINDS.filter((kind) => byKind[kind].length > 0).map((kind) => [kind, last(byKind[kind])]);
+  for (const [kind, round] of lasts) if (round.verdict !== 'APPROVE') reasons.push('last ' + kind + ' round in the review record is not APPROVE');
+  if (byKind.design.length > 0) reasons.push('a design review is recorded, so the change is player-facing (human merge)');
+  for (const [kind, round] of lasts) if (round.handoffCheck === 'FAIL') reasons.push('last ' + kind + ' round in the review record has a failed handoff check');
+  for (const [kind, round] of lasts) if (round.reviewedCommit !== head) reasons.push('last ' + kind + " round in the review record did not review the branch's head commit");
+  if (data.openQuestions.length > 0) reasons.push('the review record lists a question for the human (human merge)');
+  return [...reasons, ...checkBriefQuestions(brief)];
 }
 
 export function report(reasons, briefChecked) {
@@ -268,7 +335,7 @@ export function run(argv, readText, defaultSettings) {
   const args = parseArgs(argv);
   if (args === null) return { lines: [USAGE], code: 2 };
   const texts = {};
-  for (const option of ['changed', 'brief', 'settings']) {
+  for (const option of ['changed', 'brief', 'record', 'settings']) {
     const file = option === 'settings' ? args.settings ?? defaultSettings : args[option];
     if (file === undefined) continue;
     try {
@@ -284,7 +351,9 @@ export function run(argv, readText, defaultSettings) {
     return cannotRead('settings', 'bad settings');
   }
   const reasons = checkPaths(texts.changed, patterns);
-  if (texts.brief !== undefined) reasons.push(...checkBrief(texts.brief, listPaths(texts.changed)));
+  const paths = listPaths(texts.changed);
+  if (texts.record !== undefined) reasons.push(...checkRecord({ record: texts.record, name: args.record.split(/[\\/]/).pop(), brief: texts.brief, head: args.head, paths }));
+  else if (texts.brief !== undefined) reasons.push(...checkBrief(texts.brief, paths), NO_RECORD);
   return report(reasons, texts.brief !== undefined);
 }
 
