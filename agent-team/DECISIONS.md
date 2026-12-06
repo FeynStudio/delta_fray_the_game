@@ -292,3 +292,9 @@ Merged by the human, 2026-12-06: task/T-081-review-record-allow-list at a941e93 
 Decided by human in session, 2026-12-06: "1. at or under 400. 2. later task automate that. 3. read from both record file and brief. T-082 ready."
 Context: T-081 size criterion (at or under 400 accepted), T-082 Q1 (re-run automation is a later task), T-082 Q2 (open questions read from both the record file and the brief), and the go-ahead to build T-082. Not a merge or push approval.
 Merged by the human, 2026-12-06: task/T-082-verdicts-as-data at c491067 (pull request #38)
+Decided by human in session, 2026-12-06: "Admin, PRs only (Recommended)" (D1, T-071 Q2: the master ruleset bypass list is Repository admin, For pull requests only)
+Context: AUTO_MERGE_CHECKLIST D1, answering T-071 Q2. Not a merge or push approval.
+Decided by human in session, 2026-12-06: "human/* ruleset (Recommended)" (D2, H5b gap: the human opens labelled pull requests only from human/* branches, protected by a ruleset the agent account cannot push to; the human also checks the Commits tab before merging)
+Context: AUTO_MERGE_CHECKLIST D2, closing the H5b gap (T-071 security round 1 issue 5, round 2 issue 9). Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Build T-077 first (Recommended)" (D3: T-077 is set READY and built before the checklist starts; checklist step 1 applies its HA1)
+Context: AUTO_MERGE_CHECKLIST D3; the human go-ahead to build T-077 (Status READY set by the main session on it). Not a merge or push approval.

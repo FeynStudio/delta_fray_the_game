@@ -41,6 +41,11 @@ D3. T-077 (AGENTS.md and settings.json for "every change goes through a pull req
 
 Have ready (inputs, not decisions): your GitHub user name, for every `@OWNER` (with @) and `OWNER` (without @) below; the agent account's user name.
 
+Decided (2026-12-06, in session):
+- D1: B. Decided by human in session, 2026-12-06: "Admin, PRs only (Recommended)" (D1, T-071 Q2: the master ruleset bypass list is Repository admin, For pull requests only)
+- D2: (a). Decided by human in session, 2026-12-06: "human/* ruleset (Recommended)" (D2, H5b gap: the human opens labelled pull requests only from human/* branches, protected by a ruleset the agent account cannot push to; the human also checks the Commits tab before merging)
+- D3: option 1. Decided by human in session, 2026-12-06: "Build T-077 first (Recommended)" (D3: T-077 is set READY and built before the checklist starts; checklist step 1 applies its HA1)
+
 ## Know before you start
 - Most briefs will still be human-merged. The record-mode brief reader flags a brief that has a code fence, HTML, an entity or a heading underline anywhere before ## Review (54 of 82 briefs on master, T-082 handoff). That fails closed: those tasks wait for your merge. A task that should auto-merge needs a brief with none of these before ## Review.
 - Not covered by any brief: which login `git push` uses in the agents' Windows account. Git Credential Manager may hold your own login, and then commits pushed by agents show as pushed by you. Check it in step 10.
