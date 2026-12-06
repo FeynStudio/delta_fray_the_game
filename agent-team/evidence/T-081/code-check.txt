@@ -1,0 +1,11 @@
+Copied with the Write tool from tool output. Run on the working tree with the T-081 change (staged, not yet committed: the commit was refused, see handoff).
+
+Grep tool, pattern `^import|child_process|fetch\(|http|WebSocket|import\(|require\(|console\.` on scripts/merge-eligibility.mjs, content mode:
+1:import { readFileSync } from 'node:fs';
+2:import { dirname, resolve } from 'node:path';
+3:import { fileURLToPath, pathToFileURL } from 'node:url';
+
+Every import names a node: module. No line holds child_process, fetch(, http, WebSocket, import(, require( or console. (the only hits are the three import lines).
+
+$ git -C <your worktree path> diff 4597559 -- tests/child-process.test.js
+(no output)

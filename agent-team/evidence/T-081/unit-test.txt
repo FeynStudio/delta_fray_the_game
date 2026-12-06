@@ -1,0 +1,55 @@
+Copied with the Write tool from tool output. Run on the working tree with the T-081 change (staged, not yet committed: the commit was refused, see handoff). Test timings removed.
+
+$ node --test <your worktree path>/tests/merge-eligibility.test.js
+✔ a. allowed paths give no reason
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list
+✔ c. path probes each give at least one reason
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased
+✔ e. the check itself is human-merged even with an empty deny list
+✔ f. payment and money paths are human-merged; display and replay are not
+✔ g. unreadable lines, an empty list and CRLF line ends
+✔ h. an approved brief in review with tests-only paths gives no reason
+✔ i. a Status other than IN REVIEW is named in the reason
+✔ j. the last review round must be exactly APPROVE
+✔ k. security review: required for scripts/, and its last round must start with APPROVE
+✔ l. a recorded design review makes the change human-merged; a design heading in another case is not read
+✔ m. a failed handoff check in Review blocks, a listed one is not read; a pass or a FAIL line elsewhere does not block
+✔ n. an open question for the human in Decisions blocks; an agent decision does not
+✔ o. a review round heading outside the Review section does not count
+✔ p. report gives the result lines and exit code
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged
+✔ s. only exactly APPROVE passes as a verdict value
+✔ t. round headings in another case or indented, and verdicts with other list markers, are not read
+✔ u. a verdict line not under its own review round heading blocks
+✔ v. only the first exact ## Review starts the record, and every line after it must be in the fixed form
+✔ w. blockers in another case or list form in Review are not read; Decisions lines in any list form block
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings
+✔ y. the money terms coin and stripe are human-merged
+✔ z. a quoted line alone cannot be read safely
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing
+✔ ab. a deny pattern of many ** folders against a deep path gives no match and finishes
+✔ ac. a round or verdict look-alike before ## Review blocks, and a record after it must be in the fixed form
+✔ ad. a heading that reads Review but is not exactly ## Review does not start the record
+✔ ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed
+✔ af. open questions in plural, emphasis and every Decisions heading form block
+✔ ag. emphasis, numbered markers and label spacing in Review are not read
+✔ ah. an HTML comment or a code fence anywhere blocks
+✔ ai. a line in Review that holds verdict: but is not a verdict line blocks
+✔ aj. a Status label in another case blocks; an emphasised Status label does not
+✔ ak. a code fence of any form blocks
+✔ al. an indented review record is not read
+✔ am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks
+✔ an. a raw HTML block in the brief blocks
+✔ ao. forms that can hide, join or fake a review line fail closed
+✔ ap. a fixed-form record, code spans, run notes, CRLF, plain arrows and interleaved kinds give no reason
+✔ aq. a brief made from the template with a fixed-form record is eligible
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+Before the expected values were updated (only the HIDDEN and UNREAD constants changed), exactly these 15 tests failed and the other 25 passed: j, l, m, s, t, u, v, w, ac, ad, ag, ah, ak, al, an. They are the 15 the brief lists as allowed to change.
