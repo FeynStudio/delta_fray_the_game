@@ -34,7 +34,7 @@ const RECORD_WORDS = /^(?:security|design)?reviewround/;
 const ENTITY = /&#|&[A-Za-z][A-Za-z0-9]*;/;
 const FENCE = /```|~~~/;
 const TAG = /<[A-Za-z/!?]/;
-const UNDERLINE = /^ *(?:=+|-+) *$/;
+const UNDERLINE = /^ *(?:=+|-+)[ \t]*$/;
 
 export function parseArgs(argv) {
   const found = {};
@@ -174,16 +174,19 @@ function headingLevel(line) {
 }
 
 function readBefore(lines) {
-  const found = { outside: false, notReview: false, question: false };
+  const found = { outside: false, notReview: false, question: false, foreign: false };
   let decisions = false;
+  let run = '';
   for (const line of lines) {
     const level = headingLevel(line);
     const words = letters(line);
     if (level > 0 && words.startsWith('decision')) decisions = true;
-    else if (level === 1 || level === 2) decisions = false;
+    else if (/^#{1,2}(?:[ \t]|$)/.test(line)) decisions = false;
     if (words.includes('verdict') || RECORD_WORDS.test(words) || (level > 0 && words.includes('round'))) found.outside = true;
     if (level > 0 && /^reviews?$/.test(words)) found.notReview = true;
-    if (decisions && words.startsWith('openquestion')) found.question = true;
+    if ((level > 0 || decisions) && /\p{L}/u.test(line.replace(/[A-Za-z]/g, ''))) found.foreign = true;
+    run = blank(line) || /^[\s>]*(?:[-*+]|[0-9]+[.)]|#)/.test(line) ? words : run + words;
+    if (decisions && (words.startsWith('openquestion') || run.startsWith('openquestion'))) found.question = true;
   }
   return found;
 }
@@ -192,11 +195,15 @@ function readZone(lines) {
   const rounds = { review: [], security: [], design: [] };
   const found = { rounds, stray: false, failed: false, unread: false, order: false };
   let open = null;
-  for (const line of lines.slice(1).map(trailing)) {
+  let follows = false;
+  for (const raw of lines.slice(1)) {
+    const line = trailing(raw);
     const heading = line.match(ROUND);
     const verdict = line.match(VERDICT);
     const field = line.match(FIELD) ?? line.match(CONTINUED);
     const handoff = line.match(HANDOFF);
+    if ((follows && line.startsWith(' ')) || (verdict !== null && raw !== line)) found.unread = true;
+    if (line !== '') follows = heading !== null || verdict !== null;
     if (heading !== null) {
       const list = rounds[KIND[heading[1]]];
       const number = Number(heading[2]);
@@ -228,7 +235,7 @@ export function checkBrief(text, paths) {
   const zone = readZone(start === -1 ? [] : lines.slice(start));
   const before = readBefore(start === -1 ? lines : lines.slice(0, start));
   const { rounds } = zone;
-  const hidden = /\r(?!\n)/.test(text) || lines.some(unsafe) || start === 0 || (start > 0 && !blank(lines[start - 1]));
+  const hidden = /\r(?!\n)/.test(text) || lines.some(unsafe) || before.foreign || start === 0 || (start > 0 && !blank(lines[start - 1]));
   if (rounds.review.length === 0) reasons.push('no review round recorded');
   else if (!approved(last(rounds.review))) reasons.push('last review round is not APPROVE');
   if (rounds.security.length > 0 && !approved(last(rounds.security))) reasons.push('last security review is not APPROVE');

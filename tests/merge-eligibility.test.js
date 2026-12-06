@@ -198,7 +198,7 @@ test('s. only exactly APPROVE passes as a verdict value', () => {
   assert.deepEqual(check(round(1, 'APPROVE | CHANGES NEEDED | REJECT')), [...NOT_APPROVE, UNREAD]);
   assert.deepEqual(check(APPROVED + '\n' + security(1, 'APPROVE | CHANGES NEEDED | REJECT')), ['last security review is not APPROVE', UNREAD]);
   for (const value of ['APPROVE.', 'approve', 'APPROVE(notes)']) assert.deepEqual(check(round(1, value)), [...NOT_APPROVE, UNREAD], value);
-  assert.deepEqual(check(round(1, 'APPROVE   ')), []);
+  assert.deepEqual(check(round(1, 'APPROVE   ')), [UNREAD]);
   assert.deepEqual(check(round(1, 'APPROVE (notes)')), [...NOT_APPROVE, UNREAD]);
   assert.deepEqual(check(round(1, 'APPROVE') + '\n- Verdict: CHANGES NEEDED'), NOT_APPROVE);
 });
@@ -450,6 +450,13 @@ test('ao. forms that can hide, join or fake a review line fail closed', () => {
     ['A36', checkBrief(brief({ review: APPROVED }).replace('done\n\n## Review', 'done\n## Review'), TESTS_ONLY), HIDDEN, true],
     ['A37', late('## Notes', '~~~', '## Review', '### Review round 3', '- Verdict: APPROVE', '~~~'), HIDDEN],
     ['A38', underLast('  ### Review round 3', '  - Verdict: CHANGES NEEDED'), UNREAD, true],
+    ...['---\t', '===\t'].map((underline, i) => ['A' + (39 + i), ctx('Notes', underline), HIDDEN, true]),
+    ...['##notaheading', '- #3 was settled', '- 2) #2 noted', '- #1 note on scope', '- 2## x', '    ## end', '> ## quoted'].map((line, i) => ['A' + (41 + i), dec(line, '- Open question for the human: x'), QUESTION, true]),
+    ...['\n  (withdrawn; do not merge, see Issues)', '\n\n  (withdrawn)', '  \n- Notes: none', '\\\n- Notes: none'].map((tail, i) => ['A' + (48 + i), checkBrief(brief({ review: round(1, 'CHANGES NEEDED') + '\n### Review round 2\n- Verdict: APPROVE' + tail }), TESTS_ONLY), UNREAD]),
+    ['A52', checkBrief(brief({ review: APPROVED + '\n' + security(1, 'APPROVE') + '\n  (withdrawn)' }), SCRIPTS), UNREAD, true],
+    ...[['- Open', '  question for the human: ship it?'], ['> - Open', '> question for the human: x'], ['- Open', 'question for the human: x']].map((lines, i) => ['A' + (53 + i), dec(...lines), QUESTION, true]),
+    ['A56', dec('- Оpen question for the human: x'), HIDDEN, true],
+    ['A57', checkBrief(brief({ review: APPROVED, decisions: '- Open question for the human: x' }).replace('## Decisions', '## Dеcisions'), TESTS_ONLY), HIDDEN, true],
   ];
   for (const [id, result, reason, exact] of rows) {
     if (exact) assert.deepEqual(result, [reason], id);
