@@ -1,0 +1,111 @@
+Copied with the Write tool from tool output, the last evidence step of fix round 1. Run on code commit 79da6c7 with all other evidence staged (the scope.txt line below is the earlier version of this file). BASE 4597559.
+
+$ git -C <your worktree path> diff --stat 4597559
+ agent-team/FEATURE_MAP.md                          |    2 +-
+ agent-team/evidence/T-081/after-repro.txt          |  136 +++
+ agent-team/evidence/T-081/after/after-config.log   |  571 +++++++++++
+ agent-team/evidence/T-081/after/config.json        |   11 +
+ agent-team/evidence/T-081/before-repro.txt         |  119 +++
+ agent-team/evidence/T-081/before.txt               |   80 ++
+ agent-team/evidence/T-081/before/before-config.log |  568 +++++++++++
+ agent-team/evidence/T-081/before/config.json       |   11 +
+ agent-team/evidence/T-081/code-check.txt           |   11 +
+ agent-team/evidence/T-081/featuremap-diff.txt      |   16 +
+ agent-team/evidence/T-081/handoff.md               |   63 ++
+ .../T-081/negative-blank-before/config.json        |   11 +
+ .../negative-blank-before-config.log               |  598 ++++++++++++
+ .../evidence/T-081/negative-code-span/config.json  |   11 +
+ .../negative-code-span-config.log                  |  591 ++++++++++++
+ .../T-081/negative-continuation/config.json        |   11 +
+ .../negative-continuation-config.log               |  616 ++++++++++++
+ .../T-081/negative-decisions-end/config.json       |   11 +
+ .../negative-decisions-end-config.log              |  598 ++++++++++++
+ .../evidence/T-081/negative-entity/config.json     |   11 +
+ .../negative-entity/negative-entity-config.log     |  591 ++++++++++++
+ .../evidence/T-081/negative-fence/config.json      |   11 +
+ .../T-081/negative-fence/negative-fence-config.log |  643 +++++++++++++
+ .../evidence/T-081/negative-foreign/config.json    |   11 +
+ .../negative-foreign/negative-foreign-config.log   |  598 ++++++++++++
+ .../evidence/T-081/negative-grammar/config.json    |   11 +
+ .../negative-grammar/negative-grammar-config.log   | 1005 ++++++++++++++++++++
+ .../evidence/T-081/negative-html/config.json       |   11 +
+ .../T-081/negative-html/negative-html-config.log   |  641 +++++++++++++
+ .../evidence/T-081/negative-lone-cr/config.json    |   11 +
+ .../negative-lone-cr/negative-lone-cr-config.log   |  591 ++++++++++++
+ .../evidence/T-081/negative-order/config.json      |   11 +
+ .../T-081/negative-order/negative-order-config.log |  598 ++++++++++++
+ .../evidence/T-081/negative-outside/config.json    |   11 +
+ .../negative-outside/negative-outside-config.log   |  616 ++++++++++++
+ .../T-081/negative-question-join/config.json       |   11 +
+ .../negative-question-join-config.log              |  598 ++++++++++++
+ .../evidence/T-081/negative-question/config.json   |   11 +
+ .../negative-question/negative-question-config.log |  591 ++++++++++++
+ .../evidence/T-081/negative-text/config.json       |   11 +
+ .../T-081/negative-text/negative-text-config.log   |  670 +++++++++++++
+ .../T-081/negative-underline-tab/config.json       |   11 +
+ .../negative-underline-tab-config.log              |  598 ++++++++++++
+ .../evidence/T-081/negative-underline/config.json  |   11 +
+ .../negative-underline-config.log                  |  591 ++++++++++++
+ agent-team/evidence/T-081/repro.probe.mjs          |   96 ++
+ agent-team/evidence/T-081/scope.txt                |   89 ++
+ agent-team/evidence/T-081/scratch-changes.txt      |  217 +++++
+ agent-team/evidence/T-081/unit-test.txt            |   53 ++
+ scripts/merge-eligibility.mjs                      |  189 ++--
+ tests/merge-eligibility.test.js                    |  209 ++--
+ 51 files changed, 13218 insertions(+), 144 deletions(-)
+
+$ git -C <your worktree path> diff --numstat 4597559
+1	1	agent-team/FEATURE_MAP.md
+136	0	agent-team/evidence/T-081/after-repro.txt
+571	0	agent-team/evidence/T-081/after/after-config.log
+11	0	agent-team/evidence/T-081/after/config.json
+119	0	agent-team/evidence/T-081/before-repro.txt
+80	0	agent-team/evidence/T-081/before.txt
+568	0	agent-team/evidence/T-081/before/before-config.log
+11	0	agent-team/evidence/T-081/before/config.json
+11	0	agent-team/evidence/T-081/code-check.txt
+16	0	agent-team/evidence/T-081/featuremap-diff.txt
+63	0	agent-team/evidence/T-081/handoff.md
+11	0	agent-team/evidence/T-081/negative-blank-before/config.json
+598	0	agent-team/evidence/T-081/negative-blank-before/negative-blank-before-config.log
+11	0	agent-team/evidence/T-081/negative-code-span/config.json
+591	0	agent-team/evidence/T-081/negative-code-span/negative-code-span-config.log
+11	0	agent-team/evidence/T-081/negative-continuation/config.json
+616	0	agent-team/evidence/T-081/negative-continuation/negative-continuation-config.log
+11	0	agent-team/evidence/T-081/negative-decisions-end/config.json
+598	0	agent-team/evidence/T-081/negative-decisions-end/negative-decisions-end-config.log
+11	0	agent-team/evidence/T-081/negative-entity/config.json
+591	0	agent-team/evidence/T-081/negative-entity/negative-entity-config.log
+11	0	agent-team/evidence/T-081/negative-fence/config.json
+643	0	agent-team/evidence/T-081/negative-fence/negative-fence-config.log
+11	0	agent-team/evidence/T-081/negative-foreign/config.json
+598	0	agent-team/evidence/T-081/negative-foreign/negative-foreign-config.log
+11	0	agent-team/evidence/T-081/negative-grammar/config.json
+1005	0	agent-team/evidence/T-081/negative-grammar/negative-grammar-config.log
+11	0	agent-team/evidence/T-081/negative-html/config.json
+641	0	agent-team/evidence/T-081/negative-html/negative-html-config.log
+11	0	agent-team/evidence/T-081/negative-lone-cr/config.json
+591	0	agent-team/evidence/T-081/negative-lone-cr/negative-lone-cr-config.log
+11	0	agent-team/evidence/T-081/negative-order/config.json
+598	0	agent-team/evidence/T-081/negative-order/negative-order-config.log
+11	0	agent-team/evidence/T-081/negative-outside/config.json
+616	0	agent-team/evidence/T-081/negative-outside/negative-outside-config.log
+11	0	agent-team/evidence/T-081/negative-question-join/config.json
+598	0	agent-team/evidence/T-081/negative-question-join/negative-question-join-config.log
+11	0	agent-team/evidence/T-081/negative-question/config.json
+591	0	agent-team/evidence/T-081/negative-question/negative-question-config.log
+11	0	agent-team/evidence/T-081/negative-text/config.json
+670	0	agent-team/evidence/T-081/negative-text/negative-text-config.log
+11	0	agent-team/evidence/T-081/negative-underline-tab/config.json
+598	0	agent-team/evidence/T-081/negative-underline-tab/negative-underline-tab-config.log
+11	0	agent-team/evidence/T-081/negative-underline/config.json
+591	0	agent-team/evidence/T-081/negative-underline/negative-underline-config.log
+96	0	agent-team/evidence/T-081/repro.probe.mjs
+89	0	agent-team/evidence/T-081/scope.txt
+217	0	agent-team/evidence/T-081/scratch-changes.txt
+53	0	agent-team/evidence/T-081/unit-test.txt
+101	88	scripts/merge-eligibility.mjs
+154	55	tests/merge-eligibility.test.js
+
+Only scripts/merge-eligibility.mjs, tests/merge-eligibility.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-081/ appear. The first three: 101+88 + 154+55 + 1+1 = 400 changed lines (the script and test pair, which the brief's stop rule counts: 398), at the limit and not past it. repro.probe.mjs: 96 lines, under 150.
+Privacy check (Grep of agent-team/evidence/T-081 for drive paths, the user name and AppData): the only machine-path lines are the `file:///` stack-trace lines verify.sh's test runner wrote into the negative-* logs; featuremap-diff.txt and this file hold only the FEATURE_MAP's own `C:\Windows\System32\tasklist.exe` text. handoff.md names the worktree only as `<your worktree path>`.
