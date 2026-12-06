@@ -1,4 +1,4 @@
-Copied with the Write tool from tool output. Run on the working tree with the T-081 change (staged, not yet committed: the commit was refused, see handoff). Test timings removed.
+Copied with the Write tool from tool output. First run on the staged change (later committed as 704edb2); re-run on fix round 1 code commit 79da6c7 on 2026-12-06, where every row line, every brief line and every count was identical to the lines below (36 rows ok, 81 briefs scanned, 78 flagged, exit 0). Test timings removed.
 
 $ node --test <your worktree path>/agent-team/evidence/T-081/repro.probe.mjs
 ✔ repro

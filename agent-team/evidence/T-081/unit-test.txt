@@ -1,4 +1,4 @@
-Copied with the Write tool from tool output. Run on the working tree with the T-081 change after ao rows A37 and A38 were added (committed in the second code commit, see handoff). Test timings removed.
+Copied with the Write tool from tool output. Run on fix round 1 code commit 79da6c7 (ao now holds rows A1 to A57; test s expects [UNREAD] for a verdict with trailing spaces). The 43 test lines and the totals are identical to the earlier run on c908ac3. Test timings removed.
 
 $ node --test <your worktree path>/tests/merge-eligibility.test.js
 ✔ a. allowed paths give no reason

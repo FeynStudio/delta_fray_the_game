@@ -1,4 +1,4 @@
-Copied with the Write tool from tool output. Run on the working tree with the T-081 change (staged, not yet committed: the commit was refused, see handoff).
+Copied with the Write tool from tool output. First run on the staged change; re-run on fix round 1 code commit 79da6c7 with the same output (the three import lines only; the child-process test diff empty).
 
 Grep tool, pattern `^import|child_process|fetch\(|http|WebSocket|import\(|require\(|console\.` on scripts/merge-eligibility.mjs, content mode:
 1:import { readFileSync } from 'node:fs';
