@@ -1,0 +1,22 @@
+Copied from tool output with the Write tool (2026-12-06), on BASE 40a4be8 with scripts/merge-eligibility.mjs unchanged.
+
+$ node --test <your worktree path>/agent-team/evidence/T-082/repro.probe.mjs
+✔ repro (3.7479ms)
+ℹ F1 code 0 ["ELIGIBLE"]
+ℹ F2 code 0 ["ELIGIBLE"]
+ℹ F3 code 0 ["ELIGIBLE"]
+ℹ F4 code 2 ["usage: node scripts/merge-eligibility.mjs --changed <file> [--brief <file>] [--settings <file>]"]
+ℹ F5 code 2 ["usage: node scripts/merge-eligibility.mjs --changed <file> [--brief <file>] [--settings <file>]"]
+ℹ F6 code 2 ["usage: node scripts/merge-eligibility.mjs --changed <file> [--brief <file>] [--settings <file>]"]
+✔ briefs (0.1829ms)
+ℹ no checkBriefQuestions export
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.2186
+
+Every row matches the coordinator's expectation: F1 to F3 ELIGIBLE with code 0 (the Markdown bypasses from T-081 security round 2), F4 to F6 the USAGE line with code 2 (no --record or --head option on BASE).
