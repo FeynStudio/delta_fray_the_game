@@ -286,3 +286,5 @@ Context: T-071 after review round 2 (both CHANGES NEEDED, round limit reached). 
 Merged by the human, 2026-12-04: task/T-071-eligibility-fail-closed at 3bb431c (pull request #33)
 Decided by human in session, 2026-12-05: "check on status. if all set, go for T-081"
 Context: T-081. The human's go-ahead to build (Status READY set by the main session on it); HR1 to HR3 stay the human's. Not a merge or push approval.
+Decided by human in session, 2026-12-06: "A with A1, write the follow-up brief"
+Context: T-081 after review round 2 (both CHANGES NEEDED, round limit reached). Option A: the human merges task/T-081-review-record-allow-list as it is with auto-merge left off, after the coordinator amends the T-081 rule text to match the code. Option A1 follow-up: run-task writes each verdict to a structured data file (for example agent-team/reviews/T-###.json) and the eligibility check reads that instead of parsing Markdown. Not a merge or push approval.
