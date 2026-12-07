@@ -1,9 +1,11 @@
-T-077 fix round 2, command test with the hand-written glob matcher (no RegExp built from variables), run on the fix-round-2 files before commit (same content committed next)
+T-077 fix round 2, command test with the hand-written glob matcher (no RegExp built from variables).
+This is the run on the compacted matcher (294 lines; the first fix-round-2 version in 68f2072 was over the brief's 300-line limit and gave the same 122 results), before the commit that holds it.
+Grep tool, pattern "RegExp\(|new RegExp", path agent-team/evidence/T-077, glob *.mjs, on the compacted files: No matches found.
 Command: node --test <worktree>/agent-team/evidence/T-077/commands.probe.mjs
 Exit code: 0
 Result rows are identical to commands.txt (fix round 1b): A01 to A36 allow, D01 to D72 deny, N01 to N14 none.
 Whole output:
-✔ allow (6.9237ms)
+✔ allow (7.1237ms)
 ℹ A01 allow
 ℹ A02 allow
 ℹ A03 allow
@@ -40,7 +42,7 @@ Whole output:
 ℹ A34 allow
 ℹ A35 allow
 ℹ A36 allow
-✔ deny (1.6984ms)
+✔ deny (1.7724ms)
 ℹ D01 deny
 ℹ D02 deny
 ℹ D03 deny
@@ -113,7 +115,7 @@ Whole output:
 ℹ D70 deny
 ℹ D71 deny
 ℹ D72 deny
-✔ not-allow (1.1589ms)
+✔ not-allow (1.1698ms)
 ℹ N01 none
 ℹ N02 none
 ℹ N03 none
@@ -128,7 +130,7 @@ Whole output:
 ℹ N12 none
 ℹ N13 none
 ℹ N14 none
-✔ suffix (0.277ms)
+✔ suffix (0.2114ms)
 ℹ suffix: entries checked 154, ending in :* 0
 ℹ tests 4
 ℹ suites 0
@@ -137,4 +139,4 @@ Whole output:
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 93.5074
+ℹ duration_ms 86.9962

@@ -12,12 +12,10 @@ const WRAPPERS = ['time', 'nice', 'nohup', 'command', 'builtin', 'noglob'];
 function glob(text, pattern) {
   const pieces = pattern.split('*');
   if (pieces.length === 1) return text === pattern;
-  const first = pieces[0];
-  const last = pieces[pieces.length - 1];
-  if (text.length < first.length + last.length) return false;
-  if (!text.startsWith(first) || !text.endsWith(last)) return false;
-  let at = first.length;
+  const [first, last] = [pieces[0], pieces[pieces.length - 1]];
   const end = text.length - last.length;
+  if (end < first.length || !text.startsWith(first) || !text.endsWith(last)) return false;
+  let at = first.length;
   for (const piece of pieces.slice(1, -1)) {
     const found = text.indexOf(piece, at);
     if (found === -1 || found + piece.length > end) return false;
@@ -30,23 +28,11 @@ function compile(entry) {
   if (!entry.startsWith('Bash(') || !entry.endsWith(')')) return null;
   let body = entry.slice('Bash('.length, -1);
   if (body.endsWith(':*')) body = body.slice(0, -2) + ' *';
-  const stars = body.split('*').length - 1;
-  if (body.endsWith(' *') && stars === 1) {
-    const prefix = body.slice(0, -2);
-    return { test: (text) => text === prefix || text.startsWith(prefix + ' ') };
-  }
-  if (body.endsWith(' *')) {
-    const head = body.slice(0, -2);
-    return {
-      test: (text) => {
-        for (let i = 0; i < text.length - 1; i += 1) {
-          if (text[i] === ' ' && glob(text.slice(0, i), head)) return true;
-        }
-        return false;
-      }
-    };
-  }
-  return { test: (text) => glob(text, body) };
+  const head = body.slice(0, -2);
+  if (body.endsWith(' *') && !head.includes('*')) return { test: (text) => text === head || text.startsWith(head + ' ') };
+  if (!body.endsWith(' *')) return { test: (text) => glob(text, body) };
+  const spaced = (text, i) => text[i] === ' ' && i < text.length - 1 && glob(text.slice(0, i), head);
+  return { test: (text) => text.split('').some((char, i) => spaced(text, i)) };
 }
 
 const rules = (list) => (list ?? []).map(compile).filter((rule) => rule !== null);
