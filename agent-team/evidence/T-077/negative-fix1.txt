@@ -1,0 +1,225 @@
+T-077 fix round 1b, Done-when 4, nine negative controls
+The real files were committed first (6c44d10). Each control is one scratch edit of one file, never committed, undone with git -C <worktree> checkout -- <that file> before the next. Run order as below.
+Shortened in this file (marked "[...]"): the per-row diagnostic lines of rows whose result did not change from commands.txt, the stack-trace lines, and the long actual/expected array dumps. Every test status line, every changed row, the summary counts and the assertion diff are as printed.
+
+=== 1. neg-space (apply.probe.mjs): remove the trailing space after "Edit(./agent-team/design/DESIGN.md)", ===
+Scratch diff:
+@@ -26,7 +26,7 @@
+       "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)",
+       "Edit(./scripts/guards.sh)", "Edit(./scripts/verify.sh)", "Edit(./.github/**)",
+       "Edit(./agent-team/evals/cases/**)", "Edit(./agent-team/evals/*-rubric.md)",
+-      "Edit(./.claude/settings.json)", "Edit(./agent-team/design/DESIGN.md)",
++      "Edit(./.claude/settings.json)", "Edit(./agent-team/design/DESIGN.md)",
+       "Edit(./agent-team/design/balance-targets.json)", "Edit(./agent-team/ROADMAP.md)",
+Output (exit code 1):
+✖ settings (3.0341ms)
+✔ agents (0.7576ms)
+ℹ agents: base lines 37, proposed lines 40
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ settings (3.0341ms)
+  AssertionError [ERR_ASSERTION]: base line missing or out of order
+      at TestContext.<anonymous> (file:///.../apply.probe.mjs:71:12)
+Result: 1 fail ('settings'), as expected.
+
+=== 2. neg-allow (apply.probe.mjs): remove Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*) ===
+Scratch diff:
+@@ -18,8 +18,7 @@
+-      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)"
+-    ],
++      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)"    ],
+Output (exit code 1):
+✖ settings (3.4652ms)
+✔ agents (0.581ms)
+ℹ agents: base lines 37, proposed lines 40
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ settings (3.4652ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  ...
+      'Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)',
+  -   'Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)'
+    ]
+  [...]
+Result: 1 fail ('settings'), as expected.
+
+=== 3. neg-deny (apply.probe.mjs): remove Bash(git push * master) ===
+Scratch diff:
+@@ -21,7 +21,7 @@
+     "deny": [
+-      "Bash(git push * main)", "Bash(git push * master)", "Bash(git merge *)", "Bash(git reset --hard *)",
++      "Bash(git push * main)", "Bash(git merge *)", "Bash(git reset --hard *)",
+Output (exit code 1):
+✖ settings (3.7665ms)
+✔ agents (0.6882ms)
+ℹ agents: base lines 37, proposed lines 40
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ settings (3.7665ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+    [
+      'Bash(git push * main)',
+  -   'Bash(git push * master)',
+      'Bash(git merge *)',
+  [...]
+Result: 1 fail ('settings'), as expected.
+
+=== 4. neg-line5 (apply.probe.mjs): "deletes data." to "deletes data" on line 5 of proposed/AGENTS.md ===
+Scratch diff:
+@@ -15,7 +15,7 @@
+-5. Only the human merges, deploys, sends anything external, or deletes data.
++5. Only the human merges, deploys, sends anything external, or deletes data
+Output (exit code 1):
+✔ settings (6.7445ms)
+ℹ settings: allow -1 +22, deny -1 +69, base lines kept 29, paths compared 26
+✖ agents (1.6734ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ agents (1.6734ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  +   '5. Only the human merges, deploys, sends anything external, or deletes data',
+  -   '5. Only the human merges, deploys, sends anything external, or deletes data.',
+  [...]
+Result: 1 fail ('agents'), as expected.
+
+=== 5. neg-broad (commands.probe.mjs): add Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* *) at the end of "allow" ===
+Scratch diff:
+@@ -18,7 +18,7 @@
+-      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)"
++      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* *)"
+Output (exit code 1):
+✔ allow (4.836ms)
+[... A01 to A36 allow]
+✔ deny (2.0055ms)
+[... D01 to D72 deny]
+✖ not-allow (1.5362ms)
+ℹ N01 none
+ℹ N02 none
+ℹ N03 allow
+ℹ N04 allow
+ℹ N05 allow
+ℹ N06 allow
+ℹ N07 allow
+ℹ N08 allow
+ℹ N09 none
+ℹ N10 none
+ℹ N11 allow
+ℹ N12 allow
+ℹ N13 allow
+ℹ N14 none
+✔ suffix (0.2149ms)
+ℹ suffix: entries checked 155, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+✖ not-allow: actual [ 'N03', 'N04', 'N05', 'N06', 'N07', 'N08', 'N11', 'N12', 'N13' ], expected []
+Result: 1 fail ('not-allow'), as expected.
+
+=== 6. neg-push (commands.probe.mjs): remove Bash(git -C * push -u origin * -*) ===
+Scratch diff:
+@@ -41,7 +41,7 @@
+-      "Bash(git -C * push -u -*)", "Bash(git -C * push -u origin * -*)",
++      "Bash(git -C * push -u -*)",
+Output (exit code 1):
+✔ allow (4.7124ms)
+[... A01 to A36 allow]
+✖ deny (2.452ms)
+ℹ D05 allow
+ℹ D06 allow
+ℹ D14 allow
+ℹ D16 allow
+ℹ D18 allow
+ℹ D20 allow
+[... every other D row deny]
+✔ not-allow (0.4584ms)
+[... N01 to N14 none]
+✔ suffix (0.2116ms)
+ℹ suffix: entries checked 153, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+✖ deny: actual [ 'D05', 'D06', 'D14', 'D16', 'D18', 'D20' ], expected []
+Result: 1 fail ('deny'), as expected.
+
+=== 7. neg-overmatch (commands.probe.mjs): add Bash(git -C * pull *) at the end of "deny" ===
+Scratch diff:
+@@ -49,7 +49,7 @@
+-      "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)"
++      "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)", "Bash(git -C * pull *)"
+     ]
+   }
+ }
+\ No newline at end of file
+Output (exit code 1):
+✖ allow (5.3429ms)
+ℹ A12 deny
+ℹ A13 deny
+[... every other A row allow]
+✔ deny (2.0065ms)
+[... D01 to D72 deny]
+✔ not-allow (0.461ms)
+[... N01 to N14 none]
+✔ suffix (0.2093ms)
+ℹ suffix: entries checked 155, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+✖ allow: actual [ 'A12', 'A13' ], expected []
+Result: 1 fail ('allow'), as expected.
+
+=== 8. neg-suffix (commands.probe.mjs): add Bash(git -C * frobnicate:*) at the end of "deny" ===
+Scratch diff:
+@@ -49,7 +49,7 @@
+-      "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)"
++      "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)", "Bash(git -C * frobnicate:*)"
+     ]
+   }
+ }
+\ No newline at end of file
+Output (exit code 1):
+✔ allow (4.6032ms)
+[... A01 to A36 allow]
+✔ deny (1.8239ms)
+[... D01 to D72 deny]
+✔ not-allow (0.4825ms)
+[... N01 to N14 none]
+✖ suffix (1.0264ms)
+ℹ suffix: entries checked 155, ending in :* 1
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+✖ suffix: actual [ 'Bash(git -C * frobnicate:*)' ], expected []
+Result: 1 fail ('suffix'), as expected; no row result changed.
+
+=== 9. neg-split (commands.probe.mjs): splitOperators returns the whole command as one part ===
+Scratch diff:
+@@ -28,6 +28,7 @@ const ALLOW = rules(SETTINGS.permissions.allow);
+ const DENY = rules(SETTINGS.permissions.deny);
+
+ function splitOperators(text) {
++  return [text];
+   const parts = [];
+   let current = '';
+   let quote = null;
+Output (exit code 1):
+✔ allow (3.9915ms)
+[... A01 to A36 allow]
+✔ deny (0.6587ms)
+[... D01 to D72 deny]
+✖ not-allow (2.826ms)
+ℹ N08 allow
+[... every other N row none]
+✔ suffix (0.2142ms)
+ℹ suffix: entries checked 154, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+✖ not-allow: actual [ 'N08' ], expected []
+Result: 1 fail ('not-allow'), as expected.
+
+=== git -C <worktree> status --short, after the last undo ===
+(no output: no change to any tracked file)
