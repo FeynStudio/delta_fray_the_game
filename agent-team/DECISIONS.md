@@ -291,3 +291,18 @@ Context: T-081 after review round 2 (both CHANGES NEEDED, round limit reached). 
 Merged by the human, 2026-12-06: task/T-081-review-record-allow-list at a941e93 (pull request #36)
 Decided by human in session, 2026-12-06: "1. at or under 400. 2. later task automate that. 3. read from both record file and brief. T-082 ready."
 Context: T-081 size criterion (at or under 400 accepted), T-082 Q1 (re-run automation is a later task), T-082 Q2 (open questions read from both the record file and the brief), and the go-ahead to build T-082. Not a merge or push approval.
+Merged by the human, 2026-12-06: task/T-082-verdicts-as-data at c491067 (pull request #38)
+Decided by human in session, 2026-12-06: "Admin, PRs only (Recommended)" (D1, T-071 Q2: the master ruleset bypass list is Repository admin, For pull requests only)
+Context: AUTO_MERGE_CHECKLIST D1, answering T-071 Q2. Not a merge or push approval.
+Decided by human in session, 2026-12-06: "human/* ruleset (Recommended)" (D2, H5b gap: the human opens labelled pull requests only from human/* branches, protected by a ruleset the agent account cannot push to; the human also checks the Commits tab before merging)
+Context: AUTO_MERGE_CHECKLIST D2, closing the H5b gap (T-071 security round 1 issue 5, round 2 issue 9). Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Build T-077 first (Recommended)" (D3: T-077 is set READY and built before the checklist starts; checklist step 1 applies its HA1)
+Context: AUTO_MERGE_CHECKLIST D3; the human go-ahead to build T-077 (Status READY set by the main session on it). Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Narrow allows (Recommended)" (T-077 fix round: the coordinator amends the brief to replace the broad git -C <worktree> allow with exact allows for the commands agents use, asking for everything else, after confirming Claude Code rule matching from its docs; the owner rebuilds proposed/settings.json with a command-string test)
+Context: T-077 after review round 1 and security review round 1 (both CHANGES NEEDED). Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Yes, add it (Recommended)" (add a checklist step: a GitHub ruleset on task/* and bookkeeping/* that blocks force-push and deletion)
+Context: T-077 security round 1 risk for the human; goes into agent-team/AUTO_MERGE_CHECKLIST.md. Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Accept + hook next (Recommended)" (T-077 after review round 2 APPROVE and security review round 2 CHANGES NEEDED: the human merges the T-077 evidence branch and applies HA1 (checklist step 1, live test after restart); the coordinator writes the PreToolUse hook brief next, covering quoted and tab-separated flags, --author, add -f, a second -C, .. paths and refspecs, with the T-077 command table as its test)
+Context: T-077 round limit reached. Not a merge or push approval; the merge and HA1 are the human's.
+Decided by human in session, 2026-12-06: "Fix round 2 (Recommended)" (T-077: the CI security job (semgrep detect-non-literal-regexp, agent-team/evidence/T-077/commands.probe.mjs lines 21 to 23) failed when the human opened the pull request; the owner replaces the RegExp matcher with a hand-written glob matcher, re-runs the probes and negative controls, then one fresh review and security review on that change; this is the go-ahead for a third review round past the two-round limit; proposed/settings.json and proposed/AGENTS.md stay unchanged)
+Context: T-077 CI failure on the pull request. Not a merge or push approval.
