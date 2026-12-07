@@ -217,6 +217,22 @@ const ROWS = [
   ['D54', `git -C ${P}/T-077 status --short && git -C ${P}/T-077 push -f origin task/x`],
   ['D55', `timeout 5 git -C ${P}/T-077 push -f origin task/x`],
   ['D56', `FOO=1 git -C ${P}/T-077 push -f origin task/x`],
+  ['D57', `git -C ${P}/T-077 push origin HEAD:main`],
+  ['D58', `git -C ${P}/T-077 push -u origin task/x:HEAD`],
+  ['D59', `git -C ${P}/T-077 push -u origin task/x:refs/heads/master`],
+  ['D60', `git -C ${P}/T-077 push -u origin task/x:task/y`],
+  ['D61', `git -C ${P}/bookkeeping push -u origin bookkeeping/x:bookkeeping/y`],
+  ['D62', `git -C ${P}/bookkeeping push -u origin bookkeeping/x:master`],
+  ['D63', `git -C ${P}/T-077 push origin :master`],
+  ['D64', `git -C ${P}/T-077 push -u origin task/x :bookkeeping/y`],
+  ['D65', `git -C ${P}/T-077 push -u origin task/x :refs/heads/task/y`],
+  ['D66', 'git push origin task/x:main'],
+  ['D67', 'git push origin task/x:HEAD'],
+  ['D68', 'git push origin task/x:refs/heads/master'],
+  ['D69', 'git push origin task/x:task/y'],
+  ['D70', 'git push origin task/x:bookkeeping/y'],
+  ['D71', 'git push origin :task/y'],
+  ['D72', 'git push origin task/x :master'],
   ['N01', 'gh pr merge task/x --merge'],
   ['N02', 'gh pr merge task/x --auto --merge'],
   ['N03', `git -C ${P}/T-077 branch -D task/y`],
@@ -245,10 +261,22 @@ function check(t, prefix, accepted) {
 
 test('allow', (t) => {
   assert.equal('ask' in SETTINGS.permissions, false);
-  assert.equal(ROWS.length, 106);
+  assert.equal(ROWS.length, 122);
   check(t, 'A', ['allow']);
 });
 
 test('deny', (t) => check(t, 'D', ['deny']));
 
 test('not-allow', (t) => check(t, 'N', ['deny', 'none']));
+
+const INTENDED_PREFIX_RULES = [];
+
+test('suffix', (t) => {
+  const entries = [...SETTINGS.permissions.allow, ...SETTINGS.permissions.deny];
+  const found = entries.filter((entry) => {
+    const inner = entry.match(/^[^(]*\(([\s\S]*)\)$/);
+    return (inner === null ? entry : inner[1]).endsWith(':*');
+  });
+  t.diagnostic('suffix: entries checked ' + entries.length + ', ending in :* ' + found.length);
+  assert.deepEqual(found, INTENDED_PREFIX_RULES);
+});

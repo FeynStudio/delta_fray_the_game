@@ -24,8 +24,10 @@ const NEW_DENY = [
   'Bash(git -C * -c *)', 'Bash(git -C * --config-env*)', 'Bash(git -C * config -*)', 'Bash(git -C * config remote.*)', 'Bash(git -C * config alias.*)',
   'Bash(git -C * config core.*)', 'Bash(git -C * config url.*)', 'Bash(git -C * config credential*)', 'Bash(git -C * config include*)', 'Bash(git -C * config push.*)',
   'Bash(git -C * push -f*)', 'Bash(git -C * push -d*)', 'Bash(git -C * push --*)', 'Bash(git -C * push -uf*)', 'Bash(git -C * push -ud*)',
-  'Bash(git -C * push -u -*)', 'Bash(git -C * push -u origin * -*)', 'Bash(git -C * push *:*)', 'Bash(git -C * push * +*)',
-  'Bash(git push -*)', 'Bash(git push origin * -*)', 'Bash(git push *:*)', 'Bash(git push * +*)',
+  'Bash(git -C * push -u -*)', 'Bash(git -C * push -u origin * -*)',
+  ...['m', 'H', 'r', 't', 'b'].map((letter) => 'Bash(git -C * push *:' + letter + '*)'), 'Bash(git -C * push * +*)',
+  'Bash(git push -*)', 'Bash(git push origin * -*)',
+  ...['m', 'H', 'r', 't', 'b'].map((letter) => 'Bash(git push *:' + letter + '*)'), 'Bash(git push * +*)',
   'Bash(git *--output*)', 'Bash(git *--no-index*.env*)', 'Bash(git *--no-index*secrets/*)',
   'Bash(gh *--admin*)', 'Bash(gh *--label*)', 'Bash(gh * -l*)', 'Bash(gh *--body-file*)', 'Bash(gh * -F*)', 'Bash(gh *--repo*)',
   'Bash(gh * -R*)', 'Bash(gh *--web*)', 'Bash(gh * -w*)', 'Bash(gh *--recover*)', 'Bash(gh api*)', 'Bash(gh auth*)',
@@ -53,7 +55,7 @@ test('settings', (t) => {
   assert.deepEqual(Object.keys(proposed.permissions), Object.keys(base.permissions));
   assert.deepEqual(proposed.permissions.additionalDirectories, base.permissions.additionalDirectories);
   assert.equal(NEW_ALLOW.length, 22);
-  assert.equal(NEW_DENY.length, 61);
+  assert.equal(NEW_DENY.length, 69);
   assert.deepEqual(proposed.permissions.allow, [...without(base.permissions.allow, BROAD), ...NEW_ALLOW]);
   assert.deepEqual(proposed.permissions.deny, [...without(base.permissions.deny, OLD_MERGE), ...NEW_DENY]);
   const baseText = read(join(ROOT, '.claude', 'settings.json'));

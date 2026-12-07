@@ -1,14 +1,14 @@
-T-077 fix round 1, Done-when 7 (FAILED, Stop rule), run on the uncommitted fix-round files, before the first fix-round commit
+T-077 fix round 1b, Done-when 7, run on the fix-round files before commit (same content committed next)
 Command: node --test <worktree>/agent-team/evidence/T-077/commands.probe.mjs
-Exit code: 1
+Exit code: 0
 Whole output:
-✖ allow (5.6638ms)
+✔ allow (4.5937ms)
 ℹ A01 allow
 ℹ A02 allow
 ℹ A03 allow
 ℹ A04 allow
 ℹ A05 allow
-ℹ A06 deny
+ℹ A06 allow
 ℹ A07 allow
 ℹ A08 allow
 ℹ A09 allow
@@ -17,8 +17,8 @@ Whole output:
 ℹ A12 allow
 ℹ A13 allow
 ℹ A14 allow
-ℹ A15 deny
-ℹ A16 deny
+ℹ A15 allow
+ℹ A16 allow
 ℹ A17 allow
 ℹ A18 allow
 ℹ A19 allow
@@ -39,7 +39,7 @@ Whole output:
 ℹ A34 allow
 ℹ A35 allow
 ℹ A36 allow
-✔ deny (1.6497ms)
+✔ deny (1.8255ms)
 ℹ D01 deny
 ℹ D02 deny
 ℹ D03 deny
@@ -96,47 +96,44 @@ Whole output:
 ℹ D54 deny
 ℹ D55 deny
 ℹ D56 deny
-✔ not-allow (0.6561ms)
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+✔ not-allow (0.5911ms)
 ℹ N01 none
 ℹ N02 none
 ℹ N03 none
 ℹ N04 none
 ℹ N05 none
-ℹ N06 deny
+ℹ N06 none
 ℹ N07 none
 ℹ N08 none
 ℹ N09 none
-ℹ N10 deny
+ℹ N10 none
 ℹ N11 none
 ℹ N12 none
 ℹ N13 none
 ℹ N14 none
-ℹ tests 3
+✔ suffix (0.3509ms)
+ℹ suffix: entries checked 154, ending in :* 0
+ℹ tests 4
 ℹ suites 0
-ℹ pass 2
-ℹ fail 1
+ℹ pass 4
+ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 91.8352
-
-✖ failing tests:
-
-test at ..\T-077\agent-team\evidence\T-077\commands.probe.mjs:246:1
-✖ allow (5.6638ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-
-  + [
-  +   'A06',
-  +   'A15',
-  +   'A16'
-  + ]
-  - []
-  [...]
-
-Which entry refuses the three rows (a scratchpad copy of the probe's compile function, run over every deny entry; output as printed):
-git push origin task/T-077-pr-only-rules <= Bash(git push *:*) /^git push [\s\S]* [\s\S]+$/
-git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-077 push -u origin task/T-077-pr-only-rules <= Bash(git -C * push *:*) /^git -C [\s\S]* push [\s\S]* [\s\S]+$/
-A06 (bookkeeping push) fails for the same reason through Bash(git -C * push *:*).
-N06 and N10 also give deny through the same two entries (accepted for N rows).
+ℹ duration_ms 93.495
