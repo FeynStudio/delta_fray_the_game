@@ -1,23 +1,48 @@
-## Handoff T-077 (owner, 2026-12-06)
-- Status: DONE
-- What changed:
-  - agent-team/evidence/T-077/proposed/AGENTS.md: replacement for AGENTS.md; step 2 replaced, steps 6 and 7 added after step 5, one Non-negotiables line added after "- Stop and write BLOCKED in the brief" (1 changed, 3 added lines; step 5 unchanged)
-  - agent-team/evidence/T-077/proposed/settings.json: replacement for .claude/settings.json; every existing entry kept in order, 3 allow entries and 29 deny entries appended exactly as in Coordinator choices
-  - agent-team/evidence/T-077/apply.probe.mjs: probe with tests 'settings' and 'agents' (82 lines, no comments, no console, no child process, writes nothing)
-  - agent-team/evidence/T-077/before.txt, probe.txt, negative.txt, scope.txt, before/, after/: evidence
-- Evidence: before (c491067 = BASE, origin/master after git fetch origin; verify.sh T-077 --feature config --label before: dirty: no, RESULT: PASS, tests 557 / pass 556 / skipped 1; Grep finds no "pull request" in AGENTS.md and no "gh pr create" or "git fetch origin" in .claude/settings.json) → after (d6d432c; verify.sh T-077 --feature config --label after: dirty: no, RESULT: PASS, tests 557 / pass 556 / skipped 1, same N; guards.sh exit 0; probe 2 pass 0 fail on 4db1366; neg-allow, neg-deny, neg-line5 each 1 fail in the expected test). Paths: agent-team/evidence/T-077/before.txt, before/before-config.log, probe.txt, negative.txt, after/after-config.log, scope.txt. Commits: 4db1366 (proposed files, probe, before evidence), c89cb30 (probe and negative evidence), d6d432c (after evidence); then this handoff and scope.txt. Every commit on the branch touches only agent-team/evidence/T-077/ (route A), so there is no commit outside agent-team/; the deliverables commit is 4db1366 and the latest verified commit is d6d432c.
+## Handoff T-077 fix round 1 (owner, 2026-12-06)
+- Status: BLOCKED
+- BLOCKED: the amended brief's own matcher rule makes two of its deny entries refuse three allowed push rows (Stop rule, fix round 1). Rows A06, A15 and A16 give `deny`, but they should give `allow`.
+  - The rule: "a final `:*` is read as ` *`". It comes from Coordinator choices, the command test section, and fact F1 ("`:*` at the end equals a trailing ` *`").
+  - The entries involved: `Bash(git push *:*)` and `Bash(git -C * push *:*)`. Both end in `:*`. Under that rule they read as `git push * *` and `git -C * push * *`, and so match every push that has two or more words after `push`. That includes `git -C <P>/bookkeeping push -u origin bookkeeping/2026-12-06-2` (A06), `git -C <P>/T-077 push -u origin task/T-077-pr-only-rules` (A15) and `git push origin task/T-077-pr-only-rules` (A16).
+  - Same cause: N06 and N10 give `deny`, which the brief accepts for N rows. All 56 D rows give `deny`, and every other A row gives `allow`.
+  - If the real Claude Code matcher reads the legacy `:*` suffix the way F1 states, then once HA1 is applied these two entries would refuse every push form the workflow uses (run-task's bookkeeping push and the task push). So this is not only a test artefact.
+  - I changed no entry, row or rule. What I need: the coordinator amends the two refspec denies so they do not end in `:*`, or amends the `:*` rule, and records the choice. Then I re-run Done-when 3 to 8.
+  - Possible shapes for the coordinator, all unverified against the real matcher:
+    - put a literal after the colon, for example one entry per first character of the destination (`*:m*`, `*:r*`, `*:H*`, ...);
+    - add a trailing literal such as `*:* *`, which gives up D07, D08 and D09 when the refspec is the last word;
+    - leave refspec pushes to the hook brief and the step 4a ruleset.
+- What changed (uncommitted fix-round work is committed on the branch as work in progress, see Evidence):
+  - agent-team/evidence/T-077/proposed/settings.json: rebuilt as in the amended Coordinator choices.
+    - The broad `-C` allow and `Bash(git -C * merge *)` are removed. The 22 allow and 61 deny entries are added in order.
+    - Every other BASE line is kept byte for byte, both trailing spaces included, with no final newline and no CR.
+    - `diff --no-index --numstat`: 24 added, 2 deleted.
+  - agent-team/evidence/T-077/apply.probe.mjs: 'settings' now checks:
+    - the two removals and the 22 + 61 entries;
+    - the final newline matches BASE, and neither file holds a CR;
+    - the 29 kept BASE lines appear byte for byte and in order.
+  - agent-team/evidence/T-077/commands.probe.mjs: the new command test.
+    - It has the 106-row table exactly as in the brief and a whole-command matcher built from the brief's rules.
+    - The rules it implements: F1 to F4; A1 to A4; operator splitting outside quotes; `$(...)` and backtick parts; the timeout, time, nice, nohup, command, builtin and noglob wrappers; leading assignments.
+  - agent-team/evidence/T-077/probe-fix1.txt, commands.txt: outputs (apply probe 2 pass; command test 2 pass, 1 fail).
+  - proposed/AGENTS.md: unchanged from round 1.
+- Evidence:
+  - BASE c491067. The round-1 verify runs, by the commit in each log header: before on c491067 (PASS, tests 557, pass 556, skipped 1), after on c89cb30 (PASS, same N). My round-1 handoff named d6d432c for the after run; that was wrong (review issue 4).
+  - In round 1, the deliverables were committed in 4db1366. c89cb30, d6d432c and 4545756 only add evidence.
+  - In the fix round:
+    - apply.probe.mjs: exit 0, 2 pass, 0 fail (probe-fix1.txt).
+    - commands.probe.mjs: exit 1. 'allow' fails on A06, A15 and A16; 'deny' and 'not-allow' pass (commands.txt).
+    - Not run, because of the Stop rule: the eight negative controls (Done-when 4), verify.sh `--label fix1` (Done-when 5) and scope-fix1.txt (Done-when 6).
+  - The fix-round work-in-progress commit is the latest commit on the branch (hash in the main session's report).
 - Not verified:
-  - That Claude Code's permission matcher treats the new Bash deny patterns as the brief expects (for example that `git -C <path> push -u origin task/x` matches none of them and that `git push origin HEAD:master` matches `Bash(git push *:*)`). The probe checks only the file contents and the Edit-entry results of scripts/merge-eligibility.mjs; Bash entries take effect only after the human applies HA1 and restarts the sessions.
-  - Line endings: AGENTS.md is stored LF in git and checked out CRLF (core.autocrlf=true, no .gitattributes rule for *.md); proposed/AGENTS.md is the same (git ls-files --eol: i/lf w/crlf for both). The Write tool first wrote it with LF in the working copy, so the first probe run failed only the line-ending assertion; after the commit, a scratch edit and `git checkout --` rewrote it with CRLF and the probe passed (probe.txt). settings.json and proposed/settings.json are LF (eol=lf for *.json).
-- Brief references checked against origin/master (c491067):
-  - Match: AGENTS.md line 15 (step 2) and line 18 (step 5); .claude/settings.json allow and deny contents as quoted; tests/merge-eligibility.test.js line 9 (REAL); FEATURE_MAP lines 101 and 103; .github/workflows/agent-guards.yml line 19 (pattern holds .claude/settings\.json).
-  - Mismatch: tests/merge-eligibility.test.js test x is at line 247 and reads the real settings.json at line 267, not line 256. REAL is used by tests a, c, d and also r (lines 186-188), not only a, c and d. Neither changes the result: denyPatterns skips every Bash entry, and all new entries are Bash.
-  - agent-team/AUTO_MERGE_CHECKLIST.md is not on origin/master (bookkeeping branch only); the brief does not reference it, so nothing to reconcile.
-  - The brief's size estimate for proposed/settings.json was "about 35 lines"; the actual diff is 13 added lines (entries grouped several per line, as in the live file).
-- Owner choice: npm ci was run in the worktree before verify.sh (main-session instruction and AGENTS.md "run npm ci first"), although the brief's command list does not name it; it is on the allow list as `Bash(npm ci)`.
-- Owner choice: the worktree was created with an absolute path (`git worktree add C:/Projects/my_ai_agent_company/.worktrees/product-a/T-077 ...`) because the session started in the bookkeeping worktree, where the relative path would have pointed to a wrong folder; it is covered by `Bash(git worktree add *)`.
-- Human decisions passed on by the main session (recorded in the brief's ## Decisions):
-  - Decided by human in session, 2026-12-06: "Build T-077 first (Recommended)"
-  - Decided by human in session, 2026-12-06: "Admin, PRs only (Recommended)"
-- Follow-ups:
-  - The brief's Context names tests/merge-eligibility.test.js "line 256" and "tests a, c and d" for REAL; on master they are line 267 and tests a, c, d and r (brief text only, no code change).
+  - How the real Claude Code matcher reads `*:*`. The brief's rule follows F1; real behaviour was not tested.
+  - Every result in commands.txt comes from the brief's model of the matcher, not from Claude Code itself.
+- Owner choices:
+  - The Write and Edit tools strip trailing spaces from every line they write; this also caused round-1 review issue 1. So I restored the two trailing spaces in proposed/settings.json with a scratchpad script. I ran it as `node <scratchpad>/t077-spaces/add-trailing-spaces.mjs <proposed/settings.json>`. It appends one space to the two named BASE lines and drops a final newline if there is one. It printed "changed 2, final newline false".
+  - To find the entries behind the failure, I ran a scratchpad copy of the probe's compile function: `node <scratchpad>/t077-spaces/which-deny.mjs <proposed/settings.json>`. Its output is in commands.txt.
+  - Neither command is on the brief's command list, and both are disclosed here. Both scripts are outside the repo and are not committed.
+- Brief references checked against origin/master (c491067), from round 1:
+  - tests/merge-eligibility.test.js test x is at line 247, and its read of the real settings is at line 267, not line 256.
+  - REAL is also used by test r (lines 186 to 188).
+- Human decisions passed on by the main session (in the brief's ## Decisions):
+  - Decided by human in session, 2026-12-06: "Narrow allows (Recommended)"
+  - Decided by human in session, 2026-12-06: "Yes, add it (Recommended)"
+- Follow-ups: none new. The brief text fix from round 1 still applies (line 267, tests a, c, d and r).
