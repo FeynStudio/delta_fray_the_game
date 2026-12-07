@@ -302,3 +302,5 @@ Decided by human in session, 2026-12-06: "Narrow allows (Recommended)" (T-077 fi
 Context: T-077 after review round 1 and security review round 1 (both CHANGES NEEDED). Not a merge or push approval.
 Decided by human in session, 2026-12-06: "Yes, add it (Recommended)" (add a checklist step: a GitHub ruleset on task/* and bookkeeping/* that blocks force-push and deletion)
 Context: T-077 security round 1 risk for the human; goes into agent-team/AUTO_MERGE_CHECKLIST.md. Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Accept + hook next (Recommended)" (T-077 after review round 2 APPROVE and security review round 2 CHANGES NEEDED: the human merges the T-077 evidence branch and applies HA1 (checklist step 1, live test after restart); the coordinator writes the PreToolUse hook brief next, covering quoted and tab-separated flags, --author, add -f, a second -C, .. paths and refspecs, with the T-077 command table as its test)
+Context: T-077 round limit reached. Not a merge or push approval; the merge and HA1 are the human's.
