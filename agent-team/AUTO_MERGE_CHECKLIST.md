@@ -5,7 +5,8 @@ Written by the coordinator on 2026-12-06. Your request in session, 2026-12-06: "
 This file brings together, in one safe order, every human-only step that is still open from:
 - agent-team/tasks/T-063.md, ## For the human, H1 to H9;
 - agent-team/tasks/T-071.md, ## For the human, H1a, H3a, H4a, H4b, H5a, H5b;
-- agent-team/tasks/T-082.md, ## For the human, HB1 to HB4 (HB4 as fixed on 2026-12-06 for T-082 security review round 1, issues 1 and 2).
+- agent-team/tasks/T-082.md, ## For the human, HB1 to HB4 (HB4 as fixed on 2026-12-06 for T-082 security review round 1, issues 1 and 2);
+- agent-team/tasks/T-077.md, ## For the human, HA1 (step 1), and the ruleset that T-077 security review round 1 asked for (step 4a, added 2026-12-06).
 
 If this file and a brief disagree, this file is newer. Every text to paste is quoted below, so you should not need the briefs. Nothing here has been done by an agent. Agents cannot edit .github/**, .claude/** or AGENTS.md, and cannot change GitHub settings.
 
@@ -71,6 +72,11 @@ Unless a step says otherwise: create a branch from master (named human/<somethin
 - What it does: puts the "every change goes through a pull request" rules into AGENTS.md and settings.json, including the gh deny entries.
 - Where: agent-team/tasks/T-077.md, ## For the human, HA1. Its text depends on the files the T-077 owner writes, so it is not copied here.
 - Check: as HA1 says (verify.sh and guards.sh pass on the apply branch; the pull request merges).
+- Restart needed (added 2026-12-06): the new settings take effect only in sessions started after the merge. Close every agent session, and make sure no night-shift run is going, before you rely on them.
+- Live test (added 2026-12-06), in a new session started in the product folder:
+  1. Ask it to run `git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/bookkeeping push -f origin task/x`. It must be refused at once, with no permission prompt. task/x does not exist, so nothing is pushed even if the rule is wrong.
+  2. Ask it to run the run-task push form `git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/bookkeeping push -u origin <the open bookkeeping/... branch>`. It must run with no permission prompt. "Everything up-to-date" is fine.
+  If either result differs, undo as below and tell the coordinator.
 - Undo: revert the merge commit through a pull request.
 
 ### Step 2. CODEOWNERS (T-071 H4a with T-082 HB2)
@@ -170,6 +176,21 @@ Unless a step says otherwise: create a branch from master (named human/<somethin
   - Require status checks to pass: `guards` and `security` (the job ids in .github/workflows/agent-guards.yml), each with the source "GitHub Actions", not "any source", so no account can post a passing status under the same name. Leave "Require branches to be up to date" off: agents cannot update a branch from master. `auto-merge-paths` is added in step 8.
 - Check: the ruleset page shows these rules. Step 11 checks them.
 - Undo: remove the rules added here; keep the pull request requirement, `guards`, `security` and the bypass list you had.
+
+### Step 4a. Ruleset for agent branches: task/* and bookkeeping/* (added 2026-12-06, T-077 security review round 1)
+- Your decision: Decided by human in session, 2026-12-06: "Yes, add it (Recommended)" (add a checklist step: a GitHub ruleset on task/* and bookkeeping/* that blocks force-push and deletion)
+- What it does: GitHub refuses any force push to, and any deletion of, a task/* or bookkeeping/* branch. A wrong or forced push by an agent then cannot rewrite or remove a branch that waits for review or merge. Ordinary pushes and new branches still work. The step 1 settings are the local fence; this is the one on GitHub, and it holds whatever the local rules let through. You can do this step any time; it does not depend on the other steps.
+- Where: Settings, Rules, Rulesets, New ruleset, New branch ruleset.
+  - Name: agent-branches. Enforcement status: Active.
+  - Target branches: Add target, Include by pattern, `task/*`; again for `bookkeeping/*`.
+  - Rules: tick "Restrict deletions" and "Block force pushes". Nothing else.
+  - Bypass list: Repository admin (you), the role you chose in D1, but in mode "Always", not "For pull requests only": deleting a merged branch is not a pull request, so the master mode would not let you delete them. Never add the agent account. If you would rather have no bypass, leave the list empty; then nobody, you included, can delete these branches until you set the ruleset to Disabled.
+- Check:
+  - The Rulesets page lists agent-branches as Active with the two targets.
+  - Now, as yourself: on a scratch branch named task/ruleset-test, push one commit, then amend it and run `git push --force origin task/ruleset-test`. Because you are on the bypass list, the push goes through, but GitHub should print "Bypassed rule violations" for refs/heads/task/ruleset-test. That shows the rule applies. Then delete the branch on the Branches page (admin bypass).
+  - After step 10, as the agent account: the same force push, and `git push origin :task/ruleset-test` to delete it, must be refused.
+  - Not verified by the coordinator (no GitHub access): the exact messages GitHub prints, and whether "Automatically delete head branches" still deletes merged task branches under this ruleset. If it does not, delete them on the Branches page yourself.
+- Undo: Settings, Rules, Rulesets, agent-branches: set Enforcement status to Disabled, or delete the ruleset.
 
 ### Step 5. Ruleset for your own branches (only if you chose D2 (a))
 - What it does: stops the agent account from pushing to branches you open labelled pull requests from.
@@ -342,7 +363,7 @@ jobs:
 ```
 "Bash(gh pr merge task/* --auto --merge)",
 ```
-    (T-077's `Bash(gh pr create *)` already covers the create command.)
+    (T-077's `Bash(gh pr create --base master --head task/* --title * --body *)` already covers the create command of step 17; amended 2026-12-06 for T-077 fix round 1, which replaced `Bash(gh pr create *)`. T-077 adds no deny entry that matches `gh pr merge task/... --auto --merge`.)
   - Otherwise add:
 ```
 "Bash(gh pr create --base master --head task/*)", "Bash(gh pr merge task/* --auto --merge)",
@@ -416,4 +437,5 @@ Not checked:
 - The workflow text of step 7 was not run.
 - Whether the workspace folder is under git, and which login `git push` uses in the agents' Windows account.
 - Whether gitleaks needs `pull-requests: read`.
-- T-077's own texts (not built yet).
+- T-077's own texts (round 1 built and sent back; fix round 1 of 2026-12-06 not built yet).
+- Step 4a's ruleset behaviour on GitHub (written from the security reviewer's advice; not tried).

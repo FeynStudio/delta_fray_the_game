@@ -298,3 +298,7 @@ Decided by human in session, 2026-12-06: "human/* ruleset (Recommended)" (D2, H5
 Context: AUTO_MERGE_CHECKLIST D2, closing the H5b gap (T-071 security round 1 issue 5, round 2 issue 9). Not a merge or push approval.
 Decided by human in session, 2026-12-06: "Build T-077 first (Recommended)" (D3: T-077 is set READY and built before the checklist starts; checklist step 1 applies its HA1)
 Context: AUTO_MERGE_CHECKLIST D3; the human go-ahead to build T-077 (Status READY set by the main session on it). Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Narrow allows (Recommended)" (T-077 fix round: the coordinator amends the brief to replace the broad git -C <worktree> allow with exact allows for the commands agents use, asking for everything else, after confirming Claude Code rule matching from its docs; the owner rebuilds proposed/settings.json with a command-string test)
+Context: T-077 after review round 1 and security review round 1 (both CHANGES NEEDED). Not a merge or push approval.
+Decided by human in session, 2026-12-06: "Yes, add it (Recommended)" (add a checklist step: a GitHub ruleset on task/* and bookkeeping/* that blocks force-push and deletion)
+Context: T-077 security round 1 risk for the human; goes into agent-team/AUTO_MERGE_CHECKLIST.md. Not a merge or push approval.
