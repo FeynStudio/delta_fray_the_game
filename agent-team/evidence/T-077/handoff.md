@@ -1,5 +1,46 @@
-## Handoff T-077 fix round 1 and 1b (owner, 2026-12-06)
+## Handoff T-077 fix round 2 (owner, 2026-12-07)
 - Status: DONE
+- Why: the CI security job failed on the pull request. Semgrep rule javascript.lang.security.audit.detect-non-literal-regexp is blocking, and it flagged commands.probe.mjs lines 21 to 23, which built `new RegExp(...)` from rule text.
+- Decision: Decided by human in session, 2026-12-06: "Fix round 2 (Recommended)"
+- What changed: agent-team/evidence/T-077/commands.probe.mjs only.
+  - The RegExp-based rule compiler is replaced by a hand-written glob matcher with no RegExp built from variables and no `// nosemgrep`.
+  - The semantics are the same:
+    - `*` matches any text, spaces included.
+    - A rule is anchored at both ends.
+    - A trailing ` *` that is the rule's only `*` also matches the bare command, or the command followed by a space and any text.
+    - Any other trailing ` *` needs a space and at least one more character.
+    - A final `:*` is read as ` *`.
+  - The table, the tests and every other function are unchanged.
+  - apply.probe.mjs had no RegExp constructor (regex literals only) and is unchanged. proposed/settings.json and proposed/AGENTS.md are untouched, so the trailing-space helper was not run.
+- Deliverable commits:
+  - 68f2072: the glob matcher. The file grew to 308 lines, over the brief's 300-line limit.
+  - 121b78c: the same matcher compacted to 294 lines, with the same results. This is the latest commit that changes a deliverable.
+- Evidence commits: 0f9d135 (negative-fix2.txt), 2131c52 (fix2 verify log), then the commit with this handoff and scope-fix2.txt.
+- Evidence:
+  - Search: the Grep tool on agent-team/evidence/T-077/*.mjs for `RegExp\(|new RegExp`.
+    - Before the change it matched commands.probe.mjs lines 21, 22 and 23 only.
+    - After the change, before each commit, it found no matches (probe-fix2.txt, commands-fix2.txt, scope-fix2.txt).
+  - commands.probe.mjs on the compacted matcher: exit 0, 4 pass, 0 fail. All 122 results are identical to commands.txt: A01 to A36 allow, D01 to D72 deny, N01 to N14 none, and 'suffix' with 154 checked and 0 found (commands-fix2.txt).
+  - apply.probe.mjs: exit 0, 2 pass, 0 fail (probe-fix2.txt).
+  - Nine negative controls, each giving exactly 1 fail in the named test (negative-fix2.txt):
+    - neg-space, neg-allow, neg-deny and neg-line5 ran on 68f2072. Their files are identical in 121b78c.
+    - neg-broad, neg-push, neg-overmatch, neg-suffix and neg-split ran on 121b78c.
+    - `status --short` after the last undo printed nothing.
+  - verify.sh `--label fix2`: log header commit 0f9d135, dirty: no, RESULT: PASS, tests 557 (pass 556, fail 0, skipped 1). Same N.
+  - guards.sh exit 0 on 0f9d135's tree, run right after the fix2 verify.
+  - Scope (scope-fix2.txt):
+    - Only agent-team/evidence/T-077/ differs from BASE c491067. The diff of AGENTS.md, .claude/settings.json, tests/ and scripts/ is empty.
+    - commands.probe.mjs is 294 lines (limit 300) and apply.probe.mjs is 110 (limit 130).
+    - proposed/settings.json against the live file is still 26 added, 2 deleted.
+    - The fix-round-2 change to the deliverables is 21 added and 9 deleted lines in commands.probe.mjs only.
+- Not verified: I did not run semgrep locally; it is not on the brief's command list. The removal of every variable-built RegExp is shown by the Grep search only. Whether the CI security job passes will show on the next push.
+- Owner choice:
+  - The first fix-round-2 commit (68f2072) went over the 300-line limit. I noticed this while running the controls, compacted the matcher in 121b78c, re-ran the command test, and redid the five command-probe controls on 121b78c.
+  - `git diff --numstat 7edb388 -- <deliverables>` in scope-fix2.txt is a diff form not named in the command list. I used it only to measure the fix-round size.
+- Follow-ups: none new.
+
+## Handoff T-077 fix round 1 and 1b (owner, 2026-12-06)
+- Status: DONE (superseded by fix round 2 above for commands.probe.mjs; everything else below still holds)
 - What changed (all under agent-team/evidence/T-077/):
   - proposed/settings.json: rebuilt to Coordinator choices (fix round 1 and 1b).
     - Removed: the broad allow `Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* *)` and the deny `Bash(git -C * merge *)`.
