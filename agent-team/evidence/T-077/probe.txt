@@ -1,0 +1,18 @@
+T-077 Done-when 3, on commit 4db1366
+Command: node --test <worktree>/agent-team/evidence/T-077/apply.probe.mjs
+Exit code: 0
+Whole output:
+✔ settings (5.4705ms)
+ℹ settings: allow +3, deny +29, paths compared 26
+✔ agents (0.593ms)
+ℹ agents: base lines 37, proposed lines 40
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.6987
+
+Note on line endings: AGENTS.md is stored with LF in git and checked out with CRLF (core.autocrlf=true, no .gitattributes rule for *.md). proposed/AGENTS.md is the same (git ls-files --eol: i/lf w/crlf for both). The Write tool first wrote proposed/AGENTS.md with LF in the working copy, so the first probe run before the commit failed only the last 'agents' assertion (line ending: false !== true); every content assertion passed. After commit 4db1366 a scratch edit and `git checkout -- agent-team/evidence/T-077/proposed/AGENTS.md` rewrote the working copy with CRLF, and the run above passed.
