@@ -9,18 +9,44 @@ const SETTINGS = JSON.parse(readFileSync(join(HERE, 'proposed', 'settings.json')
 const P = 'C:/Projects/my_ai_agent_company/.worktrees/product-a';
 const WRAPPERS = ['time', 'nice', 'nohup', 'command', 'builtin', 'noglob'];
 
-const escape = (text) => text.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
-const wild = (text) => text.split('*').map(escape).join('[\\s\\S]*');
+function glob(text, pattern) {
+  const pieces = pattern.split('*');
+  if (pieces.length === 1) return text === pattern;
+  const first = pieces[0];
+  const last = pieces[pieces.length - 1];
+  if (text.length < first.length + last.length) return false;
+  if (!text.startsWith(first) || !text.endsWith(last)) return false;
+  let at = first.length;
+  const end = text.length - last.length;
+  for (const piece of pieces.slice(1, -1)) {
+    const found = text.indexOf(piece, at);
+    if (found === -1 || found + piece.length > end) return false;
+    at = found + piece.length;
+  }
+  return true;
+}
 
 function compile(entry) {
-  const match = entry.match(/^Bash\(([\s\S]*)\)$/);
-  if (match === null) return null;
-  let body = match[1];
+  if (!entry.startsWith('Bash(') || !entry.endsWith(')')) return null;
+  let body = entry.slice('Bash('.length, -1);
   if (body.endsWith(':*')) body = body.slice(0, -2) + ' *';
   const stars = body.split('*').length - 1;
-  if (body.endsWith(' *') && stars === 1) return new RegExp('^' + escape(body.slice(0, -2)) + '(?: [\\s\\S]*)?$');
-  if (body.endsWith(' *')) return new RegExp('^' + wild(body.slice(0, -2)) + ' [\\s\\S]+$');
-  return new RegExp('^' + wild(body) + '$');
+  if (body.endsWith(' *') && stars === 1) {
+    const prefix = body.slice(0, -2);
+    return { test: (text) => text === prefix || text.startsWith(prefix + ' ') };
+  }
+  if (body.endsWith(' *')) {
+    const head = body.slice(0, -2);
+    return {
+      test: (text) => {
+        for (let i = 0; i < text.length - 1; i += 1) {
+          if (text[i] === ' ' && glob(text.slice(0, i), head)) return true;
+        }
+        return false;
+      }
+    };
+  }
+  return { test: (text) => glob(text, body) };
 }
 
 const rules = (list) => (list ?? []).map(compile).filter((rule) => rule !== null);
