@@ -1,0 +1,11 @@
+Pasted with the Write tool from the tool output, on code commit 0d1b100 (fix round 1; BASE 0bead25). The same result was recorded on the first code commit ffd3927.
+
+Grep tool, pattern `^import|child_process|fetch\(|http|WebSocket|import\(|require\(|console\.`, file scripts/merge-eligibility.mjs, output mode content:
+1:import { readFileSync } from 'node:fs';
+2:import { dirname, resolve } from 'node:path';
+3:import { fileURLToPath, pathToFileURL } from 'node:url';
+
+Only the three import lines match: every import names a `node:` module; no child_process, fetch(, http, WebSocket, import(, require( or console. appears.
+
+`git -C <your worktree path> diff 0bead25 -- tests/child-process.test.js`:
+(no output)

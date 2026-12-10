@@ -1,0 +1,116 @@
+Copied from tool output with the Write tool (2026-12-06). The sixteen negative controls of Done-when 6, each a scratch edit of scripts/merge-eligibility.mjs only, made on code commit 5d9b04f, never committed, shown with `git -C <your worktree path> diff HEAD -- scripts/merge-eligibility.mjs` and undone with `git -C <your worktree path> checkout -- scripts/merge-eligibility.mjs` before the next. Each was run as `cd <your worktree path> && ./scripts/verify.sh T-082 --feature config --label negative-<name>`; every run printed `commit: 5d9b04f`, `dirty: yes`, `FAIL unit tests` and `RESULT: FAIL` (guards, lint and the config checks passed). The failing tests named are from each log's `✖` lines.
+
+== negative-canonical (fails as) ==
+@@ -294,7 +294,7 @@ function readRecord(text, name) {
+-  return text === JSON.stringify(data, null, 2) + '\n' ? data : null;
++  return data;
+Failed: as.
+
+== negative-verdict-set (fails as) ==
+@@ -277,7 +277,7 @@
+ function validRound(round) {
+-  if (!hasKeys(round, ROUND_KEYS) || !KINDS.includes(round.kind) || !VERDICTS.includes(round.verdict)) return false;
++  if (!hasKeys(round, ROUND_KEYS) || !KINDS.includes(round.kind)) return false;
+Failed: as.
+
+== negative-commit-form (fails as) ==
+@@ -279,7 +279,7 @@
+-  return is(COMMIT, round.reviewedCommit) && is(COMMIT, round.codeCommit) && ['PASS', 'FAIL'].includes(round.handoffCheck) && is(DATE, round.date);
++  return ['PASS', 'FAIL'].includes(round.handoffCheck) && is(DATE, round.date);
+Failed: as.
+
+== negative-task-name (fails as) ==
+@@ -289,7 +289,7 @@ function readRecord(text, name) {
+-  if (!hasKeys(data, RECORD_KEYS) || data.schema !== 1 || !is(TASK_ID, data.task) || name !== data.task + '.json') return null;
++  if (!hasKeys(data, RECORD_KEYS) || data.schema !== 1 || !is(TASK_ID, data.task)) return null;
+Failed: as.
+
+== negative-order (fails at) ==
+@@ -304,7 +304,6 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  if (KINDS.some((kind) => byKind[kind].some((round, index) => round.round !== index + 1))) reasons.push('review record rounds of one kind are not numbered 1, 2, 3 in order');
+Failed: at.
+
+== negative-required (fails av) ==
+@@ -308,7 +308,7 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-    if (required && byKind[kind].length === 0) reasons.push('review record has no ' + kind + ' round, and one is required');
++    if (required && byKind[kind].length < 0) reasons.push('review record has no ' + kind + ' round, and one is required');
+Failed: av.
+
+== negative-approve (fails av) ==
+@@ -311,7 +311,7 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  for (const [kind, round] of lasts) if (round.verdict !== 'APPROVE') reasons.push('last ' + kind + ' round in the review record is not APPROVE');
++  for (const [kind] of lasts) if (byKind[kind][0].verdict !== 'APPROVE') reasons.push('last ' + kind + ' round in the review record is not APPROVE');
+Failed: ar, at, au, av, aw, ay.
+
+== negative-head (fails au) ==
+@@ -314,7 +314,6 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  for (const [kind, round] of lasts) if (round.reviewedCommit !== head) reasons.push('last ' + kind + " round in the review record did not review the branch's head commit");
+Failed: au.
+
+== negative-handoff (fails av) ==
+@@ -313,7 +313,6 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  for (const [kind, round] of lasts) if (round.handoffCheck === 'FAIL') reasons.push('last ' + kind + ' round in the review record has a failed handoff check');
+Failed: av.
+
+== negative-question (fails av) ==
+@@ -315,7 +315,6 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  if (data.openQuestions.length > 0) reasons.push('the review record lists a question for the human (human merge)');
+Failed: av, ay.
+
+== negative-status-line (fails aw) ==
+@@ -299,7 +299,7 @@ function readRecord(text, name) {
+-  const reasons = lines[1] === READY_STATUS ? [] : ['brief line 2 is not exactly "Status: IN REVIEW"'];
++  const reasons = checkBrief(brief, paths).filter((reason) => reason.startsWith('brief Status'));
+Failed: aw.
+
+== negative-title-line (fails aw) ==
+@@ -302,7 +302,6 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  if (!lines[0].startsWith('# ' + data.task + ' ')) reasons.push("brief line 1 does not name the review record's task");
+Failed: aw.
+
+== negative-no-record (fails q) ==
+@@ -353,7 +353,7 @@ export function run(argv, readText, defaultSettings) {
+-  else if (texts.brief !== undefined) reasons.push(...checkBrief(texts.brief, paths), NO_RECORD);
++  else if (texts.brief !== undefined) reasons.push(...checkBrief(texts.brief, paths));
+Failed: q.
+
+== negative-reviews-path (fails ax) ==
+@@ -7,7 +7,7 @@ const NEWLINE = '\n';
+-const HUMAN_ONLY_FOLDERS = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/', 'agent-team/reviews/', 'agent-team/tasks/'];
++const HUMAN_ONLY_FOLDERS = ['agent-team/design/', 'agent-team/evals/', 'agent-team/plans/', 'agent-team/tasks/'];
+Failed: ax.
+
+== negative-brief-question (fails ay) ==
+@@ -301,7 +301,7 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  if (data === null) return [...reasons, 'review record is not in the fixed form', ...checkBriefQuestions(brief)];
++  if (data === null) return [...reasons, 'review record is not in the fixed form'];
+@@ -316,7 +316,7 @@ export function checkRecord({ record, name, brief, head, paths }) {
+-  return [...reasons, ...checkBriefQuestions(brief)];
++  return reasons;
+Failed: aw, ay.
+
+== negative-brief-hidden (fails ay) ==
+@@ -269,7 +269,7 @@ export function checkBriefQuestions(text) {
+-  if (/\r(?!\n)/.test(text) || kept.some(unsafe) || before.foreign) reasons.push(HIDDEN);
++  if (/\r(?!\n)/.test(text)) reasons.push(HIDDEN);
+Failed: aw, ay.
+
+== after the last undo ==
+$ git -C <your worktree path> status --short
+?? agent-team/evidence/T-082/negative-approve/
+?? agent-team/evidence/T-082/negative-brief-hidden/
+?? agent-team/evidence/T-082/negative-brief-question/
+?? agent-team/evidence/T-082/negative-canonical/
+?? agent-team/evidence/T-082/negative-commit-form/
+?? agent-team/evidence/T-082/negative-handoff/
+?? agent-team/evidence/T-082/negative-head/
+?? agent-team/evidence/T-082/negative-no-record/
+?? agent-team/evidence/T-082/negative-order/
+?? agent-team/evidence/T-082/negative-question/
+?? agent-team/evidence/T-082/negative-required/
+?? agent-team/evidence/T-082/negative-reviews-path/
+?? agent-team/evidence/T-082/negative-status-line/
+?? agent-team/evidence/T-082/negative-task-name/
+?? agent-team/evidence/T-082/negative-title-line/
+?? agent-team/evidence/T-082/negative-verdict-set/
+No change to scripts/merge-eligibility.mjs.

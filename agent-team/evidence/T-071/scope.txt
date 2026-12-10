@@ -1,0 +1,86 @@
+Copied with the Write tool from the tool output, the last evidence step of fix round 1 (BASE 0bead25, latest code commit 0d1b100; all evidence staged at the time; the scope.txt and handoff.md line counts below are those of their round-0 versions, rewritten after this output).
+
+`git -C <your worktree path> diff --stat 0bead25`:
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-071/after-repro.txt          |  76 +++
+ agent-team/evidence/T-071/after/after-config.log   | 568 +++++++++++++++++
+ agent-team/evidence/T-071/after/config.json        |  11 +
+ agent-team/evidence/T-071/before-repro.txt         |  29 +
+ agent-team/evidence/T-071/before.txt               |  12 +
+ agent-team/evidence/T-071/before/before-config.log | 556 +++++++++++++++++
+ agent-team/evidence/T-071/before/config.json       |  11 +
+ agent-team/evidence/T-071/code-check.txt           |  11 +
+ agent-team/evidence/T-071/featuremap-diff.txt      |  15 +
+ agent-team/evidence/T-071/fix1-before-repro.txt    |  55 ++
+ agent-team/evidence/T-071/handoff.md               |  62 ++
+ .../evidence/T-071/negative-emphasis/config.json   |  11 +
+ .../negative-emphasis/negative-emphasis-config.log | 695 +++++++++++++++++++++
+ .../T-071/negative-fence-close/config.json         |  11 +
+ .../negative-fence-close-config.log                | 595 ++++++++++++++++++
+ .../evidence/T-071/negative-hidden/config.json     |  11 +
+ .../negative-hidden/negative-hidden-config.log     | 666 ++++++++++++++++++++
+ .../evidence/T-071/negative-indented/config.json   |  11 +
+ .../negative-indented/negative-indented-config.log | 591 ++++++++++++++++++
+ .../evidence/T-071/negative-outside/config.json    |  11 +
+ .../negative-outside/negative-outside-config.log   | 620 ++++++++++++++++++
+ .../evidence/T-071/negative-raw-html/config.json   |  11 +
+ .../negative-raw-html/negative-raw-html-config.log | 595 ++++++++++++++++++
+ .../T-071/negative-review-heading/config.json      |  11 +
+ .../negative-review-heading-config.log             | 588 +++++++++++++++++
+ .../evidence/T-071/negative-space/config.json      |  11 +
+ .../T-071/negative-space/negative-space-config.log | 588 +++++++++++++++++
+ .../T-071/negative-unread-verdict/config.json      |  11 +
+ .../negative-unread-verdict-config.log             | 620 ++++++++++++++++++
+ .../T-071/negative-unread-wording/config.json      |  11 +
+ .../negative-unread-wording-config.log             | 595 ++++++++++++++++++
+ agent-team/evidence/T-071/repro.probe.mjs          |  77 +++
+ agent-team/evidence/T-071/scope.txt                |  66 ++
+ agent-team/evidence/T-071/scratch-changes.txt      | 124 ++++
+ agent-team/evidence/T-071/unit-test.txt            |  51 ++
+ scripts/merge-eligibility.mjs                      |  91 ++-
+ tests/merge-eligibility.test.js                    | 103 ++-
+ 38 files changed, 8159 insertions(+), 24 deletions(-)
+
+`git -C <your worktree path> diff --numstat 0bead25`:
+1	1	agent-team/FEATURE_MAP.md
+76	0	agent-team/evidence/T-071/after-repro.txt
+568	0	agent-team/evidence/T-071/after/after-config.log
+11	0	agent-team/evidence/T-071/after/config.json
+29	0	agent-team/evidence/T-071/before-repro.txt
+12	0	agent-team/evidence/T-071/before.txt
+556	0	agent-team/evidence/T-071/before/before-config.log
+11	0	agent-team/evidence/T-071/before/config.json
+11	0	agent-team/evidence/T-071/code-check.txt
+15	0	agent-team/evidence/T-071/featuremap-diff.txt
+55	0	agent-team/evidence/T-071/fix1-before-repro.txt
+62	0	agent-team/evidence/T-071/handoff.md
+11	0	agent-team/evidence/T-071/negative-emphasis/config.json
+695	0	agent-team/evidence/T-071/negative-emphasis/negative-emphasis-config.log
+11	0	agent-team/evidence/T-071/negative-fence-close/config.json
+595	0	agent-team/evidence/T-071/negative-fence-close/negative-fence-close-config.log
+11	0	agent-team/evidence/T-071/negative-hidden/config.json
+666	0	agent-team/evidence/T-071/negative-hidden/negative-hidden-config.log
+11	0	agent-team/evidence/T-071/negative-indented/config.json
+591	0	agent-team/evidence/T-071/negative-indented/negative-indented-config.log
+11	0	agent-team/evidence/T-071/negative-outside/config.json
+620	0	agent-team/evidence/T-071/negative-outside/negative-outside-config.log
+11	0	agent-team/evidence/T-071/negative-raw-html/config.json
+595	0	agent-team/evidence/T-071/negative-raw-html/negative-raw-html-config.log
+11	0	agent-team/evidence/T-071/negative-review-heading/config.json
+588	0	agent-team/evidence/T-071/negative-review-heading/negative-review-heading-config.log
+11	0	agent-team/evidence/T-071/negative-space/config.json
+588	0	agent-team/evidence/T-071/negative-space/negative-space-config.log
+11	0	agent-team/evidence/T-071/negative-unread-verdict/config.json
+620	0	agent-team/evidence/T-071/negative-unread-verdict/negative-unread-verdict-config.log
+11	0	agent-team/evidence/T-071/negative-unread-wording/config.json
+595	0	agent-team/evidence/T-071/negative-unread-wording/negative-unread-wording-config.log
+77	0	agent-team/evidence/T-071/repro.probe.mjs
+66	0	agent-team/evidence/T-071/scope.txt
+124	0	agent-team/evidence/T-071/scratch-changes.txt
+51	0	agent-team/evidence/T-071/unit-test.txt
+69	22	scripts/merge-eligibility.mjs
+102	1	tests/merge-eligibility.test.js
+
+Only scripts/merge-eligibility.mjs, tests/merge-eligibility.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-071/ changed.
+The three code and map files: 91 + 103 + 2 = 196 added plus deleted (under 250). repro.probe.mjs: 77 lines (under 150).
+The config.json files are written by verify.sh's config checks next to each log.

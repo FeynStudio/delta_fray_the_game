@@ -1,0 +1,80 @@
+Copied with the Write tool from tool output, on BASE 4597559 (origin/master after the T-071 merge), nothing changed. Test timings were removed from the node --test lines.
+
+$ git -C <your worktree path> log --oneline -5 -- scripts/merge-eligibility.mjs
+0d1b100 T-071 fix round 1: B10 and B11 fail closed on fence pairing, indented code, raw HTML, unreadable Review wording and non-ASCII; tests ak to an
+ffd3927 T-071: merge eligibility check fails closed on unreadable review records
+4a5ef55 T-063 fix round 2: hand-written deny-pattern matcher instead of RegExp, test ab, fix2-before evidence
+ce4f803 T-063 fix round 1: verdict, heading, section, deny-list and human-merge list rules
+d4a2c1d T-063: merge eligibility check
+
+$ git -C <your worktree path> rev-parse --short HEAD
+4597559
+
+$ cd <your worktree path> && ./scripts/verify.sh T-081 --feature config --label before
+commit: 4597559  branch: task/T-081-review-record-allow-list  2026-12-05T06:30:31Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test count N, from agent-team/evidence/T-081/before/before-config.log:
+ℹ tests 546
+ℹ suites 1
+ℹ pass 545
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+N = 546.
+
+$ node --test <your worktree path>/tests/merge-eligibility.test.js
+✔ a. allowed paths give no reason
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list
+✔ c. path probes each give at least one reason
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased
+✔ e. the check itself is human-merged even with an empty deny list
+✔ f. payment and money paths are human-merged; display and replay are not
+✔ g. unreadable lines, an empty list and CRLF line ends
+✔ h. an approved brief in review with tests-only paths gives no reason
+✔ i. a Status other than IN REVIEW is named in the reason
+✔ j. the last review round must start with APPROVE
+✔ k. security review: required for scripts/, and its last round must start with APPROVE
+✔ l. a recorded design review makes the change human-merged
+✔ m. a failed handoff check in Review blocks; a pass or a FAIL line elsewhere does not
+✔ n. an open question for the human in Decisions blocks; an agent decision does not
+✔ o. a review round heading outside the Review section does not count
+✔ p. report gives the result lines and exit code
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged
+✔ s. only APPROVE or APPROVE (notes) passes as a verdict value
+✔ t. round headings in any case or indented, and verdicts with any list marker
+✔ u. a verdict line not under its own review round heading blocks
+✔ v. every Review section is read, a lower-case heading too, and a ## round heading stays inside Review
+✔ w. blockers in any case and list form, and in every Decisions section
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings
+✔ y. the money terms coin and stripe are human-merged
+✔ z. a quoted line alone cannot be read safely
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing
+✔ ab. a deny pattern of many ** folders against a deep path gives no match and finishes
+✔ ac. a review round heading or verdict line outside ## Review blocks
+✔ ad. a heading that reads Review but is not exactly ## Review blocks
+✔ ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed
+✔ af. open questions in plural, emphasis and every Decisions heading form block
+✔ ag. emphasis, numbered markers and label spacing in Review are read
+✔ ah. an HTML comment or a review record inside a code fence blocks
+✔ ai. a line in Review that holds verdict: but is not a verdict line blocks
+✔ aj. a Status label in another case blocks; an emphasised Status label does not
+✔ ak. a fence line that does not close the open fence exactly blocks
+✔ al. a review record in an indented code block blocks
+✔ am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks
+✔ an. a raw HTML block in the brief blocks
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
