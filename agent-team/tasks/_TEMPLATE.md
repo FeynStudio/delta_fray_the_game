@@ -18,6 +18,7 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
 
 ## Out of scope
 - [Things not to touch]
+- [Only if the task adds, renames or removes a child_process call in scripts/ or tests/: the pinned call list in protected tests/child-process.test.js changes too and only the human edits it; name the exact list entry (file and function name) and put the human's edit in a "For the human (before an owner starts)" section of the brief]
 
 ## Commands the owner runs
 Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
