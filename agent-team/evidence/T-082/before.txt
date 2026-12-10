@@ -1,0 +1,38 @@
+Copied from tool output with the Write tool (2026-12-06), BASE = origin/master 40a4be82ab4e8e33d01a2bb58102f14f19ae9938 (40a4be8).
+
+$ git -C <your worktree path> rev-parse HEAD
+40a4be82ab4e8e33d01a2bb58102f14f19ae9938
+
+$ git -C <your worktree path> diff 79da6c7 -- scripts/merge-eligibility.mjs tests/merge-eligibility.test.js
+(no output, exit 0: T-081's code at 79da6c7 is on BASE)
+
+$ cd <your worktree path> && ./scripts/verify.sh T-082 --feature config --label before
+commit: 40a4be8  branch: task/T-082-verdicts-as-data  2026-12-06T07:09:23Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test summary in agent-team/evidence/T-082/before/before-config.log:
+ℹ tests 549
+ℹ pass 548
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+N = 549 (unit-test count).
+
+$ node --test <your worktree path>/tests/merge-eligibility.test.js
+(last lines)
+✔ aq. a brief made from the template with a fixed-form record is eligible (0.7918ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.4849

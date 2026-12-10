@@ -1,0 +1,11 @@
+Copied with the Write tool from tool output. First run on the staged change; re-run on fix round 1 code commit 79da6c7 with the same output (the three import lines only; the child-process test diff empty).
+
+Grep tool, pattern `^import|child_process|fetch\(|http|WebSocket|import\(|require\(|console\.` on scripts/merge-eligibility.mjs, content mode:
+1:import { readFileSync } from 'node:fs';
+2:import { dirname, resolve } from 'node:path';
+3:import { fileURLToPath, pathToFileURL } from 'node:url';
+
+Every import names a node: module. No line holds child_process, fetch(, http, WebSocket, import(, require( or console. (the only hits are the three import lines).
+
+$ git -C <your worktree path> diff 4597559 -- tests/child-process.test.js
+(no output)
