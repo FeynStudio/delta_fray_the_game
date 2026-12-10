@@ -1,0 +1,43 @@
+T-077 fix round 2, scope, run on commit 2131c52 (BASE c491067)
+scope-fix2.txt and the updated handoff.md were written after these commands and are the only files changed after them, both under agent-team/evidence/T-077/.
+
+git -C <worktree> diff --numstat c491067 (every file is under agent-team/evidence/T-077/)
+579	0	agent-team/evidence/T-077/after/after-config.log
+11	0	agent-team/evidence/T-077/after/config.json
+110	0	agent-team/evidence/T-077/apply.probe.mjs
+18	0	agent-team/evidence/T-077/before.txt
+579	0	agent-team/evidence/T-077/before/before-config.log
+11	0	agent-team/evidence/T-077/before/config.json
+142	0	agent-team/evidence/T-077/commands-fix2.txt
+294	0	agent-team/evidence/T-077/commands.probe.mjs
+139	0	agent-team/evidence/T-077/commands.txt
+11	0	agent-team/evidence/T-077/fix1/config.json
+579	0	agent-team/evidence/T-077/fix1/fix1-config.log
+11	0	agent-team/evidence/T-077/fix2/config.json
+579	0	agent-team/evidence/T-077/fix2/fix2-config.log
+75	0	agent-team/evidence/T-077/handoff.md
+225	0	agent-team/evidence/T-077/negative-fix1.txt
+136	0	agent-team/evidence/T-077/negative-fix2.txt
+160	0	agent-team/evidence/T-077/negative.txt
+16	0	agent-team/evidence/T-077/probe-fix1.txt
+21	0	agent-team/evidence/T-077/probe-fix2.txt
+18	0	agent-team/evidence/T-077/probe.txt
+40	0	agent-team/evidence/T-077/proposed/AGENTS.md
+55	0	agent-team/evidence/T-077/proposed/settings.json
+57	0	agent-team/evidence/T-077/scope-fix1.txt
+33	0	agent-team/evidence/T-077/scope.txt
+apply.probe.mjs: 110 lines (under 130). commands.probe.mjs: 294 lines (under 300).
+
+git -C <worktree> diff c491067 -- AGENTS.md .claude/settings.json tests/ scripts/
+(no output)
+
+git -C <worktree> diff --no-index --numstat .claude/settings.json agent-team/evidence/T-077/proposed/settings.json (exit code 1, normal for a diff with changes)
+26	2	{.claude => agent-team/evidence/T-077/proposed}/settings.json
+(unchanged from fix round 1b: proposed/settings.json was not touched in fix round 2)
+
+Fix round 2 change to the deliverables, against the end of fix round 1b (7edb388):
+git -C <worktree> diff --numstat 7edb388 -- agent-team/evidence/T-077/proposed agent-team/evidence/T-077/apply.probe.mjs agent-team/evidence/T-077/commands.probe.mjs
+21	9	agent-team/evidence/T-077/commands.probe.mjs
+(only commands.probe.mjs changed; proposed/AGENTS.md, proposed/settings.json and apply.probe.mjs unchanged)
+
+Grep tool, pattern "RegExp\(|new RegExp", path agent-team/evidence/T-077, glob *.mjs: No matches found.

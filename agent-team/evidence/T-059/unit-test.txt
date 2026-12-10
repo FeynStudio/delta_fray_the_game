@@ -1,0 +1,15 @@
+Copied from the tool output of: node --test <your worktree path>/tests/template-fixed-text.test.js (on commit 1d55d7e, template unchanged from the commit). Exit code 0.
+
+✔ the Done when section holds the fixed-text line once, as a whole line (0.6847ms)
+✔ the template holds no backticked lone slash or backslash (0.5036ms)
+✔ the whole template holds the fixed-text line exactly once (0.1128ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.7774
+
+Test names map to the brief's Coordinator choices: a = "the Done when section holds the fixed-text line once, as a whole line"; b = "the template holds no backticked lone slash or backslash"; c = "the whole template holds the fixed-text line exactly once".

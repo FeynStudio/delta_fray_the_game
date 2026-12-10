@@ -1,0 +1,12 @@
+Copied from the Grep and Glob tool output and the before verify.sh log, on BASE 53b84f7 (master HEAD, branch task/T-064-decide-and-flag).
+
+verify.sh T-064 --feature config --label before: RESULT: PASS (log: agent-team/evidence/T-064/before/before-config.log)
+Unit-test count before: tests 506, pass 505, fail 0, skipped 1.
+
+Grep "human answers only|Agent decision" in agent-team/tasks/_TEMPLATE.md:
+47:(human answers only, one line each, also copied to agent-team/DECISIONS.md)
+So the template holds "human answers only" (line 47) and no "Agent decision".
+
+Glob tests/template-decisions.test.js:
+No files found
+So tests/template-decisions.test.js does not exist.

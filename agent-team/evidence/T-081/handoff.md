@@ -1,0 +1,63 @@
+# T-081 handoff (owner)
+
+- Status: DONE
+- What changed:
+  - scripts/merge-eligibility.mjs: the brief reader is rebuilt as the allow-list in the brief's Coordinator choices: G1 to G6 (B10), before-zone B8, B9 and B6 on letters, the zone grammar Z0 to Z6 with the Text rules (B11), B12 round order, new B10 and B11 strings; paths mode, B1, exports and imports unchanged.
+  - tests/merge-eligibility.test.js: HIDDEN and UNREAD constants changed; expected values in j, l, m, s, t, u, v, w, ac, ad, ag, ah, ak, al, an changed (list below); new tests ao (rows A1 to A57: A1 to A36 from the brief, A37 and A38 from c908ac3, A39 to A57 from fix round 1), ap (C1 to C6) and aq (template brief).
+  - agent-team/FEATURE_MAP.md: the "Merge eligibility check (T-063)" line rewritten in place (1 deleted, 1 added), including the fix round 1 rules and limits.
+  - agent-team/evidence/T-081/: repro.probe.mjs, before.txt, before/, before-repro.txt, after-repro.txt, unit-test.txt, code-check.txt, the seventeen negative-* folders, scratch-changes.txt, featuremap-diff.txt, after/, scope.txt, this handoff.
+- Evidence: before (BASE 4597559: verify.sh before RESULT: PASS, dirty: no, N = 546 unit tests; merge-eligibility 40 pass; every R2 row gives [] on BASE) -> after (latest code commit 79da6c7: verify.sh after RESULT: PASS, dirty: no, 549 unit tests = N + 3, 548 pass, 1 skipped, 0 fail; merge-eligibility 43 pass 0 fail; probe 36 of 36 rows ok and briefs scan unchanged, exit 0; guards.sh exit 0; all seventeen negative controls on 79da6c7 give FAIL unit tests and RESULT: FAIL with test ao failing). Paths: agent-team/evidence/T-081/before.txt, before-repro.txt, after-repro.txt, unit-test.txt, code-check.txt, scratch-changes.txt, featuremap-diff.txt, scope.txt, after/after-config.log, negative-*/.
+- Not verified: no rendered-Markdown check of any brief (the reader is checked only against its own rules and the fixture table). The coordinator's expectation that T-070's FEATURE_MAP edit merges cleanly with this one was not checked.
+- Follow-ups: (1) a space-led continuation line directly after a Z5 handoff line (`Handoff check: PASS` then `  but FAIL ...`) still passes, since the Text rules do not ban PASS or FAIL and fix round 1 covers Z2 and Z3 only; the human sees one paragraph. Not changed here, to stay inside the directed rules and the size limit. (2) The size limit is now exactly met (see Size); any further rule needs a split or a raised limit.
+
+Latest code commit: 79da6c7 (from `git -C <your worktree path> log -1 --format=%h -- . ":(exclude)agent-team"`).
+
+Fix round 1 (review round 1 and security review round 1 of bfaa9f2, both CHANGES NEEDED; rules as directed by the main session, to be recorded in the brief by the coordinator):
+- Review issue 1: UNDERLINE now allows spaces or tabs after the run (`/^ *(?:=+|-+)[ \t]*$/`). Rows A39 (`---` + tab) and A40 (`===` + tab), each exactly [B10].
+- Review issue 2 and security issue 2: the Decisions section ends only at a column-0 ATX heading of level 1 or 2 (`/^#{1,2}(?:[ \t]|$)/`) whose letters do not start `decision`, or at the zone. Rows A41 to A47 (`##notaheading`, `- #3 was settled`, `- 2) #2 noted`, `- #1 note on scope`, `- 2## x`, `    ## end`, `> ## quoted`, each followed by `- Open question for the human: x`), each exactly [B6].
+- Security issue 1: in the zone, a line starting with a space whose previous non-blank line was a round heading or verdict line gives B11 (blank lines between are skipped, since an indented paragraph after a blank line still renders inside the verdict's list item), and a verdict line with trailing spaces gives B11. A verdict ending in a backslash already gave B11 (not a Z3 form). Rows A48 to A51 (continuation, continuation after a blank line, two-space hard break, backslash) include B11; A52 (a security verdict then `  (withdrawn)`) exactly [B11].
+- Security issue 3: B6 also tests the paragraph run: the line's letters joined to the lines before it since the last blank line or the last line starting (after white space and `>`) with `-`, `*`, `+`, a digit marker or `#`. Rows A53 to A55 (`- Open` + `  question for ...`, `> - Open` + `> question for ...`, `- Open` + lazy `question for ...`), each exactly [B6].
+- Security issue 4: owner choice B10 (not B11, whose string names ## Review): before the zone, a letter outside a to z and A to Z (Unicode letter class) in a heading-like line or a Decisions-section line gives B10. Rows A56 (Cyrillic O in "Open question") and A57 (Cyrillic e in "## Decisions"), each exactly [B10]. Still not covered, now a FEATURE_MAP known limit: a look-alike letter in body text before the zone (B8 on letters), and a false hit for a real non-ASCII letter in a heading or Decisions line.
+- Changed assertion: test s, `round(1, 'APPROVE   ')`: [] -> [UNREAD] (the new trailing-space rule).
+- Five new negative controls, one per new rule, each failing ao on 79da6c7: negative-underline-tab [A39], negative-decisions-end [A41], negative-continuation [A48, also s], negative-question-join [A53], negative-foreign [A56]. The twelve earlier controls were re-run on 79da6c7 too (scratch-changes.txt).
+- Briefs scan on 79da6c7: identical to before (81 scanned, 78 flagged, same counts), so the new rules flag no further brief on master.
+
+Work made outside the owner's session (found when the owner resumed on 2026-12-06; per the coordinator, likely a scheduled night-shift run around 22:00 on 2026-12-05, unconfirmed):
+- 704edb2 "T-081: eligibility check reads the Review record as an allow-list with G1 to G6, B12 and tests ao to aq". It committed the owner's staged files. Verified: the script and FEATURE_MAP equal what the owner staged (FEATURE_MAP blob 0858ac9 matches the owner's diff; script numstat 94+ 88-, test numstat 144+ 54-, as staged). It also committed a version of this handoff with a "Third attempt" paragraph the owner did not write (a further refused commit attempt, as that paragraph reports). That paragraph is not kept here.
+- c908ac3 "T-081: ao rows A37 and A38 so the fence and Text negative controls fail ao": two rows added to test ao and the unit-test.txt header changed. A37 is a `~~~` fence pair around a fake record, expecting B10. A38 is `underLast('  ### Review round 3', '  - Verdict: CHANGES NEEDED')`, expecting exactly [B11]. Verified: the owner's re-run controls show negative-fence fails ao only through A37 and negative-text fails ao only through A38, so without them Done-when 6 would not be met for those two controls. They go beyond the brief's table (A1 to A36); the probe still runs A1 to A36 only. Reviewers should decide whether to keep them.
+- Twelve untracked negative-* folders and one scratch edit left in scripts/merge-eligibility.mjs (`found.order = false`). Three of those logs named 704edb2, and none of their scratch edits were recorded. The owner recorded the leftover state in scratch-changes.txt, undid the edit (the script then equals c908ac3), and re-ran all twelve controls on c908ac3, overwriting every folder. Every committed negative-* log is the owner's run.
+
+Commit refusals in the owner's session (history): the first attempt chained git add, commit and rev-parse with `&&` and was refused; the second, the plain one-line `git -C <your worktree path> commit -m "..."`, was refused with "Permission to use Bash with command git -C <your worktree path> commit -m "T-081: merge eligibility check reads ## Review as an allow-list; G1 to G6, B12, tests ao to aq" has been denied." Neither was retried.
+
+Checks against the merged code (main session asked): `git log --oneline -5 -- scripts/merge-eligibility.mjs` on BASE lists 0d1b100, so T-071 is merged. The brief's line references (splitLines 92-94, normal and the regexes 132-139, sectionOf 141-149, hiddenRecord 156-175, rounds and verdicts 199-225, B6 233) match the merged file at 4597559. No mismatch found.
+
+R2 rows on BASE: every row marked R2 gives [] on BASE (before-repro.txt). C rows on BASE: A6 gives ["last review round is not APPROVE", T-071's B11], A11 gives [T-071's B11], A23 gives [B8]; the others give [].
+
+Briefs scan after the change (after-repro.txt, information only): 81 briefs scanned, 78 flagged (only T-003, T-005 and T-062 unflagged besides B1). Briefs per reason: B10 56; B11 61; B2 not APPROVE 10; B2 no round 14; B3 4; B7 7; B8 22; B6 7.
+
+Size after fix round 1: scripts/merge-eligibility.mjs 101+ 88-, tests/merge-eligibility.test.js 154+ 55-, FEATURE_MAP 1+ 1-: 400 changed lines in the three files (398 in the script and test, the pair the brief's stop rule counts), at the limit and not past it. repro.probe.mjs 96 lines.
+
+Negative controls (scratch-changes.txt; each on 79da6c7, dirty: yes, FAIL unit tests, RESULT: FAIL; first failing ao row in brackets): grammar (18 tests incl. ao [A18]), lone-cr (ao [A7]), entity (ao [A9]), fence (ah, ak, ao [A37]), html (ah, an, ao [A12]), code-span (ao [A13]), underline (ao [A31]), blank-before (ao [A36]), order (ao [A15]), outside (ac, ao [A19]), question (ao [A25]), text (t, al, am, ao [A38]), underline-tab (ao [A39]), decisions-end (ao [A41]), continuation (s, ao [A48]), question-join (ao [A53]), foreign (ao [A56]).
+
+Changed assertions (old expected -> new expected):
+- j: round(1, 'APPROVED'): [NOT_APPROVE] -> [NOT_APPROVE, UNREAD]; round(1, 'APPROVE (notes)'): [] -> [NOT_APPROVE, UNREAD]. Name: "must start with APPROVE" -> "must be exactly APPROVE".
+- l: `### Design Review round 1`: [DESIGN] -> [STRAY, UNREAD]. Owner choice: one assertion added, the same record with `### Design review round 1` gives [DESIGN], so B4 keeps a positive test (every earlier B4 test now uses a form the grammar rejects). Name extended.
+- m: `- Handoff check: FAIL, ...`: ['handoff check failed'] -> [UNREAD]. Name extended.
+- s: 'APPROVE | CHANGES NEEDED | REJECT' (review and security), 'APPROVE.', 'approve', 'APPROVE(notes)', 'APPROVE (notes)': each gains UNREAD after its old reason ('APPROVE (notes)' was []). Name: "only exactly APPROVE passes".
+- t: `### Review Round 2`: [NOT_APPROVE] -> [NOT_APPROVE, UNREAD]; `### Security Review round 1` + REJECT: [SEC] -> [STRAY, UNREAD]; `### REVIEW ROUND 1` and `  ### Review round 1`: [] -> [no round, STRAY, UNREAD]; `* Verdict:` and `  - verdict:` lines: [NOT_APPROVE] -> [UNREAD]. A local STRAY constant was added to write these. Name changed.
+- u: `### Notes` then verdict: [STRAY] -> [UNREAD]; second `## Review`: [STRAY] -> [UNREAD].
+- v: second Review section: [NOT_APPROVE] -> [NOT_APPROVE, UNREAD]; `## review`: [NOT_APPROVE] -> [no round, OUTSIDE, NOT_REVIEW]; `## Review round 3`: [NOT_APPROVE] -> [NOT_APPROVE, UNREAD]. Name changed.
+- w: lower-case design heading: [DESIGN] -> [STRAY, UNREAD]; `- Handoff check: fail` and `Handoff check: failed`: ['handoff check failed'] -> [UNREAD]; a Decisions section after Review: [QUESTION] -> [UNREAD]. Name changed.
+- ac: record after the zone: [OUTSIDE] -> [NOT_APPROVE, UNREAD]; `- Verdict line: ...` in Context: [] -> [OUTSIDE]. Name changed.
+- ad: seven near headings appended after the zone: includes NOT_REVIEW -> includes UNREAD; `## review`: [] -> [no round, OUTSIDE, NOT_REVIEW] (the loop now pairs each heading with its expected list); `## Review   ` stays []. Name changed.
+- ag: the three verdict forms: [NOT_APPROVE] -> [UNREAD]; `**Handoff check:** FAIL`: [handoff failed] -> [UNREAD]; `**Design review round 1**`: [DESIGN] -> [UNREAD]; `### **Review round 3**`: [NOT_APPROVE] -> [NOT_APPROVE, UNREAD]; `__Security verdict:__`: [SEC] -> [SEC, UNREAD]; `- **Verdict:** APPROVE`: [] -> [NOT_APPROVE, UNREAD]. Name changed.
+- ah: hidden(...) x3: [HIDDEN] -> [HIDDEN, UNREAD]; closed `npm ci` fence: [] -> [HIDDEN]. Name changed.
+- ak: three fence pairs: [HIDDEN] -> [HIDDEN, UNREAD]; two closed fences: [] -> [HIDDEN]. Name changed.
+- al: four-space record: includes HIDDEN -> includes UNREAD; tab verdict: [HIDDEN] -> [NOT_APPROVE, UNREAD]; three-space verdict: [] -> [NOT_APPROVE, UNREAD]. Name changed.
+- an: four raw HTML blocks: [HIDDEN] -> [HIDDEN, UNREAD].
+
+Owner choices:
+- `normal` keeps its list-marker regex constant LIST_MARKERS because B1 keeps `normal` unchanged; the brief lists LIST_MARKERS among the dropped names, but dropping it would change B1.
+- Blank, for G5 and G6, means a line of only spaces and tabs; in the zone, a line is skipped only when it is empty after trailing spaces are removed (a tab-only zone line gives B11).
+- The worktree was cut from origin/master after `git fetch origin`, as the main session asked (the brief's command names `master`).
+- I created a stray empty file at the worktree root by mistake and deleted it right away with `rm`, a command not on the brief's list. Nothing else was touched.

@@ -1,0 +1,33 @@
+T-077 Done-when 6, scope, run on commit d6d432c (BASE c491067)
+scope.txt and handoff.md were written after these commands and are the only files added after them, both under agent-team/evidence/T-077/.
+
+git -C <worktree> diff --stat c491067
+ agent-team/evidence/T-077/after/after-config.log   | 579 +++++++++++++++++++++
+ agent-team/evidence/T-077/after/config.json        |  11 +
+ agent-team/evidence/T-077/apply.probe.mjs          |  82 +++
+ agent-team/evidence/T-077/before.txt               |  18 +
+ agent-team/evidence/T-077/before/before-config.log | 579 +++++++++++++++++++++
+ agent-team/evidence/T-077/before/config.json       |  11 +
+ agent-team/evidence/T-077/negative.txt             | 160 ++++++
+ agent-team/evidence/T-077/probe.txt                |  18 +
+ agent-team/evidence/T-077/proposed/AGENTS.md       |  40 ++
+ agent-team/evidence/T-077/proposed/settings.json   |  44 ++
+ 10 files changed, 1542 insertions(+)
+
+git -C <worktree> diff --numstat c491067
+579	0	agent-team/evidence/T-077/after/after-config.log
+11	0	agent-team/evidence/T-077/after/config.json
+82	0	agent-team/evidence/T-077/apply.probe.mjs
+18	0	agent-team/evidence/T-077/before.txt
+579	0	agent-team/evidence/T-077/before/before-config.log
+11	0	agent-team/evidence/T-077/before/config.json
+160	0	agent-team/evidence/T-077/negative.txt
+18	0	agent-team/evidence/T-077/probe.txt
+40	0	agent-team/evidence/T-077/proposed/AGENTS.md
+44	0	agent-team/evidence/T-077/proposed/settings.json
+apply.probe.mjs: 82 lines (under 120).
+
+git -C <worktree> diff c491067 -- AGENTS.md .claude/settings.json tests/ scripts/
+(no output)
+
+Content diff of the deliverables against the live files: proposed/AGENTS.md is AGENTS.md with 1 changed and 3 added lines (37 to 40 lines); proposed/settings.json is .claude/settings.json with 3 allow entries added on 1 new line and 29 deny entries added on 12 new lines (31 to 44 lines). Checked by the probe (probe.txt).

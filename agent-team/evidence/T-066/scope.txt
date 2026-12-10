@@ -1,0 +1,15 @@
+git -C <worktree> diff --stat 0bead25, taken just before the last commit with every file of that commit staged except this scope.txt, copied from the tool output:
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-066/after.txt                |  34 ++
+ agent-team/evidence/T-066/after/after-config.log   | 556 +++++++++++++++++++++
+ agent-team/evidence/T-066/after/config.json        |  11 +
+ agent-team/evidence/T-066/before.txt               |  31 ++
+ agent-team/evidence/T-066/before/before-config.log | 556 +++++++++++++++++++++
+ agent-team/evidence/T-066/before/config.json       |  11 +
+ agent-team/evidence/T-066/featuremap-diff.txt      |  13 +
+ agent-team/evidence/T-066/handoff.md               |  24 +
+ agent-team/evidence/T-066/probes.test.js           | 100 ++++
+ agent-team/evidence/T-066/probes.txt               |  44 ++
+ 11 files changed, 1381 insertions(+), 1 deletion(-)
+
+Only agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-066/ are listed (plus this scope.txt in the same commit). scripts/child-process.mjs and tests/child-process.test.js are unchanged. agent-team/tasks/T-066.md is not changed by the owner. The 1112 lines of the two verify logs are tool output; the hand-written change is FEATURE_MAP (1 line) and the probe file (100 lines).

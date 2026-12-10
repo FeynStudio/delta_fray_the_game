@@ -1,0 +1,44 @@
+Copied from the tool output of `git -C <your worktree path> diff -- agent-team/tasks/_TEMPLATE.md` taken during each scratch edit, and of `git -C <your worktree path> status --short` after the last undo.
+Each scratch edit was made on top of commit 19f16a7, never committed, run as `cd <your worktree path> && ./scripts/verify.sh T-064 --feature config --label negative-<name>`, and undone with `git -C <your worktree path> checkout -- agent-team/tasks/_TEMPLATE.md` before the next.
+In the saved negative logs, the stack-trace prefix holding the worktree's absolute path was replaced by `file:///<your worktree path>/` (home-path and machine-path rule); no other log text was changed.
+
+1. negative-old-stop (STOP_DECIDE and STOP_HARD replaced by the old first Stop rule line)
+Result: FAIL unit tests, RESULT: FAIL; failing tests "c. the Stop rule section holds ..." and "d. the template holds none of the old stop-and-ask wording" (log: agent-team/evidence/T-064/negative-old-stop/negative-old-stop-config.log; tests 511, pass 508, fail 2, skipped 1)
+
+@@ -39,8 +39,7 @@ Done means ALL of:
+ - Edit guards, CI, evals, settings, DESIGN.md or ROADMAP.md
+
+ ## Stop rule
+-- A judgment call or open question that is not a hard stop: pick the most reversible option, record it as an Agent decision line (format under ## Decisions; owners put it in the handoff and the main session copies it into this brief), and continue. Agent decisions do not block auto-merge.
+-- A hard stop (credentials or accounts, money or pricing, deleting data, sending anything external, edits to protected or deny-listed files, changes to the DESIGN.md pillars, an unverified feedback line, anything that cannot be undone), missing access or a missing dependency: report BLOCKED with the exact need (the main session writes it under ## Decisions as an Open question for the human line and sets Status: BLOCKED), and stop.
++- Blocked by access, a missing dependency or a human decision: set Status: BLOCKED, write the exact need, and stop.
+ - verify.sh fails 3 times on the same error: stop and write what you tried.
+ - Hard stop after 2 review rounds.
+
+2. negative-no-format (AGENT_LINE deleted)
+Result: FAIL unit tests, RESULT: FAIL; failing test "a. the Decisions section holds the Agent decision format line exactly once" (log: agent-team/evidence/T-064/negative-no-format/negative-no-format-config.log)
+
+@@ -47,7 +47,6 @@ Done means ALL of:
+ ## Decisions
+ (one line each, also copied to agent-team/DECISIONS.md. Human lines hold only the human's own words, tagged as below. Agents write an Agent decision line, in the format below, for a judgment call or open question that is not a hard stop, and an Open question for the human line only for a hard stop (see ## Stop rule). Agents never write Human feedback or Human answer lines.)
+ - Decided by human in session, YYYY-MM-DD: "[the human's answer, word for word]"
+-- Agent decision, YYYY-MM-DD: [choice]. Options: [the options considered]. Why: [the reason]. Undo: [how to reverse it].
+
+ ## Handoff
+ (owner fills in)
+
+3. negative-open-placeholder (`- Open question for the human: [question]` added directly after AGENT_LINE)
+Result: FAIL unit tests, RESULT: FAIL; failing test "b. the Decisions note line comes first and no line starts with Open question for the human" (log: agent-team/evidence/T-064/negative-open-placeholder/negative-open-placeholder-config.log)
+
+@@ -48,6 +48,7 @@ Done means ALL of:
+ (one line each, also copied to agent-team/DECISIONS.md. Human lines hold only the human's own words, tagged as below. Agents write an Agent decision line, in the format below, for a judgment call or open question that is not a hard stop, and an Open question for the human line only for a hard stop (see ## Stop rule). Agents never write Human feedback or Human answer lines.)
+ - Decided by human in session, YYYY-MM-DD: "[the human's answer, word for word]"
+ - Agent decision, YYYY-MM-DD: [choice]. Options: [the options considered]. Why: [the reason]. Undo: [how to reverse it].
++- Open question for the human: [question]
+
+ ## Handoff
+ (owner fills in)
+
+git status --short after the last undo:
+?? agent-team/evidence/T-064/
+(no change to agent-team/tasks/_TEMPLATE.md)

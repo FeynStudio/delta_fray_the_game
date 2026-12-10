@@ -1,0 +1,44 @@
+Copied from the tool output of: node --test <worktree>/agent-team/evidence/T-066/probes.test.js (exit 0), run on the task branch over BASE 0bead25, scripts/child-process.mjs unchanged.
+✔ P1 getter with a computed key (6.5452ms)
+ℹ P1 getter: findings []; bad call gets through: YES
+ℹ P1 control: findings ["tests/p1.mjs:3: options"]; bad call gets through: no
+✔ P2 regex read as division holding ) (2.9918ms)
+ℹ P2 regex holding ): findings []; bad call gets through: YES
+ℹ P2 control: findings ["tests/p2.mjs:3: shell"]; bad call gets through: no
+✔ P3 regex read as division holding { inside a template body (3.9423ms)
+ℹ P3 regex holding {: findings []; bad call gets through: YES
+ℹ P3 control: findings ["tests/p3.mjs:4: shell"]; bad call gets through: no
+ℹ P3 variant with nothing after the brace, not a probe line: findings ["tests/p3.mjs:4: shell"]; bad call gets through: no
+✔ P4 regex read as division holding // (2.7675ms)
+ℹ P4 regex holding //: findings []; bad call gets through: YES
+ℹ P4 control: findings ["tests/p4.mjs:2: exec"]; bad call gets through: no
+✔ P5 division read as a regex after of (.mjs) (2.9391ms)
+ℹ P5 after of: findings []; bad call gets through: YES
+ℹ P5 control: findings ["tests/p5.mjs:3: parse","tests/p5.mjs:4: shell"]; bad call gets through: no
+✔ P6 division read as a regex after await (.cjs) (2.3327ms)
+ℹ P6 after await: findings []; bad call gets through: YES
+ℹ P6 control: findings ["tests/p6.cjs:2: parse","tests/p6.cjs:3: import","tests/p6.cjs:4: exec"]; bad call gets through: no
+✔ P7 division read as a regex after yield (.cjs) (2.2601ms)
+ℹ P7 after yield: findings []; bad call gets through: YES
+ℹ P7 control: findings ["tests/p7.cjs:2: parse","tests/p7.cjs:3: import","tests/p7.cjs:4: exec"]; bad call gets through: no
+✔ P8 division read as a regex after a number ending in a dot (2.3595ms)
+ℹ P8 after 0.: findings []; bad call gets through: YES
+ℹ P8 control: findings ["tests/p8.mjs:3: parse","tests/p8.mjs:4: shell"]; bad call gets through: no
+✔ P9 HTML comment at a line start in .cjs (2.536ms)
+ℹ P9 html comment: findings []; bad call gets through: YES
+ℹ P9 control: findings ["tests/p9.cjs:2: import","tests/p9.cjs:3: exec"]; bad call gets through: no
+✔ P10 non-array second argument (6.6139ms)
+ℹ P10 call: findings []; bad call gets through: YES
+ℹ P10 call control: findings ["tests/p10.mjs:3: options"]; bad call gets through: no
+ℹ P10 conditional: findings []; bad call gets through: YES
+ℹ P10 conditional control: findings ["tests/p10.mjs:3: options"]; bad call gets through: no
+ℹ P10 Object.assign: findings []; bad call gets through: YES
+ℹ P10 Object.assign control: findings ["tests/p10.mjs:3: options"]; bad call gets through: no
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.996
