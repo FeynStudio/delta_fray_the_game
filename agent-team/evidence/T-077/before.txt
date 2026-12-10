@@ -1,0 +1,18 @@
+T-077 before, Done-when 1
+BASE: c491067 (origin/master after git fetch origin, 2026-12-06)
+verify.sh T-077 --feature config --label before: dirty: no, RESULT: PASS
+Unit-test count N: tests 557 (pass 556, fail 0, skipped 1); log agent-team/evidence/T-077/before/before-config.log
+
+Grep tool, pattern "pull request", path AGENTS.md (worktree), output_mode content:
+No matches found
+
+Grep tool, pattern "gh pr create", path .claude/settings.json (worktree), output_mode content:
+No matches found
+
+Grep tool, pattern "git fetch origin", path .claude/settings.json (worktree), output_mode content:
+No matches found
+
+Extra check for the Stop rule (any new entry already present), Grep tool, pattern "gh |fetch|pull|rebase|--force|--delete|--mirror|--all", path .claude/settings.json:
+No matches found
+
+Line endings on BASE, Grep tool count of \r: AGENTS.md 36 (37 lines, CRLF, no newline after the last line); .claude/settings.json 0 (LF).

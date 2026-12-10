@@ -1,0 +1,104 @@
+Copied from tool output with the Write tool (2026-12-06), the last evidence step, run with every evidence file staged (BASE 40a4be8, code commit 5d9b04f). scope.txt itself is added after this output was taken; handoff.md was edited once more afterwards (line count only).
+
+$ git -C <your worktree path> diff --stat 40a4be8
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-082/after-repro.txt          |  78 +++
+ agent-team/evidence/T-082/after/after-config.log   | 579 ++++++++++++++++
+ agent-team/evidence/T-082/after/config.json        |  11 +
+ agent-team/evidence/T-082/before-repro.txt         |  22 +
+ agent-team/evidence/T-082/before.txt               |  38 ++
+ agent-team/evidence/T-082/before/before-config.log | 571 ++++++++++++++++
+ agent-team/evidence/T-082/before/config.json       |  11 +
+ agent-team/evidence/T-082/code-check.txt           |  12 +
+ agent-team/evidence/T-082/featuremap-diff.txt      |  15 +
+ agent-team/evidence/T-082/handoff.md               |  21 +
+ .../evidence/T-082/negative-approve/config.json    |  11 +
+ .../negative-approve/negative-approve-config.log   | 735 +++++++++++++++++++++
+ .../T-082/negative-brief-hidden/config.json        |  11 +
+ .../negative-brief-hidden-config.log               | 631 ++++++++++++++++++
+ .../T-082/negative-brief-question/config.json      |  11 +
+ .../negative-brief-question-config.log             | 636 ++++++++++++++++++
+ .../evidence/T-082/negative-canonical/config.json  |  11 +
+ .../negative-canonical-config.log                  | 606 +++++++++++++++++
+ .../T-082/negative-commit-form/config.json         |  11 +
+ .../negative-commit-form-config.log                | 606 +++++++++++++++++
+ .../evidence/T-082/negative-handoff/config.json    |  11 +
+ .../negative-handoff/negative-handoff-config.log   | 606 +++++++++++++++++
+ .../evidence/T-082/negative-head/config.json       |  11 +
+ .../T-082/negative-head/negative-head-config.log   | 606 +++++++++++++++++
+ .../evidence/T-082/negative-no-record/config.json  |  11 +
+ .../negative-no-record-config.log                  | 611 +++++++++++++++++
+ .../evidence/T-082/negative-order/config.json      |  11 +
+ .../T-082/negative-order/negative-order-config.log | 606 +++++++++++++++++
+ .../evidence/T-082/negative-question/config.json   |  11 +
+ .../negative-question/negative-question-config.log | 636 ++++++++++++++++++
+ .../evidence/T-082/negative-required/config.json   |  11 +
+ .../negative-required/negative-required-config.log | 607 +++++++++++++++++
+ .../T-082/negative-reviews-path/config.json        |  11 +
+ .../negative-reviews-path-config.log               | 606 +++++++++++++++++
+ .../T-082/negative-status-line/config.json         |  11 +
+ .../negative-status-line-config.log                | 606 +++++++++++++++++
+ .../evidence/T-082/negative-task-name/config.json  |  11 +
+ .../negative-task-name-config.log                  | 606 +++++++++++++++++
+ .../evidence/T-082/negative-title-line/config.json |  11 +
+ .../negative-title-line-config.log                 | 606 +++++++++++++++++
+ .../T-082/negative-verdict-set/config.json         |  11 +
+ .../negative-verdict-set-config.log                | 606 +++++++++++++++++
+ agent-team/evidence/T-082/repro.probe.mjs          |  70 ++
+ agent-team/evidence/T-082/scratch-changes.txt      | 116 ++++
+ agent-team/evidence/T-082/unit-test.txt            |  62 ++
+ scripts/merge-eligibility.mjs                      |  85 ++-
+ tests/merge-eligibility.test.js                    | 158 ++++-
+ 48 files changed, 11930 insertions(+), 13 deletions(-)
+
+$ git -C <your worktree path> diff --numstat 40a4be8
+1	1	agent-team/FEATURE_MAP.md
+78	0	agent-team/evidence/T-082/after-repro.txt
+579	0	agent-team/evidence/T-082/after/after-config.log
+11	0	agent-team/evidence/T-082/after/config.json
+22	0	agent-team/evidence/T-082/before-repro.txt
+38	0	agent-team/evidence/T-082/before.txt
+571	0	agent-team/evidence/T-082/before/before-config.log
+11	0	agent-team/evidence/T-082/before/config.json
+12	0	agent-team/evidence/T-082/code-check.txt
+15	0	agent-team/evidence/T-082/featuremap-diff.txt
+21	0	agent-team/evidence/T-082/handoff.md
+11	0	agent-team/evidence/T-082/negative-approve/config.json
+735	0	agent-team/evidence/T-082/negative-approve/negative-approve-config.log
+11	0	agent-team/evidence/T-082/negative-brief-hidden/config.json
+631	0	agent-team/evidence/T-082/negative-brief-hidden/negative-brief-hidden-config.log
+11	0	agent-team/evidence/T-082/negative-brief-question/config.json
+636	0	agent-team/evidence/T-082/negative-brief-question/negative-brief-question-config.log
+11	0	agent-team/evidence/T-082/negative-canonical/config.json
+606	0	agent-team/evidence/T-082/negative-canonical/negative-canonical-config.log
+11	0	agent-team/evidence/T-082/negative-commit-form/config.json
+606	0	agent-team/evidence/T-082/negative-commit-form/negative-commit-form-config.log
+11	0	agent-team/evidence/T-082/negative-handoff/config.json
+606	0	agent-team/evidence/T-082/negative-handoff/negative-handoff-config.log
+11	0	agent-team/evidence/T-082/negative-head/config.json
+606	0	agent-team/evidence/T-082/negative-head/negative-head-config.log
+11	0	agent-team/evidence/T-082/negative-no-record/config.json
+611	0	agent-team/evidence/T-082/negative-no-record/negative-no-record-config.log
+11	0	agent-team/evidence/T-082/negative-order/config.json
+606	0	agent-team/evidence/T-082/negative-order/negative-order-config.log
+11	0	agent-team/evidence/T-082/negative-question/config.json
+636	0	agent-team/evidence/T-082/negative-question/negative-question-config.log
+11	0	agent-team/evidence/T-082/negative-required/config.json
+607	0	agent-team/evidence/T-082/negative-required/negative-required-config.log
+11	0	agent-team/evidence/T-082/negative-reviews-path/config.json
+606	0	agent-team/evidence/T-082/negative-reviews-path/negative-reviews-path-config.log
+11	0	agent-team/evidence/T-082/negative-status-line/config.json
+606	0	agent-team/evidence/T-082/negative-status-line/negative-status-line-config.log
+11	0	agent-team/evidence/T-082/negative-task-name/config.json
+606	0	agent-team/evidence/T-082/negative-task-name/negative-task-name-config.log
+11	0	agent-team/evidence/T-082/negative-title-line/config.json
+606	0	agent-team/evidence/T-082/negative-title-line/negative-title-line-config.log
+11	0	agent-team/evidence/T-082/negative-verdict-set/config.json
+606	0	agent-team/evidence/T-082/negative-verdict-set/negative-verdict-set-config.log
+70	0	agent-team/evidence/T-082/repro.probe.mjs
+116	0	agent-team/evidence/T-082/scratch-changes.txt
+62	0	agent-team/evidence/T-082/unit-test.txt
+77	8	scripts/merge-eligibility.mjs
+154	4	tests/merge-eligibility.test.js
+
+Summary: only scripts/merge-eligibility.mjs, tests/merge-eligibility.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-082/ appear; nothing under agent-team/reviews/. The first three total 85 + 158 + 2 = 245 changed lines (at or under 400). repro.probe.mjs is 70 lines (under 150).

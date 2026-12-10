@@ -1,0 +1,217 @@
+Copied with the Write tool from tool output.
+
+Earlier history (in git, commit bfaa9f2): on 2026-12-06 the owner found a scratch edit (`found.order = false`) left in scripts/merge-eligibility.mjs by a run outside the owner's session, recorded it, undid it, and re-ran the twelve controls on c908ac3. That version of this file is in bfaa9f2.
+
+Fix round 1 (this file now): all controls re-run on fix round 1 code commit 79da6c7, overwriting each negative-* folder (logs dated 2026-12-06T06:00Z to 06:08Z). Each scratch edit below was made with the Edit tool, shown with `git -C <your worktree path> diff HEAD -- scripts/merge-eligibility.mjs`, run with `cd <your worktree path> && ./scripts/verify.sh T-081 --feature config --label negative-<name>`, and undone with `git -C <your worktree path> checkout -- scripts/merge-eligibility.mjs` before the next. Every log: `commit: 79da6c7`, `dirty: yes`, `FAIL unit tests`, `RESULT: FAIL`, and test ao failing (first failing ao row in brackets). The `index b45272a..` line of each diff is left out below.
+
+1. negative-grammar (B11 never given). Failed: j, l, m, s, t, u, v, w, ac, ad, ag, ah, ai, ak, al, am, an, ao [A18].
+@@ -215,7 +215,7 @@ function readZone(lines) {
+       else open.verdicts.push(verdict[2] === 'APPROVE');
+     } else if (handoff !== null && isText(handoff[1] ?? '') && isText(handoff[3] ?? '')) {
+       if (handoff[2] === 'FAIL') found.failed = true;
+-    } else if (!(field !== null && isText(field[1] ?? '')) && line !== '' && line !== '(reviewer fills in)') found.unread = true;
++    } else if (!(field !== null && isText(field[1] ?? '')) && line !== '' && line !== '(reviewer fills in)') found.unread = false;
+   }
+   return found;
+ }
+
+2. negative-lone-cr (G1 removed). Failed: ao [A7].
+@@ -235,7 +235,7 @@ export function checkBrief(text, paths) {
+   const zone = readZone(start === -1 ? [] : lines.slice(start));
+   const before = readBefore(start === -1 ? lines : lines.slice(0, start));
+   const { rounds } = zone;
+-  const hidden = /\r(?!\n)/.test(text) || lines.some(unsafe) || before.foreign || start === 0 || (start > 0 && !blank(lines[start - 1]));
++  const hidden = lines.some(unsafe) || before.foreign || start === 0 || (start > 0 && !blank(lines[start - 1]));
+   if (rounds.review.length === 0) reasons.push('no review round recorded');
+   else if (!approved(last(rounds.review))) reasons.push('last review round is not APPROVE');
+   if (rounds.security.length > 0 && !approved(last(rounds.security))) reasons.push('last security review is not APPROVE');
+
+3. negative-entity (G2 removed). Failed: ao [A9].
+@@ -160,7 +160,7 @@ function outsideCode(line) {
+ function unsafe(line, index, lines) {
+   const code = outsideCode(line);
+   const underline = UNDERLINE.test(line) && index > 0 && !blank(lines[index - 1]);
+-  return ENTITY.test(line) || FENCE.test(line) || code === null || TAG.test(code) || line.includes('\\`') || underline;
++  return FENCE.test(line) || code === null || TAG.test(code) || line.includes('\\`') || underline;
+ }
+
+ function isText(text) {
+
+4. negative-fence (G3 removed). Failed: ah, ak, ao [A37].
+@@ -160,7 +160,7 @@ function outsideCode(line) {
+ function unsafe(line, index, lines) {
+   const code = outsideCode(line);
+   const underline = UNDERLINE.test(line) && index > 0 && !blank(lines[index - 1]);
+-  return ENTITY.test(line) || FENCE.test(line) || code === null || TAG.test(code) || line.includes('\\`') || underline;
++  return ENTITY.test(line) || code === null || TAG.test(code) || line.includes('\\`') || underline;
+ }
+
+ function isText(text) {
+
+5. negative-html (the `<` part of G4 removed). Failed: ah, an, ao [A12].
+@@ -160,7 +160,7 @@ function outsideCode(line) {
+ function unsafe(line, index, lines) {
+   const code = outsideCode(line);
+   const underline = UNDERLINE.test(line) && index > 0 && !blank(lines[index - 1]);
+-  return ENTITY.test(line) || FENCE.test(line) || code === null || TAG.test(code) || line.includes('\\`') || underline;
++  return ENTITY.test(line) || FENCE.test(line) || code === null || line.includes('\\`') || underline;
+ }
+
+ function isText(text) {
+
+6. negative-code-span (G4's unpaired-run and backslash parts removed). Failed: ao [A13].
+@@ -160,7 +160,7 @@ function outsideCode(line) {
+ function unsafe(line, index, lines) {
+   const code = outsideCode(line);
+   const underline = UNDERLINE.test(line) && index > 0 && !blank(lines[index - 1]);
+-  return ENTITY.test(line) || FENCE.test(line) || code === null || TAG.test(code) || line.includes('\\`') || underline;
++  return ENTITY.test(line) || FENCE.test(line) || TAG.test(code) || underline;
+ }
+
+ function isText(text) {
+
+7. negative-underline (G5 removed). Failed: ao [A31].
+@@ -160,7 +160,7 @@ function outsideCode(line) {
+ function unsafe(line, index, lines) {
+   const code = outsideCode(line);
+   const underline = UNDERLINE.test(line) && index > 0 && !blank(lines[index - 1]);
+-  return ENTITY.test(line) || FENCE.test(line) || code === null || TAG.test(code) || line.includes('\\`') || underline;
++  return ENTITY.test(line) || FENCE.test(line) || code === null || TAG.test(code) || line.includes('\\`');
+ }
+
+ function isText(text) {
+
+8. negative-blank-before (G6 removed). Failed: ao [A36].
+@@ -235,7 +235,7 @@ export function checkBrief(text, paths) {
+   const zone = readZone(start === -1 ? [] : lines.slice(start));
+   const before = readBefore(start === -1 ? lines : lines.slice(0, start));
+   const { rounds } = zone;
+-  const hidden = /\r(?!\n)/.test(text) || lines.some(unsafe) || before.foreign || start === 0 || (start > 0 && !blank(lines[start - 1]));
++  const hidden = /\r(?!\n)/.test(text) || lines.some(unsafe) || before.foreign;
+   if (rounds.review.length === 0) reasons.push('no review round recorded');
+   else if (!approved(last(rounds.review))) reasons.push('last review round is not APPROVE');
+   if (rounds.security.length > 0 && !approved(last(rounds.security))) reasons.push('last security review is not APPROVE');
+
+9. negative-order (B12 removed). Failed: ao [A15].
+@@ -207,7 +207,7 @@ function readZone(lines) {
+     if (heading !== null) {
+       const list = rounds[KIND[heading[1]]];
+       const number = Number(heading[2]);
+-      if (list.length > 0 && last(list).number >= number) found.order = true;
++      if (list.length > 0 && last(list).number >= number) found.order = false;
+       open = { kind: KIND[heading[1]], number, verdicts: [] };
+       list.push(open);
+     } else if (verdict !== null) {
+
+10. negative-outside (B8 back to T-071's exact round and verdict forms on the normal form). Failed: ac, ao [A19].
+@@ -182,7 +182,7 @@ function readBefore(lines) {
+     const words = letters(line);
+     if (level > 0 && words.startsWith('decision')) decisions = true;
+     else if (/^#{1,2}(?:[ \t]|$)/.test(line)) decisions = false;
+-    if (words.includes('verdict') || RECORD_WORDS.test(words) || (level > 0 && words.includes('round'))) found.outside = true;
++    if (/^#{2,6}\s+(?:(security|design)\s+)?review\s+round\s+[0-9]/.test(normal(line).toLowerCase()) || /^(?:(security|design)\s+)?verdict\s*:/.test(normal(line).toLowerCase())) found.outside = true;
+     if (level > 0 && /^reviews?$/.test(words)) found.notReview = true;
+     if ((level > 0 || decisions) && /\p{L}/u.test(line.replace(/[A-Za-z]/g, ''))) found.foreign = true;
+     run = blank(line) || /^[\s>]*(?:[-*+]|[0-9]+[.)]|#)/.test(line) ? words : run + words;
+
+11. negative-question (B6 back to /^open questions? for the human/ on T-071's normal form; this also removes the fix round 1 paragraph join). Failed: ao [A25].
+@@ -186,7 +186,7 @@ function readBefore(lines) {
+     if (level > 0 && /^reviews?$/.test(words)) found.notReview = true;
+     if ((level > 0 || decisions) && /\p{L}/u.test(line.replace(/[A-Za-z]/g, ''))) found.foreign = true;
+     run = blank(line) || /^[\s>]*(?:[-*+]|[0-9]+[.)]|#)/.test(line) ? words : run + words;
+-    if (decisions && (words.startsWith('openquestion') || run.startsWith('openquestion'))) found.question = true;
++    if (decisions && /^open questions? for the human/.test(normal(line).toLowerCase())) found.question = true;
+   }
+   return found;
+ }
+
+12. negative-text (the Text rules removed). Failed: t, al, am, ao [A38].
+@@ -164,8 +164,7 @@ function unsafe(line, index, lines) {
+ }
+
+ function isText(text) {
+-  const words = letters(text);
+-  return /^[\x20-\x7e]*$/.test(text) && !text.startsWith('#') && !words.includes('verdict') && !RECORD_WORDS.test(words) && !/APPROVE|REJECT|CHANGES +NEEDED/.test(text);
++  return typeof text === 'string';
+ }
+
+ function headingLevel(line) {
+
+New in fix round 1, one per new rule:
+
+13. negative-underline-tab (review issue 1: tabs after the underline run no longer allowed). Failed: ao [A39].
+@@ -34,7 +34,7 @@ const RECORD_WORDS = /^(?:security|design)?reviewround/;
+ const ENTITY = /&#|&[A-Za-z][A-Za-z0-9]*;/;
+ const FENCE = /```|~~~/;
+ const TAG = /<[A-Za-z/!?]/;
+-const UNDERLINE = /^ *(?:=+|-+)[ \t]*$/;
++const UNDERLINE = /^ *(?:=+|-+) *$/;
+
+ export function parseArgs(argv) {
+   const found = {};
+
+14. negative-decisions-end (review issue 2 and security issue 2: Decisions ends again at any level 1 or 2 heading-like line). Failed: ao [A41].
+@@ -181,7 +181,7 @@ function readBefore(lines) {
+     const level = headingLevel(line);
+     const words = letters(line);
+     if (level > 0 && words.startsWith('decision')) decisions = true;
+-    else if (/^#{1,2}(?:[ \t]|$)/.test(line)) decisions = false;
++    else if (level === 1 || level === 2) decisions = false;
+     if (words.includes('verdict') || RECORD_WORDS.test(words) || (level > 0 && words.includes('round'))) found.outside = true;
+     if (level > 0 && /^reviews?$/.test(words)) found.notReview = true;
+     if ((level > 0 || decisions) && /\p{L}/u.test(line.replace(/[A-Za-z]/g, ''))) found.foreign = true;
+
+15. negative-continuation (security issue 1: the check for a space-led line after a round heading or verdict, and for a verdict with trailing spaces, removed). Failed: s, ao [A48].
+@@ -202,7 +202,6 @@ function readZone(lines) {
+     const verdict = line.match(VERDICT);
+     const field = line.match(FIELD) ?? line.match(CONTINUED);
+     const handoff = line.match(HANDOFF);
+-    if ((follows && line.startsWith(' ')) || (verdict !== null && raw !== line)) found.unread = true;
+     if (line !== '') follows = heading !== null || verdict !== null;
+     if (heading !== null) {
+       const list = rounds[KIND[heading[1]]];
+
+16. negative-question-join (security issue 3: B6 reads one line at a time again). Failed: ao [A53].
+@@ -186,7 +186,7 @@ function readBefore(lines) {
+     if (level > 0 && /^reviews?$/.test(words)) found.notReview = true;
+     if ((level > 0 || decisions) && /\p{L}/u.test(line.replace(/[A-Za-z]/g, ''))) found.foreign = true;
+     run = blank(line) || /^[\s>]*(?:[-*+]|[0-9]+[.)]|#)/.test(line) ? words : run + words;
+-    if (decisions && (words.startsWith('openquestion') || run.startsWith('openquestion'))) found.question = true;
++    if (decisions && words.startsWith('openquestion')) found.question = true;
+   }
+   return found;
+ }
+
+17. negative-foreign (security issue 4: the look-alike letter flag no longer feeds B10). Failed: ao [A56].
+@@ -235,7 +235,7 @@ export function checkBrief(text, paths) {
+   const zone = readZone(start === -1 ? [] : lines.slice(start));
+   const before = readBefore(start === -1 ? lines : lines.slice(0, start));
+   const { rounds } = zone;
+-  const hidden = /\r(?!\n)/.test(text) || lines.some(unsafe) || before.foreign || start === 0 || (start > 0 && !blank(lines[start - 1]));
++  const hidden = /\r(?!\n)/.test(text) || lines.some(unsafe) || start === 0 || (start > 0 && !blank(lines[start - 1]));
+   if (rounds.review.length === 0) reasons.push('no review round recorded');
+   else if (!approved(last(rounds.review))) reasons.push('last review round is not APPROVE');
+   if (rounds.security.length > 0 && !approved(last(rounds.security))) reasons.push('last security review is not APPROVE');
+
+After the last undo:
+$ git -C <your worktree path> status --short
+ M agent-team/evidence/T-081/after-repro.txt
+ M agent-team/evidence/T-081/negative-blank-before/negative-blank-before-config.log
+ M agent-team/evidence/T-081/negative-code-span/negative-code-span-config.log
+ M agent-team/evidence/T-081/negative-entity/negative-entity-config.log
+ M agent-team/evidence/T-081/negative-fence/negative-fence-config.log
+ M agent-team/evidence/T-081/negative-grammar/negative-grammar-config.log
+ M agent-team/evidence/T-081/negative-html/negative-html-config.log
+ M agent-team/evidence/T-081/negative-lone-cr/negative-lone-cr-config.log
+ M agent-team/evidence/T-081/negative-order/negative-order-config.log
+ M agent-team/evidence/T-081/negative-outside/negative-outside-config.log
+ M agent-team/evidence/T-081/negative-question/negative-question-config.log
+ M agent-team/evidence/T-081/negative-text/negative-text-config.log
+ M agent-team/evidence/T-081/negative-underline/negative-underline-config.log
+ M agent-team/evidence/T-081/unit-test.txt
+?? agent-team/evidence/T-081/negative-continuation/
+?? agent-team/evidence/T-081/negative-decisions-end/
+?? agent-team/evidence/T-081/negative-foreign/
+?? agent-team/evidence/T-081/negative-question-join/
+?? agent-team/evidence/T-081/negative-underline-tab/
+(no change to scripts/merge-eligibility.mjs)

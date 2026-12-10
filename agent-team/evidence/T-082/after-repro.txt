@@ -1,0 +1,78 @@
+Copied from tool output with the Write tool (2026-12-06), after the change (scripts/merge-eligibility.mjs as committed on task/T-082-verdicts-as-data). The 'repro' test asserts the Done-when 4 expectations once checkRecord is exported.
+
+$ node --test <your worktree path>/agent-team/evidence/T-082/repro.probe.mjs
+✔ repro (4.5659ms)
+ℹ F1 code 1 ["NOT ELIGIBLE","- no review record given (--record); review rounds are not read from the brief"]
+ℹ F2 code 1 ["NOT ELIGIBLE","- no review record given (--record); review rounds are not read from the brief"]
+ℹ F3 code 1 ["NOT ELIGIBLE","- no review record given (--record); review rounds are not read from the brief"]
+ℹ F4 code 0 ["ELIGIBLE"]
+ℹ F5 code 1 ["NOT ELIGIBLE","- last review round in the review record is not APPROVE"]
+ℹ F6 code 1 ["NOT ELIGIBLE","- the brief has a question for the human (human merge)"]
+✔ briefs (63.5958ms)
+ℹ T-001.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-002.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-011.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-012.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-013.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-016.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-018.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-022.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-023.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-024.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-025.md ["the brief has a question for the human (human merge)","the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-030.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-032.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-033.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-034.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-035.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-036.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-037.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-038.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-039.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-041.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-042.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-043.md ["the brief has a question for the human (human merge)","the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-045.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-048.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-050.md ["the brief has a question for the human (human merge)"]
+ℹ T-052.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-053.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-054.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-055.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-056.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-057.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-058.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-059.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-060.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-061.md ["the brief has a question for the human (human merge)","the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-063.md ["the brief has a question for the human (human merge)","the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-064.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-065.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-066.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-068.md ["the brief has a question for the human (human merge)","the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-069.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-070.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-071.md ["the brief has a question for the human (human merge)","the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-072.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-073.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-074.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-076.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-077.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-078.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-079.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-080.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-081.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ T-082.md ["the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely"]
+ℹ scanned 82, flagged 54
+ℹ 53 the brief has HTML, an entity, a code fence, a heading underline or a lone CR the check cannot read safely
+ℹ 7 the brief has a question for the human (human merge)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.0303
+
+The briefs scanned are the agent-team/tasks/T-*.md files in the worktree at BASE 40a4be8 (T-082.md there is the copy on master, not the bookkeeping READY copy).

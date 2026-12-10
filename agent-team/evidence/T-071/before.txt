@@ -1,0 +1,12 @@
+Copied with the Write tool from the tool output of `git -C <your worktree path> log --oneline -3 -- scripts/merge-eligibility.mjs` on BASE 0bead25 (origin/master, branch task/T-071-eligibility-fail-closed, nothing changed):
+
+4a5ef55 T-063 fix round 2: hand-written deny-pattern matcher instead of RegExp, test ab, fix2-before evidence
+ce4f803 T-063 fix round 1: verdict, heading, section, deny-list and human-merge list rules
+d4a2c1d T-063: merge eligibility check
+
+ce4f803 is listed: T-063 is merged.
+
+`./scripts/verify.sh T-071 --feature config --label before` on 0bead25: dirty: no, RESULT: PASS (log: agent-team/evidence/T-071/before/before-config.log).
+Unit-test count N = 534 (533 pass, 1 skipped, 0 fail).
+
+Owner note: on BASE tests/merge-eligibility.test.js already holds 28 tests, a to ab ('ab. a deny pattern of many ** folders against a deep path gives no match and finishes', added by T-063 fix round 2, 4a5ef55). The brief counted 27 (a to aa, from ce4f803).
