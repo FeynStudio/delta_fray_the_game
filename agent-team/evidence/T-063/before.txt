@@ -1,0 +1,15 @@
+T-063 before state (copied from the tool output)
+BASE: 5e055a8 (master HEAD when the build started; branch task/T-063-merge-eligibility created from it)
+
+1. cd <your worktree path> && ./scripts/verify.sh T-063 --feature config --label before
+   Printed: commit: 5e055a8, dirty: no, PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output, RESULT: PASS
+   Unit-test count (from the log): tests 506, pass 505, fail 0, skipped 1
+   Log: agent-team/evidence/T-063/before/before-config.log
+
+2. Glob tool, pattern **/merge-eligibility*, path the worktree root (at 5e055a8):
+   "No files found"
+   So scripts/merge-eligibility.mjs and tests/merge-eligibility.test.js do not exist.
+
+3. Grep tool, pattern merge-eligibility, path agent-team/FEATURE_MAP.md (worktree, at 5e055a8), output mode count:
+   "No matches found. Found 0 total occurrences across 0 files."
+   So agent-team/FEATURE_MAP.md holds no merge-eligibility.

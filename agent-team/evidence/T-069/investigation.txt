@@ -1,0 +1,246 @@
+T-069 investigation: the blank first capture of a smoke feature run
+
+All folders named below are under agent-team/evidence/T-069/. Each run has its own label; no label was reused.
+Signature (brief, Coordinator choices): a result JSON whose error starts with render-smoke.png: , input-smoke.png: or
+turns-smoke.png: and holds "capture is blank: no pixel within 48 of ship colour".
+SIG below = "capture is blank: no pixel within 48 of ship colour #4fd1ff (player 1); capture is blank: no pixel within 48 of ship colour #ff6b6b (player 2)".
+
+Files read to state the cause: scripts/smoke.mjs (whole file, BASE cd8ef1a), src/game.js (whole file), src/render.js
+(fitCanvas lines 16-29, drawMap lines 31-37, drawFrame lines 208-215), scripts/verify.sh (whole file), scripts/guards.sh
+(whole file), the result JSONs and logs named in the tables, and the DIAG lines of the scratch logs named below.
+
+================================================================
+Before runs (Done-when 2), BASE cd8ef1a
+label     | commit  | dirty | RESULT | error of the failing result JSON          | signature?
+before    | cd8ef1a | no    | FAIL   | before/input-smoke.json: input-smoke.png: SIG | yes (counted as a baseline failure, rerun as before-2)
+before-2  | cd8ef1a | no    | PASS   | -                                         | -
+before-2/ holds the 12 PNGs. before/ holds 8 (no input PNGs: the input run threw before shots.push).
+
+================================================================
+Baseline table (Done-when 3), BASE cd8ef1a, N = 45
+
+count-leftovers before render group: counted 2026-12-04T03:18:53.882Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+label         | commit  | dirty | RESULT | error of each failing result JSON              | signature?
+rep-render-01 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-02 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-03 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-04 | cd8ef1a | no    | FAIL   | render-smoke.json: render-smoke.png: SIG       | yes
+rep-render-05 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-06 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-07 | cd8ef1a | no    | FAIL   | no result JSON error; "FAIL unit tests": tests\serve.test.js failed at file level (log lines 506, 540-545); render browser runs and output PASS | no (different finding)
+rep-render-08 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-09 | cd8ef1a | no    | FAIL   | render-smoke.json: render-smoke.png: SIG       | yes
+rep-render-10 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-11 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-12 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-13 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-14 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-15 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-16 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-17 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-18 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-19 | cd8ef1a | no    | PASS   | -                                              | -
+rep-render-20 | cd8ef1a | no    | FAIL   | render-smoke.json: render-smoke.png: SIG       | yes
+count-leftovers after render group: counted 2026-12-04T03:26:27.960Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+render group: k = 3 of 20
+
+count-leftovers before input group: counted 2026-12-04T03:26:31.176Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+rep-input-01  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-02  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-03  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-04  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-05  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-06  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-07  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-08  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-09  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-10  | cd8ef1a | no    | FAIL   | input-smoke.json: input-smoke.png: SIG         | yes
+rep-input-11  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-12  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-13  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-14  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-15  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-16  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-17  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-18  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-19  | cd8ef1a | no    | PASS   | -                                              | -
+rep-input-20  | cd8ef1a | no    | PASS   | -                                              | -
+count-leftovers after input group: counted 2026-12-04T03:33:48.370Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+input group: k = 1 of 20
+
+count-leftovers before all group: counted 2026-12-04T03:33:50.085Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+rep-all-01    | cd8ef1a | no    | FAIL   | input-smoke.json: input-smoke.png: SIG (render and turns passed) | yes
+rep-all-02    | cd8ef1a | no    | PASS   | -                                              | -
+rep-all-03    | cd8ef1a | no    | PASS   | -                                              | -
+rep-all-04    | cd8ef1a | no    | PASS   | -                                              | -
+rep-all-05    | cd8ef1a | no    | PASS   | -                                              | -
+count-leftovers after all group: counted 2026-12-04T03:36:09.245Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+all group: k = 1 of 5
+
+Total: k = 5 signature failures in N = 45 baseline runs (11%). With the before run counted too (Done-when 2): 6 in 47.
+Every signature failure was on the first capture of its feature (render-smoke.png or input-smoke.png). No blank error on
+any later capture and no turns-smoke.png failure was seen. One non-signature failure: rep-render-07, tests/serve.test.js
+(unit tests step, before any browser runs); recorded as a different finding, see Follow-ups in the handoff.
+
+================================================================
+Scratch instrumentation runs (Done-when 5; hunks in scratch-changes.txt; all on cd8ef1a, dirty yes because of the scratch hunk)
+
+Batch 1, scratch1-render-01 .. 07: 1 signature failure (scratch1-render-03), 6 PASS.
+  scratch1-render-03 log line 553:
+  DIAG render-smoke.png bytes=8508 blank=true page={"vis":"visible","focus":true,"cw":1440,"ch":1080,"rw":1440,"rh":1080,"iw":1920,"ih":1080,"dpr":1,"now":382,"frozenAt":311,"lit":0} png={"w":1920,"h":1080,"lit":0}
+  Passing first capture for comparison, scratch1-render-01 log line 553:
+  DIAG render-smoke.png bytes=25212 blank=false page={"vis":"visible","focus":true,"cw":1440,"ch":1080,"rw":1440,"rh":1080,"iw":1920,"ih":1080,"dpr":1,"now":386,"frozenAt":283,"lit":1555200} png={"w":1920,"h":1080,"lit":1555200}
+  The failing capture was saved: scratch1-render-03/render-smoke-blank.png,
+  git blob id (git hash-object --no-filters) f0f81041dac755beff1ea5d93b55c813a8e552e7. It is all black (1920x1080,
+  0 pixels with any non-zero red, green or blue, by the second in-page decode; viewed with the Read tool: all black).
+  "lit" in page= counts non-black pixels of the LIVE game canvas read back after the capture: 0 of 1440x1080 in the
+  failure, 1555200 (every pixel; the map background is not black) when it passes. So the canvas itself was empty.
+
+Batch 2, scratch2-render-01 .. 06: 0 failures, 6 PASS. Its page-start event log did not run (no Page.enable), so it
+  gave only isContextLost false at the redraw and after the capture, in 6 passing runs.
+
+Batch 3, scratch3-render-01 .. 15: 1 signature failure (scratch3-render-15), 14 PASS.
+  scratch3-render-15 log line 553:
+  DIAG render-smoke.png bytes=8508 blank=true page={"now":411,"lostNow":true,"draw":{"at":312,"lost":true},"ev":[["focus",126,1920,1080],["contextlost",215,1920,1080]],"cw":1440,"ch":1080,"vis":"visible","focus":true,"lit":0}
+  The saved capture scratch3-render-15/render-smoke-blank.png has the same blob id f0f81041dac755beff1ea5d93b55c813a8e552e7 (all black).
+  In all 14 passing runs and on every later page of all 15 runs, the event log holds only "focus" (no contextlost), and
+  draw.lost and lostNow are false. Grep "contextlost|contextrestored" over scratch3-*/*.log: one hit, scratch3-render-15 line 553.
+
+Fix trial (uncommitted, same one-line hunk as the fix commit): fixtry1-all on cd8ef1a, dirty yes, RESULT PASS,
+its 12 PNGs have the same blob ids as before-2/ (see screenshot-hashes.txt).
+
+================================================================
+Hypotheses
+
+H1 The first page's capture is taken before the browser has presented a frame of the drawn canvas (freezeLoopProbe
+   scripts/smoke.mjs 281-293 and drawnStateProbe 295-298 draw synchronously; Page.captureScreenshot line 122 follows at once).
+   Verdict: ruled out. Evidence scratch1-render-03 and scratch3-render-15 line 553: the live canvas held 0 non-black pixels
+   when read back after the capture (lit 0), so there was no drawn frame to present; waiting for presentation would show the
+   same empty canvas. In passing runs the same timing gives a full canvas.
+
+H2 Page a is not the visible, focused page when it is captured (launch's about:blank start page, smoke.mjs 61-62;
+   Page.bringToFront line 95).
+   Verdict: ruled out. scratch1-render-03 and scratch3-render-15: vis "visible", focus true in the failing page; the
+   scratch3 event log shows the page got "focus" at 126 ms and no blur or visibilitychange.
+
+H3 The canvas is not yet fitted to the window at the first capture (src/game.js lines 14 and 54).
+   Verdict: ruled out. In both failures cw 1440, ch 1080, rw 1440, rh 1080 at innerWidth 1920 x innerHeight 1080, the same
+   as passing runs; scratch3-render-15 logged no resize event. A refit would also redraw (game.js fit() calls drawFrame, line 15).
+
+H4 Machine load or leftover browsers (count-leftovers lines, run times in the logs).
+   Verdict: ruled out as the direct cause. Every count-leftovers line before and after every group (and in precheck.txt)
+   shows 0 galaxy-smoke-* folders and the same 95 chrome.exe / 58-59 msedge.exe processes (other programs on the machine),
+   in groups with and without failures. Run start times in the log headers are 20-22 s apart for render and input runs
+   whether the run failed or passed (e.g. rep-render-04 03:20:04, rep-render-05 03:20:24). Whether load makes the
+   context loss of H7 more likely was not tested (open).
+
+H5 The capture holds the game but no pixel within 48 of a ship colour (the image is real, the colours are off).
+   Verdict: ruled out. Both saved failing captures (blob f0f81041dac7...) are entirely black (0 non-black pixels), and the
+   live canvas was empty too.
+
+H6 The capture is fine but the in-page decode in blankCaptureProbe gives an empty or black image on the first use.
+   Verdict: ruled out. A second decode of the same bytes (pngLitProbe, batch 1) also gave 0 non-black pixels; the PNG is
+   8508 bytes against 25212 for a good first capture; the Read tool shows the saved file all black; and the live canvas
+   readback (a different path, no decode) also gave 0.
+
+H7 (found by the owner) The 2D context of page a's canvas is lost before the freeze and redraw, so drawFrame
+   (src/render.js 208-215, called through window.__redraw from drawnStateProbe, smoke.mjs 295-298) draws nothing, the
+   canvas stays empty (all black under index.html's #000 background), and because the loop is frozen and the game has
+   no contextrestored handler (src/game.js has none), nothing redraws it before Page.captureScreenshot.
+   Verdict: reproduced. scratch3-render-15 line 553: "contextlost" at 215 ms after navigation, isContextLost() true at the
+   redraw (312 ms) and after the capture (411 ms), no contextrestored, canvas lit 0, capture all black, the signature in
+   scratch3-render-15/render-smoke.json. None of 14 passing runs and none of the later pages had a contextlost event.
+   Why the context is lost only on the first page of a freshly started browser was not shown (the browser's GPU process
+   was not logged); a 2D canvas context is only lost when the canvas is GPU-accelerated, and the first page is the only
+   page whose canvas exists while the browser has just started.
+
+================================================================
+Conclusion
+
+(A) Cause found and fixable inside the Fix rules.
+Cause: page a's 2D canvas context is lost (contextlost event) early in the first page of the freshly launched headless
+browser; drawing on a lost context does nothing, the smoke harness has frozen the loop, so the canvas is empty when
+fixedShot (scripts/smoke.mjs 543-560) takes the screenshot, and blankCaptureProbe (514-533) correctly reports it blank.
+Evidence: real failures under instrumentation scratch1-render-03 (canvas and capture all black) and scratch3-render-15
+(contextlost at 215 ms, context still lost at the redraw and after the capture, signature in the result JSON); no forced
+fault was used. The 5 baseline signature failures have the same error text and, where saved, the same all-black picture.
+Planned and applied fix: start the browser with --disable-accelerated-2d-canvas (launchBrowser's launch arguments,
+scripts/smoke.mjs line 62), so every page's 2D canvas is backed in normal memory instead of on the GPU and its context
+cannot be lost that way; the canvas therefore still holds the frame drawn by drawnStateProbe when the screenshot is taken.
+Fix commit d1e1e31, 1 added and 1 deleted line, nothing changed from the screenshot line down, no change to
+blankCaptureProbe, no retry. The 12 screenshots are byte-identical to before (screenshot-hashes.txt).
+
+================================================================
+After table (Done-when 8), fix commit d1e1e31, M = 45
+
+after         | d1e1e31 | no | PASS | - | - (the 12 PNGs match before-2/ and the 8 in before/, screenshot-hashes.txt)
+count-leftovers before render group: counted 2026-12-04T03:50:20.938Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+label               | commit  | dirty | RESULT | error | signature?
+rep-after-render-01 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-02 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-03 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-04 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-05 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-06 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-07 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-08 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-09 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-10 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-11 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-12 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-13 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-14 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-15 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-16 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-17 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-18 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-19 | d1e1e31 | no    | PASS   | -     | -
+rep-after-render-20 | d1e1e31 | no    | PASS   | -     | -
+count-leftovers after render group: counted 2026-12-04T03:57:38.064Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 59
+render group: k = 0 of 20
+
+count-leftovers before input group: counted 2026-12-04T03:57:39.544Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 59
+rep-after-input-01 | d1e1e31 | no | PASS | - | -
+rep-after-input-02 | d1e1e31 | no | PASS | - | -
+rep-after-input-03 | d1e1e31 | no | PASS | - | -
+rep-after-input-04 | d1e1e31 | no | PASS | - | -
+rep-after-input-05 | d1e1e31 | no | PASS | - | -
+rep-after-input-06 | d1e1e31 | no | PASS | - | -
+rep-after-input-07 | d1e1e31 | no | PASS | - | -
+rep-after-input-08 | d1e1e31 | no | PASS | - | -
+rep-after-input-09 | d1e1e31 | no | PASS | - | -
+rep-after-input-10 | d1e1e31 | no | PASS | - | -
+rep-after-input-11 | d1e1e31 | no | PASS | - | -
+rep-after-input-12 | d1e1e31 | no | PASS | - | -
+rep-after-input-13 | d1e1e31 | no | PASS | - | -
+rep-after-input-14 | d1e1e31 | no | PASS | - | -
+rep-after-input-15 | d1e1e31 | no | PASS | - | -
+rep-after-input-16 | d1e1e31 | no | PASS | - | -
+rep-after-input-17 | d1e1e31 | no | PASS | - | -
+rep-after-input-18 | d1e1e31 | no | PASS | - | -
+rep-after-input-19 | d1e1e31 | no | PASS | - | -
+rep-after-input-20 | d1e1e31 | no | PASS | - | -
+count-leftovers after input group: counted 2026-12-04T04:04:46.319Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+input group: k = 0 of 20
+
+count-leftovers before all group: counted 2026-12-04T04:04:47.776Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+rep-after-all-01 | d1e1e31 | no | PASS | - | -
+rep-after-all-02 | d1e1e31 | no | PASS | - | -
+rep-after-all-03 | d1e1e31 | no | PASS | - | -
+rep-after-all-04 | d1e1e31 | no | PASS | - | -
+rep-after-all-05 | d1e1e31 | no | PASS | - | -
+count-leftovers after all group: counted 2026-12-04T04:07:06.437Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 58
+all group: k = 0 of 5
+
+After total: 0 signature failures (and 0 failures of any kind) in M = 45.
+Chance of 0 in 45 by luck with no real change: (1 - k/N)^M = (1 - 5/45)^45 = 0.0050 (below 0.05).
+With the before run counted as well: (1 - 6/47)^45 = 0.0021.
+This holds for this machine and browser; other machines were not tried.
+
+Negative-fault-after: not applicable. No scratch fault forced the blank; both instrumented failures were real.
+
+================================================================
+Path replacements (Done-when 10)
+None. Grep over agent-team/evidence/T-069 for home and temp paths (Users, AppData, \Temp\, /tmp/, galaxy-smoke-) found
+only unit-test names (for example "findHomePaths flags home for /Users/ at the line start"), no real path; guards.sh's
+home-path check passes (scope-check.txt).

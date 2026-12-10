@@ -1,0 +1,44 @@
+Copied from the tool output (git diff of the scratch edits, verify.sh console, verify.sh logs, git status). Each scratch edit was made with the Edit tool on agent-team/tasks/_TEMPLATE.md only, on top of commit 4833dad, never committed, and undone with `git -C <your worktree path> checkout -- agent-team/tasks/_TEMPLATE.md` before the next.
+
+1. negative-no-line (fixed line deleted). `git -C <your worktree path> diff -- agent-team/tasks/_TEMPLATE.md`:
+
+@@ -17,7 +17,6 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+
+ ## Out of scope
+ - [Things not to touch]
+-- [Only if the task adds, renames or removes a child_process call in scripts/ or tests/: the pinned call list in protected tests/child-process.test.js changes too and only the human edits it; name the exact list entry (file and function name) and put the human's edit in a "For the human (before an owner starts)" section of the brief]
+
+ ## Commands the owner runs
+
+verify.sh T-062 --feature config --label negative-no-line: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL (exit 1).
+negative-no-line/negative-no-line-config.log: tests 508, pass 505, fail 2;
+✖ the Out of scope section holds the child-process line exactly once (test a)
+✖ the whole template holds the child-process line exactly once (test b)
+
+2. negative-moved (fixed line moved to directly after `- [ ] [Observable check 2]` in "## Done when"). `git -C <your worktree path> diff -- agent-team/tasks/_TEMPLATE.md`:
+
+@@ -13,11 +13,11 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+ ## Done when
+ - [ ] [Observable check 1, e.g. verify.sh --feature export passes on a double click]
+ - [ ] [Observable check 2]
++- [Only if the task adds, renames or removes a child_process call in scripts/ or tests/: the pinned call list in protected tests/child-process.test.js changes too and only the human edits it; name the exact list entry (file and function name) and put the human's edit in a "For the human (before an owner starts)" section of the brief]
+ - [ ] Before/after evidence saved; ./scripts/verify.sh and guards pass
+
+ ## Out of scope
+ - [Things not to touch]
+-- [Only if the task adds, renames or removes a child_process call in scripts/ or tests/: the pinned call list in protected tests/child-process.test.js changes too and only the human edits it; name the exact list entry (file and function name) and put the human's edit in a "For the human (before an owner starts)" section of the brief]
+
+ ## Commands the owner runs
+
+verify.sh T-062 --feature config --label negative-moved: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL (exit 1).
+negative-moved/negative-moved-config.log: tests 508, pass 506, fail 1;
+✖ the Out of scope section holds the child-process line exactly once (test a)
+✔ the whole template holds the child-process line exactly once (test b passes)
+
+Note: both negative runs print `dirty: no` although the template was modified; verify.sh's dirty line did not report the uncommitted template edit in these runs.
+
+`git -C <your worktree path> status --short` after the last undo (no change to the template; only the two new negative log folders):
+?? agent-team/evidence/T-062/negative-moved/
+?? agent-team/evidence/T-062/negative-no-line/
+
+In both negative logs the stack-trace lines held the absolute worktree path; it was replaced with `<your worktree path>` in the saved logs (file:///<your worktree path>/tests/template-child-process.test.js), nothing else edited.

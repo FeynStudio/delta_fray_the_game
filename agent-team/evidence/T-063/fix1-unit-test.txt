@@ -1,0 +1,37 @@
+Copied from the tool output of: node --test <your worktree path>/tests/merge-eligibility.test.js (exit 0), on the fix-round code before its commit; the same file is unchanged in the fix-round code commit.
+
+✔ a. allowed paths give no reason (1.8454ms)
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list (0.2884ms)
+✔ c. path probes each give at least one reason (0.6175ms)
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased (0.8747ms)
+✔ e. the check itself is human-merged even with an empty deny list (0.1918ms)
+✔ f. payment and money paths are human-merged; display and replay are not (0.1887ms)
+✔ g. unreadable lines, an empty list and CRLF line ends (0.162ms)
+✔ h. an approved brief in review with tests-only paths gives no reason (1.0592ms)
+✔ i. a Status other than IN REVIEW is named in the reason (0.2756ms)
+✔ j. the last review round must start with APPROVE (0.3043ms)
+✔ k. security review: required for scripts/, and its last round must start with APPROVE (0.2642ms)
+✔ l. a recorded design review makes the change human-merged (0.1137ms)
+✔ m. a failed handoff check in Review blocks; a pass or a FAIL line elsewhere does not (0.1686ms)
+✔ n. an open question for the human in Decisions blocks; an agent decision does not (0.1422ms)
+✔ o. a review round heading outside the Review section does not count (0.1456ms)
+✔ p. report gives the result lines and exit code (0.2903ms)
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs (0.6654ms)
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged (0.3095ms)
+✔ s. only APPROVE or APPROVE (notes) passes as a verdict value (0.1591ms)
+✔ t. round headings in any case or indented, and verdicts with any list marker (0.1243ms)
+✔ u. a verdict line not under its own review round heading blocks (0.1001ms)
+✔ v. every Review section is read, a lower-case heading too, and a ## round heading stays inside Review (0.147ms)
+✔ w. blockers in any case and list form, and in every Decisions section (0.1512ms)
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings (1.4354ms)
+✔ y. the money terms coin and stripe are human-merged (0.0821ms)
+✔ z. a quoted line alone cannot be read safely (0.0483ms)
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing (0.1323ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.8566

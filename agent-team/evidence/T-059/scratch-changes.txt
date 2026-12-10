@@ -1,0 +1,60 @@
+Copied from the tool output (Edit, verify.sh, Grep, git) of the T-059 owner session. Both scratch edits were made with the Edit tool on agent-team/tasks/_TEMPLATE.md only, on top of commit 1d55d7e, never committed, and each was undone with git -C <your worktree path> checkout -- agent-team/tasks/_TEMPLATE.md before the next step. The verify.sh headers say "dirty: no" because verify.sh does not count changes under agent-team/ (FEATURE_MAP section 9, verify.sh log header).
+
+1. negative-no-line (fixed line deleted)
+@@ -13,7 +13,6 @@
+ ## Done when
+ - [ ] [Observable check 1, e.g. verify.sh --feature export passes on a double click]
+ - [ ] [Observable check 2]
+-- [ ] [Only if the task saves program output: name the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash; text the program prints the same on every machine (its usage line, fixed error lines) is exempt and is saved unchanged]
+ - [ ] Before/after evidence saved; ./scripts/verify.sh and guards pass
+
+./scripts/verify.sh T-059 --feature config --label negative-no-line (log: agent-team/evidence/T-059/negative-no-line/negative-no-line-config.log)
+commit: 1d55d7e  branch: task/T-059-template-fixed-text
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Failing tests named in the log (lines 508 to 510, 519 to 522):
+✖ the Done when section holds the fixed-text line once, as a whole line
+✔ the template holds no backticked lone slash or backslash
+✖ the whole template holds the fixed-text line exactly once
+tests 509, pass 506, fail 2
+(fails a and c, as the brief expects)
+
+2. negative-old-rule (fixed line replaced by the T-055 wording)
+@@ -13,7 +13,7 @@
+ ## Done when
+ - [ ] [Observable check 1, e.g. verify.sh --feature export passes on a double click]
+ - [ ] [Observable check 2]
+-- [ ] [Only if the task saves program output: name the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash; text the program prints the same on every machine (its usage line, fixed error lines) is exempt and is saved unchanged]
++- [ ] [No saved line holds `/` or `\`]
+ - [ ] Before/after evidence saved; ./scripts/verify.sh and guards pass
+
+./scripts/verify.sh T-059 --feature config --label negative-old-rule (log: agent-team/evidence/T-059/negative-old-rule/negative-old-rule-config.log)
+commit: 1d55d7e  branch: task/T-059-template-fixed-text
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Failing tests named in the log (lines 508 to 510, 519 to 522):
+✖ the Done when section holds the fixed-text line once, as a whole line
+✖ the template holds no backticked lone slash or backslash   (actual: [ 'backtick, slash, backtick', 'backtick, backslash, backtick' ])
+✖ the whole template holds the fixed-text line exactly once
+tests 509, pass 505, fail 3
+(fails a, b and c, as the brief expects)
+
+git -C <your worktree path> status --short, after the last undo:
+?? agent-team/evidence/T-059/
+(no change to agent-team/tasks/_TEMPLATE.md)
+
+Note: an earlier negative-no-line run was made before the code commit (template, test and FEATURE_MAP still uncommitted on BASE 5e055a8; header "dirty: yes"; FAIL unit tests, RESULT: FAIL, the same two tests failing). It was undone with the same checkout, the fixed line was re-added, the code was committed as 1d55d7e, and the run above replaced that log.
+
+Placeholder note: in both negative logs, Node's stack-trace lines held the absolute worktree path in a file:/// address; it was replaced with "<worktree path>" using the Edit tool (Done-when 6: no saved evidence line holds a machine path). Nothing else in the logs was changed.

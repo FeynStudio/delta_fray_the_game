@@ -1,0 +1,24 @@
+T-069 scope check (Done-when 10), taken just before the last commit (evidence commit 7c0e294 on fix commit d1e1e31, BASE cd8ef1a)
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 diff --shortstat cd8ef1a
+ 919 files changed, 72222 insertions(+), 1 deletion(-)
+(the full --stat lists 919 files: 918 under agent-team/evidence/T-069/ and scripts/smoke.mjs; the two commands below show it)
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 diff --name-only cd8ef1a -- . ":(exclude)agent-team/evidence/T-069/*"
+scripts/smoke.mjs
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 diff --stat=200 cd8ef1a -- . ":(exclude)agent-team/evidence/T-069"
+ scripts/smoke.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 diff --stat cd8ef1a -- src/ tests/ expected/ scenarios/ index.html docs/ package.json agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+(empty)
+
+The brief (agent-team/tasks/T-069.md) is not edited on the branch; .gitignore is not added.
+
+Home and temp paths: none in any committed evidence file. Grep over agent-team/evidence/T-069 for Users, AppData, \Temp\, /tmp/
+and galaxy-smoke- found only unit-test names printed by node --test (for example "findHomePaths flags home for /Users/ at
+the line start"), no real path. No file was edited to replace a path.
+
+cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 && ./scripts/guards.sh
+exit 0, no output (all guards pass, including the home-path check and smoke-shape), run after evidence commit 7c0e294.

@@ -1,0 +1,102 @@
+Copied from the tool output of: git -C <your worktree path> diff -- agent-team/tasks/_TEMPLATE.md, taken during each scratch edit (Done-when 4), and of the verify.sh runs on code commit a7309ad (the changed test, committed). Each edit was made with the Edit tool on agent-team/tasks/_TEMPLATE.md only, never staged or committed, and undone with git -C <your worktree path> checkout -- agent-team/tasks/_TEMPLATE.md before the next. The hunk header context "Verify feature: [render | input | movement | hits | turns | config | all]  (pass" is as git printed it.
+
+1. negative-no-line: RULE's line deleted.
+diff --git a/agent-team/tasks/_TEMPLATE.md b/agent-team/tasks/_TEMPLATE.md
+index 6c0be6a..9a04565 100644
+--- a/agent-team/tasks/_TEMPLATE.md
++++ b/agent-team/tasks/_TEMPLATE.md
+@@ -22,7 +22,6 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+ Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
+ Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+ Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
+-No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
+ Give every other command with an absolute worktree path (for example `node --test <your worktree path>/tests/<name>.test.js`), and list each one below with the .claude/settings.json allow rule that covers it.
+ - [command]: rule `[allow rule]`
+
+cd <your worktree path> && ./scripts/verify.sh T-070 --feature config --label negative-no-line  (exit code 1)
+commit: a7309ad  branch: task/T-070-pin-no-pipe-line
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+From its log agent-team/evidence/T-070/negative-no-line/negative-no-line-config.log:
+✖ the Commands the owner runs section holds every worktree command form (1.5324ms)
+ℹ tests 534
+ℹ pass 532
+ℹ fail 1
+ℹ skipped 1
+
+2. negative-no-echo: in RULE's line the words " and no `echo`" deleted.
+diff --git a/agent-team/tasks/_TEMPLATE.md b/agent-team/tasks/_TEMPLATE.md
+index 6c0be6a..18bf998 100644
+--- a/agent-team/tasks/_TEMPLATE.md
++++ b/agent-team/tasks/_TEMPLATE.md
+@@ -22,7 +22,7 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+ Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
+ Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+ Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
+-No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
++No pipe, no `;`, no redirection: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
+ Give every other command with an absolute worktree path (for example `node --test <your worktree path>/tests/<name>.test.js`), and list each one below with the .claude/settings.json allow rule that covers it.
+ - [command]: rule `[allow rule]`
+
+cd <your worktree path> && ./scripts/verify.sh T-070 --feature config --label negative-no-echo  (exit code 1)
+commit: a7309ad  branch: task/T-070-pin-no-pipe-line
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+From its log agent-team/evidence/T-070/negative-no-echo/negative-no-echo-config.log:
+✖ the Commands the owner runs section holds every worktree command form (1.5823ms)
+ℹ tests 534
+ℹ pass 532
+ℹ fail 1
+ℹ skipped 1
+
+3. negative-moved: RULE's line moved to directly after "- [Things not to touch]" in "## Out of scope".
+diff --git a/agent-team/tasks/_TEMPLATE.md b/agent-team/tasks/_TEMPLATE.md
+index 6c0be6a..f0db169 100644
+--- a/agent-team/tasks/_TEMPLATE.md
++++ b/agent-team/tasks/_TEMPLATE.md
+@@ -17,12 +17,12 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
+
+ ## Out of scope
+ - [Things not to touch]
++No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
+
+ ## Commands the owner runs
+ Your session starts in the product's main checkout, and a `cd` does not carry over between your commands.
+ Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+ Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
+-No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
+ Give every other command with an absolute worktree path (for example `node --test <your worktree path>/tests/<name>.test.js`), and list each one below with the .claude/settings.json allow rule that covers it.
+ - [command]: rule `[allow rule]`
+
+cd <your worktree path> && ./scripts/verify.sh T-070 --feature config --label negative-moved  (exit code 1)
+commit: a7309ad  branch: task/T-070-pin-no-pipe-line
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+From its log agent-team/evidence/T-070/negative-moved/negative-moved-config.log:
+✖ the Commands the owner runs section holds every worktree command form (1.7556ms)
+ℹ tests 534
+ℹ pass 532
+ℹ fail 1
+ℹ skipped 1
+
+After the last undo, git -C <your worktree path> status --short printed only:
+?? agent-team/evidence/T-070/
+(no change to agent-team/tasks/_TEMPLATE.md)
