@@ -314,3 +314,4 @@ Merged by the human, 2026-12-09: task/T-067-semgrepignore-eol at e6fb609 (pull r
 Merged by the human, 2026-12-09: task/T-069-first-capture at 20e9f01 (pull request #48)
 Merged by the human, 2026-12-09: task/T-070-pin-no-pipe-line at be46647 (pull request #49)
 Merged by the human, 2026-12-06: task/T-077-pr-only-rules at 900f0c1 (pull request #39), and human/T-077-applied (HA1) at 6025fa2 (pull request #41)
+Merged by the human, 2026-12-10: task/T-060-serve-exit-hook at dd5c0e4 (pull request #52), and human/T-060-applied at 14707b0 (pull request #53, 8629bcb); control 6a accepted on the owner evidence
