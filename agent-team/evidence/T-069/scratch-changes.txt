@@ -1,0 +1,205 @@
+T-069 scratch instrumentation batches (scripts/smoke.mjs only, never committed)
+Each batch was applied on top of BASE cd8ef1a, run under its own labels, and undone with
+`git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 checkout -- scripts/smoke.mjs`
+before the next batch. Every scratch run printed "PASS guards" (verify.sh runs guards.sh first), so every scratch run counts.
+
+================================================================
+Batch 1  labels: scratch1-render-01 .. scratch1-render-07
+Purpose: save a failing first capture as a PNG; record visibility, focus, canvas and window size,
+devicePixelRatio, time since navigation, time of the freeze, the number of non-black pixels in the
+LIVE canvas after the capture, and a second in-page decode of the same PNG bytes.
+Undone with: git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 checkout -- scripts/smoke.mjs
+----------------------------------------------------------------
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 6d56b12..8b2553c 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -284,6 +284,7 @@ function freezeLoopProbe() {
+     window.requestAnimationFrame = (loop) => {
+       window.requestAnimationFrame = () => 0;
+       const now = performance.now();
++      window.__frozenAt = Math.round(now);
+       window.__redraw = () => loop(now);
+       window.__redraw();
+       done(true);
+@@ -297,6 +298,32 @@ function drawnStateProbe() {
+   return window.__game.getState();
+ }
+
++function diagProbe() {
++  const c = document.querySelector('canvas');
++  const r = c.getBoundingClientRect();
++  const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
++  let lit = 0;
++  for (let k = 0; k < data.length; k += 4) if (data[k] || data[k + 1] || data[k + 2]) lit++;
++  return {
++    vis: document.visibilityState, focus: document.hasFocus(), cw: c.width, ch: c.height, rw: r.width, rh: r.height,
++    iw: innerWidth, ih: innerHeight, dpr: devicePixelRatio, now: Math.round(performance.now()), frozenAt: window.__frozenAt, lit,
++  };
++}
++
++async function pngLitProbe(base64) {
++  const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
++  const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
++  const c = document.createElement('canvas');
++  c.width = image.width;
++  c.height = image.height;
++  const g = c.getContext('2d');
++  g.drawImage(image, 0, 0);
++  const { data } = g.getImageData(0, 0, c.width, c.height);
++  let lit = 0;
++  for (let k = 0; k < data.length; k += 4) if (data[k] || data[k + 1] || data[k + 2]) lit++;
++  return { w: image.width, h: image.height, lit };
++}
++
+ function stateProbe() {
+   return window.__game.getState();
+ }
+@@ -551,7 +578,12 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
+     const problem = wrong(s);
+     return problem && `${problem} ${when} the capture`;
+   });
+-  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')));
++  const blank = await p.eval(blankCaptureProbe, png.toString('base64'));
++  problems.push(...blank);
++  const diag = await p.eval(diagProbe);
++  const again = await p.eval(pngLitProbe, png.toString('base64'));
++  process.stderr.write(`DIAG ${file} bytes=${png.length} blank=${blank.some(Boolean)} page=${JSON.stringify(diag)} png=${JSON.stringify(again)}\n`);
++  if (blank.some(Boolean)) shots.push({ suffix: `${suffix}-blank`, png });
+   if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
+   if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
+   if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
+----------------------------------------------------------------
+Undone with git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 checkout -- scripts/smoke.mjs after scratch1-render-07.
+
+================================================================
+Batch 2  labels: scratch2-render-01 .. scratch2-render-06
+Purpose: record whether the 2D context is lost at the redraw and after the capture, the colour of the
+canvas centre pixel read back right after the redraw, and a page-start event log (contextlost,
+contextrestored, resize, visibilitychange, focus, blur). The event log came back empty (window.__ev
+undefined in the page: the new-document script did not run without Page.enable), so batch 2's
+event log gave no data; the readback and isContextLost fields did.
+Undone with: git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 checkout -- scripts/smoke.mjs
+----------------------------------------------------------------
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 6d56b12..b364c0c 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -92,6 +92,7 @@ async function launchBrowser(exe, profile) {
+       const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+       const send = (method, params) => cdp.send(method, params, sessionId);
+       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false });
++      await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__ev=[];for(const t of ['contextlost','contextrestored','resize','visibilitychange','focus','blur'])addEventListener(t,()=>__ev.push([t,Math.round(performance.now()),innerWidth,innerHeight]),true);" });
+       await send('Page.bringToFront');
+       await send('Page.navigate', { url });
+
+@@ -294,9 +295,24 @@ function freezeLoopProbe() {
+
+ function drawnStateProbe() {
+   window.__redraw();
++  const c = document.querySelector('canvas');
++  const x = c.getContext('2d');
++  window.__drawInfo = { at: Math.round(performance.now()), lost: x.isContextLost(), mid: Array.from(x.getImageData(c.width >> 1, c.height >> 1, 1, 1).data) };
+   return window.__game.getState();
+ }
+
++function diagProbe() {
++  const c = document.querySelector('canvas');
++  const x = c.getContext('2d');
++  const { data } = x.getImageData(0, 0, c.width, c.height);
++  let lit = 0;
++  for (let k = 0; k < data.length; k += 4) if (data[k] || data[k + 1] || data[k + 2]) lit++;
++  return {
++    now: Math.round(performance.now()), lostNow: x.isContextLost(), draw: window.__drawInfo, ev: window.__ev,
++    cw: c.width, ch: c.height, vis: document.visibilityState, focus: document.hasFocus(), lit,
++  };
++}
++
+ function stateProbe() {
+   return window.__game.getState();
+ }
+@@ -551,7 +567,11 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
+     const problem = wrong(s);
+     return problem && `${problem} ${when} the capture`;
+   });
+-  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')));
++  const blank = await p.eval(blankCaptureProbe, png.toString('base64'));
++  problems.push(...blank);
++  const diag = await p.eval(diagProbe);
++  process.stderr.write(`DIAG ${file} bytes=${png.length} blank=${blank.some(Boolean)} page=${JSON.stringify(diag)}\n`);
++  if (blank.some(Boolean)) shots.push({ suffix: `${suffix}-blank`, png });
+   if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
+   if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
+   if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
+----------------------------------------------------------------
+Undone with git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 checkout -- scripts/smoke.mjs after scratch2-render-06.
+
+================================================================
+Batch 3  labels: scratch3-render-01 .. scratch3-render-15
+Purpose: same as batch 2, with Page.enable so the page-start event log runs, and without the
+centre-pixel readback right after the redraw (a readback can change how Chrome backs the canvas,
+so batch 3 reads nothing back before the capture; it only asks isContextLost()).
+Undone with: git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 checkout -- scripts/smoke.mjs
+----------------------------------------------------------------
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 6d56b12..5482d97 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -92,6 +92,8 @@ async function launchBrowser(exe, profile) {
+       const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+       const send = (method, params) => cdp.send(method, params, sessionId);
+       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false });
++      await send('Page.enable');
++      await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__ev=[];for(const t of ['contextlost','contextrestored','resize','visibilitychange','focus','blur'])addEventListener(t,()=>__ev.push([t,Math.round(performance.now()),innerWidth,innerHeight]),true);" });
+       await send('Page.bringToFront');
+       await send('Page.navigate', { url });
+
+@@ -294,9 +296,22 @@ function freezeLoopProbe() {
+
+ function drawnStateProbe() {
+   window.__redraw();
++  window.__drawInfo = { at: Math.round(performance.now()), lost: document.querySelector('canvas').getContext('2d').isContextLost() };
+   return window.__game.getState();
+ }
+
++function diagProbe() {
++  const c = document.querySelector('canvas');
++  const x = c.getContext('2d');
++  const { data } = x.getImageData(0, 0, c.width, c.height);
++  let lit = 0;
++  for (let k = 0; k < data.length; k += 4) if (data[k] || data[k + 1] || data[k + 2]) lit++;
++  return {
++    now: Math.round(performance.now()), lostNow: x.isContextLost(), draw: window.__drawInfo, ev: window.__ev ?? 'none',
++    cw: c.width, ch: c.height, vis: document.visibilityState, focus: document.hasFocus(), lit,
++  };
++}
++
+ function stateProbe() {
+   return window.__game.getState();
+ }
+@@ -551,7 +566,11 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
+     const problem = wrong(s);
+     return problem && `${problem} ${when} the capture`;
+   });
+-  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')));
++  const blank = await p.eval(blankCaptureProbe, png.toString('base64'));
++  problems.push(...blank);
++  const diag = await p.eval(diagProbe);
++  process.stderr.write(`DIAG ${file} bytes=${png.length} blank=${blank.some(Boolean)} page=${JSON.stringify(diag)}\n`);
++  if (blank.some(Boolean)) shots.push({ suffix: `${suffix}-blank`, png });
+   if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
+   if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
+   if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
+----------------------------------------------------------------
+Undone with git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 checkout -- scripts/smoke.mjs after scratch3-render-15.
+
+================================================================
+Fix trial  label: fixtry1-all (uncommitted, on cd8ef1a)
+The one-line fix hunk of smoke-diff.txt, run once with --feature all to compare the 12 PNG blob ids with before-2/
+before committing it. It was not undone: the same working-tree change was committed as d1e1e31.
+
+================================================================
+After the last undo and the fix commit d1e1e31, and after every after run:
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 status --short
+?? agent-team/evidence/T-069/
+scripts/smoke.mjs is unchanged against HEAD (d1e1e31): no scratch change is left in the working tree.
