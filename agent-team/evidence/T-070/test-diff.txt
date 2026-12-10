@@ -1,0 +1,26 @@
+Copied from the tool output of: git -C <your worktree path> diff 696493b -- tests/brief-template.test.js (Done-when 2; BASE is 696493b; run on code commit a7309ad). The four test names are unchanged; RULE is one string constant; test b asserts that the section lines hold RULE exactly once as a whole line.
+
+diff --git a/tests/brief-template.test.js b/tests/brief-template.test.js
+index e3f23f2..dae0787 100644
+--- a/tests/brief-template.test.js
++++ b/tests/brief-template.test.js
+@@ -20,6 +20,7 @@ const FORMS = [
+   '`git worktree add ../.worktrees/<product>/<name> ...`',
+   '`git worktree remove ../.worktrees/<product>/<name>`',
+ ];
++const RULE = 'No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.';
+ const PREFIX = 'cd <your worktree path> ';
+ const AND = '&&';
+ const FOLLOWERS = [' ./scripts/verify.sh', ' ./scripts/guards.sh', ' `'];
+@@ -38,8 +39,10 @@ test('the Commands the owner runs section holds every worktree command form', ()
+   const start = LINES.indexOf(SECTION);
+   const end = LINES.indexOf(NEXT);
+   assert.ok(start >= 0 && end > start, `${SECTION} must come before ${NEXT}`);
+-  const section = LINES.slice(start + 1, end).join('\n');
++  const lines = LINES.slice(start + 1, end);
++  const section = lines.join('\n');
+   assert.deepEqual(FORMS.filter((form) => !section.includes(form)), []);
++  assert.equal(lines.filter((line) => line === RULE).length, 1);
+ });
+
+ test('the template never bans cd outright', () => {
