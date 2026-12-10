@@ -1,0 +1,14 @@
+Copied from the tool output of: git -C <your worktree path> diff 5e055a8 -- agent-team/FEATURE_MAP.md (BASE 5e055a8; branch head 1d55d7e). One added line, no deleted line. The three unchanged context lines before and the three after (the Home-path guard, Child-process guard and Syntax check for sim/ lines; the Format-string guard, verify.sh log header and Stale-handoff check lines) are each several thousand characters long; they are shortened below to their first words, marked "[unchanged context line, shortened here]". The header lines and the added line are copied in full.
+
+diff --git a/agent-team/FEATURE_MAP.md b/agent-team/FEATURE_MAP.md
+index 1fcef7a..4ba7d20 100644
+--- a/agent-team/FEATURE_MAP.md
++++ b/agent-team/FEATURE_MAP.md
+@@ -95,6 +95,7 @@ Command-line checks: ./scripts/verify.sh T-### --feature <name> (<name>: render,
+ - Home-path guard (T-041): ... [unchanged context line, shortened here]
+ - Child-process guard (T-049): ... [unchanged context line, shortened here]
+ - Syntax check for sim/ (T-026, T-038): ... [unchanged context line, shortened here]
++- Template fixed-text check (T-059): agent-team/tasks/_TEMPLATE.md holds, in "## Done when" directly after "[Observable check 2]", one line saying that a brief whose task saves program output names the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash, and that text the program prints the same on every machine (its usage line, fixed error lines) is exempt and saved unchanged. tests/template-fixed-text.test.js reads the template from disk (CRLF read as LF; nothing run, nothing written) and pins (a) that line once, as a whole line, between "## Done when" and the next "## " heading, (b) no backtick-slash-backtick and no backtick-backslash-backtick anywhere in the template (the old T-052 and T-055 wording; the test builds both from pieces), (c) that line exactly once in the whole template. Runs in the unit tests of every verify.sh run (any --feature) and so in CI on pull requests. It checks the template only, not existing briefs.
+ - Format-string guard (T-036): ... [unchanged context line, shortened here]
+ - verify.sh log header (T-036): ... [unchanged context line, shortened here]
+ - Stale-handoff check (T-016): ... [unchanged context line, shortened here]

@@ -1,0 +1,39 @@
+### T-063 fix round 1 handoff (product-a)
+
+- **Status:** DONE
+- **What changed** (worktree `<your worktree path>`, branch task/T-063-merge-eligibility, not pushed):
+  - `scripts/merge-eligibility.mjs`: revised rule. P2 now has the human-merge list (all of agent-team/tasks/, DECISIONS, REPEATS, run-scenario.mjs, smoke.mjs, the brief-template and review-exclude tests, the eleven game-rule tests). P3 reads every deny entry: Edit, Write, MultiEdit and NotebookEdit, bare names, gitignore-style patterns, and exit 2 on anything it cannot translate. Brief reading uses the normal form (trim, list markers removed), lower-cased headings and blocker phrases, every Review and Decisions section, and a verdict value that passes only as `APPROVE` or `APPROVE (`. New B7 catches stray verdict lines. Imports are still only node:fs, node:path and node:url.
+  - `tests/merge-eligibility.test.js`: test d amended; new tests r to aa. 27 tests in all, each named by its letter.
+  - `agent-team/FEATURE_MAP.md`: the "Merge eligibility check (T-063)" line updated in place. Against BASE it is still one added line and no deleted line.
+  - `agent-team/evidence/T-063/`, all new and named fix1*: fix1-before/, fix1-after/, the four fix1-negative-*/ folders, fix1-code-check.txt, fix1-unit-test.txt, fix1-cli-runs.probe.mjs (114 lines), fix1-cli-runs.txt, fix1-t057-tooling.txt, fix1-scratch-changes.txt, fix1-featuremap-diff.txt, fix1-scope.txt and this file. Round-1 evidence is unchanged.
+- **Evidence:**
+  - **Before:** branch head 948f771. `verify.sh T-063 --feature config --label fix1-before` gave `dirty: no` and `RESULT: PASS`. 523 tests: 522 pass, 1 skipped, 0 fail.
+  - **After:** the latest code commit is **ce4f803** ("T-063 fix round 1: verdict, heading, section, deny-list and human-merge list rules"). `--label fix1-after` on ce4f803 gave `commit: ce4f803`, `dirty: no`, PASS guards, PASS lint, PASS unit tests and `RESULT: PASS`. 533 tests: 532 pass, 1 skipped, 0 fail. That is 523 + 10 (r to aa); no test was dropped or renamed. `./scripts/guards.sh` exits 0. Evidence commit: ecfbc8d.
+  - **Unit tests:** `node --test .../tests/merge-eligibility.test.js` gave 27 pass, 0 fail (fix1-unit-test.txt).
+  - **Command-line probe:** 9 pass, 0 fail (fix1-cli-runs.txt). It covers usage/2, ENOENT/2, ELIGIBLE/0, paths-only/0, src/game.js NOT ELIGIBLE/1, the default settings protecting tests/serve.test.js, and the lone copy with --settings agreeing. It also covers `Edit(./scripts/[xy].mjs)` giving bad settings/2, T-060.md plus run-scenario.mjs giving both P2 reasons/1, and the unfilled template verdict giving `- last review round is not APPROVE`/1.
+  - **Real-repo runs:** all three match the brief's expectation, so no fix1-real-runs-differ.txt was written.
+    - T-057 list with the T-057 brief: the _TEMPLATE.md and brief-template.test.js P2 reasons, then `brief Status is DONE, not IN REVIEW`, exit 1.
+    - Without the brief: the two P2 reasons, exit 1.
+    - fix1-t057-tooling.txt: the paths-only ELIGIBLE line, exit 0.
+  - **Negative controls:** all four ran after ce4f803 (header `commit: ce4f803`, `dirty: yes`). Each gave `FAIL unit tests` and `RESULT: FAIL`:
+    - fix1-negative-first-word fails s.
+    - fix1-negative-case fails t, and also l, because round 1's `[Rr]eview` form misses `Design Review`.
+    - fix1-negative-tasks-allowed fails r.
+    - fix1-negative-drop-unknown fails x.
+    - Each scratch edit was undone with `git checkout --`. Status afterwards showed no change to the script (fix1-scratch-changes.txt).
+  - **Other checks:** fix1-code-check.txt shows only node: imports and 0 matches for child_process, fetch(, http, WebSocket, console., import( and require(. `git diff 5e055a8 -- tests/child-process.test.js` printed nothing.
+  - **Size:** against d4a2c1d, the fix round changes 240 lines (198 added plus 42 deleted, under 300). Against BASE, the three files add 492 lines (accepted under Q4). fix1-scope.txt lists only the three files and agent-team/evidence/T-063/.
+- **Not verified:**
+  - **Windows path in fix1-featuremap-diff.txt:** the context lines git prints around the change hold the existing T-052 FEATURE_MAP text, which names `C:\Windows\System32\tasklist.exe`. That is a fixed Windows system path from the map, not this machine's user or worktree path. The Done-when asked for the whole output with nothing cut, so it stays.
+  - **Stack-trace paths in the negative logs:** each fix1-negative-* log has one or two verify.sh stack-trace lines with `file:///`, which Done-when 8 exempts. No other fix1 file holds a machine path, user name, process id or temp-dir path (checked with Grep).
+  - **Unit-test output taken before the commit:** fix1-unit-test.txt and fix1-cli-runs.txt were copied from runs made before ce4f803 was committed. The files did not change between those runs and the commit. I re-ran both on ce4f803 and got the same results (27 and 9 pass, 0 fail).
+  - **Files missing from the scope listing:** fix1-scope.txt's `diff --stat BASE` does not list fix1-scope.txt or fix1-handoff.md, because they were written after it.
+  - **Round-1 probe now fails:** round 1's cli-runs.probe.mjs (history, not run by verify.sh) still expects the old T-057 result, so it fails against the new rule. It was left unchanged, as the brief requires.
+  - **One command outside the brief's list:** I ran a `node -e` command once to rewrite the FEATURE_MAP line. It failed at once (ENOENT on its input file) and changed nothing; I then made the change with the Edit tool. No permission prompt appeared for any command.
+  - **H steps not checked:** the human's GitHub-side steps H1 to H8 are not checked. They are outside this task.
+- **Owner choices** (not human decisions; each is pinned by a test):
+  - P3 also treats `//` anywhere and a `.` path part (for example `Edit(./a/./b)`, `Edit(./)`) as bad settings. A pattern like that could otherwise protect nothing without any warning. Covered in test x.
+  - P3 reads `**/` as zero or more folders, as gitignore does, so `Edit(./tests/**/a.js)` also protects tests/a.js. Glob pieces are looked up in a Map, so a pattern part named `constructor` is literal. Covered in test x.
+  - A `## Review` line resets the current heading, so a verdict directly under a second `## Review` heading is a stray (B7). Covered in test u.
+  - B3's "changes scripts/" test compares lower-cased, so `Scripts/x.mjs` also needs a security review. Covered in test k.
+- **Follow-ups:** none.

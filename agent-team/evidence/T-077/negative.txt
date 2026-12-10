@@ -1,0 +1,160 @@
+T-077 Done-when 4, negative controls
+The real proposed files and the probe were committed first (4db1366). Each control is one scratch edit, never committed, undone with git -C <worktree> checkout -- <that file> before the next.
+Command for each: node --test <worktree>/agent-team/evidence/T-077/apply.probe.mjs
+Long assertion dumps (actual/expected arrays) are shortened to "[...]"; every other line is as printed.
+
+=== neg-allow: remove "Bash(gh pr create *)" from proposed/settings.json ===
+Scratch diff:
+diff --git a/agent-team/evidence/T-077/proposed/settings.json b/agent-team/evidence/T-077/proposed/settings.json
+index 0ee796c..dbb1cd2 100644
+--- a/agent-team/evidence/T-077/proposed/settings.json
++++ b/agent-team/evidence/T-077/proposed/settings.json
+@@ -10,7 +10,7 @@
+       "Bash(git worktree add *)", "Bash(git worktree remove *)", "Bash(git worktree list*)",
+       "Bash(git symbolic-ref *)", "Bash(git rev-parse *)", "Bash(git branch *)",
+       "Bash(npm ci)", "Bash(node --test *)", "Bash(node scripts/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* *)",
+-      "Bash(git fetch origin)", "Bash(gh pr list *)", "Bash(gh pr create *)"
++      "Bash(git fetch origin)", "Bash(gh pr list *)"
+     ],
+     "deny": [
+       "Bash(git push * main)", "Bash(git push * master)", "Bash(git merge *)", "Bash(git reset --hard *)",
+Output (exit code 1):
+✖ settings (3.2061ms)
+✔ agents (0.66ms)
+ℹ agents: base lines 37, proposed lines 40
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.026
+
+✖ failing tests:
+
+test at ..\T-077\agent-team\evidence\T-077\apply.probe.mjs:36:1
+✖ settings (3.2061ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+
+    [
+      'Bash(./scripts/verify.sh *)',
+      'Bash(./scripts/guards.sh *)',
+      'Bash(git status *)',
+      'Bash(git diff *)',
+  ...
+      'Bash(gh pr list *)',
+  -   'Bash(gh pr create *)'
+    ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-077/agent-team/evidence/T-077/apply.probe.mjs:43:10)
+      [...]
+Result: 1 fail ('settings'), as expected.
+
+=== neg-deny: remove "Bash(git push * master)" from proposed/settings.json ===
+Scratch diff:
+diff --git a/agent-team/evidence/T-077/proposed/settings.json b/agent-team/evidence/T-077/proposed/settings.json
+index 0ee796c..5971f53 100644
+--- a/agent-team/evidence/T-077/proposed/settings.json
++++ b/agent-team/evidence/T-077/proposed/settings.json
+@@ -13,7 +13,7 @@
+       "Bash(git fetch origin)", "Bash(gh pr list *)", "Bash(gh pr create *)"
+     ],
+     "deny": [
+-      "Bash(git push * main)", "Bash(git push * master)", "Bash(git merge *)", "Bash(git reset --hard *)",
++      "Bash(git push * main)", "Bash(git merge *)", "Bash(git reset --hard *)",
+       "Bash(rm -rf *)", "Bash(curl *)", "Bash(wget *)",
+       "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)",
+       "Edit(./scripts/guards.sh)", "Edit(./scripts/verify.sh)", "Edit(./.github/**)",
+Output (exit code 1):
+✖ settings (3.7859ms)
+✔ agents (0.6479ms)
+ℹ agents: base lines 37, proposed lines 40
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.3641
+
+✖ failing tests:
+
+test at ..\T-077\agent-team\evidence\T-077\apply.probe.mjs:36:1
+✖ settings (3.7859ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      'Bash(git push * main)',
+  -   'Bash(git push * master)',
+      'Bash(git merge *)',
+      'Bash(git reset --hard *)',
+      'Bash(rm -rf *)',
+      'Bash(curl *)',
+      'Bash(wget *)',
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-077/agent-team/evidence/T-077/apply.probe.mjs:44:10)
+      [...]
+Result: 1 fail ('settings'), as expected.
+
+=== neg-line5: change "deletes data." to "deletes data" on line 5 of proposed/AGENTS.md ===
+Scratch diff:
+diff --git a/agent-team/evidence/T-077/proposed/AGENTS.md b/agent-team/evidence/T-077/proposed/AGENTS.md
+index 6c5957c..ac20dd3 100644
+--- a/agent-team/evidence/T-077/proposed/AGENTS.md
++++ b/agent-team/evidence/T-077/proposed/AGENTS.md
+@@ -15,7 +15,7 @@
+ 2. Build on a branch named task/T-###-short-name, cut from origin/master after `git fetch origin`. Never commit on master.
+ 3. Reproduce first: record the current behavior and the commit it was seen on.
+ 4. Save proof to agent-team/evidence/T-###/. The owner never approves its own work.
+-5. Only the human merges, deploys, sends anything external, or deletes data.
++5. Only the human merges, deploys, sends anything external, or deletes data
+ 6. No change reaches master except through a pull request that the human merges with a merge commit, never squash. Agents may push only task/* and bookkeeping/* branches and open pull requests for them; that is not "sending anything external". Agents never push to master, never merge and never force-push.
+ 7. Bookkeeping (agent-team/ briefs, DECISIONS, REPEATS, BACKLOG and logs) is committed on the rolling branch bookkeeping/YYYY-MM-DD in the worktree .worktrees/product-a/bookkeeping, never on master, and stays there until its pull request is merged.
+Output (exit code 1):
+✔ settings (7.2844ms)
+ℹ settings: allow +3, deny +29, paths compared 26
+✖ agents (1.9713ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.5773
+
+✖ failing tests:
+
+test at ..\T-077\agent-team\evidence\T-077\apply.probe.mjs:62:1
+✖ agents (1.9713ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+
+    [
+      '# Product-a — Agent Rules',
+      '',
+      '## Project',
+      '- Purpose: Retro, web-based, real-time, pay-to-play multiplayer space game.',
+  ...
+      '4. Save proof to agent-team/evidence/T-###/. The owner never approves its own work.',
+  +   '5. Only the human merges, deploys, sends anything external, or deletes data',
+  -   '5. Only the human merges, deploys, sends anything external, or deletes data.',
+      '6. No change reaches master except through a pull request [...]',
+      '7. Bookkeeping (agent-team/ briefs, [...]',
+      '',
+      '## Non-negotiables',
+      '- Do not guess. Read the FEATURE_MAP entry, search the code, or run the tool first.',
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-077/agent-team/evidence/T-077/apply.probe.mjs:78:10)
+      [...]
+Result: 1 fail ('agents'), as expected.
+
+=== git -C <worktree> status --short, after the last undo ===
+?? agent-team/evidence/T-077/probe.txt
+(No change to proposed/AGENTS.md or proposed/settings.json; probe.txt is the not-yet-committed Done-when 3 evidence.)
