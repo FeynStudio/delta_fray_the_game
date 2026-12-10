@@ -1,0 +1,20 @@
+Copied from the tool output (verify.sh console, Grep tool, Glob tool) on BASE 4681cbf, before any change.
+
+verify.sh T-062 --feature config --label before:
+commit: 4681cbf  branch: task/T-062-template-child-process
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test summary from before/before-config.log: tests 506, pass 505, fail 0, skipped 1.
+
+Grep "pinned call list" in agent-team/tasks/_TEMPLATE.md:
+No matches found
+Found 0 total occurrences across 0 files.
+
+Glob tests/template-child-process.test.js:
+No files found

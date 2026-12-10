@@ -4,3 +4,4 @@
 *.json text eol=lf
 *.js text eol=lf
 *.mjs text eol=lf
+.semgrepignore text eol=lf

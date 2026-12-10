@@ -1,0 +1,57 @@
+T-077 fix round 1b, Done-when 6, scope, run on commit 7edb388 (BASE c491067)
+scope-fix1.txt and the rewritten handoff.md were written after these commands and are the only files changed after them, both under agent-team/evidence/T-077/.
+
+git -C <worktree> diff --stat c491067
+ agent-team/evidence/T-077/after/after-config.log   | 579 +++++++++++++++++++++
+ agent-team/evidence/T-077/after/config.json        |  11 +
+ agent-team/evidence/T-077/apply.probe.mjs          | 110 ++++
+ agent-team/evidence/T-077/before.txt               |  18 +
+ agent-team/evidence/T-077/before/before-config.log | 579 +++++++++++++++++++++
+ agent-team/evidence/T-077/before/config.json       |  11 +
+ agent-team/evidence/T-077/commands.probe.mjs       | 282 ++++++++++
+ agent-team/evidence/T-077/commands.txt             | 139 +++++
+ agent-team/evidence/T-077/fix1/config.json         |  11 +
+ agent-team/evidence/T-077/fix1/fix1-config.log     | 579 +++++++++++++++++++++
+ agent-team/evidence/T-077/handoff.md               |  48 ++
+ agent-team/evidence/T-077/negative-fix1.txt        | 225 ++++++++
+ agent-team/evidence/T-077/negative.txt             | 160 ++++++
+ agent-team/evidence/T-077/probe-fix1.txt           |  16 +
+ agent-team/evidence/T-077/probe.txt                |  18 +
+ agent-team/evidence/T-077/proposed/AGENTS.md       |  40 ++
+ agent-team/evidence/T-077/proposed/settings.json   |  55 ++
+ agent-team/evidence/T-077/scope.txt                |  33 ++
+ 18 files changed, 2914 insertions(+)
+
+git -C <worktree> diff --numstat c491067
+579	0	agent-team/evidence/T-077/after/after-config.log
+11	0	agent-team/evidence/T-077/after/config.json
+110	0	agent-team/evidence/T-077/apply.probe.mjs
+18	0	agent-team/evidence/T-077/before.txt
+579	0	agent-team/evidence/T-077/before/before-config.log
+11	0	agent-team/evidence/T-077/before/config.json
+282	0	agent-team/evidence/T-077/commands.probe.mjs
+139	0	agent-team/evidence/T-077/commands.txt
+11	0	agent-team/evidence/T-077/fix1/config.json
+579	0	agent-team/evidence/T-077/fix1/fix1-config.log
+48	0	agent-team/evidence/T-077/handoff.md
+225	0	agent-team/evidence/T-077/negative-fix1.txt
+160	0	agent-team/evidence/T-077/negative.txt
+16	0	agent-team/evidence/T-077/probe-fix1.txt
+18	0	agent-team/evidence/T-077/probe.txt
+40	0	agent-team/evidence/T-077/proposed/AGENTS.md
+55	0	agent-team/evidence/T-077/proposed/settings.json
+33	0	agent-team/evidence/T-077/scope.txt
+apply.probe.mjs: 110 lines (under 130). commands.probe.mjs: 282 lines (under 300).
+
+git -C <worktree> diff c491067 -- AGENTS.md .claude/settings.json tests/ scripts/
+(no output)
+
+git -C <worktree> diff --no-index --numstat .claude/settings.json agent-team/evidence/T-077/proposed/settings.json (exit code 1, normal for a diff with changes)
+26	2	{.claude => agent-team/evidence/T-077/proposed}/settings.json
+
+Fix-round size of the four deliverable files against the round-1 end (4545756):
+git -C <worktree> diff --numstat 4545756 -- agent-team/evidence/T-077/proposed agent-team/evidence/T-077/apply.probe.mjs agent-team/evidence/T-077/commands.probe.mjs
+44	16	agent-team/evidence/T-077/apply.probe.mjs
+282	0	agent-team/evidence/T-077/commands.probe.mjs
+29	18	agent-team/evidence/T-077/proposed/settings.json
+Total 389 changed lines (under 400); proposed/AGENTS.md unchanged.

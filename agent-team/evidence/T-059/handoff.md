@@ -1,0 +1,25 @@
+- **Status:** DONE
+- **What changed:**
+  - `agent-team/tasks/_TEMPLATE.md`: I added one line under "## Done when", right after `- [ ] [Observable check 2]`. It is the exact line from the brief's Coordinator choices. It says a saved-output rule must name kinds of text to keep out, not single characters, and that text a program prints the same on every machine is exempt.
+  - `tests/template-fixed-text.test.js`: new file with 3 tests. They read the template, run nothing and write nothing. (a) The line appears once, as a whole line, inside "## Done when". (b) The template contains no backtick-slash-backtick and no backtick-backslash-backtick; the test builds both strings from pieces. (c) The line appears exactly once in the whole template.
+  - `agent-team/FEATURE_MAP.md`: I added one line, "Template fixed-text check (T-059)", right after the "Syntax check for sim/ (T-026, T-038)" line.
+  - `agent-team/evidence/T-059/`: the before, after and both negative logs, plus `before.txt`, `template-diff.txt`, `featuremap-diff.txt`, `unit-test.txt`, `scratch-changes.txt` and `scope.txt`.
+- **Evidence:** BASE 5e055a8 (master HEAD when I started). Latest code commit **1d55d7e**. Evidence commits fde7fe6 and ff97f70 touch only `agent-team/`.
+  - **Before** (5e055a8): verify.sh `--feature config` gave `RESULT: PASS` with 506 tests (505 pass, 1 skipped). The template had no "Only if the task saves program output" line and the new test file did not exist (`before.txt`).
+  - **After** (1d55d7e): verify.sh gave `dirty: no`, `PASS unit tests` and `RESULT: PASS` with 509 tests (508 pass, 1 skipped), which is the before count plus 3. The after log names all three new tests. `node --test` on the new file gave 3 pass, 0 fail, exit 0. `guards.sh` exited 0.
+  - **Negative controls:** both were uncommitted scratch edits of the template on 1d55d7e, and each was undone with `git checkout` before the next step. `negative-no-line` gave `FAIL unit tests` and `RESULT: FAIL`, with tests a and c failing. `negative-old-rule` gave `FAIL unit tests` and `RESULT: FAIL`, with a, b and c failing. Details are in `scratch-changes.txt` and `scope.txt`.
+  - **Size:** the three non-evidence files add 34 lines (limit 60) and delete none.
+  - T-057 is already on BASE and its `tests/brief-template.test.js` still passes in the after run, so that stop rule did not trigger.
+- **Not verified:**
+  - **Unchanged test names:** I checked this only by count (506 to 509 tests, 480 to 483 result lines) and by reading the log lines around where the new tests appear. I did not compare every test name between the before and after logs, because no diff command is on the brief's command list.
+  - **Log edits:** in the two negative logs, Node's stack-trace lines showed the absolute worktree path. I replaced it with `<worktree path>` using the Edit tool to meet Done-when 6. I changed nothing else in those logs.
+  - **Shortened diff:** in `featuremap-diff.txt` I cut the six very long unchanged context lines down to their first words and marked each one as shortened. The added line is copied in full.
+  - **Earlier run replaced:** I first ran `negative-no-line` before committing the code (header `dirty: yes`, same two tests failing). I committed, ran it again, and the second run's log replaced the first. This is noted in `scratch-changes.txt`.
+  - **Platform:** everything ran on Windows only.
+- **Follow-ups:** none new. The brief's Coordinator recommendation (adding working rule 11 after merge) is the coordinator's to act on.
+
+Files are in C:/Projects/my_ai_agent_company/.worktrees/product-a/T-059:
+- agent-team/tasks/_TEMPLATE.md
+- tests/template-fixed-text.test.js
+- agent-team/FEATURE_MAP.md
+- agent-team/evidence/T-059/
