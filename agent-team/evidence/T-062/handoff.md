@@ -1,0 +1,16 @@
+## Handoff (T-062, owner)
+- Status: DONE
+- What changed:
+  - agent-team/tasks/_TEMPLATE.md: one line added in "## Out of scope", directly after `- [Things not to touch]`, the fixed line of Coordinator choices, word for word.
+  - tests/template-child-process.test.js: new, 26 lines, tests a (the line is in "## Out of scope" exactly once, as a whole line) and b (the line is in the whole template exactly once); reads the template only, starts no child process, writes nothing.
+  - agent-team/FEATURE_MAP.md: one line "Template child-process line check (T-062)" added directly after the "Brief template check (T-057)" line.
+  - agent-team/evidence/T-062/: before.txt, template-diff.txt, unit-test.txt, scratch-changes.txt, featuremap-diff.txt, scope.txt, this handoff.md, and the verify.sh logs before/, negative-no-line/, negative-moved/, after/.
+- Evidence: BASE 4681cbf (master HEAD at build start). Before, on 4681cbf: verify.sh --feature config --label before RESULT: PASS, unit tests 506 (pass 505, skipped 1); template has no "pinned call list" line, and the test file did not exist (before.txt). Latest code commit 4833dad (template line, test, FEATURE_MAP). Negative controls on top of 4833dad: negative-no-line FAIL unit tests, RESULT: FAIL, tests a and b fail; negative-moved FAIL unit tests, RESULT: FAIL, test a fails only, b passes; template restored with git checkout after each, status showed no template change (scratch-changes.txt). After, on bfa9c1b (evidence commit, code 4833dad): dirty: no, PASS unit tests, RESULT: PASS, unit tests 508 (pass 507, skipped 1, fail 0, +2); guards.sh exit 0; node --test on the new file 2 pass, 0 fail (unit-test.txt). Paths: agent-team/evidence/T-062/.
+- Not verified:
+  - That no existing test was renamed: I compared counts (506 to 508, pass 505 to 507, skipped 1 to 1, top-level result lines 480 to 482) and saw the two new names, but did not compare all test names one by one.
+  - Both negative runs printed `dirty: no` with the template edited; verify.sh's dirty line did not flag an uncommitted change under agent-team/ there. I did not look into why (outside scope).
+  - The stack-trace lines in the two negative logs held the absolute worktree path; I replaced it with `<your worktree path>` with the Edit tool before committing. The rest of each log is as verify.sh wrote it.
+  - featuremap-diff.txt was taken with `diff -U0` (zero context) because the neighbouring FEATURE_MAP lines are several thousand characters long; it shows the one added line and no deleted line.
+  - Process deviations: I created the worktree with `cd <product folder> && git worktree add ...` instead of the plain form without `cd` (same effect, worktree and branch as briefed); the scratch diffs were shown with `git -C <your worktree path> diff -- agent-team/tasks/_TEMPLATE.md` against HEAD rather than BASE (both cover the same template line, since HEAD was 4833dad).
+  - T-059 is not on BASE; how the two template lines combine after both merge was not checked.
+- Follow-ups: none.

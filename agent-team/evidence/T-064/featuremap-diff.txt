@@ -1,0 +1,14 @@
+Copied from the tool output of `git -C <your worktree path> diff 53b84f7 -- agent-team/FEATURE_MAP.md` (BASE 53b84f7). 1 added line, 0 deleted lines.
+
+diff --git a/agent-team/FEATURE_MAP.md b/agent-team/FEATURE_MAP.md
+index 1fcef7a..13c27e4 100644
+--- a/agent-team/FEATURE_MAP.md
++++ b/agent-team/FEATURE_MAP.md
+@@ -82,6 +82,7 @@ Command-line checks: ./scripts/verify.sh T-### --feature <name> (<name>: render,
+ - Data access: no database or API in Prototype 1. All game state lives in one state object owned by src/game.js.
+ - Errors and logging: use src/log.js (log.info, log.warn, log.error), silent unless ?debug=1. No bare console.log.
+ - Tests: tests/<feature>.test.js with Node's built-in test runner (node --test). Copy the pattern from tests/rules.test.js. tests/game.test.js records console.info while it imports src/game.js, and one test pins the single start-up log line ('[game]', 'game started', the state), so a changed start-up message or a second log.info at module load fails that test on purpose; change the test with it.
++- Judgment calls in briefs (T-064): an agent that meets a judgment call or an open question that is not a hard stop picks the most reversible option, records it under the brief's ## Decisions as `- Agent decision, YYYY-MM-DD: [choice]. Options: [the options considered]. Why: [the reason]. Undo: [how to reverse it].` (owners put it in the handoff; the main session copies it into the brief and agent-team/DECISIONS.md), and continues. Agent decision lines do not block auto-merge. Only hard stops (the list in the first two lines of ## Stop rule in agent-team/tasks/_TEMPLATE.md) are BLOCKED, with an Open question for the human line. The human overrules an Agent decision with a Human feedback line, which starts the existing fix round. The template wording is pinned by tests/template-decisions.test.js (tests a to e), run in the unit tests of every verify.sh run. Until the human's steps H1 to H7 of T-064 are applied, AGENTS.md and the workspace commands and agent files still tell agents to stop and ask.
+
+ 9. Test harness contract (set 2026-11-07; changing it needs a brief)
+ - Files: scripts/run-scenario.mjs (rules scenarios), scripts/smoke.mjs (headless Chrome/Edge, no npm dependencies; set CHROME_PATH to choose a browser), scripts/serve.mjs (static server; npm run dev serves http://localhost:5173/index.html), scenarios/*.json (inputs), expected/*.json (correct output).

@@ -1,0 +1,34 @@
+T-066 after, on commit 5009e56 (branch task/T-066-child-process-limits, BASE 0bead25).
+
+verify.sh T-066 --feature config --label after, copied from the tool output:
+commit: 5009e56  branch: task/T-066-child-process-limits  2026-12-04T03:04:03Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test count, Grep tool on the two verify logs, copied from the tool output:
+after/after-config.log:544:ℹ tests 534
+after/after-config.log:546:ℹ pass 533
+after/after-config.log:547:ℹ fail 0
+before/before-config.log:544:ℹ tests 534
+before/before-config.log:546:ℹ pass 533
+before/before-config.log:547:ℹ fail 0
+Before and after counts are equal (534 tests).
+
+./scripts/guards.sh on 5009e56: exit 0, no output (no-comments, format-string, conflict-marker, home-path and child-process guards all read the new probe file and the evidence).
+
+Grep tool on agent-team/FEATURE_MAP.md after the change, only-matching mode, for the two removed phrases and the five new phrases, copied from the tool output:
+96:a regular expression read as division (after `)`, `]` or `}`) that holds a quote, `)`, `{` or `//`
+96:division read as a regular expression after `of`, `await`, `yield` or a number ending in a dot
+96:`<!--` or `-->` at a line start in a .cjs file
+96:an accessor (get or set) with a computed key
+96:a second argument that is not an array literal (a variable, a call, a `?:` expression, `Object.assign(...)`)
+No match for "a second argument given as a variable" or for "the string runs to the line end and hides the rest of that line".
+
+git diff --numstat 0bead25 -- agent-team/FEATURE_MAP.md, copied from the tool output:
+1	1	agent-team/FEATURE_MAP.md
