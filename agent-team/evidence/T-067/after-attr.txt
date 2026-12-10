@@ -1,0 +1,38 @@
+T-067 after evidence
+BASE: 49b1b8d. Code commit: 4dae5e3 (T-067: pin .semgrepignore to LF in .gitattributes with a unit test)
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 check-attr text eol -- .semgrepignore
+exit code: 0
+.semgrepignore: text: set
+.semgrepignore: eol: lf
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 ls-files --eol .semgrepignore
+exit code: 0
+i/lf    w/crlf  attr/text eol=lf      	.semgrepignore
+Note: the owner worktree was checked out before the rule existed, so its working file is still the CRLF copy written at that checkout (w/crlf); git status shows no change to .semgrepignore because the clean filter turns it back into the LF blob. No renormalise was run (out of scope). The fresh probe below shows what a new checkout writes.
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 diff --stat 49b1b8d..4dae5e3 -- .semgrepignore
+exit code: 0
+(no output: .semgrepignore unchanged in git)
+
+$ git worktree add ../.worktrees/product-a/T-067-probe task/T-067-semgrepignore-eol --detach
+exit code: 0
+Preparing worktree (detached HEAD 4dae5e3)
+Updating files: 100% (2213/2213), done.
+HEAD is now at 4dae5e3 T-067: pin .semgrepignore to LF in .gitattributes with a unit test
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067-probe ls-files --eol .semgrepignore
+exit code: 0
+i/lf    w/lf    attr/text eol=lf      	.semgrepignore
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067-probe status --short
+exit code: 0
+(no output)
+
+$ git worktree remove ../.worktrees/product-a/T-067-probe
+exit code: 0
+(no output)
+
+$ git worktree list
+exit code: 0
+(T-067-probe no longer listed; T-067 at 4dae5e3 [task/T-067-semgrepignore-eol])
