@@ -1,0 +1,29 @@
+Copied with the Write tool from the tool output of `node --test <your worktree path>/agent-team/evidence/T-071/repro.probe.mjs`, run on BASE 0bead25 before any change to scripts/merge-eligibility.mjs:
+
+✔ repro (2.5769ms)
+ℹ R1 []
+ℹ R2 []
+ℹ R3 {"throws":false,"protected":false}
+ℹ R4 {"throws":false,"protected":false}
+ℹ R5 []
+ℹ R6 []
+ℹ R7 []
+ℹ R8 []
+ℹ R9 []
+ℹ R10 []
+ℹ R11 []
+ℹ R12 []
+ℹ R13 []
+ℹ R14 ["brief Status is IN REVIEW, not IN REVIEW"]
+✔ briefs (22.8563ms)
+ℹ briefs scanned: 76
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.7882
+
+As the coordinator expected: R1, R2 and R5 to R13 each give []; R3 and R4 do not throw and protect nothing; R14 gives "brief Status is IN REVIEW, not IN REVIEW". No repro input already gives its after result, so the Stop rule does not apply.

@@ -1,0 +1,62 @@
+Copied from tool output with the Write tool (2026-12-06), after the change.
+
+$ node --test <your worktree path>/tests/merge-eligibility.test.js
+✔ a. allowed paths give no reason (3.0638ms)
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list (0.3168ms)
+✔ c. path probes each give at least one reason (0.4494ms)
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased (0.5387ms)
+✔ e. the check itself is human-merged even with an empty deny list (0.1441ms)
+✔ f. payment and money paths are human-merged; display and replay are not (0.2145ms)
+✔ g. unreadable lines, an empty list and CRLF line ends (0.1922ms)
+✔ h. an approved brief in review with tests-only paths gives no reason (1.6762ms)
+✔ i. a Status other than IN REVIEW is named in the reason (0.5137ms)
+✔ j. the last review round must be exactly APPROVE (0.4981ms)
+✔ k. security review: required for scripts/, and its last round must start with APPROVE (0.3741ms)
+✔ l. a recorded design review makes the change human-merged; a design heading in another case is not read (0.1794ms)
+✔ m. a failed handoff check in Review blocks, a listed one is not read; a pass or a FAIL line elsewhere does not block (0.2535ms)
+✔ n. an open question for the human in Decisions blocks; an agent decision does not (0.3557ms)
+✔ o. a review round heading outside the Review section does not count (0.302ms)
+✔ p. report gives the result lines and exit code (0.2781ms)
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs (0.7973ms)
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged (1.6949ms)
+✔ s. only exactly APPROVE passes as a verdict value (0.469ms)
+✔ t. round headings in another case or indented, and verdicts with other list markers, are not read (0.3943ms)
+✔ u. a verdict line not under its own review round heading blocks (0.2257ms)
+✔ v. only the first exact ## Review starts the record, and every line after it must be in the fixed form (0.1668ms)
+✔ w. blockers in another case or list form in Review are not read; Decisions lines in any list form block (0.2545ms)
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings (1.5783ms)
+✔ y. the money terms coin and stripe are human-merged (0.0945ms)
+✔ z. a quoted line alone cannot be read safely (0.0645ms)
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing (0.1936ms)
+✔ ab. a deny pattern of many ** folders against a deep path gives no match and finishes (0.1717ms)
+✔ ac. a round or verdict look-alike before ## Review blocks, and a record after it must be in the fixed form (0.2359ms)
+✔ ad. a heading that reads Review but is not exactly ## Review does not start the record (0.4465ms)
+✔ ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed (0.3016ms)
+✔ af. open questions in plural, emphasis and every Decisions heading form block (0.3322ms)
+✔ ag. emphasis, numbered markers and label spacing in Review are not read (0.3009ms)
+✔ ah. an HTML comment or a code fence anywhere blocks (0.783ms)
+✔ ai. a line in Review that holds verdict: but is not a verdict line blocks (0.1884ms)
+✔ aj. a Status label in another case blocks; an emphasised Status label does not (0.1999ms)
+✔ ak. a code fence of any form blocks (0.2817ms)
+✔ al. an indented review record is not read (0.205ms)
+✔ am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks (0.5876ms)
+✔ an. a raw HTML block in the brief blocks (0.4137ms)
+✔ ao. forms that can hide, join or fake a review line fail closed (2.4405ms)
+✔ ap. a fixed-form record, code spans, run notes, CRLF, plain arrows and interleaved kinds give no reason (0.4423ms)
+✔ aq. a brief made from the template with a fixed-form record is eligible (0.494ms)
+✔ ar. a valid record gives no reason and record mode gives ELIGIBLE without reading the review zone (0.9838ms)
+✔ as. a record not in the exact fixed form gives only the form reason (1.4475ms)
+✔ at. rounds of one kind must be numbered 1, 2, 3 in array order (0.3683ms)
+✔ au. the last round of each kind must have reviewed the head commit (0.1839ms)
+✔ av. verdict, required kind, design, handoff and question rules of the record (0.5178ms)
+✔ aw. brief line 1 must name the task and line 2 must be exactly Status IN REVIEW (0.3555ms)
+✔ ax. record-mode options, a missing record file and the reviews folder (0.2122ms)
+✔ ay. open questions are read from both the record and the brief (1.6131ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.0666

@@ -1,0 +1,8 @@
+Copied from the tool output of `git -C <your worktree path> diff -U0 4681cbf -- agent-team/FEATURE_MAP.md` (BASE 4681cbf; -U0 used because the unchanged neighbouring lines are several thousand characters long; the full-context diff shows the same single added line between the "Brief template check (T-057)" line and the "scenarios/ and expected/ are the spec" line). One added line, no deleted line.
+
+diff --git a/agent-team/FEATURE_MAP.md b/agent-team/FEATURE_MAP.md
+index 1fcef7a..78d2f87 100644
+--- a/agent-team/FEATURE_MAP.md
++++ b/agent-team/FEATURE_MAP.md
+@@ -102,0 +103 @@ Command-line checks: ./scripts/verify.sh T-### --feature <name> (<name>: render,
++- Template child-process line check (T-062): agent-team/tasks/_TEMPLATE.md holds one fixed line in "## Out of scope", directly after `- [Things not to touch]`, saying that a task which adds, renames or removes a child_process call in scripts/ or tests/ also changes the pinned call list in protected tests/child-process.test.js, which only the human edits, so the brief names the exact list entry (file and function name) and puts the human's edit in a "For the human (before an owner starts)" section. tests/template-child-process.test.js reads the template from disk (CRLF read as LF; nothing run, nothing written) and pins (a) the text from "## Out of scope" to the next line starting with "## " holds that line exactly once, as a whole line, and (b) the whole template holds it exactly once. Runs in the unit tests of every verify.sh run (any --feature) and so in CI on pull requests. It checks the template only, not existing briefs.

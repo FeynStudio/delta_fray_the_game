@@ -1,0 +1,58 @@
+Copied from the tool output (git -C <your worktree path> diff -- scripts/merge-eligibility.mjs before each run, verify.sh output, and status after the last undo)
+Note: the commit was refused by the permission system at this point, so the script was staged (git add), not committed, when these
+runs were made; verify.sh therefore printed commit 5e055a8 and dirty: yes. Each scratch edit was made on top of the staged script and
+undone with git -C <your worktree path> checkout -- scripts/merge-eligibility.mjs, which restores the staged copy.
+
+1. negative-no-deny (denyPatterns returns an empty array)
+@@ -40,7 +40,7 @@ export function denyPatterns(settingsText) {
+   const settings = JSON.parse(settingsText);
+   const deny = settings && settings.permissions && settings.permissions.deny;
+   if (!Array.isArray(deny)) throw new Error('bad settings');
+-  return deny.filter((entry) => typeof entry === 'string' && EDIT.test(entry)).map((entry) => toRegExp(entry.match(EDIT)[1]));
++  return [];
+ }
+   verify.sh: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL
+   Log (agent-team/evidence/T-063/negative-no-deny/negative-no-deny-config.log):
+   ✖ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased
+   ✖ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs
+
+2. negative-src-allowed (src/ added to the P2 list)
+@@ -59,6 +59,7 @@ function onPathList(path) {
+   const last = parts[parts.length - 1];
+   if (parts[0] === 'scripts') return parts.length === 2 && (last.endsWith('.mjs') || last.endsWith('.js'));
+   if (parts[0] === 'tests') return parts.length >= 2 && (last.endsWith('.js') || last.endsWith('.mjs'));
++  if (parts[0] === 'src') return parts.length >= 2;
+   if (parts[0] !== 'agent-team' || parts.length < 2) return false;
+   verify.sh: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL
+   Log (agent-team/evidence/T-063/negative-src-allowed/negative-src-allowed-config.log):
+   ✖ b. player-facing, protected and top-level paths are off the auto-merge path list
+   ✖ p. report gives the result lines and exit code
+
+3. negative-no-security (the B3 "required" rule removed)
+@@ -116,7 +116,6 @@ export function checkBrief(text, paths) {
+   else if (!verdict) reasons.push('last review round is not APPROVE');
+   const security = lastVerdict(review, /^### Security review round [0-9]+/, '- Security verdict:');
+   if (security === false) reasons.push('last security review is not APPROVE');
+-  if (security === null && paths.some((path) => path.startsWith('scripts/'))) reasons.push('security review required (the diff changes scripts/) but none recorded');
+   if (review.some((line) => /^### Design [Rr]eview round/.test(line))) reasons.push('a design review is recorded, so the change is player-facing (human merge)');
+   verify.sh: PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL
+   Log (agent-team/evidence/T-063/negative-no-security/negative-no-security-config.log):
+   ✖ k. security review: required for scripts/, and its last round must start with APPROVE
+   ✖ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs
+
+4. git -C <your worktree path> status --short after the last undo (the script line has no second-column change, so the
+   working copy equals the staged script):
+M  agent-team/FEATURE_MAP.md
+A  agent-team/evidence/T-063/before.txt
+A  agent-team/evidence/T-063/before/before-config.log
+A  agent-team/evidence/T-063/before/config.json
+A  agent-team/evidence/T-063/cli-runs.probe.mjs
+A  agent-team/evidence/T-063/cli-runs.txt
+A  agent-team/evidence/T-063/code-check.txt
+A  agent-team/evidence/T-063/t057-changed.txt
+A  agent-team/evidence/T-063/unit-test.txt
+A  scripts/merge-eligibility.mjs
+A  tests/merge-eligibility.test.js
+?? agent-team/evidence/T-063/negative-no-deny/
+?? agent-team/evidence/T-063/negative-no-security/
+?? agent-team/evidence/T-063/negative-src-allowed/

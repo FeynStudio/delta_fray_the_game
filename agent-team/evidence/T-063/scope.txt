@@ -1,0 +1,28 @@
+Copied from the tool output of: git -C <your worktree path> diff --stat 5e055a8 (staged tree, before featuremap-diff.txt, scope.txt and the after log were added)
+
+ agent-team/FEATURE_MAP.md                          |   1 +
+ agent-team/evidence/T-063/before.txt               |  15 +
+ agent-team/evidence/T-063/before/before-config.log | 528 ++++++++++++++++++
+ agent-team/evidence/T-063/before/config.json       |  11 +
+ agent-team/evidence/T-063/cli-runs.probe.mjs       |  83 +++
+ agent-team/evidence/T-063/cli-runs.txt             |  30 +
+ agent-team/evidence/T-063/code-check.txt           |  15 +
+ .../evidence/T-063/negative-no-deny/config.json    |  11 +
+ .../negative-no-deny/negative-no-deny-config.log   | 594 ++++++++++++++++++++
+ .../T-063/negative-no-security/config.json         |  11 +
+ .../negative-no-security-config.log                | 601 +++++++++++++++++++++
+ .../T-063/negative-src-allowed/config.json         |  11 +
+ .../negative-src-allowed-config.log                | 596 ++++++++++++++++++++
+ agent-team/evidence/T-063/scratch-changes.txt      |  58 ++
+ agent-team/evidence/T-063/t057-changed.txt         |  19 +
+ agent-team/evidence/T-063/unit-test.txt            |  27 +
+ scripts/merge-eligibility.mjs                      | 167 ++++++
+ tests/merge-eligibility.test.js                    | 168 ++++++
+ 18 files changed, 2946 insertions(+)
+
+Only scripts/merge-eligibility.mjs, tests/merge-eligibility.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-063/ are listed
+(agent-team/tasks/T-063.md is not edited on the branch). Code and map files: 167 + 168 + 1 = 336 added lines, under 400.
+The evidence probe cli-runs.probe.mjs adds 83 lines, under 150.
+
+Unit-test count: before 506 tests (505 pass, 1 skipped, 0 fail); after 523 tests (522 pass, 1 skipped, 0 fail) = 506 + 17 new
+merge-eligibility tests; no test dropped or renamed.

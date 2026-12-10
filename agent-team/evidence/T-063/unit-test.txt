@@ -1,0 +1,27 @@
+Copied from the tool output of: node --test <your worktree path>/tests/merge-eligibility.test.js (exit 0)
+
+✔ a. allowed paths give no reason (1.7142ms)
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list (0.2558ms)
+✔ c. path probes each give at least one reason (0.2092ms)
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased (0.3457ms)
+✔ e. the check itself is human-merged even with an empty deny list (0.1321ms)
+✔ f. payment and money paths are human-merged; display and replay are not (0.1401ms)
+✔ g. unreadable lines, an empty list and CRLF line ends (0.1475ms)
+✔ h. an approved brief in review with tests-only paths gives no reason (0.4249ms)
+✔ i. a Status other than IN REVIEW is named in the reason (0.2427ms)
+✔ j. the last review round must start with APPROVE (0.2608ms)
+✔ k. security review: required for scripts/, and its last round must start with APPROVE (0.6827ms)
+✔ l. a recorded design review makes the change human-merged (0.1099ms)
+✔ m. a failed handoff check in Review blocks; a pass or a FAIL line elsewhere does not (0.1141ms)
+✔ n. an open question for the human in Decisions blocks; an agent decision does not (0.1021ms)
+✔ o. a review round heading outside the Review section does not count (0.1059ms)
+✔ p. report gives the result lines and exit code (0.2573ms)
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs (0.5983ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.2277
