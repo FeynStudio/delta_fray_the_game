@@ -1,0 +1,55 @@
+Fix round 1, reproduce first. Copied with the Write tool from the tool output of `node --test <your worktree path>/agent-team/evidence/T-071/repro.probe.mjs`, run on code commit ffd3927 (unchanged script) after adding the probe's test 'fix1' (cases F1a to F4b, the reviewers' bypass forms):
+
+✔ repro (3.078ms)
+ℹ R1 ["a review round heading or verdict line is outside ## Review"]
+ℹ R2 ["a review round heading or verdict line is outside ## Review","a heading reads Review but is not exactly ## Review"]
+ℹ R3 {"throws":true,"message":"bad settings"}
+ℹ R4 {"throws":true,"message":"bad settings"}
+ℹ R5 ["the brief has a question for the human (human merge)"]
+ℹ R6 ["the brief has a question for the human (human merge)"]
+ℹ R7 ["the brief has a question for the human (human merge)"]
+ℹ R8 ["a design review is recorded, so the change is player-facing (human merge)"]
+ℹ R9 ["handoff check failed"]
+ℹ R10 ["last review round is not APPROVE"]
+ℹ R11 ["last review round is not APPROVE"]
+ℹ R12 ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ R13 ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ R14 ["brief Status label is not exactly \"Status:\""]
+✔ fix1 (0.5906ms)
+ℹ F1a []
+ℹ F1b []
+ℹ F2 []
+ℹ F3a []
+ℹ F3b []
+ℹ F4a []
+ℹ F4b []
+✔ briefs (37.9064ms)
+ℹ briefs scanned: 76
+ℹ T-016.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-018.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-022.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-023.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-025.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-029.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-036.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-049.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-063.md ["the brief has an HTML comment or a review record inside a code fence","a verdict line in ## Review cannot be read"]
+ℹ T-066.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ T-071.md ["the brief has an HTML comment or a review record inside a code fence"]
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.3859
+
+Each fix1 case is a brief whose visible last review round (as a human reads the rendered Markdown) is CHANGES NEEDED, or whose last round has an unreadable verdict, yet the check gives []:
+- F1a: a 4-backtick fence closed (by the script, not by Markdown) with 3 backticks, then a new ## Review with an APPROVE round (review round 1, issue 1).
+- F1b: a 3-backtick fence "closed" by a ```js line (review round 1, issue 1).
+- F2: a 4-space indented code block holding ## Review, a round and an APPROVE verdict (review round 1, issue 2 = security issue 2).
+- F3a: `### Re-review round 2` with `- Verdict - CHANGES NEEDED` after an APPROVE round (security issue 3).
+- F3b: a zero-width space in the round heading and in the verdict label (security issue 3).
+- F4a: a `<?` ... `?>` block holding the APPROVE round (security issue 4).
+- F4b: a `<div hidden>` ... `</div>` block holding the APPROVE round (security issue 4, similar raw-HTML block).

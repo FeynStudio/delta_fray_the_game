@@ -1,0 +1,136 @@
+T-077 fix round 2, nine negative controls
+Each control is one scratch edit of one file, never committed, undone with git -C <worktree> checkout -- <that file> before the next. The scratch diffs are the same as in negative-fix1.txt (same edits, same lines).
+- Controls 1 to 4 (apply.probe.mjs) ran on 68f2072. apply.probe.mjs, proposed/settings.json and proposed/AGENTS.md are identical in 68f2072 and 121b78c (121b78c changed only commands.probe.mjs and commands-fix2.txt).
+- Controls 5 to 9 (commands.probe.mjs) ran on 121b78c, the compacted glob matcher. They also ran on 68f2072 with the same results; that version was over the 300-line limit, so they were redone.
+Shortened here (marked "[...]"): unchanged row lines, stack traces and long array dumps. Test status lines, changed rows, summary counts and assertion diffs are as printed.
+
+=== 1. neg-space (apply.probe.mjs): remove the trailing space after "Edit(./agent-team/design/DESIGN.md)", ===
+Scratch diff: line 29 of proposed/settings.json loses its trailing space (git diff --stat: 1 insertion, 1 deletion).
+✖ settings (3.0581ms)
+✔ agents (0.5249ms)
+ℹ agents: base lines 37, proposed lines 40
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: base line missing or out of order
+Result: 1 fail ('settings').
+
+=== 2. neg-allow (apply.probe.mjs): remove Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*) ===
+✖ settings (2.8613ms)
+✔ agents (0.574ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+      'Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)',
+  -   'Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)'
+  [...]
+Result: 1 fail ('settings').
+
+=== 3. neg-deny (apply.probe.mjs): remove Bash(git push * master) ===
+✖ settings (3.3745ms)
+✔ agents (0.5584ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+      'Bash(git push * main)',
+  -   'Bash(git push * master)',
+      'Bash(git merge *)',
+  [...]
+Result: 1 fail ('settings').
+
+=== 4. neg-line5 (apply.probe.mjs): "deletes data." to "deletes data" in proposed/AGENTS.md ===
+✔ settings (5.5081ms)
+ℹ settings: allow -1 +22, deny -1 +69, base lines kept 29, paths compared 26
+✖ agents (1.7721ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+  +   '5. Only the human merges, deploys, sends anything external, or deletes data',
+  -   '5. Only the human merges, deploys, sends anything external, or deletes data.',
+  [...]
+Result: 1 fail ('agents').
+
+=== 5. neg-broad (commands.probe.mjs, on 121b78c): add Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* *) at the end of "allow" ===
+✔ allow (6.5436ms)  [... A01 to A36 allow]
+✔ deny (1.7981ms)  [... D01 to D72 deny]
+✖ not-allow (2.1519ms)
+ℹ N03 allow
+ℹ N04 allow
+ℹ N05 allow
+ℹ N06 allow
+ℹ N07 allow
+ℹ N08 allow
+ℹ N11 allow
+ℹ N12 allow
+ℹ N13 allow
+[... N01, N02, N09, N10, N14 none]
+✔ suffix (0.2369ms)
+ℹ suffix: entries checked 155, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+Result: 1 fail ('not-allow').
+
+=== 6. neg-push (commands.probe.mjs, on 121b78c): remove Bash(git -C * push -u origin * -*) ===
+✔ allow (7.4664ms)  [... A01 to A36 allow]
+✖ deny (3.2405ms)
+ℹ D05 allow
+ℹ D06 allow
+ℹ D14 allow
+ℹ D16 allow
+ℹ D18 allow
+ℹ D20 allow
+[... every other D row deny]
+✔ not-allow (1.0124ms)  [... N01 to N14 none]
+✔ suffix (0.205ms)
+ℹ suffix: entries checked 153, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+Result: 1 fail ('deny').
+
+=== 7. neg-overmatch (commands.probe.mjs, on 121b78c): add Bash(git -C * pull *) at the end of "deny" ===
+✖ allow (7.7421ms)
+ℹ A12 deny
+ℹ A13 deny
+[... every other A row allow]
+✔ deny (1.8708ms)  [... D01 to D72 deny]
+✔ not-allow (1.2797ms)  [... N01 to N14 none]
+✔ suffix (0.3049ms)
+ℹ suffix: entries checked 155, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+Result: 1 fail ('allow').
+
+=== 8. neg-suffix (commands.probe.mjs, on 121b78c): add Bash(git -C * frobnicate:*) at the end of "deny" ===
+✔ allow (6.785ms)  [... A01 to A36 allow]
+✔ deny (1.9731ms)  [... D01 to D72 deny]
+✔ not-allow (1.0719ms)  [... N01 to N14 none]
+✖ suffix (0.9825ms)
+ℹ suffix: entries checked 155, ending in :* 1
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+  actual: [ 'Bash(git -C * frobnicate:*)' ], expected: []
+Result: 1 fail ('suffix'); no row result changed.
+
+=== 9. neg-split (commands.probe.mjs, on 121b78c): splitOperators returns [text] first ===
+Scratch diff:
+ function splitOperators(text) {
++  return [text];
+   const parts = [];
+✔ allow (6.5934ms)  [... A01 to A36 allow]
+✔ deny (1.5603ms)  [... D01 to D72 deny]
+✖ not-allow (1.9748ms)
+ℹ N08 allow
+[... every other N row none]
+✔ suffix (0.2149ms)
+ℹ suffix: entries checked 154, ending in :* 0
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+Result: 1 fail ('not-allow').
+
+=== git -C <worktree> status --short, after the last undo ===
+(no output: no change to any tracked file)

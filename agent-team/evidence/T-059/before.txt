@@ -1,0 +1,24 @@
+Copied from the tool output (Grep, Glob, git and verify.sh) of the T-059 owner session, 2026-12-03 UTC.
+
+BASE: 5e055a8 (master HEAD when the build started; git rev-parse --short HEAD in the new worktree)
+
+verify.sh before run: ./scripts/verify.sh T-059 --feature config --label before
+commit: 5e055a8  branch: task/T-059-template-fixed-text
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit tests in the before log (agent-team/evidence/T-059/before/before-config.log lines 516 to 521): tests 506, pass 505, fail 0, skipped 1
+
+Grep, pattern "Only if the task saves program output", path agent-team/tasks/_TEMPLATE.md, output_mode count:
+No matches found
+Found 0 total occurrences across 0 files.
+
+Glob, pattern tests/template-fixed-text.test.js in the worktree:
+No files found
+
+T-057 is on BASE: tests/brief-template.test.js exists (Glob tests/*template*) and agent-team/tasks/_TEMPLATE.md holds its "## Commands the owner runs" section (lines 21 to 27).
