@@ -1,0 +1,29 @@
+Done-when 8, scope. Command outputs copied unchanged from the tool output, run just before the evidence commit.
+
+$ git diff --stat 029897e -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json package-lock.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/REPEATS.md agent-team/ROADMAP.md
+(no output)
+
+$ git status --short --untracked-files=all
+?? agent-team/evidence/T-060/apply-steps.txt
+?? agent-team/evidence/T-060/before-counts.txt
+?? agent-team/evidence/T-060/before/before-config.log
+?? agent-team/evidence/T-060/before/config.json
+?? agent-team/evidence/T-060/feature-map-line.txt
+?? agent-team/evidence/T-060/negative-controls.txt
+?? agent-team/evidence/T-060/precheck.txt
+?? agent-team/evidence/T-060/proposed.diff
+?? agent-team/evidence/T-060/proposed/scripts/serve.mjs
+?? agent-team/evidence/T-060/proposed/tests/serve.test.js
+?? agent-team/evidence/T-060/scratch-changes.txt
+?? agent-team/evidence/T-060/scratch-cleanup.txt
+?? agent-team/evidence/T-060/scratch-match.txt
+?? agent-team/evidence/T-060/scratch-runs.txt
+?? agent-team/evidence/T-060/scratch/serve.mjs
+?? agent-team/evidence/T-060/scratch/serve.test.js
+?? agent-team/evidence/T-060/self-check.txt
+?? agent-team/evidence/T-060/size.txt
+
+Only files under agent-team/evidence/T-060/ differ from BASE (plus this file, and later after/ and handoff.md). The brief agent-team/tasks/T-060.md is not edited on the branch: the owner's instructions say the owner never edits the brief; the main session writes the Handoff into it.
+
+Grep of agent-team/evidence/T-060 for "serve-test-[A-Za-z0-9]" (a real temp folder name): no matches. The only "serve-test-" hits are the mkdtemp prefix literal in the proposed and scratch test files, as on BASE.
+Grep for the OS user name, "Users/" or "Users\" paths: no hit outside the before log's own test names ("findHomePaths flags home for /Users/ ..."), which are test titles, not paths. Evidence files hold worktree paths under the C:/Projects folder (stack traces in negative-controls.txt), which is not a home directory; node scripts/home-paths.mjs printed nothing.
