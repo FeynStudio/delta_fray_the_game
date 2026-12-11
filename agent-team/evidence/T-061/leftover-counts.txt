@@ -13,3 +13,16 @@ after verify.sh --label after (`node scripts/count-leftovers.mjs 15`):
 counted 2026-12-03T03:28:04.690Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 95; msedge.exe processes 48
 
 Every line after a run equals the baseline (0 folders, 95 chrome.exe, 48 msedge.exe).
+
+Rerun 2026-12-10 on 85f4e86 (code commit aa2d4a3):
+
+baseline, before the first rerun (`node scripts/count-leftovers.mjs`):
+counted 2026-12-11T03:01:33.010Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 9; msedge.exe processes 5
+
+after verify.sh --label before-2 (`node scripts/count-leftovers.mjs 15`):
+counted 2026-12-11T03:02:25.623Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 9; msedge.exe processes 5
+
+after verify.sh --feature all --label after-all-2 (`node scripts/count-leftovers.mjs 15`):
+counted 2026-12-11T03:03:18.600Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 9; msedge.exe processes 5
+
+Every rerun line equals the rerun baseline (0 folders, 9 chrome.exe, 5 msedge.exe).

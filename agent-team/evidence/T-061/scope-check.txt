@@ -31,3 +31,11 @@ git diff --stat f4f568d:
 Only scripts/smoke.mjs and agent-team/evidence/T-061/ are listed. The brief is not changed on this branch (the main session writes its Handoff and Status on master).
 
 Grep of agent-team/evidence/T-061 for an account name or a home-directory path (pattern: the account name, a drive letter followed by Users, /home/, AppData; any case): the only hits are unit-test names in the three logs ("findHomePaths flags home for /home/ ..." and "findHomePaths does not flag example.com/home/page") and the sentence in negative-after.txt that names the search. No user name and no home-directory path.
+
+Rerun 2026-12-10, on 85f4e86 (code commit aa2d4a3, the merge of origin/master 6f39005), just before the last commit. git output copied unchanged from the tool output.
+
+git diff --stat 6f39005 -- . ":(exclude)agent-team/evidence/T-061":
+ scripts/smoke.mjs | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+Against master 6f39005, only scripts/smoke.mjs changes outside agent-team/evidence/T-061/; the brief is not changed on this branch. Grep of the new folders before-2/ and after-all-2/ for an account name, a drive letter followed by Users, AppData or galaxy-smoke-: the only hits are unit-test names ("countFolders: exact-case galaxy-smoke- entries ...", "findHomePaths flags home for /Users/ ...", "findHomePaths does not flag \Users\ with no drive letter"). `node scripts/home-paths.mjs` printed nothing with both new logs in the tree.
