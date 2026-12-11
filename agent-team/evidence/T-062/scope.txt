@@ -1,0 +1,22 @@
+Copied from the tool output of `git -C <your worktree path> diff --stat 4681cbf` (BASE 4681cbf), taken with the after evidence staged and before scope.txt and handoff.md were written; those two files, also under agent-team/evidence/T-062/, are added in the last commit. agent-team/tasks/T-062.md is not changed on the branch.
+
+ agent-team/FEATURE_MAP.md                          |   1 +
+ agent-team/evidence/T-062/after/after-config.log   | 530 +++++++++++++++++++
+ agent-team/evidence/T-062/after/config.json        |  11 +
+ agent-team/evidence/T-062/before.txt               |  20 +
+ agent-team/evidence/T-062/before/before-config.log | 528 +++++++++++++++++++
+ agent-team/evidence/T-062/before/config.json       |  11 +
+ agent-team/evidence/T-062/featuremap-diff.txt      |   8 +
+ .../evidence/T-062/negative-moved/config.json      |  11 +
+ .../T-062/negative-moved/negative-moved-config.log | 551 ++++++++++++++++++++
+ .../evidence/T-062/negative-no-line/config.json    |  11 +
+ .../negative-no-line/negative-no-line-config.log   | 572 +++++++++++++++++++++
+ agent-team/evidence/T-062/scratch-changes.txt      |  44 ++
+ agent-team/evidence/T-062/template-diff.txt        |  14 +
+ agent-team/evidence/T-062/unit-test.txt            |  12 +
+ agent-team/tasks/_TEMPLATE.md                      |   1 +
+ tests/template-child-process.test.js               |  26 +
+ 16 files changed, 2351 insertions(+)
+
+After run (after/after-config.log, commit bfa9c1b, code commit 4833dad): dirty: no, PASS guards, PASS lint, PASS unit tests, RESULT: PASS; tests 508 (before 506, +2), pass 507 (before 505), fail 0, skipped 1 (before 1). The two added tests are the two template-child-process tests.
+`cd <your worktree path> && ./scripts/guards.sh`: no output, exit 0.

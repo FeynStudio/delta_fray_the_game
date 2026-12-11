@@ -1,0 +1,56 @@
+Copied from the tool output (git, verify.sh, guards.sh, Grep) of the T-059 owner session. BASE 5e055a8; code commit 1d55d7e; evidence commit fde7fe6 (this file is added in the next commit, under agent-team/evidence/T-059/).
+
+git -C <your worktree path> diff --stat 5e055a8
+ agent-team/FEATURE_MAP.md                          |   1 +
+ agent-team/evidence/T-059/after/after-config.log   | 531 ++++++++++++++++++
+ agent-team/evidence/T-059/after/config.json        |  11 +
+ agent-team/evidence/T-059/before.txt               |  24 +
+ agent-team/evidence/T-059/before/before-config.log | 528 ++++++++++++++++++
+ agent-team/evidence/T-059/before/config.json       |  11 +
+ agent-team/evidence/T-059/featuremap-diff.txt      |  14 +
+ .../evidence/T-059/negative-no-line/config.json    |  11 +
+ .../negative-no-line/negative-no-line-config.log   | 573 ++++++++++++++++++++
+ .../evidence/T-059/negative-old-rule/config.json   |  11 +
+ .../negative-old-rule/negative-old-rule-config.log | 599 +++++++++++++++++++++
+ agent-team/evidence/T-059/scratch-changes.txt      |  60 +++
+ agent-team/evidence/T-059/template-diff.txt        |  14 +
+ agent-team/evidence/T-059/unit-test.txt            |  15 +
+ agent-team/tasks/_TEMPLATE.md                      |   1 +
+ tests/template-fixed-text.test.js                  |  32 ++
+ 16 files changed, 2436 insertions(+)
+
+git -C <your worktree path> diff --numstat 5e055a8
+1	0	agent-team/FEATURE_MAP.md
+531	0	agent-team/evidence/T-059/after/after-config.log
+11	0	agent-team/evidence/T-059/after/config.json
+24	0	agent-team/evidence/T-059/before.txt
+528	0	agent-team/evidence/T-059/before/before-config.log
+11	0	agent-team/evidence/T-059/before/config.json
+14	0	agent-team/evidence/T-059/featuremap-diff.txt
+11	0	agent-team/evidence/T-059/negative-no-line/config.json
+573	0	agent-team/evidence/T-059/negative-no-line/negative-no-line-config.log
+11	0	agent-team/evidence/T-059/negative-old-rule/config.json
+599	0	agent-team/evidence/T-059/negative-old-rule/negative-old-rule-config.log
+60	0	agent-team/evidence/T-059/scratch-changes.txt
+14	0	agent-team/evidence/T-059/template-diff.txt
+15	0	agent-team/evidence/T-059/unit-test.txt
+1	0	agent-team/tasks/_TEMPLATE.md
+32	0	tests/template-fixed-text.test.js
+
+The three non-evidence files add 1 + 1 + 32 = 34 lines and delete none (limit 60).
+
+After run on the committed change: ./scripts/verify.sh T-059 --feature config --label after (log: agent-team/evidence/T-059/after/after-config.log)
+commit: 1d55d7e  branch: task/T-059-template-fixed-text
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit tests: before tests 506 (pass 505, skipped 1, fail 0) -> after tests 509 (pass 508, skipped 1, fail 0), so before plus 3. Test result lines (starting with a check mark, a cross or a skip mark), counted with Grep: before 480, after 483. In the after log the three new tests sit at lines 508 to 510, between the sim/ syntax-check tests and the turns tests; lines 500 to 507 of both logs name the same tests, and the test after the new three is the same one that follows line 507 in the before log.
+
+./scripts/guards.sh run from the worktree on 1d55d7e: no output, exit 0.
+
+Grep over agent-team/evidence/T-059 for a drive-letter path, the project folder name and the account name: no matches (the two negative logs' stack-trace file addresses were replaced with "<worktree path>", see scratch-changes.txt).

@@ -1,0 +1,31 @@
+T-066 before, on BASE 0bead25 (master HEAD when the build started), branch task/T-066-child-process-limits, worktree clean.
+
+verify.sh T-066 --feature config --label before, copied from the tool output:
+commit: 0bead25  branch: task/T-066-child-process-limits  2026-12-04T03:00:51Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Grep tool on agent-team/FEATURE_MAP.md, only-matching mode, pattern
+computed key|<!--|a second argument given as a variable|that holds a quote \(the string runs to the line end and hides the rest of that line\)
+copied from the tool output:
+96:computed key
+96:that holds a quote (the string runs to the line end and hides the rest of that line)
+96:a second argument given as a variable
+96:computed key
+
+Grep tool, same file, only-matching mode, pattern
+an accessor \(get or set\) with a computed key|computed key `\[\.\.\.\]`|is read as a computed key
+copied from the tool output:
+96:computed key `[...]`
+96:is read as a computed key
+
+Reading:
+- `<!--`: no match anywhere in the file, so line 96 does not hold it. As the brief expects.
+- "a second argument given as a variable": line 96 holds it. As the brief expects.
+- "computed key": line 96 DOES hold the words, twice, but only in two older items: the `options` rule ("a computed key `[...]` directly inside `{ }`") and the false finding ("a block that starts with `[` in a callback body is read as a computed key"). The brief's Done-when 1 says line 96 holds neither "computed key" nor `<!--`; for "computed key" that is not what the file shows. The phrase this task adds, "an accessor (get or set) with a computed key", has no match before the change.

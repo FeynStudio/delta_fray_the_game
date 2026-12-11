@@ -1,0 +1,257 @@
+Done-when 6, negative controls. Outputs copied unchanged from the tool output (stdout and stderr together), run from the worktree root on Windows. The control files are deleted before the last commit; their hunks are in scratch-changes.txt. One exception, marked below: the tool display cut the middle of control c's long failure listing; the cut is shown where it happened, nothing else was changed.
+
+=== a. Hook on a JavaScript exit ===
+$ node --test agent-team/evidence/T-060/scratch/controls/exit.test.js
+Exit code 1
+serve.test.js: test process exit code 7 after 31 ms
+✖ agent-team\evidence\T-060\scratch\controls\exit.test.js (54.6046ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.5302
+
+✖ failing tests:
+
+test at agent-team\evidence\T-060\scratch\controls\exit.test.js:1:1
+✖ agent-team\evidence\T-060\scratch\controls\exit.test.js (54.6046ms)
+  'test failed'
+
+Result: the hook line "serve.test.js: test process exit code 7 after 31 ms" is printed, followed by the file-level ✖ line and 'test failed' (the T-056 H5 shape). Expected and seen.
+
+=== b. Hook on a normal failing subtest (known limit) ===
+$ node --test agent-team/evidence/T-060/scratch/controls/fail.test.js
+Exit code 1
+✖ a normal subtest fails its assertion (1.0246ms)
+serve.test.js: test process exit code 1 after 34 ms
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.8075
+
+✖ failing tests:
+
+test at agent-team\evidence\T-060\scratch\controls\fail.test.js:9:1
+✖ a normal subtest fails its assertion (1.0246ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 2
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/fail.test.js:10:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Result: the named ✖ subtest line and "exit code 1" are both printed (the known limit: the hook also prints on a normal failure, and the named ✖ line tells the two apart). Expected and seen.
+
+=== c. Port read once (stored port = real port + 1) ===
+$ node --test agent-team/evidence/T-060/scratch/controls/port.test.js
+Exit code 1
+✖ a: encoded separators %5C and %2F get 404 (39.8696ms)
+✖ b: case variants of secrets, dotfiles, index.html and src get 404 (16.8877ms)
+✖ c: 8.3 short names and any ~ get 404 (14.2621ms)
+ℹ short name ENV~1 existed in the fixture: yes
+ℹ short name src/LONGMO~1.JS existed in the fixture: yes
+✖ d: NTFS stream names and colons get 404 (14.7119ms)
+✖ e: trailing dots and spaces get 404 (13.4802ms)
+✖ f: folder links inside the root to secrets/ or outside the root get 404 (12.5708ms)
+✖ f: a file symlink src/env.js to .env gets 404 (13.2478ms)
+✖ g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets (20.3264ms)
+✖ h: dotfiles, secrets/, files outside the allow-list, control characters and device names get 404, a bad escape 400 (13.9833ms)
+✖ i: / and /index.html and JavaScript under src/ are served with their type (11.5858ms)
+✖ a server started on a folder link to the root serves the same files and refuses every kind (11.8021ms)
+✔ startServer rejects when the root cannot be resolved (1.3111ms)
+serve.test.js: test process exit code 1 after 235 ms
+ℹ tests 12
+ℹ suites 0
+ℹ pass 1
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.6163
+
+✖ failing tests:
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:143:1
+✖ a: encoded separators %5C and %2F get 404 (39.8696ms)
+  AssertionError [ERR_ASSERTION]: /sub%5C..%5C.env -> 421
+
+  421 !== 404
+
+      at refused (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:131:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:144:31
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 421,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:147:1
+✖ b: case variants of secrets, dotfiles, index.html and src get 404 (16.8877ms)
+  AssertionError [ERR_ASSERTION]: /SECRETS/x.txt -> 421
+
+  421 !== 404
+
+      at refused (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:131:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:148:31
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 421,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:151:1
+✖ c: 8.3 short names and any ~ get 404 (14.2621ms)
+  AssertionError [ERR_ASSERTION]: /ENV~1 -> 421
+
+  421 !== 404
+
+      at refused (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:131:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:156:31
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 421,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:159:1
+✖ d: NTFS stream names and colons get 404 (14.7119ms)
+  AssertionError [ERR_ASSERTION]: /secrets::$INDEX_ALLOCATION/x.txt -> 421
+
+  421 !== 404
+
+      at refused (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:131:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:160:31
+      at async withServer (file:///C:/Projects/my_ai_agent_comp
+
+... [2835 characters truncated] ...
+
+ocess.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:176:3
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 421,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:179:1
+✖ g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets (20.3264ms)
+  AssertionError [ERR_ASSERTION]: /index.html with Host localhost:<another port> -> 200
+
+  200 !== 421
+
+      at refused (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:131:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:192:61
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 421,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:200:1
+✖ h: dotfiles, secrets/, files outside the allow-list, control characters and device names get 404, a bad escape 400 (13.9833ms)
+  AssertionError [ERR_ASSERTION]: /.env -> 421
+
+  421 !== 404
+
+      at refused (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:131:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:201:31
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 421,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:205:1
+✖ i: / and /index.html and JavaScript under src/ are served with their type (11.5858ms)
+  AssertionError [ERR_ASSERTION]: / -> 421
+
+  421 !== 200
+
+      at served (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:137:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:206:45
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 421,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent-team\evidence\T-060\scratch\controls\port.test.js:209:1
+✖ a server started on a folder link to the root serves the same files and refuses every kind (11.8021ms)
+  AssertionError [ERR_ASSERTION]: / -> 421
+
+  421 !== 200
+
+      at served (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:137:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:210:45
+      at async withServer (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-060/agent-team/evidence/T-060/scratch/controls/port.test.js:97:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 421,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Result: with the stored port set to the real port plus 1 (and url still on the real port, so requests reach the server), every request with Host 127.0.0.1:<real port> gets 421 (11 of 12 tests fail, "421 !== 404" and "421 !== 200"), and in test g the Host localhost:<real port + 1> is now accepted ("200 !== 421"). This shows the Host check compares against the stored value, not a fresh server.address() read. The one passing test (unresolvable root) never sends a request. The hook also printed "exit code 1" here, the known limit.

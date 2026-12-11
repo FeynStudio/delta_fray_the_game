@@ -1,0 +1,73 @@
+Done-when 5. Three runs of node --test agent-team/evidence/T-060/scratch/serve.test.js from the worktree root, Windows, outputs copied unchanged from the tool output. Each: pass 12, fail 0, skipped 0 (as on BASE: the before log shows "f: a file symlink src/env.js to .env gets 404" passing, not skipped, so serve.test.js has no skip on this machine). No "serve.test.js: test process exit code" line in any run.
+
+=== run 1 ===
+✔ a: encoded separators %5C and %2F get 404 (51.077ms)
+✔ b: case variants of secrets, dotfiles, index.html and src get 404 (23.0368ms)
+✔ c: 8.3 short names and any ~ get 404 (15.5591ms)
+ℹ short name ENV~1 existed in the fixture: yes
+ℹ short name src/LONGMO~1.JS existed in the fixture: yes
+✔ d: NTFS stream names and colons get 404 (18.0096ms)
+✔ e: trailing dots and spaces get 404 (19.1237ms)
+✔ f: folder links inside the root to secrets/ or outside the root get 404 (15.181ms)
+✔ f: a file symlink src/env.js to .env gets 404 (12.1884ms)
+✔ g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets (27.5886ms)
+✔ h: dotfiles, secrets/, files outside the allow-list, control characters and device names get 404, a bad escape 400 (23.1907ms)
+✔ i: / and /index.html and JavaScript under src/ are served with their type (20.5425ms)
+✔ a server started on a folder link to the root serves the same files and refuses every kind (23.7716ms)
+✔ startServer rejects when the root cannot be resolved (1.1529ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.1677
+
+=== run 2 ===
+✔ a: encoded separators %5C and %2F get 404 (51.9562ms)
+✔ b: case variants of secrets, dotfiles, index.html and src get 404 (23.4716ms)
+✔ c: 8.3 short names and any ~ get 404 (15.3062ms)
+ℹ short name ENV~1 existed in the fixture: yes
+ℹ short name src/LONGMO~1.JS existed in the fixture: yes
+✔ d: NTFS stream names and colons get 404 (15.5573ms)
+✔ e: trailing dots and spaces get 404 (17.2934ms)
+✔ f: folder links inside the root to secrets/ or outside the root get 404 (16.7414ms)
+✔ f: a file symlink src/env.js to .env gets 404 (14.3705ms)
+✔ g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets (29.9313ms)
+✔ h: dotfiles, secrets/, files outside the allow-list, control characters and device names get 404, a bad escape 400 (21.8174ms)
+✔ i: / and /index.html and JavaScript under src/ are served with their type (18.1628ms)
+✔ a server started on a folder link to the root serves the same files and refuses every kind (25.1559ms)
+✔ startServer rejects when the root cannot be resolved (1.2291ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 336.3399
+
+=== run 3 ===
+✔ a: encoded separators %5C and %2F get 404 (47.6038ms)
+✔ b: case variants of secrets, dotfiles, index.html and src get 404 (24.9707ms)
+✔ c: 8.3 short names and any ~ get 404 (15.8541ms)
+ℹ short name ENV~1 existed in the fixture: yes
+ℹ short name src/LONGMO~1.JS existed in the fixture: yes
+✔ d: NTFS stream names and colons get 404 (16.2195ms)
+✔ e: trailing dots and spaces get 404 (16.8827ms)
+✔ f: folder links inside the root to secrets/ or outside the root get 404 (16.3417ms)
+✔ f: a file symlink src/env.js to .env gets 404 (14.2822ms)
+✔ g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets (29.5815ms)
+✔ h: dotfiles, secrets/, files outside the allow-list, control characters and device names get 404, a bad escape 400 (21.0271ms)
+✔ i: / and /index.html and JavaScript under src/ are served with their type (18.4977ms)
+✔ a server started on a folder link to the root serves the same files and refuses every kind (23.9542ms)
+✔ startServer rejects when the root cannot be resolved (1.3167ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.6686

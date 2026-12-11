@@ -1,0 +1,21 @@
+Done-when 9 and 13, after. Command outputs copied unchanged from the tool output, run on the committed evidence at 40c37c2.
+
+$ ./scripts/verify.sh T-060 --feature config --label after
+commit: 40c37c2  branch: task/T-060-serve-exit-hook  2026-12-03T03:15:55Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit tests (after/after-config.log): tests 506, pass 505, fail 0, skipped 1 (same skip as before: handoff not filled in).
+
+$ ./scripts/guards.sh
+(no output, exit 0)
+
+$ node scripts/handoff-check.mjs
+SKIP handoff check (handoff not filled in)
+
+handoff-check skips because the brief's Handoff section on the branch still holds "(owner fills in)": the owner's instructions say the owner never edits the brief, and the main session writes the Handoff into it on master. The latest code commit it would look for is e89488a (Merge pull request #29, task/T-058-ignore-review-logs), the newest commit on the branch's first-parent line that touches a path outside agent-team/; this branch adds none. The handoff names e89488a, so once the Handoff is filled in, the check should print PASS; the owner did not see that PASS.

@@ -1,0 +1,8 @@
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 diff --stat 49b1b8d..4dae5e3
+exit code: 0
+ .gitattributes              |  1 +
+ agent-team/FEATURE_MAP.md   |  1 +
+ tests/gitattributes.test.js | 21 +++++++++++++++++++++
+ 3 files changed, 23 insertions(+)
+
+Only the three allowed files; 23 changed lines in total (limit ~400).

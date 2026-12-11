@@ -1,0 +1,23 @@
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 diff cd8ef1a -- scripts/smoke.mjs
+(BASE cd8ef1a, fix commit d1e1e31)
+
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 6d56b12..bdf7f18 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -59,7 +59,7 @@ function connect(url) {
+ async function launchBrowser(exe, profile) {
+   const proc = spawn(exe, [
+     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank',
++    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-accelerated-2d-canvas', 'about:blank',
+   ], { stdio: ['ignore', 'ignore', 'pipe'] });
+   const exited = new Promise((done) => proc.once('exit', done));
+   const portFile = join(profile, 'DevToolsActivePort');
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-069 diff --numstat cd8ef1a -- scripts/smoke.mjs
+1	1	scripts/smoke.mjs
+
+Checks: 2 added plus deleted lines (limit 40); the only hunk is in launchBrowser's launch arguments (line 62); no edit from
+`const png = await p.screenshot();` to the end of fixedShot; no edit to blankCaptureProbe; one p.screenshot() text (guards
+smoke-shape passes); no import line changed; no comment added.

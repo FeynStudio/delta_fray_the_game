@@ -1,0 +1,17 @@
+Done-when 10. Steps left for the human (from the brief's "Left for the human"). Agents do not edit tests/serve.test.js or scripts/serve.mjs.
+
+After both reviews approve and the task branch task/T-060-serve-exit-hook is merged, on a branch of your own cut from master, in product-a:
+
+  cp agent-team/evidence/T-060/proposed/tests/serve.test.js tests/serve.test.js
+  cp agent-team/evidence/T-060/proposed/scripts/serve.mjs scripts/serve.mjs
+  git diff --stat
+  ./scripts/verify.sh T-060-applied --feature all
+  ./scripts/guards.sh
+
+Checks:
+- git diff --stat must list exactly tests/serve.test.js and scripts/serve.mjs (expected: tests/serve.test.js 5 insertions, 1 deletion; scripts/serve.mjs 3 insertions, 2 deletions; see size.txt).
+- Both runs must pass. In the verify log, serve.test.js should show 12 tests passing and no "serve.test.js: test process exit code" line.
+- Commit as yourself, open the pull request with the checks-change label, merge when CI passes.
+- Then the coordinator replaces agent-team/FEATURE_MAP.md line 89 with the line in feature-map-line.txt and closes BACKLOG (42c).
+
+Undo: git checkout master -- tests/serve.test.js scripts/serve.mjs on that branch (before merge), or revert the merge commit (after).
