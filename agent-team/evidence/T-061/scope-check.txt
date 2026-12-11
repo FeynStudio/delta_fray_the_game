@@ -39,3 +39,12 @@ git diff --stat 6f39005 -- . ":(exclude)agent-team/evidence/T-061":
  1 file changed, 6 insertions(+), 1 deletion(-)
 
 Against master 6f39005, only scripts/smoke.mjs changes outside agent-team/evidence/T-061/; the brief is not changed on this branch. Grep of the new folders before-2/ and after-all-2/ for an account name, a drive letter followed by Users, AppData or galaxy-smoke-: the only hits are unit-test names ("countFolders: exact-case galaxy-smoke- entries ...", "findHomePaths flags home for /Users/ ...", "findHomePaths does not flag \Users\ with no drive letter"). `node scripts/home-paths.mjs` printed nothing with both new logs in the tree.
+
+Third round 2026-12-10, on 9309873 (code commit aa2d4a3), before the final Handoff text was written into the brief (that edit changes the brief's line counts, not the file list). git output copied unchanged from the tool output.
+
+git diff --stat 6f39005 -- . ":(exclude)agent-team/evidence/T-061":
+ agent-team/tasks/T-061.md | 35 +++++++----------------------------
+ scripts/smoke.mjs         |  7 ++++++-
+ 2 files changed, 13 insertions(+), 29 deletions(-)
+
+Against master 6f39005, only scripts/smoke.mjs and this brief (its Handoff section) change outside agent-team/evidence/T-061/, as Done-when 7 allows. Grep of the new folders after-3/ and after-all-3/ for an account name, a drive letter followed by Users, AppData or galaxy-smoke-: the only hits are unit-test names ("countFolders: exact-case galaxy-smoke- entries ...", "findHomePaths flags home for /Users/ ...", "findHomePaths does not flag \Users\ with no drive letter"). `node scripts/home-paths.mjs` printed nothing with both new logs in the tree.
