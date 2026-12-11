@@ -36,8 +36,8 @@ async function realFile(base, path) {
 
 export function startServer(root, port = 0, host = '127.0.0.1') {
   const ready = realpath(resolve(root));
+  let own;
   const server = createServer({ requireHostHeader: false }, async (req, res) => {
-    const own = server.address().port;
     const sent = String(req.headers.host ?? '').toLowerCase();
     if (sent !== `127.0.0.1:${own}` && sent !== `localhost:${own}`) {
       res.writeHead(421).end('Misdirected request');
@@ -70,8 +70,9 @@ export function startServer(root, port = 0, host = '127.0.0.1') {
   return ready.then(() => new Promise((ok, fail) => {
     server.once('error', fail);
     server.listen(port, host, () => {
+      own = server.address().port;
       ok({
-        url: `http://${host}:${server.address().port}`,
+        url: `http://${host}:${own}`,
         close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }),
       });
     });

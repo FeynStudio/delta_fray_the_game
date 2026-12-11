@@ -1,0 +1,18 @@
+Done-when 1, preconditions. Command outputs below are copied unchanged from the tool output; the labels around them are mine.
+
+BASE: 029897e07d78f9fe23f3f5dc077d9bc477e925e4 (master HEAD "T-059: IN REVIEW" when the worktree was cut on 2026-12-02)
+Branch: task/T-060-serve-exit-hook
+
+$ git diff --stat 9a94a75 029897e -- tests/serve.test.js scripts/serve.mjs
+(no output)
+
+$ git log -1 --format="%H %s" -- tests/serve.test.js scripts/serve.mjs
+9a94a75c7f7cfa7d3392374d63fc249da0849f54 T-042: serve.mjs serves only index.html and src/ JavaScript, checks the native real path and the Host header; add tests/serve.test.js
+
+Grep tests/serve.test.js for "import { startServer } from '../scripts/serve.mjs';"
+8:import { startServer } from '../scripts/serve.mjs';
+
+Grep scripts/serve.mjs for "const own = server.address().port;"
+40:    const own = server.address().port;
+
+Line numbers on BASE match the brief: tests/serve.test.js has 220 lines, line 3 the node:fs import, line 10 "const FILES = {"; scripts/serve.mjs has 87 lines, line 74 the url template that reads server.address().port, line 75 close.

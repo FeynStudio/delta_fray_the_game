@@ -1,0 +1,19 @@
+Done-when 4. Command outputs copied unchanged from the tool output.
+
+$ git diff --no-index agent-team/evidence/T-060/proposed/tests/serve.test.js agent-team/evidence/T-060/scratch/serve.test.js
+diff --git a/agent-team/evidence/T-060/proposed/tests/serve.test.js b/agent-team/evidence/T-060/scratch/serve.test.js
+index 52eec93..3865197 100644
+--- a/agent-team/evidence/T-060/proposed/tests/serve.test.js
++++ b/agent-team/evidence/T-060/scratch/serve.test.js
+@@ -5,7 +5,7 @@ import { request } from 'node:http';
+ import { connect } from 'node:net';
+ import { tmpdir } from 'node:os';
+ import { dirname, join, resolve } from 'node:path';
+-import { startServer } from '../scripts/serve.mjs';
++import { startServer } from './serve.mjs';
+
+ process.on('exit', (code) => {
+   if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);
+
+$ git diff --no-index agent-team/evidence/T-060/proposed/scripts/serve.mjs agent-team/evidence/T-060/scratch/serve.mjs
+(no output)

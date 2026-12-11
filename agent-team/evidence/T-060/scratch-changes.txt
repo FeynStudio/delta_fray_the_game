@@ -1,0 +1,76 @@
+Done-when 6, the negative-control files as diff hunks. Outputs of git diff --no-index copied unchanged from the tool output. The control files themselves are deleted before the last commit.
+
+=== a. scratch/controls/exit.test.js (new file) ===
+$ git diff --no-index /dev/null agent-team/evidence/T-060/scratch/controls/exit.test.js
+diff --git a/agent-team/evidence/T-060/scratch/controls/exit.test.js b/agent-team/evidence/T-060/scratch/controls/exit.test.js
+new file mode 100644
+index 0000000..a616248
+--- /dev/null
++++ b/agent-team/evidence/T-060/scratch/controls/exit.test.js
+@@ -0,0 +1,10 @@
++import { test } from 'node:test';
++import { writeSync } from 'node:fs';
++
++process.on('exit', (code) => {
++  if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);
++});
++
++test('the process ends with a JavaScript exit', () => {
++  process.exit(7);
++});
+
+=== b. scratch/controls/fail.test.js (new file) ===
+$ git diff --no-index /dev/null agent-team/evidence/T-060/scratch/controls/fail.test.js
+diff --git a/agent-team/evidence/T-060/scratch/controls/fail.test.js b/agent-team/evidence/T-060/scratch/controls/fail.test.js
+new file mode 100644
+index 0000000..884979c
+--- /dev/null
++++ b/agent-team/evidence/T-060/scratch/controls/fail.test.js
+@@ -0,0 +1,11 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { writeSync } from 'node:fs';
++
++process.on('exit', (code) => {
++  if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);
++});
++
++test('a normal subtest fails its assertion', () => {
++  assert.equal(1, 2);
++});
+
+=== c. scratch/controls/serve-plus1.mjs (copy of scratch/serve.mjs, stored port + 1) ===
+The url line keeps the real port so the test's requests still reach the server; only the stored value the Host check uses is off by one.
+$ git diff --no-index agent-team/evidence/T-060/scratch/serve.mjs agent-team/evidence/T-060/scratch/controls/serve-plus1.mjs
+diff --git a/agent-team/evidence/T-060/scratch/serve.mjs b/agent-team/evidence/T-060/scratch/controls/serve-plus1.mjs
+index c1160d5..6093234 100644
+--- a/agent-team/evidence/T-060/scratch/serve.mjs
++++ b/agent-team/evidence/T-060/scratch/controls/serve-plus1.mjs
+@@ -70,9 +70,9 @@ export function startServer(root, port = 0, host = '127.0.0.1') {
+   return ready.then(() => new Promise((ok, fail) => {
+     server.once('error', fail);
+     server.listen(port, host, () => {
+-      own = server.address().port;
++      own = server.address().port + 1;
+       ok({
+-        url: `http://${host}:${own}`,
++        url: `http://${host}:${server.address().port}`,
+         close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }),
+       });
+     });
+
+=== c. scratch/controls/port.test.js (copy of scratch/serve.test.js importing serve-plus1.mjs) ===
+$ git diff --no-index agent-team/evidence/T-060/scratch/serve.test.js agent-team/evidence/T-060/scratch/controls/port.test.js
+diff --git a/agent-team/evidence/T-060/scratch/serve.test.js b/agent-team/evidence/T-060/scratch/controls/port.test.js
+index 3865197..f272e9a 100644
+--- a/agent-team/evidence/T-060/scratch/serve.test.js
++++ b/agent-team/evidence/T-060/scratch/controls/port.test.js
+@@ -5,7 +5,7 @@ import { request } from 'node:http';
+ import { connect } from 'node:net';
+ import { tmpdir } from 'node:os';
+ import { dirname, join, resolve } from 'node:path';
+-import { startServer } from './serve.mjs';
++import { startServer } from './serve-plus1.mjs';
+
+ process.on('exit', (code) => {
+   if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);

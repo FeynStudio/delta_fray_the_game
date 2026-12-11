@@ -306,3 +306,12 @@ Decided by human in session, 2026-12-06: "Accept + hook next (Recommended)" (T-0
 Context: T-077 round limit reached. Not a merge or push approval; the merge and HA1 are the human's.
 Decided by human in session, 2026-12-06: "Fix round 2 (Recommended)" (T-077: the CI security job (semgrep detect-non-literal-regexp, agent-team/evidence/T-077/commands.probe.mjs lines 21 to 23) failed when the human opened the pull request; the owner replaces the RegExp matcher with a hand-written glob matcher, re-runs the probes and negative controls, then one fresh review and security review on that change; this is the go-ahead for a third review round past the two-round limit; proposed/settings.json and proposed/AGENTS.md stay unchanged)
 Context: T-077 CI failure on the pull request. Not a merge or push approval.
+Merged by the human, 2026-12-09: task/T-059-template-fixed-text at a2b9f23 (pull request #43)
+Merged by the human, 2026-12-09: task/T-062-template-child-process at eac1976 (pull request #44)
+Merged by the human, 2026-12-09: task/T-064-decide-and-flag at 50fc5a6 (pull request #45)
+Merged by the human, 2026-12-09: task/T-066-child-process-limits at 82fb611 (pull request #46)
+Merged by the human, 2026-12-09: task/T-067-semgrepignore-eol at e6fb609 (pull request #47)
+Merged by the human, 2026-12-09: task/T-069-first-capture at 20e9f01 (pull request #48)
+Merged by the human, 2026-12-09: task/T-070-pin-no-pipe-line at be46647 (pull request #49)
+Merged by the human, 2026-12-06: task/T-077-pr-only-rules at 900f0c1 (pull request #39), and human/T-077-applied (HA1) at 6025fa2 (pull request #41)
+Merged by the human, 2026-12-10: task/T-060-serve-exit-hook at dd5c0e4 (pull request #52), and human/T-060-applied at 14707b0 (pull request #53, 8629bcb); control 6a accepted on the owner evidence

@@ -1,0 +1,59 @@
+Copied from the tool output of the commands below (Done-when 6), re-taken in fix round 1 on commit ccebed6 (the fix-round handoff commit), with a clean worktree (git -C <your worktree path> status --short printed nothing). BASE is 696493b. This file is not from the last commit on the branch: the one commit after ccebed6 changes only this file (agent-team/evidence/T-070/scope.txt), so the lists below still name every file of the branch diff; only the line count of scope.txt differs. Code commit a7309ad is unchanged.
+
+1. git -C <your worktree path> diff --stat 696493b   (at ccebed6)
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-070/after/after-config.log   | 556 ++++++++++++++++++++
+ agent-team/evidence/T-070/after/config.json        |  11 +
+ .../T-070/before-no-line/before-no-line-config.log | 556 ++++++++++++++++++++
+ .../evidence/T-070/before-no-line/config.json      |  11 +
+ agent-team/evidence/T-070/before.txt               |  40 ++
+ agent-team/evidence/T-070/before/before-config.log | 556 ++++++++++++++++++++
+ agent-team/evidence/T-070/before/config.json       |  11 +
+ agent-team/evidence/T-070/featuremap-diff.txt      |  15 +
+ agent-team/evidence/T-070/handoff.md               |  22 +
+ .../evidence/T-070/negative-moved/config.json      |  11 +
+ .../T-070/negative-moved/negative-moved-config.log | 579 +++++++++++++++++++++
+ .../evidence/T-070/negative-no-echo/config.json    |  11 +
+ .../negative-no-echo/negative-no-echo-config.log   | 579 +++++++++++++++++++++
+ .../evidence/T-070/negative-no-line/config.json    |  11 +
+ .../negative-no-line/negative-no-line-config.log   | 579 +++++++++++++++++++++
+ agent-team/evidence/T-070/scope.txt                |  48 ++
+ agent-team/evidence/T-070/scratch-changes.txt      | 102 ++++
+ agent-team/evidence/T-070/test-diff.txt            |  26 +
+ agent-team/evidence/T-070/unit-test.txt            |  14 +
+ tests/brief-template.test.js                       |   5 +-
+ 21 files changed, 3743 insertions(+), 2 deletions(-)
+
+2. git -C <your worktree path> diff --numstat 696493b   (at ccebed6)
+1	1	agent-team/FEATURE_MAP.md
+556	0	agent-team/evidence/T-070/after/after-config.log
+11	0	agent-team/evidence/T-070/after/config.json
+556	0	agent-team/evidence/T-070/before-no-line/before-no-line-config.log
+11	0	agent-team/evidence/T-070/before-no-line/config.json
+40	0	agent-team/evidence/T-070/before.txt
+556	0	agent-team/evidence/T-070/before/before-config.log
+11	0	agent-team/evidence/T-070/before/config.json
+15	0	agent-team/evidence/T-070/featuremap-diff.txt
+22	0	agent-team/evidence/T-070/handoff.md
+11	0	agent-team/evidence/T-070/negative-moved/config.json
+579	0	agent-team/evidence/T-070/negative-moved/negative-moved-config.log
+11	0	agent-team/evidence/T-070/negative-no-echo/config.json
+579	0	agent-team/evidence/T-070/negative-no-echo/negative-no-echo-config.log
+11	0	agent-team/evidence/T-070/negative-no-line/config.json
+579	0	agent-team/evidence/T-070/negative-no-line/negative-no-line-config.log
+48	0	agent-team/evidence/T-070/scope.txt
+102	0	agent-team/evidence/T-070/scratch-changes.txt
+26	0	agent-team/evidence/T-070/test-diff.txt
+14	0	agent-team/evidence/T-070/unit-test.txt
+4	1	tests/brief-template.test.js
+tests/brief-template.test.js and agent-team/FEATURE_MAP.md together: 5 added, 2 deleted (limit 12 and 2). Every other path is under agent-team/evidence/T-070/. agent-team/tasks/T-070.md is not in the list: the owner did not edit the brief.
+
+3. git -C <your worktree path> diff 696493b -- agent-team/tasks/_TEMPLATE.md   (at ccebed6)
+(no output: the template is unchanged)
+
+4. Machine-path check over every file under agent-team/evidence/T-070/ (after/, handoff.md and scope.txt included), at ccebed6, with the Grep tool, case-insensitive. The pattern matched: a drive letter followed by a colon and a slash or backslash; the local account name; the workspace folder name; doubled backslashes; a file URL followed by a letter; the word pid or "process id"; tmpdir or a Temp folder; a smoke temp-folder name with a suffix; a Unix home folder (Users or home) followed by a name. The account and folder names are not written here, so this file holds no user name. It found 17 lines and none is a machine path:
+- 6 lines are test names that verify.sh prints the same on every machine: "findHomePaths flags windows in a file:/// address" and "findHomePaths does not flag example.com/home/page", each in after/, before/ and before-no-line/ logs (lines 298 and 323);
+- 6 more are those same two test names in the three negative-* logs (lines 298 and 323);
+- 3 lines are the replaced stack-trace line "at TestContext.<anonymous> (file:///<your worktree path>/tests/brief-template.test.js:45:10)" at line 561 of each negative-* log (placeholder, not a path);
+- 1 line is handoff.md line 16 and 1 line is the old scope.txt line 48, both describing that replacement with the same placeholder.
+In fix round 1, handoff.md line 4 lost the bracketed text after the worktree placeholder (review round 1, issue 1); this check covers the fixed file.

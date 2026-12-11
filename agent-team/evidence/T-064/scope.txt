@@ -1,0 +1,18 @@
+Copied from the tool output of `git -C <your worktree path> diff --stat 53b84f7` and `git -C <your worktree path> diff --numstat 53b84f7` (BASE 53b84f7), taken after code commit 19f16a7 and before the evidence was committed, so the evidence files under agent-team/evidence/T-064/ were not yet tracked and do not show.
+
+git diff --stat 53b84f7:
+ agent-team/FEATURE_MAP.md        |  1 +
+ agent-team/tasks/_TEMPLATE.md    |  6 +++--
+ tests/template-decisions.test.js | 54 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 59 insertions(+), 2 deletions(-)
+
+git diff --numstat 53b84f7:
+1	0	agent-team/FEATURE_MAP.md
+4	2	agent-team/tasks/_TEMPLATE.md
+54	0	tests/template-decisions.test.js
+
+The three files add 59 lines together (under 100). Every other changed file is under agent-team/evidence/T-064/.
+
+Unit-test count: before 506 (pass 505, fail 0, skipped 1); after 511 (pass 510, fail 0, skipped 1) = before + 5.
+No test dropped or renamed: the diff lists no existing test file, so the only change to the set of tests is the new file tests/template-decisions.test.js with its 5 tests. The four tests of tests/brief-template.test.js pass in the after log (agent-team/evidence/T-064/after/after-config.log, lines 5 to 8).
+After run: `cd <your worktree path> && ./scripts/verify.sh T-064 --feature config --label after` on commit 19f16a7 printed `dirty: no` and `RESULT: PASS`; `cd <your worktree path> && ./scripts/guards.sh` exited 0 with no output.

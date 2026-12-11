@@ -1,0 +1,14 @@
+Copied from the tool output of: node --test <your worktree path>/tests/template-decisions.test.js (exit code 0). Durations removed.
+
+✔ a. the Decisions section holds the Agent decision format line exactly once
+✔ b. the Decisions note line comes first and no line starts with Open question for the human
+✔ c. the Stop rule section holds the decide line and the hard-stop line once each, decide first
+✔ d. the template holds none of the old stop-and-ask wording
+✔ e. no template line starts with Human feedback or Human answer
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0

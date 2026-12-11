@@ -1,0 +1,26 @@
+T-067 before evidence
+BASE: master HEAD 49b1b8d (T-066: IN REVIEW), worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067, branch task/T-067-semgrepignore-eol
+
+$ cd C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 && ./scripts/verify.sh T-067 --feature config --label before
+exit code: 0
+commit: 49b1b8d  branch: task/T-067-semgrepignore-eol  2026-12-04T03:08:56Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+(log: agent-team/evidence/T-067/before/before-config.log)
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 check-attr text eol -- .semgrepignore
+exit code: 0
+.semgrepignore: text: unspecified
+.semgrepignore: eol: unspecified
+
+$ git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-067 ls-files --eol .semgrepignore
+exit code: 0
+i/lf    w/crlf  attr/                 	.semgrepignore
+
+Observation: the committed blob is LF, but this fresh Windows checkout (core.autocrlf=true) wrote the working file with CRLF (w/crlf). That is the problem the brief describes.

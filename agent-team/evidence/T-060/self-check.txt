@@ -1,0 +1,33 @@
+Done-when 7, self-check. Command outputs copied unchanged from the tool output, run from the worktree root on 2026-12-02 while the scratch copies and all four control files (exit.test.js, fail.test.js, serve-plus1.mjs, port.test.js) were present, so the scans covered them too.
+
+$ node scripts/no-comments.mjs
+(no output, exit 0)
+$ node scripts/home-paths.mjs
+(no output, exit 0)
+$ node scripts/conflict-markers.mjs
+(no output, exit 0)
+$ node scripts/child-process.mjs
+(no output, exit 0)
+
+Grep "server\.address\(\)" in agent-team/evidence/T-060/proposed/scripts/serve.mjs:
+73:      own = server.address().port;
+Line 73 is inside the listen callback (server.listen(port, host, () => { at line 72). The request handler no longer calls server.address().
+
+Grep "exec\(|execSync\(|shell:|eval\(|new Function|fetch\(|https?://" in agent-team/evidence/T-060/proposed:
+proposed/scripts/serve.mjs:48:      const raw = new URL(req.url, 'http://localhost').pathname;
+proposed/scripts/serve.mjs:75:        url: `http://${host}:${own}`,
+proposed/scripts/serve.mjs:87:  process.stdout.write(`Serving ${root} at http://localhost:${port}/index.html (Ctrl+C to stop)\n`);
+proposed/tests/serve.test.js:125:  socket.on('close', () => ok({ status: Number((/^HTTP\/1\.1 (\d{3})/.exec(data) ?? [])[1]), body: data }));
+(the tool printed full machine paths before each file name; shortened here to the path under agent-team/evidence/T-060/, nothing else changed)
+
+Same Grep on BASE:
+scripts/serve.mjs:
+48:      const raw = new URL(req.url, 'http://localhost').pathname;
+74:        url: `http://${host}:${server.address().port}`,
+86:  process.stdout.write(`Serving ${root} at http://localhost:${port}/index.html (Ctrl+C to stop)\n`);
+tests/serve.test.js:
+121:  socket.on('close', () => ok({ status: Number((/^HTTP\/1\.1 (\d{3})/.exec(data) ?? [])[1]), body: data }));
+
+Every hit in the proposed files is also on BASE; the only one that changed is the existing url template (now ${own} instead of ${server.address().port}). The `.exec(` hit is RegExp.prototype.exec, as on BASE.
+
+Paths printed: the new hook prints only "serve.test.js: test process exit code <code> after <n> ms" (a fixed file name, a number and a duration; no path). The only line in either proposed file that prints a path is the run-directly line of serve.mjs ("Serving ${root} at ..."), which is byte-identical to BASE and not part of this change.
