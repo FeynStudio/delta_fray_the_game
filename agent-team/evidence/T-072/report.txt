@@ -1,0 +1,16 @@
+T-072 report
+
+Before (Done-when 2), BASE 9cebf7d, task worktree:
+cd <wt> && ./scripts/verify.sh T-072 --feature config --label before
+commit: 9cebf7d  branch: task/T-072-empty-promise-catch  2026-12-12T03:04:47Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test counts (before/before-config.log): tests 569, pass 568, fail 0, skipped 1.
+
+Stopped BLOCKED after this step: see handoff.md.
