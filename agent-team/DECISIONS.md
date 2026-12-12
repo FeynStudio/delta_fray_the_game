@@ -322,3 +322,5 @@ Context: T-068 review round 1 APPROVE, but the reviewer's rerun of the Done-when
 Merged by the human, 2026-12-11: task/T-068-blank-check-file-name at 8d5a8cd (pull request #57, 6e94bf9); Done-when 3 negative control accepted on the owner evidence
 Decided by human in session, 2026-12-11: "T-061: before runs meet Done-when 2"
 Context: T-061 was BLOCKED because the only before run on BASE f4f568d printed RESULT: FAIL, solely from the home-path guard on two master briefs that master has since fixed; its four turns steps passed. The human accepts that run (with before-2) as Done-when 2 for T-061 only. Status set back to READY; the next run goes straight to review. Not a merge or push approval.
+Decided by human in session, 2026-12-11: "approve T-072 to T-093"
+Context: build go-ahead for the DRAFT briefs in that range: T-072, T-073, T-074, T-075, T-078, T-079, T-080, T-084, T-085, T-087, T-088, T-089, T-090, T-091, T-092, T-093 set to Status READY. T-083 (PreToolUse hook) held at DRAFT pending the human's confirmation, since 2026-12-10 item 7 B decided no PreToolUse hook now. Route A files still need the human's copy step. Not a merge or push approval.
