@@ -320,3 +320,5 @@ Context: BACKLOG "Needs the human" items. 1 B: a reviewer whose rerun of a negat
 Decided by human in session, 2026-12-11: "T-068: option c, accept the owner's evidence"
 Context: T-068 review round 1 APPROVE, but the reviewer's rerun of the Done-when 3 negative control was refused (BLOCKED under 2026-12-10 item 1 B). The human accepts the owner's evidence for that control for T-068 only; item 1 B stands for other tasks. Status set to IN REVIEW. Not a merge or push approval.
 Merged by the human, 2026-12-11: task/T-068-blank-check-file-name at 8d5a8cd (pull request #57, 6e94bf9); Done-when 3 negative control accepted on the owner evidence
+Decided by human in session, 2026-12-11: "T-061: before runs meet Done-when 2"
+Context: T-061 was BLOCKED because the only before run on BASE f4f568d printed RESULT: FAIL, solely from the home-path guard on two master briefs that master has since fixed; its four turns steps passed. The human accepts that run (with before-2) as Done-when 2 for T-061 only. Status set back to READY; the next run goes straight to review. Not a merge or push approval.
