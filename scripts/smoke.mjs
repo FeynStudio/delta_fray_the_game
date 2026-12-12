@@ -551,7 +551,7 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
     const problem = wrong(s);
     return problem && `${problem} ${when} the capture`;
   });
-  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')));
+  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')).catch((e) => { throw new Error(`${file}: ${e.message}`); }));
   if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
   if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
   if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
