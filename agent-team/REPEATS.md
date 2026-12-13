@@ -74,5 +74,5 @@ Recurring kinds of issue found in review. At count 3, promote to a guard or a ve
 | known limit recorded without its concrete reach (leading-* smuggle reaches force-push and master deletion) | 1 | T-077 |
 | CI-only scanner (semgrep) blocks a pull request on an agent-written evidence script that no owner or reviewer can scan locally (semgrep not installed, not on the command list) | 2 | T-063 (fix round 2, semgrep detect-non-literal-regexp), T-077 (fix round 2, same rule) |
 | brief's command list gives a form the allow rule does not match (bare `git -C <wt> status`, `push origin task/*` without -u) | 1 | T-068 |
-| owner's branch Handoff rewrite drops main-session notes and diverges from the bookkeeping copy of the same brief (merge conflict on the brief) | 1 | T-068 |
+| owner's branch Handoff rewrite drops main-session notes and diverges from the bookkeeping copy of the same brief (merge conflict on the brief) | 2 | T-068, T-061 |
 | brief Done-when requires RESULT: PASS on BASE while BASE itself fails an unrelated guard; resolved only by a human decision | 1 | T-061 |
