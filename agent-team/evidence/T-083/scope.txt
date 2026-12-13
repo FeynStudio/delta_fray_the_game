@@ -1,0 +1,35 @@
+T-083 Done-when 8. Scope, last evidence step. BASE = 325a895. Code commit = 67a63de.
+Run before the final evidence commit, so the files written after 67a63de (negative.txt, feature-map-line.txt, after/, scope.txt, handoff.md) were still untracked and are not in these lists; all of them are under agent-team/evidence/T-083/.
+
+git -C <your worktree path> diff --stat 325a895
+ agent-team/evidence/T-083/before.txt               |  18 +
+ agent-team/evidence/T-083/before/before-config.log | 591 +++++++++++++++++++++
+ agent-team/evidence/T-083/before/config.json       |  11 +
+ agent-team/evidence/T-083/entry-probe.txt          |  20 +
+ agent-team/evidence/T-083/entry.probe.mjs          |  26 +
+ agent-team/evidence/T-083/hook-facts.txt           |  20 +
+ agent-team/evidence/T-083/test-run.txt             | 249 +++++++++
+ scripts/bash-guard-lib.mjs                         | 314 +++++++++++
+ scripts/bash-guard.mjs                             |  10 +
+ tests/bash-guard.test.js                           | 169 ++++++
+ 10 files changed, 1428 insertions(+)
+
+git -C <your worktree path> diff --numstat 325a895
+18	0	agent-team/evidence/T-083/before.txt
+591	0	agent-team/evidence/T-083/before/before-config.log
+11	0	agent-team/evidence/T-083/before/config.json
+20	0	agent-team/evidence/T-083/entry-probe.txt
+26	0	agent-team/evidence/T-083/entry.probe.mjs
+20	0	agent-team/evidence/T-083/hook-facts.txt
+249	0	agent-team/evidence/T-083/test-run.txt
+314	0	scripts/bash-guard-lib.mjs
+10	0	scripts/bash-guard.mjs
+169	0	tests/bash-guard.test.js
+
+Paths: only scripts/bash-guard-lib.mjs, scripts/bash-guard.mjs, tests/bash-guard.test.js and files under agent-team/evidence/T-083/. Met.
+
+Size: the four code and probe files add up to 314 + 10 + 169 + 26 = 519 lines, against the brief's "under about 400" (targets: library about 200, entry 15 or fewer, test about 150, probe 30 or fewer). NOT MET.
+- The library is 314 lines against about 200: the tokenizer (scan) is written one statement per line, and every rule P1 to P3, G1 to G11 and H1 to H4 is built as written.
+- The test is 169 lines against about 150: 87 bypass rows, 13 controls and 8 hook-input rows, one line each, as the brief lists them.
+- Entry 10 (target 15 or fewer) and probe 26 (target 30 or fewer) are within their targets.
+The owner noticed the total only at this step, after Done-when 3 was met, so the planned split of Coordinator choices, Size was not started. Saved evidence text is not counted.

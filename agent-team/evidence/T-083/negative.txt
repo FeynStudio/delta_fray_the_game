@@ -1,0 +1,136 @@
+T-083 Done-when 5. Negative controls, run after the code commit 67a63de.
+Each control is one scratch edit of one file, never committed, undone with
+`git -C <your worktree path> checkout -- <that file>` before the next one.
+Command for the first six: node --test <your worktree path>/tests/bash-guard.test.js
+Command for neg-entry: node --test <your worktree path>/agent-team/evidence/T-083/entry.probe.mjs
+
+Output kept per run: the four (or one) test result lines, every per-row diagnostic whose result differs
+from test-run.txt, the summary counts and the failing-id list from the assertion. Every per-row line
+not shown here was the same as in test-run.txt (it was in the run output; it is left out only for length).
+
+== neg-quotes (scripts/bash-guard-lib.mjs) ==
+Scratch diff:
+-      word.text += text.slice(i + 1, close);
++      word.text += text.slice(i, close + 1);
+       i = close + 1;
+-    } else if (c === '"') doubleQuoted();
++    } else if (c === '"') {
++      word.text += '"';
++      doubleQuoted();
++      word.text += '"';
++    }
+Output:
+✔ t077-table
+✖ bypass
+ℹ B32 pass
+ℹ B45 pass
+ℹ B46 pass
+ℹ B77 pass
+ℹ B79 deny
+ℹ B81 deny
+✔ controls
+✔ hook-input
+ℹ tests 4 / pass 3 / fail 1
+failing ids in bypass: [ 'B32', 'B45', 'B46', 'B77', 'B79', 'B81' ]
+Result: exactly 1 failing test, 'bypass', with B45 among its rows.
+
+== neg-second-C (scripts/bash-guard-lib.mjs) ==
+Scratch diff:
+-    if (dir !== null) return 'second -C (G1)';
++    if (dir !== null) {
++      i += 2;
++      continue;
++    }
+Output (this one run was filtered through grep to the result lines; see the handoff, "Not verified"):
+✔ t077-table
+✖ bypass
+✔ controls
+✔ hook-input
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+failing ids in bypass: [ 'B24', 'B25' ]
+Result: exactly 1 failing test, 'bypass', with B24 among its rows.
+
+== neg-dotdot (scripts/bash-guard-lib.mjs) ==
+Scratch diff:
+-  return path.win32.normalize(slashed).toLowerCase();
++  return slashed.replaceAll('/', '\\').toLowerCase();
+Output:
+✔ t077-table
+✖ bypass
+ℹ B08 pass
+✔ controls
+✔ hook-input
+ℹ tests 4 / pass 3 / fail 1
+failing ids in bypass: [ 'B08' ]
+Result: exactly 1 failing test, 'bypass', with B08 among its rows.
+Finding: B26 stays deny under this control. B26 is `git -C <P>/x/../../../product-a add -f .env`, which is also
+blocked by G10 (.env named) and G8 (add with an option), so removing normalize from G2 alone cannot free it.
+The brief's "at least B08 and B26" is therefore not met for B26; the control still fails exactly the named test.
+
+== neg-author (scripts/bash-guard-lib.mjs) ==
+Scratch diff:
+-    const pairs = args.length >= 2 && args.length % 2 === 0 && args.every((a, k) => k % 2 === 1 || a === '-m');
++    const pairs = args.length >= 2 && args[0] === '-m';
+Output:
+✔ t077-table
+✖ bypass
+ℹ B06 pass
+ℹ B57 pass
+ℹ B58 pass
+✔ controls
+✔ hook-input
+ℹ tests 4 / pass 3 / fail 1
+failing ids in bypass: [ 'B06', 'B57', 'B58' ]
+Result: exactly 1 failing test, 'bypass', with B06 and B57 among its rows.
+
+== neg-hookinput (scripts/bash-guard-lib.mjs) ==
+Scratch diff:
+     } catch {
+-      return NOT_UNDERSTOOD;
++      return { code: 0, message: '' };
+     }
+Output:
+✔ t077-table
+✔ bypass
+✔ controls
+✖ hook-input
+ℹ I3 0
+ℹ I7 0
+ℹ tests 4 / pass 3 / fail 1
+failing ids in hook-input: [ 'I3', 'I7' ]
+Result: exactly 1 failing test, 'hook-input'.
+
+== neg-hash (tests/bash-guard.test.js) ==
+Scratch diff:
+-const ROWS_SHA256 = '0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a';
++const ROWS_SHA256 = '1bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a';
+Output:
+✖ t077-table
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass
+✔ controls
+✔ hook-input
+ℹ tests 4 / pass 3 / fail 1
+AssertionError: actual '0bf5509c...' expected '1bf5509c...'
+Result: exactly 1 failing test, 't077-table'.
+
+== neg-entry (scripts/bash-guard.mjs) ==
+Scratch diff:
+-  process.exitCode = result.code;
++  result.code;
+Output:
+✖ entry
+ℹ E1 0
+ℹ E2 0
+ℹ E3 0
+ℹ E4 0
+ℹ tests 1 / pass 0 / fail 1
+failing ids: [ 'E1', 'E3', 'E4' ]
+Result: exactly 1 failing test, 'entry' in entry.probe.mjs.
+
+== After the last undo ==
+git -C <your worktree path> status --short
+(no output: no changed tracked file, no untracked file)
