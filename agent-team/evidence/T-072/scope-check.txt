@@ -1,0 +1,27 @@
+T-072 scope-check.txt (Done-when 8), task worktree <wt> = C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072, at commit 01c019b, just before the last commit (which adds only this file, report.txt, handoff.md and after/ under agent-team/evidence/T-072/).
+
+git -C <wt> diff --stat 9cebf7d
+ agent-team/evidence/T-072/apply-steps.txt          |  20 +
+ agent-team/evidence/T-072/before/before-config.log | 591 +++++++++++++++++++++
+ agent-team/evidence/T-072/before/config.json       |  11 +
+ agent-team/evidence/T-072/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-072/handoff.md               |  45 ++
+ agent-team/evidence/T-072/precheck.txt             |  19 +
+ agent-team/evidence/T-072/proposed.diff            |  29 +
+ .../evidence/T-072/proposed/scripts/guards.sh      |  66 +++
+ agent-team/evidence/T-072/report.txt               |  16 +
+ agent-team/evidence/T-072/scratch-clean-config.log |  18 +
+ .../evidence/T-072/scratch-planted-config.log      |  60 +++
+ agent-team/evidence/T-072/scratch-runs.txt         | 153 ++++++
+ agent-team/evidence/T-072/self-check.txt           |  25 +
+ 13 files changed, 1056 insertions(+)
+
+git -C <wt> diff --stat 9cebf7d -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md
+(no output)
+
+git -C <wt> status --short
+?? agent-team/evidence/T-072/after/
+?? agent-team/evidence/T-072/ws-probe.txt
+
+Reading: every changed file is under agent-team/evidence/T-072/ (the brief itself is not changed on this branch; the main session keeps it on the bookkeeping branch). Nothing in scripts/, tests/, src/, sim/, index.html, scenarios/, expected/, docs/, .github/, .claude/, package.json, AGENTS.md, FEATURE_MAP, BACKLOG, DECISIONS or ROADMAP changed. after/ is committed in the last commit; ws-probe.txt (probe file from the 2026-12-11 run) stays untracked and is not committed.
+Home and temp paths: `./scripts/guards.sh` in <wt> exits 0 with every evidence file present (scripts/home-paths.mjs reads agent-team/evidence/); the evidence names only worktree paths under C:/Projects/my_ai_agent_company/.worktrees/ and no OS temp folder.
