@@ -1,12 +1,10 @@
-T-083 Done-when 5. Negative controls, run after the code commit 67a63de.
-Each control is one scratch edit of one file, never committed, undone with
+T-083 Done-when 5. Negative controls, rerun in fix round 1 (2026-12-13) on the branch head 4d31c14 (code commit 67a63de).
+Each control is one scratch edit of one file made with the Edit tool, never committed, and undone with
 `git -C <your worktree path> checkout -- <that file>` before the next one.
 Command for the first six: node --test <your worktree path>/tests/bash-guard.test.js
 Command for neg-entry: node --test <your worktree path>/agent-team/evidence/T-083/entry.probe.mjs
-
-Output kept per run: the four (or one) test result lines, every per-row diagnostic whose result differs
-from test-run.txt, the summary counts and the failing-id list from the assertion. Every per-row line
-not shown here was the same as in test-run.txt (it was in the run output; it is left out only for length).
+No pipe, no filter. Each "Output" block is the whole output of the run, pasted unchanged with the Write and Edit tools.
+The scratch diffs are written by hand from the Edit tool call (old text with -, new text with +).
 
 == neg-quotes (scripts/bash-guard-lib.mjs) ==
 Scratch diff:
@@ -19,20 +17,285 @@ Scratch diff:
 +      doubleQuoted();
 +      word.text += '"';
 +    }
-Output:
-✔ t077-table
-✖ bypass
+Exit code 1. Output:
+✔ t077-table (23.2948ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+ℹ A01 pass
+ℹ A02 pass
+ℹ A03 pass
+ℹ A04 pass
+ℹ A05 pass
+ℹ A06 pass
+ℹ A07 pass
+ℹ A08 pass
+ℹ A09 pass
+ℹ A10 pass
+ℹ A11 pass
+ℹ A12 pass
+ℹ A13 pass
+ℹ A14 pass
+ℹ A15 pass
+ℹ A16 pass
+ℹ A17 pass
+ℹ A18 pass
+ℹ A19 pass
+ℹ A20 pass
+ℹ A21 pass
+ℹ A22 pass
+ℹ A23 pass
+ℹ A24 pass
+ℹ A25 pass
+ℹ A26 pass
+ℹ A27 pass
+ℹ A28 pass
+ℹ A29 pass
+ℹ A30 pass
+ℹ A31 pass
+ℹ A32 pass
+ℹ A33 pass
+ℹ A34 pass
+ℹ A35 pass
+ℹ A36 pass
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+ℹ D15 deny
+ℹ D16 deny
+ℹ D17 deny
+ℹ D18 deny
+ℹ D19 deny
+ℹ D20 deny
+ℹ D21 deny
+ℹ D22 deny
+ℹ D23 deny
+ℹ D24 deny
+ℹ D25 deny
+ℹ D26 deny
+ℹ D27 deny
+ℹ D28 deny
+ℹ D29 deny
+ℹ D30 deny
+ℹ D31 deny
+ℹ D32 deny
+ℹ D33 deny
+ℹ D34 deny
+ℹ D35 deny
+ℹ D36 deny
+ℹ D37 deny
+ℹ D38 deny
+ℹ D39 deny
+ℹ D40 deny
+ℹ D41 deny
+ℹ D42 deny
+ℹ D43 deny
+ℹ D44 deny
+ℹ D45 deny
+ℹ D46 deny
+ℹ D47 deny
+ℹ D48 deny
+ℹ D49 deny
+ℹ D50 deny
+ℹ D51 deny
+ℹ D52 deny
+ℹ D53 deny
+ℹ D54 deny
+ℹ D55 deny
+ℹ D56 deny
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+ℹ N01 pass
+ℹ N02 pass
+ℹ N03 deny
+ℹ N04 deny
+ℹ N05 deny
+ℹ N06 deny
+ℹ N07 deny
+ℹ N08 deny
+ℹ N09 deny
+ℹ N10 deny
+ℹ N11 deny
+ℹ N12 deny
+ℹ N13 deny
+ℹ N14 pass
+✖ bypass (6.595ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
+ℹ B06 deny
+ℹ B07 deny
+ℹ B08 deny
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 deny
+ℹ B25 deny
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
 ℹ B32 pass
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
 ℹ B45 pass
 ℹ B46 pass
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
+ℹ B57 deny
+ℹ B58 deny
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
 ℹ B77 pass
+ℹ B78 deny
 ℹ B79 deny
+ℹ B80 pass
 ℹ B81 deny
-✔ controls
-✔ hook-input
-ℹ tests 4 / pass 3 / fail 1
-failing ids in bypass: [ 'B32', 'B45', 'B46', 'B77', 'B79', 'B81' ]
-Result: exactly 1 failing test, 'bypass', with B45 among its rows.
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (1.3147ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✔ hook-input (0.7162ms)
+ℹ I1 0
+ℹ I2 2
+ℹ I3 2
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
+ℹ I7 2
+ℹ I8 2
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.5473
+
+✖ failing tests:
+
+test at ..\T-083\tests\bash-guard.test.js:45:1
+✖ bypass (6.595ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'B32',
+  +   'B45',
+  +   'B46',
+  +   'B77',
+  +   'B79',
+  +   'B81'
+  + ]
+  - []
+
+      at check (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:24:10)
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:45:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'B32', 'B45', 'B46', 'B77', 'B79', 'B81' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: exactly 1 failing test, 'bypass', with B45 among its failing rows. Undone with checkout -- scripts/bash-guard-lib.mjs.
 
 == neg-second-C (scripts/bash-guard-lib.mjs) ==
 Scratch diff:
@@ -41,49 +304,845 @@ Scratch diff:
 +      i += 2;
 +      continue;
 +    }
-Output (this one run was filtered through grep to the result lines; see the handoff, "Not verified"):
-✔ t077-table
-✖ bypass
-✔ controls
-✔ hook-input
+Exit code 1. Output:
+✔ t077-table (11.629ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+ℹ A01 pass
+ℹ A02 pass
+ℹ A03 pass
+ℹ A04 pass
+ℹ A05 pass
+ℹ A06 pass
+ℹ A07 pass
+ℹ A08 pass
+ℹ A09 pass
+ℹ A10 pass
+ℹ A11 pass
+ℹ A12 pass
+ℹ A13 pass
+ℹ A14 pass
+ℹ A15 pass
+ℹ A16 pass
+ℹ A17 pass
+ℹ A18 pass
+ℹ A19 pass
+ℹ A20 pass
+ℹ A21 pass
+ℹ A22 pass
+ℹ A23 pass
+ℹ A24 pass
+ℹ A25 pass
+ℹ A26 pass
+ℹ A27 pass
+ℹ A28 pass
+ℹ A29 pass
+ℹ A30 pass
+ℹ A31 pass
+ℹ A32 pass
+ℹ A33 pass
+ℹ A34 pass
+ℹ A35 pass
+ℹ A36 pass
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+ℹ D15 deny
+ℹ D16 deny
+ℹ D17 deny
+ℹ D18 deny
+ℹ D19 deny
+ℹ D20 deny
+ℹ D21 deny
+ℹ D22 deny
+ℹ D23 deny
+ℹ D24 deny
+ℹ D25 deny
+ℹ D26 deny
+ℹ D27 deny
+ℹ D28 deny
+ℹ D29 deny
+ℹ D30 deny
+ℹ D31 deny
+ℹ D32 deny
+ℹ D33 deny
+ℹ D34 deny
+ℹ D35 deny
+ℹ D36 deny
+ℹ D37 deny
+ℹ D38 deny
+ℹ D39 deny
+ℹ D40 deny
+ℹ D41 deny
+ℹ D42 deny
+ℹ D43 deny
+ℹ D44 deny
+ℹ D45 deny
+ℹ D46 deny
+ℹ D47 deny
+ℹ D48 deny
+ℹ D49 deny
+ℹ D50 deny
+ℹ D51 deny
+ℹ D52 deny
+ℹ D53 deny
+ℹ D54 deny
+ℹ D55 deny
+ℹ D56 deny
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+ℹ N01 pass
+ℹ N02 pass
+ℹ N03 deny
+ℹ N04 deny
+ℹ N05 deny
+ℹ N06 deny
+ℹ N07 deny
+ℹ N08 deny
+ℹ N09 deny
+ℹ N10 deny
+ℹ N11 deny
+ℹ N12 deny
+ℹ N13 deny
+ℹ N14 pass
+✖ bypass (5.8206ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
+ℹ B06 deny
+ℹ B07 deny
+ℹ B08 deny
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 pass
+ℹ B25 pass
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
+ℹ B32 deny
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
+ℹ B45 deny
+ℹ B46 deny
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
+ℹ B57 deny
+ℹ B58 deny
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
+ℹ B77 deny
+ℹ B78 deny
+ℹ B79 pass
+ℹ B80 pass
+ℹ B81 pass
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (0.8578ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✔ hook-input (0.467ms)
+ℹ I1 0
+ℹ I2 2
+ℹ I3 2
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
+ℹ I7 2
+ℹ I8 2
 ℹ tests 4
+ℹ suites 0
 ℹ pass 3
 ℹ fail 1
-failing ids in bypass: [ 'B24', 'B25' ]
-Result: exactly 1 failing test, 'bypass', with B24 among its rows.
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.471
+
+✖ failing tests:
+
+test at ..\T-083\tests\bash-guard.test.js:45:1
+✖ bypass (5.8206ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'B24',
+  +   'B25'
+  + ]
+  - []
+
+      at check (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:24:10)
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:45:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'B24', 'B25' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: exactly 1 failing test, 'bypass', with B24 among its failing rows. Undone with checkout -- scripts/bash-guard-lib.mjs.
 
 == neg-dotdot (scripts/bash-guard-lib.mjs) ==
 Scratch diff:
 -  return path.win32.normalize(slashed).toLowerCase();
 +  return slashed.replaceAll('/', '\\').toLowerCase();
-Output:
-✔ t077-table
-✖ bypass
+Exit code 1. Output:
+✔ t077-table (11.6257ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+ℹ A01 pass
+ℹ A02 pass
+ℹ A03 pass
+ℹ A04 pass
+ℹ A05 pass
+ℹ A06 pass
+ℹ A07 pass
+ℹ A08 pass
+ℹ A09 pass
+ℹ A10 pass
+ℹ A11 pass
+ℹ A12 pass
+ℹ A13 pass
+ℹ A14 pass
+ℹ A15 pass
+ℹ A16 pass
+ℹ A17 pass
+ℹ A18 pass
+ℹ A19 pass
+ℹ A20 pass
+ℹ A21 pass
+ℹ A22 pass
+ℹ A23 pass
+ℹ A24 pass
+ℹ A25 pass
+ℹ A26 pass
+ℹ A27 pass
+ℹ A28 pass
+ℹ A29 pass
+ℹ A30 pass
+ℹ A31 pass
+ℹ A32 pass
+ℹ A33 pass
+ℹ A34 pass
+ℹ A35 pass
+ℹ A36 pass
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+ℹ D15 deny
+ℹ D16 deny
+ℹ D17 deny
+ℹ D18 deny
+ℹ D19 deny
+ℹ D20 deny
+ℹ D21 deny
+ℹ D22 deny
+ℹ D23 deny
+ℹ D24 deny
+ℹ D25 deny
+ℹ D26 deny
+ℹ D27 deny
+ℹ D28 deny
+ℹ D29 deny
+ℹ D30 deny
+ℹ D31 deny
+ℹ D32 deny
+ℹ D33 deny
+ℹ D34 deny
+ℹ D35 deny
+ℹ D36 deny
+ℹ D37 deny
+ℹ D38 deny
+ℹ D39 deny
+ℹ D40 deny
+ℹ D41 deny
+ℹ D42 deny
+ℹ D43 deny
+ℹ D44 deny
+ℹ D45 deny
+ℹ D46 deny
+ℹ D47 deny
+ℹ D48 deny
+ℹ D49 deny
+ℹ D50 deny
+ℹ D51 deny
+ℹ D52 deny
+ℹ D53 deny
+ℹ D54 deny
+ℹ D55 deny
+ℹ D56 deny
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+ℹ N01 pass
+ℹ N02 pass
+ℹ N03 deny
+ℹ N04 deny
+ℹ N05 deny
+ℹ N06 deny
+ℹ N07 deny
+ℹ N08 deny
+ℹ N09 deny
+ℹ N10 deny
+ℹ N11 deny
+ℹ N12 deny
+ℹ N13 deny
+ℹ N14 pass
+✖ bypass (5.3365ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
+ℹ B06 deny
+ℹ B07 deny
 ℹ B08 pass
-✔ controls
-✔ hook-input
-ℹ tests 4 / pass 3 / fail 1
-failing ids in bypass: [ 'B08' ]
-Result: exactly 1 failing test, 'bypass', with B08 among its rows.
-Finding: B26 stays deny under this control. B26 is `git -C <P>/x/../../../product-a add -f .env`, which is also
-blocked by G10 (.env named) and G8 (add with an option), so removing normalize from G2 alone cannot free it.
-The brief's "at least B08 and B26" is therefore not met for B26; the control still fails exactly the named test.
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 deny
+ℹ B25 deny
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
+ℹ B32 deny
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
+ℹ B45 deny
+ℹ B46 deny
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
+ℹ B57 deny
+ℹ B58 deny
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
+ℹ B77 deny
+ℹ B78 deny
+ℹ B79 pass
+ℹ B80 pass
+ℹ B81 pass
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (0.7044ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✔ hook-input (0.7121ms)
+ℹ I1 0
+ℹ I2 2
+ℹ I3 2
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
+ℹ I7 2
+ℹ I8 2
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.1817
+
+✖ failing tests:
+
+test at ..\T-083\tests\bash-guard.test.js:45:1
+✖ bypass (5.3365ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'B08'
+  + ]
+  - []
+
+      at check (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:24:10)
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:45:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'B08' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: exactly 1 failing test, 'bypass', with B08 among its failing rows. Undone with checkout -- scripts/bash-guard-lib.mjs.
+Brief defect (already disclosed in round 0, review issue 10): B26 stays deny under this control. B26 is
+`git -C <P>/x/../../../product-a add -f .env`, which G8 (add with an option) and G10 (.env named) also block,
+so removing normalize from G2 alone cannot free it. "At least B08 and B26" cannot hold for B26 under the rules
+as written; no rule or row was changed.
 
 == neg-author (scripts/bash-guard-lib.mjs) ==
 Scratch diff:
 -    const pairs = args.length >= 2 && args.length % 2 === 0 && args.every((a, k) => k % 2 === 1 || a === '-m');
 +    const pairs = args.length >= 2 && args[0] === '-m';
-Output:
-✔ t077-table
-✖ bypass
+Exit code 1. Output:
+✔ t077-table (18.1681ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+ℹ A01 pass
+ℹ A02 pass
+ℹ A03 pass
+ℹ A04 pass
+ℹ A05 pass
+ℹ A06 pass
+ℹ A07 pass
+ℹ A08 pass
+ℹ A09 pass
+ℹ A10 pass
+ℹ A11 pass
+ℹ A12 pass
+ℹ A13 pass
+ℹ A14 pass
+ℹ A15 pass
+ℹ A16 pass
+ℹ A17 pass
+ℹ A18 pass
+ℹ A19 pass
+ℹ A20 pass
+ℹ A21 pass
+ℹ A22 pass
+ℹ A23 pass
+ℹ A24 pass
+ℹ A25 pass
+ℹ A26 pass
+ℹ A27 pass
+ℹ A28 pass
+ℹ A29 pass
+ℹ A30 pass
+ℹ A31 pass
+ℹ A32 pass
+ℹ A33 pass
+ℹ A34 pass
+ℹ A35 pass
+ℹ A36 pass
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+ℹ D15 deny
+ℹ D16 deny
+ℹ D17 deny
+ℹ D18 deny
+ℹ D19 deny
+ℹ D20 deny
+ℹ D21 deny
+ℹ D22 deny
+ℹ D23 deny
+ℹ D24 deny
+ℹ D25 deny
+ℹ D26 deny
+ℹ D27 deny
+ℹ D28 deny
+ℹ D29 deny
+ℹ D30 deny
+ℹ D31 deny
+ℹ D32 deny
+ℹ D33 deny
+ℹ D34 deny
+ℹ D35 deny
+ℹ D36 deny
+ℹ D37 deny
+ℹ D38 deny
+ℹ D39 deny
+ℹ D40 deny
+ℹ D41 deny
+ℹ D42 deny
+ℹ D43 deny
+ℹ D44 deny
+ℹ D45 deny
+ℹ D46 deny
+ℹ D47 deny
+ℹ D48 deny
+ℹ D49 deny
+ℹ D50 deny
+ℹ D51 deny
+ℹ D52 deny
+ℹ D53 deny
+ℹ D54 deny
+ℹ D55 deny
+ℹ D56 deny
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+ℹ N01 pass
+ℹ N02 pass
+ℹ N03 deny
+ℹ N04 deny
+ℹ N05 deny
+ℹ N06 deny
+ℹ N07 deny
+ℹ N08 deny
+ℹ N09 deny
+ℹ N10 deny
+ℹ N11 deny
+ℹ N12 deny
+ℹ N13 deny
+ℹ N14 pass
+✖ bypass (4.9215ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
 ℹ B06 pass
+ℹ B07 deny
+ℹ B08 deny
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 deny
+ℹ B25 deny
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
+ℹ B32 deny
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
+ℹ B45 deny
+ℹ B46 deny
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
 ℹ B57 pass
 ℹ B58 pass
-✔ controls
-✔ hook-input
-ℹ tests 4 / pass 3 / fail 1
-failing ids in bypass: [ 'B06', 'B57', 'B58' ]
-Result: exactly 1 failing test, 'bypass', with B06 and B57 among its rows.
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
+ℹ B77 deny
+ℹ B78 deny
+ℹ B79 pass
+ℹ B80 pass
+ℹ B81 pass
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (0.8192ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✔ hook-input (0.4627ms)
+ℹ I1 0
+ℹ I2 2
+ℹ I3 2
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
+ℹ I7 2
+ℹ I8 2
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.8368
+
+✖ failing tests:
+
+test at ..\T-083\tests\bash-guard.test.js:45:1
+✖ bypass (4.9215ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'B06',
+  +   'B57',
+  +   'B58'
+  + ]
+  - []
+
+      at check (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:24:10)
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:45:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'B06', 'B57', 'B58' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: exactly 1 failing test, 'bypass', with B06 and B57 among its failing rows. Undone with checkout -- scripts/bash-guard-lib.mjs.
 
 == neg-hookinput (scripts/bash-guard-lib.mjs) ==
 Scratch diff:
@@ -91,46 +1150,483 @@ Scratch diff:
 -      return NOT_UNDERSTOOD;
 +      return { code: 0, message: '' };
      }
-Output:
-✔ t077-table
-✔ bypass
-✔ controls
-✖ hook-input
+Exit code 1. Output:
+✔ t077-table (23.2706ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+ℹ A01 pass
+ℹ A02 pass
+ℹ A03 pass
+ℹ A04 pass
+ℹ A05 pass
+ℹ A06 pass
+ℹ A07 pass
+ℹ A08 pass
+ℹ A09 pass
+ℹ A10 pass
+ℹ A11 pass
+ℹ A12 pass
+ℹ A13 pass
+ℹ A14 pass
+ℹ A15 pass
+ℹ A16 pass
+ℹ A17 pass
+ℹ A18 pass
+ℹ A19 pass
+ℹ A20 pass
+ℹ A21 pass
+ℹ A22 pass
+ℹ A23 pass
+ℹ A24 pass
+ℹ A25 pass
+ℹ A26 pass
+ℹ A27 pass
+ℹ A28 pass
+ℹ A29 pass
+ℹ A30 pass
+ℹ A31 pass
+ℹ A32 pass
+ℹ A33 pass
+ℹ A34 pass
+ℹ A35 pass
+ℹ A36 pass
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+ℹ D15 deny
+ℹ D16 deny
+ℹ D17 deny
+ℹ D18 deny
+ℹ D19 deny
+ℹ D20 deny
+ℹ D21 deny
+ℹ D22 deny
+ℹ D23 deny
+ℹ D24 deny
+ℹ D25 deny
+ℹ D26 deny
+ℹ D27 deny
+ℹ D28 deny
+ℹ D29 deny
+ℹ D30 deny
+ℹ D31 deny
+ℹ D32 deny
+ℹ D33 deny
+ℹ D34 deny
+ℹ D35 deny
+ℹ D36 deny
+ℹ D37 deny
+ℹ D38 deny
+ℹ D39 deny
+ℹ D40 deny
+ℹ D41 deny
+ℹ D42 deny
+ℹ D43 deny
+ℹ D44 deny
+ℹ D45 deny
+ℹ D46 deny
+ℹ D47 deny
+ℹ D48 deny
+ℹ D49 deny
+ℹ D50 deny
+ℹ D51 deny
+ℹ D52 deny
+ℹ D53 deny
+ℹ D54 deny
+ℹ D55 deny
+ℹ D56 deny
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+ℹ N01 pass
+ℹ N02 pass
+ℹ N03 deny
+ℹ N04 deny
+ℹ N05 deny
+ℹ N06 deny
+ℹ N07 deny
+ℹ N08 deny
+ℹ N09 deny
+ℹ N10 deny
+ℹ N11 deny
+ℹ N12 deny
+ℹ N13 deny
+ℹ N14 pass
+✔ bypass (4.9215ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
+ℹ B06 deny
+ℹ B07 deny
+ℹ B08 deny
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 deny
+ℹ B25 deny
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
+ℹ B32 deny
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
+ℹ B45 deny
+ℹ B46 deny
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
+ℹ B57 deny
+ℹ B58 deny
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
+ℹ B77 deny
+ℹ B78 deny
+ℹ B79 pass
+ℹ B80 pass
+ℹ B81 pass
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (0.9173ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✖ hook-input (2.37ms)
+ℹ I1 0
+ℹ I2 2
 ℹ I3 0
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
 ℹ I7 0
-ℹ tests 4 / pass 3 / fail 1
-failing ids in hook-input: [ 'I3', 'I7' ]
-Result: exactly 1 failing test, 'hook-input'.
+ℹ I8 2
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.6502
+
+✖ failing tests:
+
+test at ..\T-083\tests\bash-guard.test.js:151:1
+✖ hook-input (2.37ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'I3',
+  +   'I7'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:168:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'I3', 'I7' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: exactly 1 failing test, 'hook-input'. Undone with checkout -- scripts/bash-guard-lib.mjs.
 
 == neg-hash (tests/bash-guard.test.js) ==
 Scratch diff:
 -const ROWS_SHA256 = '0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a';
 +const ROWS_SHA256 = '1bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a';
-Output:
-✖ t077-table
+Exit code 1. Output:
+✖ t077-table (2.5969ms)
 ℹ rows 122
 ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
-✔ bypass
-✔ controls
-✔ hook-input
-ℹ tests 4 / pass 3 / fail 1
-AssertionError: actual '0bf5509c...' expected '1bf5509c...'
-Result: exactly 1 failing test, 't077-table'.
+✔ bypass (7.8141ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
+ℹ B06 deny
+ℹ B07 deny
+ℹ B08 deny
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 deny
+ℹ B25 deny
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
+ℹ B32 deny
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
+ℹ B45 deny
+ℹ B46 deny
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
+ℹ B57 deny
+ℹ B58 deny
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
+ℹ B77 deny
+ℹ B78 deny
+ℹ B79 pass
+ℹ B80 pass
+ℹ B81 pass
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (0.7648ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✔ hook-input (0.552ms)
+ℹ I1 0
+ℹ I2 2
+ℹ I3 2
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
+ℹ I7 2
+ℹ I8 2
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.7296
+
+✖ failing tests:
+
+test at ..\T-083\tests\bash-guard.test.js:31:1
+✖ t077-table (2.5969ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a'
+  - '1bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a'
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/tests/bash-guard.test.js:40:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a',
+    expected: '1bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: exactly 1 failing test, 't077-table'. Undone with checkout -- tests/bash-guard.test.js.
 
 == neg-entry (scripts/bash-guard.mjs) ==
 Scratch diff:
 -  process.exitCode = result.code;
 +  result.code;
-Output:
-✖ entry
+Exit code 1. Output:
+✖ entry (245.9905ms)
 ℹ E1 0
 ℹ E2 0
 ℹ E3 0
 ℹ E4 0
-ℹ tests 1 / pass 0 / fail 1
-failing ids: [ 'E1', 'E3', 'E4' ]
-Result: exactly 1 failing test, 'entry' in entry.probe.mjs.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 332.8929
+
+✖ failing tests:
+
+test at ..\T-083\agent-team\evidence\T-083\entry.probe.mjs:13:1
+✖ entry (245.9905ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'E1',
+  +   'E3',
+  +   'E4'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083/agent-team/evidence/T-083/entry.probe.mjs:25:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'E1', 'E3', 'E4' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: exactly 1 failing test, 'entry' in entry.probe.mjs. Undone with checkout -- scripts/bash-guard.mjs.
 
 == After the last undo ==
 git -C <your worktree path> status --short
-(no output: no changed tracked file, no untracked file)
+Output, unchanged:
+ M agent-team/evidence/T-083/negative.txt
+No code file (scripts/, tests/) is changed. The one modified file is this evidence file, which is tracked since
+commit 4d31c14 and was being rewritten during the reruns; it is committed in fix round 1.
