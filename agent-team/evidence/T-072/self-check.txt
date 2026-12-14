@@ -1,0 +1,25 @@
+T-072 self-check.txt (Done-when 5), task worktree <wt> = C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072, after commit 5f00be5 (proposed file committed under agent-team/evidence/T-072/proposed/scripts/guards.sh).
+
+cd <wt> && ./scripts/guards.sh
+(no output, exit 0)
+So no-comments, home-paths and conflict-markers, which read agent-team/evidence/, pass with the proposed file committed.
+
+Grep tool, pattern `#`, on agent-team/evidence/T-072/proposed/scripts/guards.sh:
+1:#!/usr/bin/env bash
+Only the existing shebang on line 1; no other # anywhere in the file.
+
+Grep tool, the six added lines (21-26) of the proposed file:
+21:pc_fn='(async[[:space:]]*)?(\([^)]*\)|[[:alnum:]_$]+)[[:space:]]*=>|function[[:space:]]*[[:alnum:]_$]*[[:space:]]*\([^)]*\)'
+22:pc_hits=$(grep -rnE --exclude-dir=node_modules --include='*.js' --include='*.mjs' -- "\.[[:space:]]*catch[[:space:]]*\([[:space:]]*($pc_fn)[[:space:]]*\{[[:space:]]*\}" src scripts tests sim 2>/dev/null)
+23:if [ -n "$pc_hits" ]; then
+24:  echo "GUARD FAIL [no-silent-catch]: A promise catch must not be empty; handle the error, log it with src/log.js in src/, or write it to stderr elsewhere"
+25:  echo "$pc_hits"; FAIL=1
+26:fi
+55:fi
+(line 55 is the existing closing fi of the format-string block, BASE line 49; it matched the same `fi$` pattern)
+Commands used by the new lines: grep (line 22), test brackets (line 23) and echo (lines 24, 25); the rest are variable assignments and if/fi. No other command, no node helper, no new tool.
+
+Grep tool, pattern `^ $` (a line holding one space), on the proposed file:
+14:
+31:
+These are BASE lines 14 and 25 (25 + 6 added lines = 31), kept byte for byte.
