@@ -1,0 +1,29 @@
+Copied from the Bash tool output of git -C <wt> diff --stat adec1b6 (BASE), run on commit fad3a97 with the worktree clean. <wt> stands for the worktree path. This file and handoff.md were written after this run and are added in the final commit; both are under agent-team/evidence/T-073/ too.
+
+ agent-team/evidence/T-073/after/after-config.log   | 827 +++++++++++++++++++++
+ agent-team/evidence/T-073/after/config.json        |  11 +
+ agent-team/evidence/T-073/apply-steps.txt          |  24 +
+ agent-team/evidence/T-073/before-repro.txt         |  24 +
+ agent-team/evidence/T-073/before.txt               |  74 ++
+ agent-team/evidence/T-073/before/before-config.log | 827 +++++++++++++++++++++
+ agent-team/evidence/T-073/before/config.json       |  11 +
+ agent-team/evidence/T-073/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-073/negative-controls.txt    | 287 +++++++
+ agent-team/evidence/T-073/proposed.diff            |  81 ++
+ .../T-073/proposed/scripts/child-process.mjs       | 244 ++++++
+ .../T-073/proposed/tests/child-process.test.js     | 177 +++++
+ agent-team/evidence/T-073/repro.probe.mjs          |  24 +
+ agent-team/evidence/T-073/scratch-changes.txt      |  50 ++
+ agent-team/evidence/T-073/scratch-match.txt        |  29 +
+ agent-team/evidence/T-073/scratch-runs.txt         | 129 ++++
+ .../T-073/scratch/scripts/child-process.mjs        | 244 ++++++
+ .../T-073/scratch/tests/child-process.test.js      | 178 +++++
+ agent-team/evidence/T-073/self-check.txt           |  16 +
+ agent-team/evidence/T-073/size.txt                 |   9 +
+ 20 files changed, 3269 insertions(+)
+
+Result: every changed file is under agent-team/evidence/T-073/ (the three shortened .../T-073/ names are agent-team/evidence/T-073/proposed/... and agent-team/evidence/T-073/scratch/...). No file outside it changed; scripts/, tests/, FEATURE_MAP, briefs, BACKLOG, DECISIONS and REPEATS are untouched.
+
+Machine-path check (Grep of agent-team/evidence/T-073/ for AIAgent, Users, C:/ or C:\, Temp, AppData and the git user name, case-insensitive): the only machine paths are the three stack-trace lines holding file:/// that node --test wrote into negative-controls.txt, which the brief allows. The other hits are test names and code words (Users in home-path test names, template, mkdtempSync, tmpdir), not paths.
+
+After run: cd <wt> && ./scripts/verify.sh T-073 --feature config --label after on commit 80ec049 printed dirty: no and RESULT: PASS, unit tests 573 (572 pass, 1 skipped, 0 fail), the same N as before; log in agent-team/evidence/T-073/after/after-config.log.
