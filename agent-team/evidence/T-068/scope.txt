@@ -1,0 +1,42 @@
+git -C <worktree> diff --stat 08e39eb..HEAD (HEAD 9229020, taken just before the last commit)
+
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-068/after/after-input.log    | 590 ++++++++++++++++++++
+ agent-team/evidence/T-068/after/after-render.log   | 590 ++++++++++++++++++++
+ agent-team/evidence/T-068/after/after-turns.log    | 592 ++++++++++++++++++++
+ .../T-068/after/input-smoke-direction-backward.png | Bin 0 -> 26958 bytes
+ .../evidence/T-068/after/input-smoke-direction.png | Bin 0 -> 27080 bytes
+ .../evidence/T-068/after/input-smoke-power.png     | Bin 0 -> 25212 bytes
+ agent-team/evidence/T-068/after/input-smoke.json   |  12 +
+ agent-team/evidence/T-068/after/input-smoke.png    | Bin 0 -> 25597 bytes
+ .../after/render-smoke-negative-score-1000.png     | Bin 0 -> 42538 bytes
+ .../T-068/after/render-smoke-negative-score.png    | Bin 0 -> 24806 bytes
+ .../T-068/after/render-smoke-title-ship.png        | Bin 0 -> 27176 bytes
+ agent-team/evidence/T-068/after/render-smoke.json  |  12 +
+ agent-team/evidence/T-068/after/render-smoke.png   | Bin 0 -> 25212 bytes
+ .../T-068/after/turns-smoke-backward-end.png       | Bin 0 -> 25593 bytes
+ .../T-068/after/turns-smoke-backward-mid.png       | Bin 0 -> 25422 bytes
+ .../evidence/T-068/after/turns-smoke-explosion.png | Bin 0 -> 25382 bytes
+ agent-team/evidence/T-068/after/turns-smoke.json   |   7 +
+ agent-team/evidence/T-068/after/turns-smoke.png    | Bin 0 -> 24565 bytes
+ agent-team/evidence/T-068/after/turns.json         |  30 +
+ .../evidence/T-068/before-2/before-2-input.log     | 590 ++++++++++++++++++++
+ .../before-2/input-smoke-direction-backward.png    | Bin 0 -> 26958 bytes
+ .../T-068/before-2/input-smoke-direction.png       | Bin 0 -> 27080 bytes
+ .../evidence/T-068/before-2/input-smoke-power.png  | Bin 0 -> 25212 bytes
+ .../evidence/T-068/before-2/input-smoke.json       |  12 +
+ agent-team/evidence/T-068/before-2/input-smoke.png | Bin 0 -> 25597 bytes
+ agent-team/evidence/T-068/handoff.md               |  39 +-
+ .../T-068/negative-after/input-smoke-power.png     | Bin 0 -> 25212 bytes
+ .../evidence/T-068/negative-after/input-smoke.json |   3 +
+ .../evidence/T-068/negative-after/input-smoke.png  | Bin 0 -> 25597 bytes
+ .../T-068/negative-after/negative-after-input.log  | 607 +++++++++++++++++++++
+ .../T-068/negative-before/input-smoke-power.png    | Bin 0 -> 25212 bytes
+ .../T-068/negative-before/input-smoke.json         |   3 +
+ .../evidence/T-068/negative-before/input-smoke.png | Bin 0 -> 25597 bytes
+ .../negative-before/negative-before-input.log      | 607 +++++++++++++++++++++
+ agent-team/evidence/T-068/negative-edit-after.diff |  13 +
+ .../evidence/T-068/negative-edit-before.diff       |  13 +
+ agent-team/tasks/T-068.md                          |  43 +-
+ scripts/smoke.mjs                                  |   2 +-
+ 39 files changed, 3721 insertions(+), 46 deletions(-)

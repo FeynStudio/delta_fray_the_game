@@ -1,0 +1,13 @@
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index d7e3e79..c0b673a 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -551,7 +551,7 @@ async function fixedShot(p, shots, suffix, wrong = () => null) {
+     const problem = wrong(s);
+     return problem && `${problem} ${when} the capture`;
+   });
+-  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')).catch((e) => { throw new Error(`${file}: ${e.message}`); }));
++  problems.push(...await p.eval(blankCaptureProbe, (suffix === '-direction' ? png.subarray(0, 64) : png).toString('base64')).catch((e) => { throw new Error(`${file}: ${e.message}`); }));
+   if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
+   if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
+   if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
