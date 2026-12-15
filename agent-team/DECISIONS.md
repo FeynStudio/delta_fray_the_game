@@ -347,3 +347,5 @@ Context: (1) the main session pushed task/T-061-smoke-profile-remove and task/T-
 Merged by the human, 2026-12-14: task/T-061-smoke-profile-remove at 0e78241
 Merged by the human, 2026-12-14: task/T-072-empty-promise-catch at 305cd73
 Merged by the human, 2026-12-14: task/T-083-bash-guard at da9af5a
+Decided by human in session, 2026-12-14: "T-080: accept the runs with the one failure, like T-061. fix bookkeeping push permission."
+Context: T-080 option (b): the before and after runs with the one stale-handoff unit test failure meet Done-when 2 and 11; Status READY for review. Push permission: no settings change; .claude/settings.json already allows `git -C <worktree> push -u origin bookkeeping/*` (the run-task form), and the refused pushes used the unlisted form `git push origin bookkeeping/...`. Not a merge or push approval.
