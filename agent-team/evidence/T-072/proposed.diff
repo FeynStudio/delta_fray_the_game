@@ -1,0 +1,29 @@
+T-072 proposed.diff (Done-when 3), task worktree <wt> = C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072, BASE 9cebf7d.
+The proposed file was made with the listed checkout-index command (BASE bytes, space-only lines 14 and 25 kept), then the six new lines were inserted after BASE line 20 with one Edit.
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072 checkout-index --force --prefix=agent-team/evidence/T-072/proposed/ scripts/guards.sh
+(no output)
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072 diff --no-index --numstat scripts/guards.sh agent-team/evidence/T-072/proposed/scripts/guards.sh
+6	0	{scripts => agent-team/evidence/T-072/proposed/scripts}/guards.sh
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072 diff --no-index scripts/guards.sh agent-team/evidence/T-072/proposed/scripts/guards.sh
+diff --git a/scripts/guards.sh b/agent-team/evidence/T-072/proposed/scripts/guards.sh
+index 4a0eb4c..2493218 100644
+--- a/scripts/guards.sh
++++ b/agent-team/evidence/T-072/proposed/scripts/guards.sh
+@@ -18,6 +18,12 @@ guard "no-debug-prints" 'console\.(log|warn|error|info|debug)\(|debugger' \
+   src "Use the project logger in src/log.js" "log.js"
+ guard "no-silent-catch" 'catch[[:space:]]*(\([^)]*\))?[[:space:]]*\{[[:space:]]*\}' \
+   src "Handle the error or log it with src/log.js"
++pc_fn='(async[[:space:]]*)?(\([^)]*\)|[[:alnum:]_$]+)[[:space:]]*=>|function[[:space:]]*[[:alnum:]_$]*[[:space:]]*\([^)]*\)'
++pc_hits=$(grep -rnE --exclude-dir=node_modules --include='*.js' --include='*.mjs' -- "\.[[:space:]]*catch[[:space:]]*\([[:space:]]*($pc_fn)[[:space:]]*\{[[:space:]]*\}" src scripts tests sim 2>/dev/null)
++if [ -n "$pc_hits" ]; then
++  echo "GUARD FAIL [no-silent-catch]: A promise catch must not be empty; handle the error, log it with src/log.js in src/, or write it to stderr elsewhere"
++  echo "$pc_hits"; FAIL=1
++fi
+ guard "no-frameworks" "from ['\"](react|vue|phaser|pixi|three|lodash|babylon|kaboom)" \
+   src "Plain JavaScript only, no frameworks or game engines"
+ guard "no-cdn-engines" "<script[^>]*src=['\"][^'\"]*(react|vue|phaser|pixi|three|lodash|babylon|kaboom)" \
+
+Reading: 6 added, 0 deleted (limit 15 added, 0 deleted). All six are directly after BASE lines 19-20 (the no-silent-catch guard). The GUARD FAIL message is the Coordinator choices text exactly. Every BASE line is unchanged, including the space-only lines 14 and 25 and the missing final newline (the diff shows no other hunk).
