@@ -1,0 +1,9 @@
+Copied from (counted by hand from) the Bash tool output saved in agent-team/evidence/T-073/proposed.diff: lines starting with + or - in each hunk, headers not counted.
+
+scripts/child-process.mjs: 12 added, 5 deleted, 17 changed
+tests/child-process.test.js: 15 added, 0 deleted, 15 changed
+Total: 27 added, 5 deleted, 32 changed (limit 60)
+
+agent-team/evidence/T-073/repro.probe.mjs: 24 lines (limit 80)
+
+Module diff scope: one new constant (TYPES), the walk function, and in checkTree the typed array, the walk call and the findings line that turns typed paths into type findings next to the link findings. MESSAGE, report, checkText, the tokenizer and the run-directly block are not in the diff.
