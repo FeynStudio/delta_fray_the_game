@@ -1,0 +1,3 @@
+New text for the "smoke.mjs (T-024)" entry in agent-team/FEATURE_MAP.md (line 90 on BASE f4f568d), for the coordinator to apply at close. The first sentence is copied unchanged from FEATURE_MAP; the second is added by T-061.
+
+At the end it closes the browser with Browser.close (the launcher process may be gone while the browser runs on) and waits for the profile lockfile to go before deleting the profile. If deleting the profile folder fails, it prints one stderr line `smoke: browser profile folder <name> not removed (<code>)` (the folder's base name and the error code only, no path and no stack trace), exits 1 and still writes the result file and the screenshots (T-061).

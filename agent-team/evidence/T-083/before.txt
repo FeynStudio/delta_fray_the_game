@@ -1,0 +1,18 @@
+T-083 Done-when 1, before, on BASE 325a895 (origin/master after git fetch origin, 2026-12-12 night shift), nothing changed.
+
+1. cd <worktree> && ./scripts/verify.sh T-083 --feature config --label before
+   Log: agent-team/evidence/T-083/before/before-config.log
+   Header: commit: 325a895  branch: task/T-083-bash-guard
+   dirty: no
+   PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output
+   RESULT: PASS
+   Unit-test count N = 569 (node --test summary: tests 569, pass 568, fail 0, skipped 1; the skipped one is the handoff check "handoff not filled in").
+
+2. Glob in the worktree for scripts/bash-guard*.mjs and tests/bash-guard.test.js: No files found.
+
+3. Read agent-team/evidence/T-077/commands.probe.mjs: present.
+   Line 9: const P = 'C:/Projects/my_ai_agent_company/.worktrees/product-a';
+   Line 140: ['A01', `git -C ${P}/bookkeeping status --porcelain`],
+   Rows on lines 140 to 261 (A01 to A36, D01 to D72, N01 to N14).
+
+Stop rule for Done-when 1 does not apply: no bash-guard file exists on BASE, and the T-077 table holds the stated P line.

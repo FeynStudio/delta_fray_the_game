@@ -1,0 +1,20 @@
+T-083 Done-when 2. Hook facts.
+
+NOT CHECKED. The WebFetch tool was not available in this owner session (night shift 2026-12-12, unattended): it is not among the session's tools, so https://code.claude.com/docs/en/hooks.md and https://code.claude.com/docs/en/permissions.md could not be read. No other command may be used to fetch them (brief, Commands the owner runs). Nothing below is a reading of the pages; no fact is marked confirmed or contradicted from memory.
+
+K1 (stdin JSON holds tool_name "Bash" and tool_input.command): not checked (page not read).
+K2 (exit 2 blocks, before the permission rules): not checked (page not read).
+K3 (a hook's allow does not bypass deny or ask rules): not checked (page not read).
+H1 (settings shape hooks > PreToolUse > [{ matcher, hooks: [{ type: command, command }] }]): not checked (page not read).
+H2 (stdin JSON holds cwd): not checked (page not read).
+H3 (stderr of exit 2 shown to Claude; exit 0 with no stdout is no decision; other codes non-blocking): not checked (page not read).
+H4 (which shell runs a hook command on Windows; whether || and exit 2 work): not checked (page not read).
+H5 (default hook timeout and what happens when it runs out): not checked (page not read).
+H6 (project hooks also run for sub-agent tool calls): not checked (page not read).
+H7 (hook settings read at session start; change needs a restart): not checked (page not read).
+H8 (switch all hooks off, e.g. disableAllHooks): not checked (page not read).
+H9 (an Edit(...) deny rule also covers Write): not checked (page not read).
+
+Stop rule check: the stop applies only when K2 or H3 is contradicted. Neither was contradicted (neither was read), so the build went on, and the handoff reports Done-when 2 as not met.
+What closes this: a session with WebFetch (the main session or a reviewer) reads both pages and fills in this file before the human's HK1 step, whose "Before" bullet requires hook-facts.txt for H1, H3, H4 and H6.
+What the code does not depend on: the library and its tests do not rely on any H fact. The entry relies on K1 (input shape) and on exit code 2 blocking (K2, H3); the plain push of rule G6 relies on H2 (cwd), and without cwd it fails closed (row I8).
