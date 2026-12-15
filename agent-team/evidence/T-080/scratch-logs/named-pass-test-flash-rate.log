@@ -1,0 +1,20 @@
+Copy (line 1 added, rest unchanged) of <scratch>/agent-team/evidence/T-080-scratch/named-pass/named-pass-test-flash-rate.log
+commit: 5b77b2f  branch:   2026-12-15T03:04:45Z
+dirty: yes
+command: node --test tests/flash-rate.test.js
+✔ the protection blink in src/config.js flashes at most 3 times a second (1.7453ms)
+✔ blink periods of 400 and 600 ms with a full fade pass (0.1596ms)
+✔ blink periods of 333 and 300 ms with a full fade fail and name the numbers and the rule (0.554ms)
+✔ a shallow blink that stays at 0.6 alpha or above is exempt at 300 ms (0.1073ms)
+✔ overrides are restored after each check (0.4837ms)
+✔ protectionAlpha snaps back once per period, so flashes a second is 1000 / protectionBlinkMs (0.5445ms)
+✔ a shallow blink down to 0.5, 0.6 or 0.9 alpha still snaps back once per period (0.5032ms)
+✔ protectionMinAlpha 1 means no blink, so there are no snap backs (0.2357ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.3102
