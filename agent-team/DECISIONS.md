@@ -356,3 +356,5 @@ Context: (1) PR #76 (triage 2026-12-15) merged. (2) "left for triage" (2026-12-1
 Merged by the human, 2026-12-15: bookkeeping/2026-12-15-2 (PR #76) at ea5eadd
 Decided by human in session, 2026-12-15: "T-084 done. T-087 done. T-093 H1 and H2 completed."
 Context: T-084 H1, T-087 H1 and H2, T-093 H1 and H2 made by the human in the workspace .claude/ files and product .claude/settings.json. Checked by the main session: all present; owner.md lines 14-15 keep literal backslashes before backticks (to remove); T-093 H1 not yet committed or merged on master. Not a merge approval.
+Decided by human in session, 2026-12-15: "T-087 updated"
+Context: owner.md lines 14-15 fixed by the human (no literal backslashes left), checked by the main session. Not a merge approval.
