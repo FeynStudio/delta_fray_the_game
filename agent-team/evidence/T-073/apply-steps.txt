@@ -12,7 +12,7 @@ When: after both reviews (normal and security) approve and the task branch task/
 
 3. Check the scope:
    git diff --stat
-   It must list exactly scripts/child-process.mjs and tests/child-process.test.js (17 and 15 changed lines, as in agent-team/evidence/T-073/size.txt).
+   It must list exactly scripts/child-process.mjs and tests/child-process.test.js (16 and 15 changed lines: 11 insertions and 5 deletions, then 15 insertions, as in agent-team/evidence/T-073/size.txt).
 
 4. Run the checks with the real files in place (both must pass):
    ./scripts/verify.sh T-073-applied --feature config
