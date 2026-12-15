@@ -1,0 +1,23 @@
+The gap on BASE f4f568d, shown by reading only (no negative run on BASE). Quotes are copied unchanged from agent-team/tasks/T-040.md (Grep tool) and scripts/smoke.mjs (Read tool).
+
+T-040 review round 1, Issue 1 (agent-team/tasks/T-040.md lines 213-216):
+213:  1. Non-blocking; the code existed before this task, is out of scope, and the brief forbids changing it. In scripts/smoke.mjs, the browser close method (lines 140-152) and the main block's `rmSync(profile, …)` (line 498) mishandle a `Browser.close` that never gets an answer. [...]
+214:     - stderr printed "browser still holds its profile after 10s", then `rmSync` threw EPERM uncaught (exit 1) and no result file was written;
+215:     - the Node stack trace printed the temp-dir profile path to stderr, and under verify.sh that would land in the evidence log and trip the T-041 home-path test;
+216:     - a browser and its profile folder were left behind.
+
+T-040 security review round 1, Issue 1 (agent-team/tasks/T-040.md lines 265 and 268):
+265:  1. Low, not blocking, pre-existing (the normal reviewer's Issue 1). The relevant code is the browser close in scripts/smoke.mjs lines 140-152 and the rmSync at line 498. By reading, T-040 makes this case better in one way and more reachable in another:
+268:     - Risk: a real browser hang now ends with leftover processes and a profile folder, and a stack trace carrying a home temp path that could end up in a saved log. The T-041 home-path test would flag such a log if it were saved in the repo.
+
+BASE lines that lead to each part:
+
+Part 1, a throw skips the result-file and screenshot writes:
+706:  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+The call is the last statement of the top-level finally (lines 703-707) and sits inside no try. A throw from it leaves the finally and the module as an uncaught exception, so lines 709-711 (mkdirSync of the out folder, writeFileSync of the result file, writeFileSync of each screenshot) and line 712 (process.exit(code)) never run. Node exits 1, and verify.sh then reports "FAIL turns browser runs" and, because the result file is missing, a diff error in "turns browser output".
+
+Part 2, the absolute profile path reaches stderr:
+687:const profile = mkdtempSync(join(tmpdir(), 'galaxy-smoke-'));
+The profile is an absolute path under the OS temp dir, which on Windows lies under the account's home folder. An fs error thrown by rmSync carries that path in its message (for example "EPERM: operation not permitted, rmdir '<OS temp dir>\galaxy-smoke-<suffix>'") and in its path property. Node's uncaught-error output prints the message, the stack and the error's properties to stderr. verify.sh line 27 (`if "$@" >>"$LOG" 2>&1`) appends that stderr to the saved log, and the T-041 home-path guard (scripts/home-paths.mjs, run by guards.sh and tests/home-paths.test.js) then fails every later verify.sh run while the log is in the tree.
+
+No negative run was made on BASE: its log would hold a home-directory path that no allowed command can delete.
