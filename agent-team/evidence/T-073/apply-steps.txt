@@ -1,0 +1,24 @@
+Copied from the brief's "Left for the human" section (agent-team/tasks/T-073.md), with exact commands. For the human only; agents do not edit scripts/child-process.mjs or tests/child-process.test.js.
+
+When: after both reviews (normal and security) approve and the task branch task/T-073-ban-ts-extensionless is merged.
+
+1. In product-a, on a branch of your own cut from an up-to-date master:
+   git fetch origin
+   git switch -c checks/T-073-apply origin/master
+
+2. Copy the two proposed files in:
+   cp agent-team/evidence/T-073/proposed/scripts/child-process.mjs scripts/child-process.mjs
+   cp agent-team/evidence/T-073/proposed/tests/child-process.test.js tests/child-process.test.js
+
+3. Check the scope:
+   git diff --stat
+   It must list exactly scripts/child-process.mjs and tests/child-process.test.js (17 and 15 changed lines, as in agent-team/evidence/T-073/size.txt).
+
+4. Run the checks with the real files in place (both must pass):
+   ./scripts/verify.sh T-073-applied --feature config
+   ./scripts/guards.sh
+   Expected: RESULT: PASS with a unit-test count of 575 (BASE 573 plus the 2 new tests), and guards.sh exits 0 with no GUARD FAIL line.
+
+5. Commit as yourself, push the branch, open the pull request with the checks-change label, and merge with a merge commit when CI passes. Then tell the coordinator, who applies agent-team/evidence/T-073/feature-map-line.txt to the "Child-process guard (T-049)" line of agent-team/FEATURE_MAP.md and closes BACKLOG line 136.
+
+Undo: git revert -m 1 <merge commit of the copy-in pull request> (or git revert <copy-in commit> if it is reverted before merge), then push and open a pull request with the revert. This restores both files exactly as on BASE adec1b6; nothing else changes.
