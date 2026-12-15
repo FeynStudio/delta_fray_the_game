@@ -1,0 +1,35 @@
+T-080 report: before and after runs (Done-when 2 and 11)
+
+Before (Done-when 2), BASE 5b77b2f, task worktree:
+$ cd <wt> && ./scripts/verify.sh T-080 --feature config --label before
+commit: 5b77b2f  branch: task/T-080-named-test-log  2026-12-15T03:01:43Z
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Unit-test summary lines (before/before-config.log): 579 "ℹ tests 569", 581 "ℹ pass 568", 582 "ℹ fail 1", 584 "ℹ skipped 0". The lines hold `tests <n>`, `pass <n>` and `fail <n>` as the coordinator expected, after the "ℹ " prefix.
+The one failing test (line 274, 591-592): "the Handoff of the brief for the current task branch names the latest code commit in this repo": "Handoff does not name f9c38b2; latest code commit is f9c38b2 (Updates needed for automation). Update the Handoff in the brief, then run verify.sh again".
+Cause, from these files: scripts/handoff-check.mjs (lines 98-120: a Handoff section that is not empty and not "(owner fills in)" is checked against the latest code commit) and tests/handoff-check.test.js (lines 589-596: the real-repo test runs it for the current task branch); agent-team/tasks/T-080.md on BASE, lines 240-241: the Handoff reads "(not run: blocked by reading before an owner was started; night shift 2026-12-11)", which is neither empty nor the placeholder and does not name f9c38b2. So on the task branch the check FAILs instead of skipping (T-072's brief still had the placeholder, which is why its before run passed). This is not a fault in verify.sh or in this change, and it is the only failure.
+Done-when 2 is therefore not met as written ("RESULT: PASS"); dirty: no is met.
+
+Scratch runs (detached HEAD, so the handoff check skips): tests 569, pass 568, fail 0, skipped 1 in every run (scratch-runs.txt).
+
+After (Done-when 11), commit 07f74ff, task worktree, all evidence up to self-check committed:
+$ cd <wt> && ./scripts/verify.sh T-080 --feature config --label after
+commit: 07f74ff  branch: task/T-080-named-test-log  2026-12-15T03:17:41Z
+dirty: no
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Unit-test summary (after/after-config.log): 579 "ℹ tests 569", 581 "ℹ pass 568", 582 "ℹ fail 1", 584 "ℹ skipped 0"; same count as before (569). The one failure is the same handoff test with the same message (lines 274, 591-592).
+Done-when 11 needs RESULT: PASS "after the Handoff is filled in". The owner did not edit agent-team/tasks/T-080.md: the owner's standing instructions for this run say the owner never edits the brief and that the main session writes the Handoff into it on the bookkeeping branch. With the BASE text in the brief's Handoff the check cannot pass on this branch. No third run was made (Stop rule: three fails on the same error).
+
+Guards on the task branch: `cd <wt> && ./scripts/guards.sh` printed nothing and exited 0 (self-check.txt), and the after run's guards step is PASS.
