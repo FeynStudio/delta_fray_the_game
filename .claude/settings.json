@@ -18,6 +18,7 @@
       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* branch --show-current)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* worktree list*)",
       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* add *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* commit -m *)",
       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* checkout -- *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* fetch origin)",
+      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* checkout-index --force --prefix=agent-team/evidence/*)",
       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)"
     ],
     "deny": [
@@ -49,6 +50,7 @@
       "Bash(gh *--admin*)", "Bash(gh *--label*)", "Bash(gh * -l*)", "Bash(gh *--body-file*)", "Bash(gh * -F*)", "Bash(gh *--repo*)",
       "Bash(gh * -R*)", "Bash(gh *--web*)", "Bash(gh * -w*)", "Bash(gh *--recover*)", "Bash(gh api*)", "Bash(gh auth*)",
       "Bash(gh gist*)", "Bash(gh release*)", "Bash(gh ext*)", "Bash(gh alias*)", "Bash(gh pr edit*)", "Bash(gh pr review*)",
+      "Bash(git -C *../*)",
       "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)"
     ]
   }

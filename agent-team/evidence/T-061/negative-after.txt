@@ -1,0 +1,39 @@
+Negative control on code commit fdfccc9 with the scratch throw from scratch-changes.txt. Lines below are copied unchanged from the verify.sh console output, the log negative-after/negative-after-turns.log (Read and Grep tools), the Glob tool and node scripts/home-paths.mjs.
+
+Command: ./scripts/verify.sh T-061 --feature turns --label negative-after
+Console:
+commit: fdfccc9  branch: task/T-061-smoke-profile-remove  2026-12-03T03:26:39Z
+dirty: yes
+FAIL guards
+PASS lint
+FAIL unit tests
+PASS turns scenario runs
+PASS turns output
+FAIL turns browser runs
+PASS turns browser output
+RESULT: FAIL
+
+dirty: yes is the uncommitted scratch edit to scripts/smoke.mjs.
+
+The smoke step in the log (lines 553-558):
+553: PASS turns scenario runs
+554: PASS turns output
+555: smoke: browser profile folder galaxy-smoke-OcwjF0 not removed (EPERM)
+556: FAIL turns browser runs
+557: PASS turns browser output
+558: RESULT: FAIL
+
+Results against Done-when 5:
+- RESULT: FAIL, and "FAIL turns browser runs" shows the smoke exit was not 0 (code = 1 in the new catch).
+- Exactly one smoke line for the removal: line 555, the folder base name and the error code only. The error's message held the absolute profile path; it does not appear in the log.
+- The turns result file was written: "PASS turns browser output" compared it to expected/turns-smoke.json and they matched. The Glob tool lists turns-smoke.json and the four screenshots in negative-after/: turns-smoke.png, turns-smoke-explosion.png, turns-smoke-backward-mid.png, turns-smoke-backward-end.png.
+- Grep of the log for `^    at ` (four spaces, then "at "): no match. Grep for galaxy-smoke finds only line 555 and a unit-test name at line 137. Grep for users/, appdata, temp/ (any case) finds only unit-test names and the home-path guard message; no path under the OS temp dir.
+- Caveat: lines 538-544 of the log hold a Node stack trace ("      at TestContext.<anonymous> ...", six spaces) from the failing unit test tests/home-paths.test.js. It comes from the unit-test step, not from smoke.mjs, and holds only repo paths under the worktree. It fails because of two briefs on master (see below), not because of this change.
+- The scratch edit was undone with `git checkout -- scripts/smoke.mjs`. The leftover line after it equals the baseline (leftover-counts.txt).
+
+node scripts/home-paths.mjs with this log in the tree:
+GUARD FAIL [no-home-paths]: Replace the home-directory path with a placeholder such as <OS temp dir> or <user>; never commit an account name
+agent-team/tasks/T-060.md:234: windows home-directory path
+agent-team/tasks/T-063.md:345: windows home-directory path
+
+It does not list the negative-after log or any T-061 evidence file. It does not print nothing, because two briefs committed on master already hold a home-directory path on BASE f4f568d (T-060.md line 234, T-063.md line 345, both in review notes). That is the same failure that makes "guards" and "unit tests" fail in every verify.sh run of this task, including the before run on BASE.
