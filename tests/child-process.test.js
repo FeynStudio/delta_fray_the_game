@@ -99,6 +99,21 @@ test('checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in
   }), ['scripts/a/b/c.mjs:2: ' + SH, 'tests/Y.MJS:2: ' + SH, 'tests/x.cjs:2: ' + SH]);
 });
 
+test('checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type', () => {
+  const body = BAD['tests/a.js'];
+  assert.deepEqual(found({
+    'scripts/a.ts': body, 'scripts/run': body, 'tests/b.MTS': body, 'tests/deep/c.Cts': body, 'tests/.hidden': body,
+  }), ['scripts/a.ts:0: type', 'scripts/run:0: type', 'tests/.hidden:0: type', 'tests/b.MTS:0: type', 'tests/deep/c.Cts:0: type']);
+});
+
+test('checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/', () => {
+  const body = BAD['tests/a.js'];
+  assert.deepEqual(found({
+    'scripts/verify.sh': body, 'tests/x.json': body, 'tests/x.tsx': body, 'tests/fixtures/ok.js': 'const a = 1;\n',
+    'tests/node_modules/p/x.ts': body, 'src/x.ts': body, 'sim/run': body, 'agent-team/evidence/x.ts': body,
+  }), []);
+});
+
 test('checkTree reports a junction under tests/ as a link and does not follow it', () => {
   withTree(BAD, (outside) => {
     withTree({ 'tests/ok.js': 'const a = 1;\n' }, (root) => {
