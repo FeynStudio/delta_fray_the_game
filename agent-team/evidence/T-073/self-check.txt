@@ -1,0 +1,16 @@
+Copied from the Bash and Grep tool output of the commands below, run after commit 1726a7f (proposed, scratch and probe files committed) with the worktree clean. <wt> stands for the worktree path.
+
+1. cd <wt> && ./scripts/guards.sh
+(no output; the Bash tool reported success, exit 0. No GUARD FAIL line.)
+guards.sh runs no-comments.mjs, conflict-markers.mjs, home-paths.mjs and child-process.mjs; they cover the evidence .js and .mjs files (proposed, scratch, probe) where they apply. child-process.mjs walks only the repo-root scripts/ and tests/ and found nothing.
+
+2. Grep for exec(, execSync(, shell:, eval(, new Function, fetch(, http:// and https:// (regex exec\(|execSync\(|shell:|eval\(|new Function|fetch\(|http://|https://):
+- agent-team/evidence/T-073/proposed/ (both proposed files): No matches found
+- scripts/child-process.mjs on BASE: No matches found
+- tests/child-process.test.js on BASE: No matches found
+Result: neither proposed file adds any of these.
+
+3. child_process calls (Grep count of exec\(|execSync\(|shell:|eval\(|new Function|fetch\(|http://|https://|execFile|spawn):
+- tests/child-process.test.js on BASE: 38
+- agent-team/evidence/T-073/proposed/tests/child-process.test.js: 38
+The two new tests add no execFile, spawn or other child_process name; the only child_process call in the test file is still the execFileSync in runCopy, and the proposed module has none. The pinned call list (proposed test file lines 172-176, the same text as BASE lines 157-161) is unchanged, and the scratch real-repo test passed against it (scratch-runs.txt).

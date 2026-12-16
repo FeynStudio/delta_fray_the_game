@@ -1,0 +1,129 @@
+Copied from the Bash tool output of the two commands below, run on the worktree at BASE adec1b6 plus the uncommitted T-073 evidence files. <wt> stands for the worktree path.
+
+1. BASE count: node --test <wt>/tests/child-process.test.js
+✔ checkTree passes a 'git' command (6.1577ms)
+✔ checkTree passes a "git" command (1.555ms)
+✔ checkTree passes process.execPath as the command (1.2384ms)
+✔ checkTree passes an options literal without the option (1.4496ms)
+✔ checkTree passes a call spread over several lines (2.5181ms)
+✔ checkTree passes an arguments array with spreads (1.8574ms)
+✔ checkTree passes a callback as fourth argument (1.3699ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (1.6652ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (1.9902ms)
+✔ checkTree flags shell: true (1.7789ms)
+✔ checkTree flags shell: false (1.5239ms)
+✔ checkTree flags 'shell': true (1.2968ms)
+✔ checkTree flags { shell } (1.3816ms)
+✔ checkTree flags { ...opts } (1.3306ms)
+✔ checkTree flags options passed as a variable (1.3337ms)
+✔ checkTree flags a variable as the command (1.2102ms)
+✔ checkTree flags a member as the command (1.2909ms)
+✔ checkTree flags a call as the command (1.3348ms)
+✔ checkTree flags a template literal as the command (1.6278ms)
+✔ checkTree flags bare exec( without an import (1.3505ms)
+✔ checkTree flags bare execSync( with an import (1.3524ms)
+✔ checkTree flags bare exec( with an import (1.254ms)
+✔ checkTree flags bare execSync( without an import (1.2478ms)
+✔ checkTree flags a computed options key (1.579ms)
+✔ checkTree flags a __proto__ options key (1.7449ms)
+✔ checkTree flags a third argument that only starts like a function (1.5394ms)
+✔ checkTree flags a variable named async as third argument (1.7532ms)
+✔ checkTree flags an octal escape in the specifier (1.4485ms)
+✔ checkTree flags a regular expression after ) holding a backtick (1.3666ms)
+✔ checkTree flags an octal escape in the options key (1.4775ms)
+✔ checkTree flags importing exec (1.9132ms)
+✔ checkTree flags importing execSync (1.3608ms)
+✔ checkTree flags importing fork (1.0415ms)
+✔ checkTree flags a namespace import (1.3694ms)
+✔ checkTree flags a default import (1.2606ms)
+✔ checkTree flags an as rename (1.1519ms)
+✔ checkTree flags the specifier 'child_process' (1.0653ms)
+✔ checkTree flags require('node:child_process') (1.0141ms)
+✔ checkTree flags import('node:child_process') (1.297ms)
+✔ checkTree flags promisify(execFile) (1.407ms)
+✔ checkTree flags const run = spawn (1.2946ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (1.2944ms)
+✔ checkTree flags spawn(exe, in another file (1.3161ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (1.31ms)
+✔ checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else (7.8368ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (3.0452ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (2.6851ms)
+✔ report gives no lines and code 0 for no finding (0.229ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.12ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (149.4211ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (84.041ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 420.7702
+
+BASE count: 51 pass, 0 skipped (on this machine the file symlink test runs and passes, so it does not skip; the one skip in the verify.sh before log is in another test file).
+
+2. Scratch: node --test <wt>/agent-team/evidence/T-073/scratch/tests/child-process.test.js
+✔ checkTree passes a 'git' command (8.2646ms)
+✔ checkTree passes a "git" command (3.2011ms)
+✔ checkTree passes process.execPath as the command (2.1517ms)
+✔ checkTree passes an options literal without the option (1.8526ms)
+✔ checkTree passes a call spread over several lines (1.7379ms)
+✔ checkTree passes an arguments array with spreads (1.5511ms)
+✔ checkTree passes a callback as fourth argument (1.5659ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (4.275ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (2.1915ms)
+✔ checkTree flags shell: true (2.1242ms)
+✔ checkTree flags shell: false (1.6486ms)
+✔ checkTree flags 'shell': true (1.3927ms)
+✔ checkTree flags { shell } (1.36ms)
+✔ checkTree flags { ...opts } (1.2437ms)
+✔ checkTree flags options passed as a variable (1.2779ms)
+✔ checkTree flags a variable as the command (1.339ms)
+✔ checkTree flags a member as the command (1.4995ms)
+✔ checkTree flags a call as the command (1.2825ms)
+✔ checkTree flags a template literal as the command (1.5661ms)
+✔ checkTree flags bare exec( without an import (1.3825ms)
+✔ checkTree flags bare execSync( with an import (1.2284ms)
+✔ checkTree flags bare exec( with an import (1.2839ms)
+✔ checkTree flags bare execSync( without an import (1.3201ms)
+✔ checkTree flags a computed options key (1.3798ms)
+✔ checkTree flags a __proto__ options key (1.3229ms)
+✔ checkTree flags a third argument that only starts like a function (1.631ms)
+✔ checkTree flags a variable named async as third argument (1.5993ms)
+✔ checkTree flags an octal escape in the specifier (1.518ms)
+✔ checkTree flags a regular expression after ) holding a backtick (2.1441ms)
+✔ checkTree flags an octal escape in the options key (2.1337ms)
+✔ checkTree flags importing exec (1.4053ms)
+✔ checkTree flags importing execSync (1.1015ms)
+✔ checkTree flags importing fork (1.1657ms)
+✔ checkTree flags a namespace import (1.3108ms)
+✔ checkTree flags a default import (1.1644ms)
+✔ checkTree flags an as rename (1.2163ms)
+✔ checkTree flags the specifier 'child_process' (1.1282ms)
+✔ checkTree flags require('node:child_process') (1.2056ms)
+✔ checkTree flags import('node:child_process') (1.1567ms)
+✔ checkTree flags promisify(execFile) (1.0389ms)
+✔ checkTree flags const run = spawn (2.9412ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (3.7838ms)
+✔ checkTree flags spawn(exe, in another file (1.4075ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (1.4553ms)
+✔ checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else (8.5052ms)
+✔ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (3.4859ms)
+✔ checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/ (8.3891ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (2.8836ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (3.2709ms)
+✔ report gives no lines and code 0 for no finding (0.2158ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.1392ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (144.7056ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (86.5824ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 447.0762
+
+Result: exit 0, 0 fail, 53 pass = BASE 51 + 2. Both new tests pass. The real-repo test passes with checkTree(REPO), so the proposed module finds no type finding and the same pinned call list in the real worktree's scripts/ and tests/. The run-directly test copied the scratch module and passed.
