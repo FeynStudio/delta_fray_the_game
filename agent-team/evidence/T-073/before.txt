@@ -1,0 +1,74 @@
+Copied from the tool output of the commands below (Bash and Glob tools), run on BASE adec1b6 with nothing changed. <wt> stands for the worktree path.
+
+1. cd <wt> && ./scripts/verify.sh T-073 --feature config --label before
+commit: adec1b6  branch: task/T-073-ban-ts-extensionless  2026-12-15T03:21:32Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test summary from agent-team/evidence/T-073/before/before-config.log lines 815-822:
+tests 573
+suites 1
+pass 572
+fail 0
+cancelled 0
+skipped 1
+todo 0
+Unit-test count N = 573 (572 pass, 1 skipped).
+
+2. git -C <wt> ls-files scripts tests
+scripts/bash-guard-lib.mjs
+scripts/bash-guard.mjs
+scripts/child-process.mjs
+scripts/conflict-markers.mjs
+scripts/count-leftovers.mjs
+scripts/guards.sh
+scripts/handoff-check.mjs
+scripts/home-paths.mjs
+scripts/merge-eligibility.mjs
+scripts/no-comments.mjs
+scripts/run-scenario.mjs
+scripts/serve.mjs
+scripts/smoke.mjs
+scripts/verify.sh
+tests/bash-guard.test.js
+tests/brief-template.test.js
+tests/child-process.test.js
+tests/config.test.js
+tests/conflict-markers.test.js
+tests/count-leftovers.test.js
+tests/flash-rate.test.js
+tests/game.test.js
+tests/gitattributes.test.js
+tests/handoff-check.test.js
+tests/hits.test.js
+tests/home-paths.test.js
+tests/input.test.js
+tests/merge-eligibility.test.js
+tests/movement.test.js
+tests/no-comments.test.js
+tests/render.test.js
+tests/review-exclude.test.js
+tests/rules.test.js
+tests/score.test.js
+tests/serve.test.js
+tests/spawn.test.js
+tests/syntax-check.test.js
+tests/template-child-process.test.js
+tests/template-decisions.test.js
+tests/template-fixed-text.test.js
+tests/turns.test.js
+Result: 41 files, extensions only .mjs, .sh and .js. No file whose lower-cased extension is empty, '.', '.ts', '.mts' or '.cts'.
+
+3. Glob {scripts,tests}/**/* in <wt>: the same 41 files as above (no other on-disk file). Glob {scripts,tests}/**/.* in <wt>: No files found.
+Result: no banned name on disk either. The Stop rule for Done-when 1 does not apply.
+
+4. git -C <wt> log --oneline -1 -- scripts/child-process.mjs tests/child-process.test.js
+16c05e6 T-058: add review-exclude spawnSync to the pinned call list (human)
+
+5. Handoff section of the BASE copy of agent-team/tasks/T-073.md (Grep): "## Handoff" followed by "(owner fills in)", the placeholder, so the stale-handoff unit test does not fail on this branch.

@@ -1,0 +1,29 @@
+Copied from the Bash tool output of the two commands below. <wt> stands for the worktree path.
+
+1. git -C <wt> diff --no-index --exit-code agent-team/evidence/T-073/proposed/scripts/child-process.mjs agent-team/evidence/T-073/scratch/scripts/child-process.mjs
+(no output; the Bash tool reported success, exit 0: the scratch module is a byte copy of the proposed module)
+
+2. git -C <wt> diff --no-index --exit-code agent-team/evidence/T-073/proposed/tests/child-process.test.js agent-team/evidence/T-073/scratch/tests/child-process.test.js
+diff --git a/agent-team/evidence/T-073/proposed/tests/child-process.test.js b/agent-team/evidence/T-073/scratch/tests/child-process.test.js
+index 6e89507..0a35374 100644
+--- a/agent-team/evidence/T-073/proposed/tests/child-process.test.js
++++ b/agent-team/evidence/T-073/scratch/tests/child-process.test.js
+@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
+ import { checkTree, report } from '../scripts/child-process.mjs';
+
+ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
++const REPO = resolve(ROOT, '..', '..', '..', '..');
+ const SCRIPT = 'scripts/child-process.mjs';
+ const MESSAGE = 'GUARD FAIL [child-process]: Start child processes with execFile, execFileSync, spawn or spawnSync, a fixed command (a string literal or process.execPath) and no shell option';
+ const CP = 'child' + '_process';
+@@ -165,7 +166,7 @@ test('run directly, the checker is silent with exit 0 on a clean tree and prints
+ });
+
+ test('every child_process call in scripts/ and tests/ of this repo follows the rules', () => {
+-  const { calls, findings } = checkTree(ROOT);
++  const { calls, findings } = checkTree(REPO);
+   const listed = findings.map((f) => `${f.file}:${f.line}: ${f.rule}`);
+   assert.equal(listed.length, 0, [MESSAGE, ...listed].join('\n'));
+   assert.notEqual(calls.length, 0, 'the checker found no child_process call at all');
+
+Result: only the two changes named in the brief's Coordinator choices (the REPO line after ROOT, and checkTree(REPO) in the real-repo test). The import line '../scripts/child-process.mjs' is unchanged.
