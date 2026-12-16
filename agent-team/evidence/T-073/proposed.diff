@@ -1,0 +1,81 @@
+Copied from the Bash tool output of the two commands below, run in the worktree on BASE adec1b6. <wt> stands for the worktree path.
+
+git -C <wt> diff --no-index scripts/child-process.mjs agent-team/evidence/T-073/proposed/scripts/child-process.mjs
+diff --git a/scripts/child-process.mjs b/agent-team/evidence/T-073/proposed/scripts/child-process.mjs
+index d409646..77cbf19 100644
+--- a/scripts/child-process.mjs
++++ b/agent-team/evidence/T-073/proposed/scripts/child-process.mjs
+@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
+
+ const DIRS = ['scripts', 'tests'];
+ const EXTS = ['.js', '.mjs', '.cjs'];
++const TYPES = ['', '.', '.ts', '.mts', '.cts'];
+ const SKIP_DIR = 'node_modules';
+ const MODULE = 'child' + '_process';
+ const SPECIFIER = 'node:' + MODULE;
+@@ -196,13 +197,17 @@ function checkText(file, text) {
+   return { calls, findings: [...found.values()] };
+ }
+
+-function walk(base, rel, files, links) {
++function walk(base, rel, files, links, typed) {
+   for (const entry of readdirSync(join(base, rel), { withFileTypes: true })) {
+     const path = rel + '/' + entry.name;
+     if (entry.isSymbolicLink()) links.push(path);
+     else if (entry.isDirectory()) {
+-      if (entry.name !== SKIP_DIR) walk(base, path, files, links);
+-    } else if (entry.isFile() && EXTS.includes(extname(entry.name).toLowerCase())) files.push(path);
++      if (entry.name !== SKIP_DIR) walk(base, path, files, links, typed);
++    } else if (entry.isFile()) {
++      const ext = extname(entry.name).toLowerCase();
++      if (TYPES.includes(ext)) typed.push(path);
++      else if (EXTS.includes(ext)) files.push(path);
++    }
+   }
+ }
+
+@@ -210,13 +215,14 @@ export function checkTree(root) {
+   const base = resolve(root);
+   const files = [];
+   const links = [];
++  const typed = [];
+   for (const dir of DIRS) {
+     const stat = lstatSync(join(base, dir), { throwIfNoEntry: false });
+     if (stat?.isSymbolicLink()) links.push(dir);
+-    else if (stat?.isDirectory()) walk(base, dir, files, links);
++    else if (stat?.isDirectory()) walk(base, dir, files, links, typed);
+   }
+   const calls = [];
+-  const findings = links.map((file) => ({ file, line: 0, rule: 'link' }));
++  const findings = [...links.map((file) => ({ file, line: 0, rule: 'link' })), ...typed.map((file) => ({ file, line: 0, rule: 'type' }))];
+   for (const file of files) {
+     const result = checkText(file, readFileSync(join(base, file), 'utf8'));
+     calls.push(...result.calls);
+
+git -C <wt> diff --no-index tests/child-process.test.js agent-team/evidence/T-073/proposed/tests/child-process.test.js
+diff --git a/tests/child-process.test.js b/agent-team/evidence/T-073/proposed/tests/child-process.test.js
+index 4f9be2a..6e89507 100644
+--- a/tests/child-process.test.js
++++ b/agent-team/evidence/T-073/proposed/tests/child-process.test.js
+@@ -99,6 +99,21 @@ test('checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in
+   }), ['scripts/a/b/c.mjs:2: ' + SH, 'tests/Y.MJS:2: ' + SH, 'tests/x.cjs:2: ' + SH]);
+ });
+
++test('checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type', () => {
++  const body = BAD['tests/a.js'];
++  assert.deepEqual(found({
++    'scripts/a.ts': body, 'scripts/run': body, 'tests/b.MTS': body, 'tests/deep/c.Cts': body, 'tests/.hidden': body,
++  }), ['scripts/a.ts:0: type', 'scripts/run:0: type', 'tests/.hidden:0: type', 'tests/b.MTS:0: type', 'tests/deep/c.Cts:0: type']);
++});
++
++test('checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/', () => {
++  const body = BAD['tests/a.js'];
++  assert.deepEqual(found({
++    'scripts/verify.sh': body, 'tests/x.json': body, 'tests/x.tsx': body, 'tests/fixtures/ok.js': 'const a = 1;\n',
++    'tests/node_modules/p/x.ts': body, 'src/x.ts': body, 'sim/run': body, 'agent-team/evidence/x.ts': body,
++  }), []);
++});
++
+ test('checkTree reports a junction under tests/ as a link and does not follow it', () => {
+   withTree(BAD, (outside) => {
+     withTree({ 'tests/ok.js': 'const a = 1;\n' }, (root) => {

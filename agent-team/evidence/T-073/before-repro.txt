@@ -1,0 +1,24 @@
+Copied from the Bash tool output of: node --test <wt>/agent-team/evidence/T-073/repro.probe.mjs, on BASE adec1b6 (scripts/child-process.mjs unchanged). <wt> stands for the worktree path.
+
+✔ probe scripts/a.ts (5.0196ms)
+ℹ scripts/a.ts findings: none
+✔ probe scripts/run (1.9204ms)
+ℹ scripts/run findings: none
+✔ probe tests/b.MTS (1.5449ms)
+ℹ tests/b.MTS findings: none
+✔ probe tests/deep/c.Cts (2.2729ms)
+ℹ tests/deep/c.Cts findings: none
+✔ probe tests/.hidden (1.4802ms)
+ℹ tests/.hidden findings: none
+✔ probe tests/a.js (3.7028ms)
+ℹ tests/a.js findings: tests/a.js:2: shell
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.765
+
+Result: the five banned names hold BAD's text and give no finding (the file is skipped unread); the control tests/a.js gives a shell finding. No type finding on BASE, so the Stop rule for Done-when 2 does not apply. The bug reproduces.

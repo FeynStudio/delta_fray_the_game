@@ -1,0 +1,15 @@
+Copied from the Bash tool output of the two commands below (review round 1 fix: the first version of this file was counted by hand and gave the module 12 added, 17 changed, 32 in total, which was wrong). <wt> stands for the worktree path.
+
+git -C <wt> diff --no-index --numstat scripts/child-process.mjs agent-team/evidence/T-073/proposed/scripts/child-process.mjs
+11	5	{scripts => agent-team/evidence/T-073/proposed/scripts}/child-process.mjs
+
+git -C <wt> diff --no-index --numstat tests/child-process.test.js agent-team/evidence/T-073/proposed/tests/child-process.test.js
+15	0	{tests => agent-team/evidence/T-073/proposed/tests}/child-process.test.js
+
+scripts/child-process.mjs: 11 added, 5 deleted, 16 changed
+tests/child-process.test.js: 15 added, 0 deleted, 15 changed
+Total: 26 added, 5 deleted, 31 changed (limit 60)
+
+agent-team/evidence/T-073/repro.probe.mjs: 24 lines (limit 80)
+
+Module diff scope: one new constant (TYPES), the walk function, and in checkTree the typed array, the walk call and the findings line that turns typed paths into type findings next to the link findings. MESSAGE, report, checkText, the tokenizer and the run-directly block are not in the diff.
