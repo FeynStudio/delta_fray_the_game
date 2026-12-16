@@ -1,0 +1,20 @@
+Command: gh run view --job 151460326363 --log
+Run 49232752242, security job databaseId 151460326363 (from 49232752242-jobs.json).
+Ran from the session's starting folder with no cd, no permission prompt, exit 0.
+The whole log is not saved: it holds the CI runner's home folder and temp paths.
+
+Lines printed: 292 (40.3 KB).
+Cut off: gh printed the whole job (the last lines are the "Complete job" lines "Cleaning up orphan processes" and the Node.js 20 warning). The Bash tool did not show it inline: it said "Output too large (40.3KB)", showed a 2 KB preview, and stored the full output in a file of the agent session, which was then searched with the Grep tool. See report.txt.
+Step names: in this run gh printed real step names ("security<TAB>Static analysis<TAB>" before the semgrep lines), unlike run 48914870656 (UNKNOWN STEP).
+
+Lines as printed (log lines 180, 208, 209, 210; tabs kept; line 180 starts its timestamp with an invisible U+FEFF byte-order mark in gh's output, left out here):
+security	Static analysis	2026-12-14T07:09:03.7922081Z ##[group]Run pipx run semgrep scan --config p/default --config p/owasp-top-ten --error --metrics=off --exclude 'agent-team/**/*.md'
+security	Static analysis	2026-12-14T07:09:35.6366685Z  • Findings: 0 (0 blocking)
+security	Static analysis	2026-12-14T07:09:35.6367197Z  • Rules run: 262
+security	Static analysis	2026-12-14T07:09:35.6367697Z  • Targets scanned: 2069
+(log line 181 repeats the pipx command wrapped in ANSI colour escape codes; not copied because of the escape bytes.)
+
+Expected (brief Done-when 3): Static analysis success, "Findings: 0 (0 blocking)", Rules run 262. All three match.
+
+CI semgrep line as a reviewer would write it (H2b):
+CI semgrep: run 49232752242 on 3a51ca0, Static analysis success, Findings: 0 (0 blocking), Rules run: 262

@@ -1,0 +1,20 @@
+T-093 Done-when 4: report of the reviewer-path dry run (2026-12-15)
+
+Dry run 2: task/T-068-blank-check-file-name (pull request #57)
+- gh run list (ci-dryrun/T-068-runs.json): two agent-guards runs, both event pull_request, status completed, conclusion success. The run whose headSha starts with 8d5a8cd is R = 48914870656 (the other, 48914040513, is on 0d9eb27).
+- gh run watch 48914870656 --exit-status (ci-dryrun/T-068-watch.txt): returned at once, "Run agent-guards (48914870656) has already completed with 'success'", exit 0.
+- gh run view 48914870656 --json headSha,jobs (ci-dryrun/T-068-jobs.json): headSha 8d5a8cdb60922e45a240349365cbb3083d684702; job security (databaseId 150439211250) conclusion success; its step Static analysis conclusion success (Secret scan success, Dependency audit success).
+- gh run view --job 150439211250 --log (ci-dryrun/T-068-semgrep.txt): 292 lines, every one with step name "UNKNOWN STEP"; semgrep lines found by text.
+- CI semgrep: run 48914870656 on 8d5a8cd, Static analysis success, Findings: 0 (0 blocking), Rules run: 262
+
+Cross-check 3: run 49232752242
+- gh run view 49232752242 --json headSha,jobs (ci-dryrun/49232752242-jobs.json): headSha 3a51ca0adaaa723988f62ec18e52ab27efa60b50; job security (databaseId 151460326363) conclusion success; Static analysis success (Secret scan success, Dependency audit success).
+- gh run view --job 151460326363 --log (ci-dryrun/49232752242-semgrep.txt): 292 lines, real step names this time ("Static analysis").
+- CI semgrep: run 49232752242 on 3a51ca0, Static analysis success, Findings: 0 (0 blocking), Rules run: 262
+- Matches the brief's expectation (success, "Findings: 0 (0 blocking)", 262). Targets scanned 2069, as the main session reported.
+
+Permission: every gh command (gh run list, gh run watch, two gh run view --json, two gh run view --job --log) ran with no permission prompt and no refusal, from the session's starting folder with no cd.
+
+Finding for the flow (not a stop): the security job log is not "small enough for the Bash tool's output limit" as the brief's Coordinator choices expected. Both logs were 292 lines, 32.3 KB and 40.3 KB. gh printed the whole log (it ends with the Complete job lines), but the Bash tool showed only a 2 KB preview and stored the full output in a file in the agent's session folder. The Findings, Rules run and Targets scanned lines were then read from that stored file with the Grep tool (pattern "pipx run semgrep scan|Findings:|Rules run:|Targets scanned:"), which works and needs no extra command. A reviewer following H2b must do the same: Grep the stored output file named in the tool's message, not rely on the inline output. That stored file holds the runner's home paths, so it must not be copied into evidence. Logged as a Follow-up in the handoff.
+
+Second observation: in run 48914870656 gh labelled every log line "UNKNOWN STEP"; in run 49232752242 it printed the step names. The brief already treats the --json jobs list as the authority for the step's conclusion, and searching for the "Findings:" text worked in both.
