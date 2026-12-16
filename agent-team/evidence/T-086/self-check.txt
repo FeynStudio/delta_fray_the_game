@@ -1,0 +1,18 @@
+T-086 self-check (Done-when 6 and 11), 2026-12-16 (task resumed by the night shift of 2026-12-15)
+
+guards.sh
+- Command: cd <wt> && ./scripts/guards.sh
+- Run on the worktree after the evidence commit e013e61, with this file, scope-check.txt, report.txt and handoff.md written: no output, exit 0.
+- Run again with every file of the last owner commit staged, just before that commit: no output, exit 0.
+- The guards step of after-final/after-final-config.log (commit e013e61) also printed PASS guards.
+
+Saved-output rule (Done-when 6)
+- guards.sh includes the home-path check; it exited 0 over every file under agent-team/evidence/T-086/.
+- Grep, case-insensitive, over agent-team/evidence/T-086/ for the temp-folder names: pattern appdata|[\/]temp[\/]|[\/]tmp[\/]. Result: No matches found (0 occurrences in 0 files).
+- Account name: Grep for the account name of this machine over agent-team/evidence/T-086/: no matches (the name itself is not copied here).
+- Process ids: no log line holds a process id; the only numbers are test timings, counts, line numbers in Node stack lines and dates.
+- The only absolute path in the logs is the workspace checkout path in the Node stack line of neg-ready/neg-ready-config.log line 620 (the planned FAIL run), which Done-when 6 allows.
+- Brief text: precheck.txt and scratch-runs.txt hold only file names, Status, Approval form, Created and tag dates, DECISIONS line numbers and the fixed reason; no tag text is copied.
+
+verify.sh on the final evidence commit
+- after-final/after-final-config.log: commit e013e61, dirty: no, RESULT: PASS (the last code commit is c848419; e013e61 and the last owner commit touch only agent-team/evidence/T-086/).

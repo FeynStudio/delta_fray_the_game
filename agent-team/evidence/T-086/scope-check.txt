@@ -1,0 +1,31 @@
+T-086 scope check (Done-when 9), 2026-12-16, just before the last owner commit
+Range: BASE f6a60d5 .. the last owner commit (the commit that adds this file; its parent is e013e61, whose parent is the code commit c848419). No review-record commits exist on the branch.
+Taken with every file of the last owner commit staged except this file (git diff <BASE> compares the working tree, staged new files included, with BASE).
+
+git -C <wt> diff --stat f6a60d5
+ .../T-086/after-final/after-final-config.log       | 611 ++++++++++++++++++++
+ agent-team/evidence/T-086/after-final/config.json  |  11 +
+ agent-team/evidence/T-086/after/after-config.log   | 611 ++++++++++++++++++++
+ agent-team/evidence/T-086/after/config.json        |  11 +
+ .../T-086/before-ready/before-ready-config.log     | 591 +++++++++++++++++++
+ agent-team/evidence/T-086/before-ready/config.json |  11 +
+ agent-team/evidence/T-086/before/before-config.log | 591 +++++++++++++++++++
+ agent-team/evidence/T-086/before/config.json       |  11 +
+ agent-team/evidence/T-086/feature-map-line.txt     |   1 +
+ agent-team/evidence/T-086/handoff.md               |  30 +
+ agent-team/evidence/T-086/neg-ready/config.json    |  11 +
+ .../evidence/T-086/neg-ready/neg-ready-config.log  | 638 +++++++++++++++++++++
+ agent-team/evidence/T-086/precheck.txt             |  43 ++
+ agent-team/evidence/T-086/probes.txt               |  12 +
+ agent-team/evidence/T-086/report.txt               |   8 +
+ agent-team/evidence/T-086/scratch-runs.txt         |  23 +
+ agent-team/evidence/T-086/self-check.txt           |  18 +
+ tests/brief-approval.test.js                       | 180 ++++++
+ 18 files changed, 3412 insertions(+)
+(The four lines starting "..." are git's shortened names of agent-team/evidence/T-086/after-final/, before-ready/ and neg-ready/ logs.)
+Plus this file, agent-team/evidence/T-086/scope-check.txt.
+Result: only tests/brief-approval.test.js (180 lines, the one code file) and files under agent-team/evidence/T-086/.
+
+git -C <wt> diff --stat f6a60d5 -- agent-team/tasks/ agent-team/DECISIONS.md scripts/ src/ sim/ .github/ .claude/ agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+(printed nothing)
+Result: no brief, DECISIONS, script, source, sim, CI, settings, FEATURE_MAP or BACKLOG change.
