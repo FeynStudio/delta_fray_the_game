@@ -1,0 +1,20 @@
+T-072 apply-steps.txt (Done-when 7): steps left for the human. Agents do not edit scripts/guards.sh.
+
+When: after both reviews (normal and security) approve and the task branch task/T-072-empty-promise-catch is merged. Apply T-072 before T-073, T-074 or T-075, which also replace scripts/guards.sh and are written to come after this one.
+
+1. In product-a, on a branch of your own cut from master (for example `git fetch origin` then `git switch -c apply/T-072 origin/master`), run:
+
+cp agent-team/evidence/T-072/proposed/scripts/guards.sh scripts/guards.sh
+git diff --stat
+./scripts/guards.sh
+./scripts/verify.sh T-072-applied --feature all
+
+2. Check:
+- `git diff --stat` lists exactly scripts/guards.sh, with 6 insertions and 0 deletions (`git diff --numstat` shows `6	0	scripts/guards.sh`).
+- `./scripts/guards.sh` prints nothing and exits 0.
+- `./scripts/verify.sh T-072-applied --feature all` ends with RESULT: PASS.
+If master's scripts/guards.sh has changed since BASE 9cebf7d, the diff will show more than 6 added lines or some deletions; then do not commit, and send the task back for a new proposed file.
+
+3. Commit as yourself, open the pull request with the checks-change label, and merge when CI passes.
+
+4. Then the coordinator adds the line in agent-team/evidence/T-072/feature-map-line.txt to FEATURE_MAP section 9 and closes BACKLOG line 131.

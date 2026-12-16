@@ -1,0 +1,20 @@
+T-080 apply steps for the human (Done-when 8). Agents do not edit scripts/verify.sh.
+
+After both reviews approve and the task branch is merged, on a branch of your own cut from master, in product-a:
+
+  cp agent-team/evidence/T-080/proposed/scripts/verify.sh scripts/verify.sh
+  git diff --stat
+  ./scripts/verify.sh T-080-applied --feature all
+  ./scripts/verify.sh T-080-applied --feature config --label named --test tests/flash-rate.test.js
+
+Expected:
+- `git diff --stat` lists exactly scripts/verify.sh, with 16 lines added and 0 removed (proposed.diff).
+- Both runs print RESULT: PASS.
+- The second run prints "PASS named test tests/flash-rate.test.js" directly after "PASS unit tests" and writes agent-team/evidence/T-080-applied/named/named-test-flash-rate.log, whose line 3 is "command: node --test tests/flash-rate.test.js" and which ends with "tests 8", "pass 8", "fail 0".
+
+Then commit as yourself, open the pull request with the checks-change label, and merge when CI passes. After that the coordinator:
+- puts the line in agent-team/evidence/T-080/feature-map-line.txt into agent-team/FEATURE_MAP.md (it replaces BASE line 110, the verify.sh output-folders line);
+- adds the working rule from the brief's Coordinator choices to BACKLOG.md (a Done-when item that needs one test file's output names a `--test` run and its `<label>-test-<name>.log`);
+- closes BACKLOG line 141 and marks the REPEATS "evidence hand-pasted" row as promoted.
+
+If the master you cut from has a scripts/verify.sh that differs from BASE 5b77b2f, do not copy the file; send it back for a rebuild.

@@ -1,0 +1,153 @@
+T-072 scratch-runs.txt (Done-when 4), night shift 2026-12-13.
+<wt> = C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072
+<scratch> = C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072-scratch
+Each command is on the line above its output, pasted unchanged. "(no output)" means the tool printed nothing; the Bash tool reports a non-zero exit as "Exit code N" and reported none for those commands, so they exited 0.
+
+== 4a. Scratch worktree from BASE, proposed file over its scripts/guards.sh ==
+
+git worktree add --detach ../.worktrees/product-a/T-072-scratch 9cebf7d
+Preparing worktree (detached HEAD 9cebf7d)
+Updating files: 100% (3494/3494), done.
+HEAD is now at 9cebf7d Merge pull request #58 from FeynStudio/bookkeeping/2026-12-11
+(the progress counter lines from 52% to 100% are left out)
+
+Owner choice: the proposed content was put over <scratch>/scripts/guards.sh with one Edit (the same six-line insertion after line 20 as in the proposed file), not with Write, because Write drops the single space on BASE lines 14 and 25 (REPEATS row "Write and Edit strip trailing spaces"). The byte check below shows the result is identical to the proposed file.
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072-scratch diff --no-index scripts/guards.sh C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072/agent-team/evidence/T-072/proposed/scripts/guards.sh
+(no output, exit 0)
+
+== 4b. Clean scratch, proposed guards ==
+
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+
+cd <scratch> && ./scripts/verify.sh T-072-scratch --feature config --label clean
+commit: 9cebf7d  branch:   2026-12-14T03:02:01Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+(dirty: yes is the edited scripts/guards.sh in the scratch worktree. Log excerpt: scratch-clean-config.log. Unit tests: tests 569, pass 568, fail 0, skipped 1.)
+
+== 4c. Fixtures planted, proposed guards ==
+
+Fixture files written with Write in <scratch>: src/zz-catch-probe.js, scripts/zz-catch-probe.mjs, tests/zz-catch-probe.js, sim/zz-catch-probe.mjs, each the same 19 physical lines (18 statements, L1 spans lines 17-18):
+1 H1 p.catch(() => {});
+2 H2 p.catch((e) => {});
+3 H3 p.catch(e => { });
+4 H4 p.catch(async () => {});
+5 H5 p.catch(function () {});
+6 H6 p.catch(function onError(err) {});
+7 H7 p?.catch(() => {});
+8 H8 p.catch( ( { message } ) => {} );
+9 H9 p.catch ( () => {} );
+10 P1 p.catch((e) => { log.error(e); });
+11 P2 p.catch(() => ({}));
+12 P3 p.catch(handle);
+13 P4 p.then(() => {});
+14 P5 p.finally(() => {});
+15 P6 p.catch(() => null);
+16 P7 const catcher = () => {};
+17-18 L1 p.catch(() => {   /   });
+19 L2 p.then(ok, () => {});
+
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-silent-catch]: Handle the error or log it with src/log.js
+src/zz-catch-probe.js:5:p.catch(function () {});
+src/zz-catch-probe.js:6:p.catch(function onError(err) {});
+GUARD FAIL [no-silent-catch]: A promise catch must not be empty; handle the error, log it with src/log.js in src/, or write it to stderr elsewhere
+src/zz-catch-probe.js:1:p.catch(() => {});
+src/zz-catch-probe.js:2:p.catch((e) => {});
+src/zz-catch-probe.js:3:p.catch(e => { });
+src/zz-catch-probe.js:4:p.catch(async () => {});
+src/zz-catch-probe.js:5:p.catch(function () {});
+src/zz-catch-probe.js:6:p.catch(function onError(err) {});
+src/zz-catch-probe.js:7:p?.catch(() => {});
+src/zz-catch-probe.js:8:p.catch( ( { message } ) => {} );
+src/zz-catch-probe.js:9:p.catch ( () => {} );
+scripts/zz-catch-probe.mjs:1:p.catch(() => {});
+scripts/zz-catch-probe.mjs:2:p.catch((e) => {});
+scripts/zz-catch-probe.mjs:3:p.catch(e => { });
+scripts/zz-catch-probe.mjs:4:p.catch(async () => {});
+scripts/zz-catch-probe.mjs:5:p.catch(function () {});
+scripts/zz-catch-probe.mjs:6:p.catch(function onError(err) {});
+scripts/zz-catch-probe.mjs:7:p?.catch(() => {});
+scripts/zz-catch-probe.mjs:8:p.catch( ( { message } ) => {} );
+scripts/zz-catch-probe.mjs:9:p.catch ( () => {} );
+tests/zz-catch-probe.js:1:p.catch(() => {});
+tests/zz-catch-probe.js:2:p.catch((e) => {});
+tests/zz-catch-probe.js:3:p.catch(e => { });
+tests/zz-catch-probe.js:4:p.catch(async () => {});
+tests/zz-catch-probe.js:5:p.catch(function () {});
+tests/zz-catch-probe.js:6:p.catch(function onError(err) {});
+tests/zz-catch-probe.js:7:p?.catch(() => {});
+tests/zz-catch-probe.js:8:p.catch( ( { message } ) => {} );
+tests/zz-catch-probe.js:9:p.catch ( () => {} );
+sim/zz-catch-probe.mjs:1:p.catch(() => {});
+sim/zz-catch-probe.mjs:2:p.catch((e) => {});
+sim/zz-catch-probe.mjs:3:p.catch(e => { });
+sim/zz-catch-probe.mjs:4:p.catch(async () => {});
+sim/zz-catch-probe.mjs:5:p.catch(function () {});
+sim/zz-catch-probe.mjs:6:p.catch(function onError(err) {});
+sim/zz-catch-probe.mjs:7:p?.catch(() => {});
+sim/zz-catch-probe.mjs:8:p.catch( ( { message } ) => {} );
+sim/zz-catch-probe.mjs:9:p.catch ( () => {} );
+
+Reading: exit 1. The new header lists exactly lines 1 to 9 (H1 to H9) of each of the four fixture files, 36 lines, and no line 10 to 16 (P1 to P7). Line 19's old header lists src/zz-catch-probe.js lines 5 and 6 (H5, H6) only. No other guard printed anything.
+L1 (two-line handler, lines 17-18): not reported. L2 (.then(ok, () => {}), line 19): not reported. Both are known limits.
+
+cd <scratch> && ./scripts/verify.sh T-072-scratch --feature config --label planted
+Exit code 1
+commit: 9cebf7d  branch:   2026-12-14T03:02:39Z
+dirty: yes
+FAIL guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+
+(Log excerpt with the full guard output: scratch-planted-config.log. Unit tests: tests 569, pass 568, fail 0, skipped 1; the sim node --check test also ran on sim/zz-catch-probe.mjs and passed.)
+
+== 4d. Negative control: BASE guards back, fixtures kept ==
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072-scratch checkout -- scripts/guards.sh
+(no output)
+
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-silent-catch]: Handle the error or log it with src/log.js
+src/zz-catch-probe.js:5:p.catch(function () {});
+src/zz-catch-probe.js:6:p.catch(function onError(err) {});
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072-scratch status --short
+?? agent-team/evidence/T-072-scratch/
+?? scripts/zz-catch-probe.mjs
+?? sim/zz-catch-probe.mjs
+?? src/zz-catch-probe.js
+?? tests/zz-catch-probe.js
+
+Reading: with BASE guards only line 19's header appears, with src H5 and H6. So the six new lines are what report H1 to H4 and H7 to H9 and every hit outside src/. scripts/guards.sh no longer shows as modified, so the checkout restored BASE.
+
+== 4e. Scratch removed ==
+
+git worktree remove --force ../.worktrees/product-a/T-072-scratch
+(no output)
+
+git worktree list
+C:/Projects/my_ai_agent_company/product-a                          f6a60d5 [master]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/bookkeeping   f6a60d5 [bookkeeping/2026-12-13-2]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-061         6dbdf0a [task/T-061-smoke-profile-remove]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072         267c233 [task/T-072-empty-promise-catch]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083         4d31c14 [task/T-083-bash-guard]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-093         478e2ed [task/T-093-semgrep-option]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-093-scratch f6a60d5 (detached HEAD)
+
+Reading: T-072-scratch is no longer listed. (T-093-scratch belongs to another task and was not touched.)

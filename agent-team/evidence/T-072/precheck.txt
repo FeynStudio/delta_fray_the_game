@@ -1,0 +1,19 @@
+T-072 precheck (Done-when 1), 2026-12-11
+
+BASE: 9cebf7d (origin/master as found by `git worktree add ... -b task/T-072-empty-promise-catch origin/master`; HEAD is now at 9cebf7d Merge pull request #58 from FeynStudio/bookkeeping/2026-12-11). The launch message named origin/master as 6f39005; 6f39005 is an older first-parent ancestor of 9cebf7d (Merge pull request #54), so BASE is 9cebf7d. No `git fetch origin` was run (not on the brief's command list).
+
+scripts/guards.sh on BASE (Read tool), 60 lines, no final newline, LF only (Grep for \r: 0 hits), lines 14 and 25 each hold one space character (Grep `^ $`: lines 14 and 25).
+- Lines 19-20, as quoted in the brief's Context:
+  19: guard "no-silent-catch" 'catch[[:space:]]*(\([^)]*\))?[[:space:]]*\{[[:space:]]*\}' \
+  20:   src "Handle the error or log it with src/log.js"
+- Format-string block: lines 40-49 (fmt_sq on line 40 to the closing fi on line 49; the grep is on line 45).
+- Last line: 60: exit $FAIL
+- `git -C <wt> log --oneline -3 -- scripts/guards.sh`: 51d5763 T-049 applied: guard line, deny list, CI protection / 98d23c9 Update guards.sh / edd0677 Apply T-038 and T-039 proposed files; ... No open brief has changed scripts/guards.sh on master since the brief was written.
+
+Grep `\.catch\s*\(` over src/, scripts/, tests/, sim/ (*.js, *.mjs) on BASE, every hit:
+- scripts/serve.mjs:29:  const file = await realpath(resolve(base, ...parts)).catch(() => null);
+- scripts/smoke.mjs:131:        const ready = await page.eval(pageReadyProbe, url.split('?')[0]).catch((error) => {
+- scripts/smoke.mjs:554:  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')).catch((e) => { throw new Error(`${file}: ${e.message}`); }));
+- scripts/smoke.mjs:576:    await p.close().catch((e) => {
+- tests/handoff-check.test.js:90:  await repo.git(...args).catch(() => '');
+No hit in src/ or sim/. None has an empty {} handler.

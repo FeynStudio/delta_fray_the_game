@@ -1,0 +1,6 @@
+Command: gh run watch 48914870656 --exit-status
+Ran from the session's starting folder with no cd, no permission prompt.
+Returned at once (run already completed).
+Exit code: 0 (the Bash tool reported no error)
+Output, unchanged:
+Run agent-guards (48914870656) has already completed with 'success'

@@ -1,0 +1,32 @@
+T-072 report
+
+Before (Done-when 2), BASE 9cebf7d, task worktree:
+cd <wt> && ./scripts/verify.sh T-072 --feature config --label before
+commit: 9cebf7d  branch: task/T-072-empty-promise-catch  2026-12-12T03:04:47Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test counts (before/before-config.log): tests 569, pass 568, fail 0, skipped 1.
+
+Resumed run, night shift 2026-12-13 (after the human allowed the checkout-index command):
+- Done-when 3: proposed.diff (6 added, 0 deleted, directly after BASE lines 19-20).
+- Done-when 4: scratch-runs.txt, scratch-clean-config.log, scratch-planted-config.log (clean: PASS; planted: H1-H9 in all four folders, no P line, L1 and L2 not reported, FAIL guards, PASS lint, RESULT: FAIL; negative control with BASE guards: only src H5, H6; scratch removed).
+- Done-when 5: self-check.txt. Done-when 6: feature-map-line.txt. Done-when 7: apply-steps.txt. Done-when 8: scope-check.txt.
+
+After (Done-when 10), task worktree, commit 01c019b (proposed file and evidence committed; no file outside agent-team/ differs from BASE):
+cd <wt> && ./scripts/verify.sh T-072 --feature config --label after
+commit: 01c019b  branch: task/T-072-empty-promise-catch  2026-12-14T03:05:15Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test counts (after/after-config.log): tests 569, pass 568, fail 0, skipped 1 (same as before). The skipped test is the stale-handoff check, skipped with "handoff not filled in" because this branch carries the BASE copy of the brief; the filled-in Handoff lives on the bookkeeping branch.

@@ -1,0 +1,30 @@
+T-076 browser line checks (Grep tool, pattern ^browser: unless noted)
+
+before (BASE aac903b, agent-team/evidence/T-076/before/before-render.log)
+  Grep ^browser: -> No matches found
+
+after render (commit 47679e3, code commit 94982d9, agent-team/evidence/T-076/after/after-render.log)
+  Grep ^(browser:|dirty:|PASS render browser runs):
+    2:dirty: no
+    824:browser: chrome.exe Chrome/158.0.8127.108
+    825:PASS render browser runs
+  Count of ^browser: -> 1
+  Count of browser: anywhere -> 1
+  Pattern ^browser: (chrome|msedge)\.exe [A-Za-z]+/[0-9]+(\.[0-9]+){3}$ -> matches (chrome.exe, Chrome/158.0.8127.108)
+  No backslash, no drive letter followed by colon, no Users, no home in the line.
+
+after input (commit 47679e3, agent-team/evidence/T-076/after/after-input.log)
+  Grep ^(browser:|dirty:|PASS input browser runs):
+    2:dirty: no
+    824:browser: chrome.exe Chrome/158.0.8127.108
+    825:PASS input browser runs
+  Count of ^browser: -> 1; identical to the after render line.
+
+after turns (commit 47679e3, agent-team/evidence/T-076/after/after-turns.log)
+  Grep ^(browser:|dirty:|PASS turns browser runs):
+    2:dirty: no
+    826:browser: chrome.exe Chrome/158.0.8127.108
+    827:PASS turns browser runs
+  Count of ^browser: -> 1; identical to the after render line.
+
+Optional cross-check (Glob tool): the browser findBrowser picked is chrome.exe under the Program Files folder (no home folder part); Glob Google/Chrome/Application/1*/*.manifest finds one version folder, 158.0.8127.108, which is the printed version.
