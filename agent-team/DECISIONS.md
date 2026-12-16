@@ -370,3 +370,8 @@ Decided by human in session, 2026-12-16: "ready briefs T-113 to T-116"
 Context: build go-ahead for T-113, T-114, T-115 and T-116 (Status set to READY). Route A files still need the human's copy step. Not a merge or push approval.
 Decided by human in session, 2026-12-16: "(a) f4f568d run alone (Recommended)"
 Context: answers T-113 Q1 with option (a): the f4f568d `--label before` run alone counts as T-061's Done-when 2; before-2 (85f4e86) is supporting evidence. T-113 makes the 2026-12-11 T-061 context in this file and in agent-team/tasks/T-061.md read that way. Not a merge or push approval.
+Merged by the human, 2026-12-16: bookkeeping/2026-12-16 (PR #87) at 2c41800
+Merged by the human, 2026-12-16: task/T-073-ban-ts-extensionless (PR #88) at 3b58aec
+Merged by the human, 2026-12-16: checks/T-073-apply (PR #89) at 7ceb2e5
+Decided by human in session, 2026-12-16: "PR#89 open and merged"
+Context: the human merged task/T-073-ban-ts-extensionless (pull request #88, merge 3b58aec), copied the two proposed files in on checks/T-073-apply (f7251b0, checked by the main session: both byte-equal to agent-team/evidence/T-073/proposed/; verify.sh T-073-applied --feature config RESULT: PASS, 594 tests, 0 fail, 3 skipped; guards.sh exit 0) and merged it (pull request #89, merge 7ceb2e5). Status set to DONE; the FEATURE_MAP line applied. Not a merge or push approval.
