@@ -1,0 +1,12 @@
+T-086 name-filter probes (Done-when 7, working rule (9))
+Rule (C2): a name listed directly by readdirSync in agent-team/tasks/ counts as a brief when it matches ^T-[0-9]{3,}\.md$ without regard to case.
+All probes run in the N1 test "brief names" (tests/brief-approval.test.js), which passed in after/after-config.log.
+
+- Case variants: t-086.md and T-086.MD are counted as briefs (N1, first assertion). Result: counted. T-086.md and T-1000.md are counted too.
+- Encoded separator: T-086%2Emd is not a brief (N1, second assertion). Result: not counted.
+- Trailing space before the extension: "T-086 .md" is not a brief (N1). Result: not counted.
+- Extra suffixes: T-086.md.bak and T-086-notes.md are not briefs (N1). Result: not counted.
+- Too few digits: T-86.md is not a brief (N1). Result: not counted. _TEMPLATE.md is not a brief (N1). Result: not counted.
+- 8.3 short names and NTFS stream names: not probed. readdirSync returns the long names of directory entries and does not list alternate data streams, so a short name or a stream name never reaches the filter.
+- Links: not probed. No allowed command makes a symbolic link or junction. A link named like a brief is followed by readFileSync (C7 known limit).
+- Platform: Windows only. node --version: not recorded (the before log does not show it).

@@ -1,0 +1,7 @@
+T-086 report (Done-when 4)
+before (f6a60d5, before/before-config.log): unit tests total 569 (pass 568, fail 0, skipped 1), RESULT: PASS
+after  (c848419, after/after-config.log):   unit tests total 588 (pass 587, fail 0, skipped 1), RESULT: PASS, dirty: no
+588 = 569 + 19.
+All 19 C5 names appear on passing (check mark) lines, after-config.log lines 5 to 23: F1 to F17, N1 "brief names", R1 "every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead".
+Diagnostic, line 24: "checked 101 briefs, 20 with Status READY"; 20 equals the READY count in precheck.txt.
+neg-ready (c848419, scratch T-050): unit tests total 588 (pass 586, fail 1, skipped 1), RESULT: FAIL, diagnostic "checked 101 briefs, 21 with Status READY".
