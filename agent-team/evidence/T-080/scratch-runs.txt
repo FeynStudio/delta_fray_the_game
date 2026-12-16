@@ -1,0 +1,141 @@
+T-080 scratch proof (Done-when 4), night shift 2026-12-14 (log times are UTC, 2026-12-15T03:xx)
+<wt> = C:/Projects/my_ai_agent_company/.worktrees/product-a/T-080
+<scratch> = C:/Projects/my_ai_agent_company/.worktrees/product-a/T-080-scratch
+BASE = 5b77b2f. The scratch worktree is detached, so the run logs print "branch:" with no name and the handoff unit test skips there ("no task: not on a task branch"): every scratch run shows tests 569, pass 568, fail 0, skipped 1.
+
+Copies in scratch-logs/: the three named logs are copied in full (line 1 added). The run logs are ~592 lines of unit-test output each; for them this file records the terminal output (which verify.sh prints line for line into the log) and the Grep results below, not full copies. See "Not verified" in the handoff.
+
+4a. Scratch worktree and proposed file
+$ git worktree add --detach ../.worktrees/product-a/T-080-scratch 5b77b2f
+Preparing worktree (detached HEAD 5b77b2f)
+HEAD is now at 5b77b2f Merge pull request #67 from FeynStudio/bookkeeping/2026-12-14
+Owner choice: the proposed content was put over <scratch>/scripts/verify.sh with the same three Edit insertions used on the proposed file (not Write, which drops the single space on BASE's whitespace-only lines), as T-072 did.
+$ git -C <scratch> diff --no-index scripts/verify.sh <wt>/agent-team/evidence/T-080/proposed/scripts/verify.sh
+(no output)
+Probe written with Write: <scratch>/agent-team/evidence/T-080-scratch/probe/named.test.js, exactly the four lines in the brief.
+
+4b. Accepted, passing
+$ cd <scratch> && ./scripts/verify.sh T-080-scratch --feature config --label named-pass --test tests/flash-rate.test.js
+commit: 5b77b2f  branch:   2026-12-15T03:04:45Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS named test tests/flash-rate.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Grep of named-pass/named-pass-config.log: 587 PASS unit tests, 588 PASS named test tests/flash-rate.test.js (directly after), 592 RESULT: PASS.
+named-pass/named-pass-test-flash-rate.log (scratch-logs/named-pass-test-flash-rate.log): line 1 "commit: 5b77b2f  branch:   2026-12-15T03:04:45Z" and line 2 "dirty: yes" equal the run log's lines 1-2; line 3 "command: node --test tests/flash-rate.test.js"; summary "ℹ tests 8", "ℹ pass 8", "ℹ fail 0".
+Test count: named log 8; before/before-config.log holds the same 8 flash-rate test names at lines 139-146 (and tests/flash-rate.test.js has 8 test() calls, lines 53-110). 8 = 8.
+
+4c. Accepted, failing
+$ cd <scratch> && ./scripts/verify.sh T-080-scratch --feature config --label named-fail --test agent-team/evidence/T-080-scratch/probe/named.test.js
+commit: 5b77b2f  branch:   2026-12-15T03:05:18Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+FAIL named test agent-team/evidence/T-080-scratch/probe/named.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+(exit code 1)
+named-fail/named-fail-test-named.log (scratch-logs/named-fail-test-named.log): "✔ named probe passes", "✖ named probe fails", "ℹ tests 2", "ℹ pass 1", "ℹ fail 1". Its stack trace holds the scratch checkout path (not a home or temp path).
+
+4d. Not allowed. Every run printed exactly this (only the time differs), exit code 1:
+commit: 5b77b2f  branch:   <time>
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+FAIL named test (path not allowed)
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Commands (cd <scratch> && ./scripts/verify.sh T-080-scratch --feature config --label <label> ...):
+rej-1   --test ../tests/flash-rate.test.js                                   03:05:49Z
+rej-2   --test tests/../tests/flash-rate.test.js                             03:06:14Z
+rej-3   --test C:/Projects/my_ai_agent_company/.worktrees/product-a/T-080-scratch/tests/flash-rate.test.js   03:06:38Z
+rej-4   --test 'tests\flash-rate.test.js'                                    03:07:03Z
+rej-5   --test tests%2Fflash-rate.test.js                                    03:07:27Z
+rej-6   --test tests/..%2Fflash-rate.test.js                                 03:07:54Z
+rej-7   --test tests/sub/flash-rate.test.js                                  03:08:18Z
+rej-8   --test tests/none.test.js                                            03:08:43Z
+rej-9   --test Tests/flash-rate.test.js                                      03:09:08Z
+rej-10  --test tests/flash-rate.TEST.JS                                      03:09:32Z
+rej-11  --test tests/FLASH-~1.JS                                             03:09:59Z
+rej-12  --test 'tests/flash-rate.test.js::$DATA'                             03:10:23Z
+rej-13  --test tests/package.json                                            03:10:47Z
+rej-14  --test scripts/no-comments.mjs                                       03:11:12Z
+rej-15  --test agent-team/evidence/T-080-other/probe/named.test.js           03:11:37Z
+rej-16  --test agent-team/evidence/T-080-scratch/./probe/named.test.js       03:12:06Z
+rej-17  --test ''                                                            03:12:31Z
+rej-18  --test   (as the last argument)                                      03:12:57Z
+rej-19  --test tests/flash-rate.test.js --test tests/config.test.js          03:13:21Z
+Grep "named test" over <scratch>/agent-team/evidence/T-080-scratch/*-config.log: each rej-N log has exactly one such line, line 588 "FAIL named test (path not allowed)".
+Grep of rej-*/*.log for the values (pattern: flash-rate|%2F|FLASH|::\$DATA|T-080-other|tests/package\.json|scripts/no-comments\.mjs|tests/none|tests/sub|TEST\.JS|scratch/\./probe|Tests/|tests/config\.test\.js): one hit per log, all at line 531, the unit-test name "✔ a: encoded separators %5C and %2F get 404"; no value is printed. Every value of 1-16 and 19 contains at least one of these strings; 17 and 18 have no value.
+Glob <scratch>/agent-team/evidence/T-080-scratch/**/*: each rej-N folder holds only config.json and rej-N-config.log; no *-test-*.log.
+Note on rej-15: the T-080-other folder does not exist, so the run cannot show which rule refused it; the prefix test runs before the file test and the file test runs only on a value that passed the text rules.
+
+4e. Case variant
+$ cd <scratch> && ./scripts/verify.sh T-080-scratch --feature config --label case-upper --test tests/FLASH-RATE.test.js
+commit: 5b77b2f  branch:   2026-12-15T03:13:45Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS named test tests/FLASH-RATE.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Result: ACCEPTED. case-upper/case-upper-test-FLASH-RATE.log (scratch-logs/case-upper-test-FLASH-RATE.log) ran the 8 flash-rate tests. Recorded in the known limits (feature-map-line.txt).
+
+4f. Without the option
+$ cd <scratch> && ./scripts/verify.sh T-080-scratch --feature config --label no-option
+commit: 5b77b2f  branch:   2026-12-15T03:14:12Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Step names in order: guards, lint, unit tests, config: no magic numbers, config: override honored, config output. before/before-config.log has the same six names in the same order (there "FAIL unit tests", see report.txt). No "named test" line (Grep).
+Glob no-option/*: config.json, no-option-config.log. Glob <wt>/agent-team/evidence/T-080/before/*: config.json, before-config.log. Same file names apart from the label.
+
+4g. Negative control
+$ git -C <scratch> checkout -- scripts/verify.sh
+(no output)
+$ git -C <scratch> status --short
+?? agent-team/evidence/T-080-scratch/
+$ cd <scratch> && ./scripts/verify.sh T-080-scratch --feature config --label control --test tests/flash-rate.test.js
+commit: 5b77b2f  branch:   2026-12-15T03:15:03Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Grep "named test" in control/: no matches. Glob control/*: config.json, control-config.log; no *-test-*.log. BASE verify.sh drops --test silently, so the added lines are what make the named run.
+
+4h. Removal
+$ git worktree remove --force ../.worktrees/product-a/T-080-scratch
+(no output)
+$ git worktree list
+C:/Projects/my_ai_agent_company/product-a                        305cd73 [master]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/bookkeeping a49a9e4 [bookkeeping/2026-12-14-3]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-061       6dbdf0a [task/T-061-smoke-profile-remove]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-072       913f7b2 [task/T-072-empty-promise-catch]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-080       a6ddfa9 [task/T-080-named-test-log]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-083       b9db66b [task/T-083-bash-guard]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-086       c848419 [task/T-086-brief-approval-check]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-093       2253b79 [task/T-093-semgrep-option]
+T-080-scratch is no longer listed. (The main checkout's master moved to 305cd73 during the run; this task's BASE stays 5b77b2f.)

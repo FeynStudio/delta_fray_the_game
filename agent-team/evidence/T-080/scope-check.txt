@@ -1,0 +1,27 @@
+T-080 scope check (Done-when 9). Range: BASE 5b77b2f .. the last owner commit, the commit that adds this file (on top of 07f74ff; report.txt, handoff.md, after/ and this file staged with it). No review-record commits exist on the branch.
+
+$ git -C <wt> diff --cached --stat 5b77b2f   (taken with everything but this file staged)
+ agent-team/evidence/T-080/after/after-config.log   | 615 +++++++++++++++++++++
+ agent-team/evidence/T-080/after/config.json        |  11 +
+ agent-team/evidence/T-080/apply-steps.txt          |  20 +
+ agent-team/evidence/T-080/before/before-config.log | 615 +++++++++++++++++++++
+ agent-team/evidence/T-080/before/config.json       |  11 +
+ agent-team/evidence/T-080/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-080/handoff.md               |  34 ++
+ agent-team/evidence/T-080/precheck.txt             |  45 ++
+ agent-team/evidence/T-080/probes.txt               |  31 ++
+ agent-team/evidence/T-080/proposed.diff            |  51 ++
+ .../evidence/T-080/proposed/scripts/verify.sh      |  97 ++++
+ agent-team/evidence/T-080/report.txt               |  35 ++
+ .../scratch-logs/case-upper-test-FLASH-RATE.log    |  20 +
+ .../T-080/scratch-logs/named-fail-test-named.log   |  37 ++
+ .../scratch-logs/named-pass-test-flash-rate.log    |  20 +
+ agent-team/evidence/T-080/scratch-runs.txt         | 141 +++++
+ agent-team/evidence/T-080/self-check.txt           |  22 +
+ 17 files changed, 1808 insertions(+)
+Plus this file, agent-team/evidence/T-080/scope-check.txt. Only files under agent-team/evidence/T-080/. The brief agent-team/tasks/T-080.md is not changed (the owner does not edit the brief).
+
+$ git -C <wt> diff --stat 5b77b2f -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/tasks/_TEMPLATE.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md
+(no output)
+
+Grep of agent-team/evidence/T-080/ for a home-directory or OS temp path (pattern `(?i)[a-z]:[\\/]+users[\\/]|/home/|appdata|[\\/]temp[\\/]|[\\/]tmp[\\/]`): the only hits are unit-test names in before-config.log and after-config.log lines 307-310 and 325 ("findHomePaths flags home for /home/ ...", "does not flag example.com/home/page"), which are test titles, not paths of this machine. No home or temp path.

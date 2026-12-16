@@ -1,0 +1,45 @@
+T-080 precheck (Done-when 1), night shift 2026-12-14
+
+BASE: 5b77b2f (origin/master after git fetch origin; "Merge pull request #67 from FeynStudio/bookkeeping/2026-12-14")
+Worktree: .worktrees/product-a/T-080, branch task/T-080-named-test-log
+
+scripts/verify.sh on BASE (Read tool, 81 lines; quoted lines below match the brief's Context):
+4: TASK=${1:-adhoc}; shift || true
+5: FEATURE=all; LABEL=run
+6: while [ $# -gt 0 ]; do
+7:   case $1 in
+8:     --feature) FEATURE=${2:-}; shift 2 || shift;;
+9:     --label) LABEL=${2:-}; shift 2 || shift;;
+10:     *) shift;;
+11:   esac
+12: done
+17: OUT=agent-team/evidence/$TASK/$LABEL; mkdir -p "$OUT"
+18: LOG="$OUT/$LABEL-$FEATURE.log"; FAIL=0
+22: echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo none)  branch: $(git branch --show-current 2>/dev/null || echo none)  $(date -u +%FT%TZ)" | tee "$LOG"
+23: echo "dirty: $DIRTY" | tee -a "$LOG"
+25: check () {
+26:   local name=$1; shift
+27:   if "$@" >>"$LOG" 2>&1; then echo "PASS $name" | tee -a "$LOG"
+28:   else echo "FAIL $name" | tee -a "$LOG"; FAIL=1; fi
+29: }
+47: check "unit tests" bash -c 'shopt -s nullglob; files=(tests/*.test.js); [ ${#files[@]} -gt 0 ] || exit 1; node --test "${files[@]}"'
+80: echo "RESULT: $([ $FAIL = 0 ] && echo PASS || echo FAIL)" | tee -a "$LOG"
+81: exit $FAIL
+
+Whitespace-only lines on BASE: 24, 30, 32, 38, 44, 48, 52, 56, 60, 64, 69 (as the brief's 2026-12-11 note says); kept by making the proposed file with checkout-index.
+
+.claude/settings.json (Grep "verify.sh"):
+5:      "Bash(./scripts/verify.sh *)", "Bash(./scripts/guards.sh *)",
+28:      "Edit(./scripts/guards.sh)", "Edit(./scripts/verify.sh)", "Edit(./.github/**)",
+So Edit(./scripts/verify.sh) is denied and Bash(./scripts/verify.sh *) is allowed.
+
+No other brief has changed scripts/verify.sh on master:
+git -C <wt> log --oneline -5 -- scripts/verify.sh
+569c7ec Update before evidence overwritten by the after run.
+d47fac1 Apply T-036 replacement files
+ea13c22 Mark guards.sh and verify.sh executable
+5af25c2 Add design layer, balance sim and CI guards
+3523bc3 Commit pending scaffold changes: design/plan docs, brief paths, script cleanup
+The last change is the T-036 apply; nothing from items 12 or 13, T-092 or T-093.
+
+Result: preconditions hold; no stop.
