@@ -358,3 +358,9 @@ Decided by human in session, 2026-12-15: "T-084 done. T-087 done. T-093 H1 and H
 Context: T-084 H1, T-087 H1 and H2, T-093 H1 and H2 made by the human in the workspace .claude/ files and product .claude/settings.json. Checked by the main session: all present; owner.md lines 14-15 keep literal backslashes before backticks (to remove); T-093 H1 not yet committed or merged on master. Not a merge approval.
 Decided by human in session, 2026-12-15: "T-087 updated"
 Context: owner.md lines 14-15 fixed by the human (no literal backslashes left), checked by the main session. Not a merge approval.
+Merged by the human, 2026-12-15: task/T-093-ci-semgrep-read (PR #80) at 47364fa
+Merged by the human, 2026-12-15: task/T-076-browser-version-log (PR #77) at 09ebab0
+Merged by the human, 2026-12-15: task/T-080-named-test-log (PR #82) at f8d2537
+Merged by the human, 2026-12-15: task/T-086-brief-approval-check (PR #83) at 2747d73
+Decided by human in session, 2026-12-15: "fix T-076, T-080, T-084, T-086 and T-093 DONE on a bookkeeping pull request"
+Context: T-076, T-080, T-086 and T-093 were merged on master (merge commits above) but their briefs still said IN REVIEW. T-084 has no task branch or merge; it is closed on the human's 2026-12-15 word "T-084 done" (its changes are in the workspace .claude/ files). All five briefs set to Status: DONE on bookkeeping/2026-12-15-6. Not a merge approval.
