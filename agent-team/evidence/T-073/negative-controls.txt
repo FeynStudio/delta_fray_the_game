@@ -1,0 +1,287 @@
+Copied from the Bash tool output of node --test <wt>/agent-team/evidence/T-073/scratch/tests/child-process.test.js, run once per negative control after commit 1726a7f (proposed, scratch and probe files committed). Each control is an uncommitted edit of agent-team/evidence/T-073/scratch/scripts/child-process.mjs only (hunks in scratch-changes.txt), undone with git -C <wt> checkout -- agent-team/evidence/T-073/scratch/scripts/child-process.mjs before the next. <wt> stands for the worktree path. Stack-trace lines holding file:/// are as node --test wrote them.
+
+=== negative-no-type (banned-name branch removed) ===
+Exit code 1
+✔ checkTree passes a 'git' command (8.1031ms)
+✔ checkTree passes a "git" command (2.2274ms)
+✔ checkTree passes process.execPath as the command (2.7328ms)
+✔ checkTree passes an options literal without the option (1.7186ms)
+✔ checkTree passes a call spread over several lines (1.495ms)
+✔ checkTree passes an arguments array with spreads (1.4675ms)
+✔ checkTree passes a callback as fourth argument (1.397ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (1.4458ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (1.6655ms)
+✔ checkTree flags shell: true (1.5193ms)
+✔ checkTree flags shell: false (1.3545ms)
+✔ checkTree flags 'shell': true (1.3107ms)
+✔ checkTree flags { shell } (1.6106ms)
+✔ checkTree flags { ...opts } (1.4571ms)
+✔ checkTree flags options passed as a variable (1.378ms)
+✔ checkTree flags a variable as the command (1.5022ms)
+✔ checkTree flags a member as the command (1.3639ms)
+✔ checkTree flags a call as the command (1.1335ms)
+✔ checkTree flags a template literal as the command (1.7948ms)
+✔ checkTree flags bare exec( without an import (1.3691ms)
+✔ checkTree flags bare execSync( with an import (1.3578ms)
+✔ checkTree flags bare exec( with an import (1.3148ms)
+✔ checkTree flags bare execSync( without an import (1.1904ms)
+✔ checkTree flags a computed options key (1.6152ms)
+✔ checkTree flags a __proto__ options key (1.3822ms)
+✔ checkTree flags a third argument that only starts like a function (1.2752ms)
+✔ checkTree flags a variable named async as third argument (1.6636ms)
+✔ checkTree flags an octal escape in the specifier (2.1372ms)
+✔ checkTree flags a regular expression after ) holding a backtick (2.5525ms)
+✔ checkTree flags an octal escape in the options key (1.9929ms)
+✔ checkTree flags importing exec (1.1217ms)
+✔ checkTree flags importing execSync (1.9141ms)
+✔ checkTree flags importing fork (2.2513ms)
+✔ checkTree flags a namespace import (1.2045ms)
+✔ checkTree flags a default import (1.4201ms)
+✔ checkTree flags an as rename (1.1918ms)
+✔ checkTree flags the specifier 'child_process' (1.3734ms)
+✔ checkTree flags require('node:child_process') (1.2318ms)
+✔ checkTree flags import('node:child_process') (1.1414ms)
+✔ checkTree flags promisify(execFile) (1.26ms)
+✔ checkTree flags const run = spawn (1.251ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (1.0385ms)
+✔ checkTree flags spawn(exe, in another file (1.2778ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (1.4713ms)
+✔ checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else (10.3836ms)
+✖ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (5.0779ms)
+✔ checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/ (7.2906ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (3.3761ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (2.7883ms)
+✔ report gives no lines and code 0 for no finding (0.1741ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.1675ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (183.2405ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (117.6726ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 52
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 525.2455
+
+✖ failing tests:
+
+test at ..\.worktrees\product-a\T-073\agent-team\evidence\T-073\scratch\tests\child-process.test.js:103:1
+✖ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (5.0779ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'scripts/a.ts:0: type',
+  -   'scripts/run:0: type',
+  -   'tests/.hidden:0: type',
+  -   'tests/b.MTS:0: type',
+  -   'tests/deep/c.Cts:0: type'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-073/agent-team/evidence/T-073/scratch/tests/child-process.test.js:105:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'scripts/a.ts:0: type', 'scripts/run:0: type', 'tests/.hidden:0: type', 'tests/b.MTS:0: type', 'tests/deep/c.Cts:0: type' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: 1 fail, the first new test.
+
+=== negative-no-extensionless ('' and '.' removed from TYPES) ===
+Exit code 1
+✔ checkTree passes a 'git' command (6.0077ms)
+✔ checkTree passes a "git" command (1.5897ms)
+✔ checkTree passes process.execPath as the command (1.553ms)
+✔ checkTree passes an options literal without the option (1.3751ms)
+✔ checkTree passes a call spread over several lines (1.5501ms)
+✔ checkTree passes an arguments array with spreads (2.0915ms)
+✔ checkTree passes a callback as fourth argument (1.6928ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (1.3113ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (1.7656ms)
+✔ checkTree flags shell: true (1.7291ms)
+✔ checkTree flags shell: false (1.397ms)
+✔ checkTree flags 'shell': true (1.2147ms)
+✔ checkTree flags { shell } (1.1113ms)
+✔ checkTree flags { ...opts } (1.3996ms)
+✔ checkTree flags options passed as a variable (1.3463ms)
+✔ checkTree flags a variable as the command (1.2033ms)
+✔ checkTree flags a member as the command (1.2927ms)
+✔ checkTree flags a call as the command (1.1142ms)
+✔ checkTree flags a template literal as the command (1.2458ms)
+✔ checkTree flags bare exec( without an import (1.0098ms)
+✔ checkTree flags bare execSync( with an import (1.5269ms)
+✔ checkTree flags bare exec( with an import (1.3067ms)
+✔ checkTree flags bare execSync( without an import (1.2309ms)
+✔ checkTree flags a computed options key (1.2658ms)
+✔ checkTree flags a __proto__ options key (1.6291ms)
+✔ checkTree flags a third argument that only starts like a function (1.5592ms)
+✔ checkTree flags a variable named async as third argument (1.4923ms)
+✔ checkTree flags an octal escape in the specifier (1.3715ms)
+✔ checkTree flags a regular expression after ) holding a backtick (1.2782ms)
+✔ checkTree flags an octal escape in the options key (1.3788ms)
+✔ checkTree flags importing exec (1.2693ms)
+✔ checkTree flags importing execSync (1.5507ms)
+✔ checkTree flags importing fork (1.1286ms)
+✔ checkTree flags a namespace import (1.307ms)
+✔ checkTree flags a default import (1.1137ms)
+✔ checkTree flags an as rename (1.267ms)
+✔ checkTree flags the specifier 'child_process' (2.5466ms)
+✔ checkTree flags require('node:child_process') (2.0262ms)
+✔ checkTree flags import('node:child_process') (1.8737ms)
+✔ checkTree flags promisify(execFile) (1.2698ms)
+✔ checkTree flags const run = spawn (1.4838ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (1.5049ms)
+✔ checkTree flags spawn(exe, in another file (1.4665ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (1.1922ms)
+✔ checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else (9.1789ms)
+✖ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (6.5994ms)
+✔ checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/ (7.2007ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (2.7349ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (3.0246ms)
+✔ report gives no lines and code 0 for no finding (0.1533ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.1016ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (147.8404ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (89.5706ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 52
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 455.5219
+
+✖ failing tests:
+
+test at ..\.worktrees\product-a\T-073\agent-team\evidence\T-073\scratch\tests\child-process.test.js:103:1
+✖ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (6.5994ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      'scripts/a.ts:0: type',
+  -   'scripts/run:0: type',
+  -   'tests/.hidden:0: type',
+      'tests/b.MTS:0: type',
+      'tests/deep/c.Cts:0: type'
+    ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-073/agent-team/evidence/T-073/scratch/tests/child-process.test.js:105:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'scripts/a.ts:0: type', 'tests/b.MTS:0: type', 'tests/deep/c.Cts:0: type' ],
+    expected: [ 'scripts/a.ts:0: type', 'scripts/run:0: type', 'tests/.hidden:0: type', 'tests/b.MTS:0: type', 'tests/deep/c.Cts:0: type' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: 1 fail, the first new test.
+
+=== negative-case (extname compared to TYPES without lower-casing) ===
+Exit code 1
+✔ checkTree passes a 'git' command (5.554ms)
+✔ checkTree passes a "git" command (1.8412ms)
+✔ checkTree passes process.execPath as the command (1.5014ms)
+✔ checkTree passes an options literal without the option (1.6149ms)
+✔ checkTree passes a call spread over several lines (1.8704ms)
+✔ checkTree passes an arguments array with spreads (2.0588ms)
+✔ checkTree passes a callback as fourth argument (1.4695ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (1.4962ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (1.785ms)
+✔ checkTree flags shell: true (1.7836ms)
+✔ checkTree flags shell: false (1.2038ms)
+✔ checkTree flags 'shell': true (1.2574ms)
+✔ checkTree flags { shell } (1.7173ms)
+✔ checkTree flags { ...opts } (1.6214ms)
+✔ checkTree flags options passed as a variable (1.7111ms)
+✔ checkTree flags a variable as the command (1.5836ms)
+✔ checkTree flags a member as the command (1.5758ms)
+✔ checkTree flags a call as the command (1.8641ms)
+✔ checkTree flags a template literal as the command (1.9556ms)
+✔ checkTree flags bare exec( without an import (1.7014ms)
+✔ checkTree flags bare execSync( with an import (1.6154ms)
+✔ checkTree flags bare exec( with an import (1.7727ms)
+✔ checkTree flags bare execSync( without an import (1.9506ms)
+✔ checkTree flags a computed options key (1.7598ms)
+✔ checkTree flags a __proto__ options key (1.6077ms)
+✔ checkTree flags a third argument that only starts like a function (1.3809ms)
+✔ checkTree flags a variable named async as third argument (1.6041ms)
+✔ checkTree flags an octal escape in the specifier (1.4274ms)
+✔ checkTree flags a regular expression after ) holding a backtick (1.7372ms)
+✔ checkTree flags an octal escape in the options key (1.5632ms)
+✔ checkTree flags importing exec (1.2417ms)
+✔ checkTree flags importing execSync (1.2856ms)
+✔ checkTree flags importing fork (1.4065ms)
+✔ checkTree flags a namespace import (1.4745ms)
+✔ checkTree flags a default import (1.2399ms)
+✔ checkTree flags an as rename (1.2348ms)
+✔ checkTree flags the specifier 'child_process' (1.3074ms)
+✔ checkTree flags require('node:child_process') (1.4303ms)
+✔ checkTree flags import('node:child_process') (1.3727ms)
+✔ checkTree flags promisify(execFile) (1.3158ms)
+✔ checkTree flags const run = spawn (1.252ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (1.6795ms)
+✔ checkTree flags spawn(exe, in another file (1.6104ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (1.5409ms)
+✔ checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else (8.0771ms)
+✖ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (5.4885ms)
+✔ checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/ (6.5378ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (2.9244ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (2.7008ms)
+✔ report gives no lines and code 0 for no finding (0.1742ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.1341ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (153.5074ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (85.2425ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 52
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 455
+
+✖ failing tests:
+
+test at ..\.worktrees\product-a\T-073\agent-team\evidence\T-073\scratch\tests\child-process.test.js:103:1
+✖ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (5.4885ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      'scripts/a.ts:0: type',
+      'scripts/run:0: type',
+      'tests/.hidden:0: type',
+  -   'tests/b.MTS:0: type',
+  -   'tests/deep/c.Cts:0: type'
+    ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-073/agent-team/evidence/T-073/scratch/tests/child-process.test.js:105:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'scripts/a.ts:0: type', 'scripts/run:0: type', 'tests/.hidden:0: type' ],
+    expected: [ 'scripts/a.ts:0: type', 'scripts/run:0: type', 'tests/.hidden:0: type', 'tests/b.MTS:0: type', 'tests/deep/c.Cts:0: type' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Result: 1 fail, the first new test.

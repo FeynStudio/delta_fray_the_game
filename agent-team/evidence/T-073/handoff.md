@@ -1,0 +1,24 @@
+# T-073 handoff (owner)
+
+- Status: DONE
+- What changed (all under agent-team/evidence/T-073/; route A, so nothing is live until the human copies the two proposed files in):
+  - proposed/scripts/child-process.mjs: replacement module; new constant TYPES ['', '.', '.ts', '.mts', '.cts']; walk puts a regular file whose lower-cased extname is in TYPES on a typed list instead of reading it; checkTree turns each typed path into { file, line: 0, rule: 'type' } next to the link findings, sorted by byPlace. MESSAGE, report, checkText, the tokenizer and the run-directly block are unchanged.
+  - proposed/tests/child-process.test.js: replacement test file; every existing test unchanged; two new tests with the exact names from the brief.
+  - scratch/scripts/child-process.mjs, scratch/tests/child-process.test.js: scratch copies for the proof (module a byte copy; test file with only the REPO line and checkTree(REPO)).
+  - repro.probe.mjs: the repro probe (24 lines).
+  - before.txt, before/, before-repro.txt, proposed.diff, size.txt, scratch-match.txt, scratch-runs.txt, negative-controls.txt, scratch-changes.txt, self-check.txt, feature-map-line.txt, apply-steps.txt, after/, scope.txt, handoff.md: evidence.
+- Evidence: before (BASE adec1b6, verify.sh --feature config --label before: dirty: no, RESULT: PASS, N = 573 unit tests; the probe gives no finding for scripts/a.ts, scripts/run, tests/b.MTS, tests/deep/c.Cts and tests/.hidden and a shell finding for the control tests/a.js) → after (commit 80ec049, verify.sh --feature config --label after: dirty: no, RESULT: PASS, N = 573 unchanged; scratch test run 53 pass, 0 fail = BASE 51 + 2, both new tests pass, the real-repo test passes against the worktree; all three negative controls fail the first new test; guards.sh exits 0). Latest code commit (outside agent-team/, first-parent rule of scripts/handoff-check.mjs): da9af5a, which is in BASE's history; this branch adds no code commit, as route A requires. Paths: agent-team/evidence/T-073/before.txt, before-repro.txt, scratch-runs.txt, negative-controls.txt, self-check.txt, scope.txt, before/before-config.log, after/after-config.log.
+- Size: 31 changed lines across both proposed files (module 11 added, 5 deleted; tests 15 added; counted with git diff --no-index --numstat), limit 60; probe 24 lines, limit 80.
+- Not verified:
+  - The run with the real files in place (copy-in, verify.sh T-073-applied, guards.sh, CI) was not done by the owner; it is the human's apply step (apply-steps.txt). Nothing is live until the human copies the two files in.
+  - The repro probe imports the real scripts/child-process.mjs, so it shows only the BASE behaviour; the new behaviour is shown by the scratch test run, not by the probe.
+  - Run on Windows only; a file name ending in a dot (scripts/x.) cannot be made there and was not probed; extname gives '.' for it, which is in TYPES.
+  - The BASE count of tests/child-process.test.js has 0 skips on this machine (the file symlink test ran and passed), so there was no skip reason to carry over.
+- Follow-ups (for BACKLOG, not edited here):
+  - FEATURE_MAP: the brief calls the child-process entry line 96; on BASE adec1b6 it is line 97. The coordinator should apply feature-map-line.txt to the "Child-process guard (T-049)" line by its text, not its number.
+- Owner choice: checkTree changed by three lines (the typed array, the walk call and the findings line) besides walk and the new constant; this is the smallest way to give the walk's banned names a finding while keeping report, checkText and the sort unchanged.
+- Owner choice: the probe reports with t.diagnostic and asserts nothing, so it passes on BASE and does not fail any later run.
+- Owner choice: the worktree was cut from origin/master after git fetch origin (as the main session instructed), not local master; both were adec1b6.
+- Brief check before the before run: the BASE copy of agent-team/tasks/T-073.md has "## Handoff" followed by the placeholder "(owner fills in)", so the stale-handoff unit test did not fail (before and after verify runs both passed).
+- Fix round 1 (review round 1): I had counted the module diff by hand and got it wrong (12 added, 17 changed, 32 in total). `git diff --no-index --numstat` gives 11 added and 5 deleted, so 16 changed and 31 in total, still under 60. I corrected size.txt (which now holds the numstat output), the Size line above and apply-steps.txt step 3 (the human will see 16 for scripts/child-process.mjs). No proposed, scratch or probe file changed.
+- Human decisions relied on: see the brief's ## Decisions (2026-12-11 build go-ahead and 2026-12-02 item 18); this handoff writes no decision line of its own.
