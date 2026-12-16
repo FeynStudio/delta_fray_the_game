@@ -1,0 +1,46 @@
+T-093 Done-when 1: preconditions (2026-12-15)
+<wt> = the T-093-ci worktree, branch task/T-093-ci-semgrep-read.
+
+BASE: 50d5264 (origin/master after git fetch origin; Merge pull request #79, the human's H1)
+
+git -C <wt> log --oneline -5:
+50d5264 Merge pull request #79 from FeynStudio/human/T-093-gh-run-allow
+a1d83cc T-093 H1: read-only gh run allow rules
+60a0429 Merge pull request #78 from FeynStudio/bookkeeping/2026-12-15-3
+655bc91 Merge branch 'master' into bookkeeping/2026-12-15-3
+09ebab0 Merge pull request #77 from FeynStudio/task/T-076-browser-version-log
+
+H1, Grep tool on <wt>/.claude/settings.json:
+- Pattern "Bash(gh run" matches one line only, line 15:
+      "Bash(gh run list --branch task/* --json *)", "Bash(gh run view * --json *)", "Bash(gh run view --job * --log)", "Bash(gh run watch * --exit-status)",
+- Each of the four rules, as fixed text with quotes, matches exactly once, all on line 15:
+  15:"Bash(gh run list --branch task/* --json *)"
+  15:"Bash(gh run view * --json *)"
+  15:"Bash(gh run view --job * --log)"
+  15:"Bash(gh run watch * --exit-status)"
+- Line 14 (the gh pr list line) is directly above it, as H1 asked.
+- gh deny entries (lines 51, 52, 53, 55), all 22 listed under Coordinator choices present:
+  51: "Bash(gh *--admin*)", "Bash(gh *--label*)", "Bash(gh * -l*)", "Bash(gh *--body-file*)", "Bash(gh * -F*)", "Bash(gh *--repo*)",
+  52: "Bash(gh * -R*)", "Bash(gh *--web*)", "Bash(gh * -w*)", "Bash(gh *--recover*)", "Bash(gh api*)", "Bash(gh auth*)",
+  53: "Bash(gh gist*)", "Bash(gh release*)", "Bash(gh ext*)", "Bash(gh alias*)", "Bash(gh pr edit*)", "Bash(gh pr review*)",
+  55: "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)"
+
+Grep tool on <wt>/.github/workflows/agent-guards.yml (each once):
+40:      - name: Static analysis
+41:        run: pipx run semgrep scan --config p/default --config p/owasp-top-ten --error --metrics=off --exclude 'agent-team/**/*.md'
+
+H2, Grep tool on the workspace files (each marker found once):
+- .claude/commands/run-task.md:
+  30: starts "2. Use the owner sub-agent"
+  31: starts "2a. CI on the task pull request (product-a, human decision of 2026-12-14)."
+  32: starts "3. Use the reviewer sub-agent"
+- .claude/agents/reviewer.md:
+  17: starts "5. Read the diff"
+  18: starts "5a. CI semgrep (product-a, human decision of 2026-12-14)."
+  19: starts "6. Read agent-team/REPEATS.md"
+- .claude/agents/security-reviewer.md:
+  18: starts "7. Errors and logs"
+  19: starts "8. CI security job (product-a, human decision of 2026-12-14)."
+  21: starts "End your reply with exactly this block"
+
+Result: H1 and H2 are in place. No stop.

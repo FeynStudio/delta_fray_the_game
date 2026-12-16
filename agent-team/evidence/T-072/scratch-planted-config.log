@@ -1,0 +1,60 @@
+Copy (excerpt) of agent-team/evidence/T-072-scratch/planted/planted-config.log from the scratch worktree .worktrees/product-a/T-072-scratch (now removed), made with Read and Write on 2026-12-13. Lines 1-44, 596-597 and 620-632 are copied unchanged; lines 45-595 and 598-619 (one line per unit test, all passing except one skipped) are left out.
+commit: 9cebf7d  branch:   2026-12-14T03:02:39Z
+dirty: yes
+GUARD FAIL [no-silent-catch]: Handle the error or log it with src/log.js
+src/zz-catch-probe.js:5:p.catch(function () {});
+src/zz-catch-probe.js:6:p.catch(function onError(err) {});
+GUARD FAIL [no-silent-catch]: A promise catch must not be empty; handle the error, log it with src/log.js in src/, or write it to stderr elsewhere
+src/zz-catch-probe.js:1:p.catch(() => {});
+src/zz-catch-probe.js:2:p.catch((e) => {});
+src/zz-catch-probe.js:3:p.catch(e => { });
+src/zz-catch-probe.js:4:p.catch(async () => {});
+src/zz-catch-probe.js:5:p.catch(function () {});
+src/zz-catch-probe.js:6:p.catch(function onError(err) {});
+src/zz-catch-probe.js:7:p?.catch(() => {});
+src/zz-catch-probe.js:8:p.catch( ( { message } ) => {} );
+src/zz-catch-probe.js:9:p.catch ( () => {} );
+scripts/zz-catch-probe.mjs:1:p.catch(() => {});
+scripts/zz-catch-probe.mjs:2:p.catch((e) => {});
+scripts/zz-catch-probe.mjs:3:p.catch(e => { });
+scripts/zz-catch-probe.mjs:4:p.catch(async () => {});
+scripts/zz-catch-probe.mjs:5:p.catch(function () {});
+scripts/zz-catch-probe.mjs:6:p.catch(function onError(err) {});
+scripts/zz-catch-probe.mjs:7:p?.catch(() => {});
+scripts/zz-catch-probe.mjs:8:p.catch( ( { message } ) => {} );
+scripts/zz-catch-probe.mjs:9:p.catch ( () => {} );
+tests/zz-catch-probe.js:1:p.catch(() => {});
+tests/zz-catch-probe.js:2:p.catch((e) => {});
+tests/zz-catch-probe.js:3:p.catch(e => { });
+tests/zz-catch-probe.js:4:p.catch(async () => {});
+tests/zz-catch-probe.js:5:p.catch(function () {});
+tests/zz-catch-probe.js:6:p.catch(function onError(err) {});
+tests/zz-catch-probe.js:7:p?.catch(() => {});
+tests/zz-catch-probe.js:8:p.catch( ( { message } ) => {} );
+tests/zz-catch-probe.js:9:p.catch ( () => {} );
+sim/zz-catch-probe.mjs:1:p.catch(() => {});
+sim/zz-catch-probe.mjs:2:p.catch((e) => {});
+sim/zz-catch-probe.mjs:3:p.catch(e => { });
+sim/zz-catch-probe.mjs:4:p.catch(async () => {});
+sim/zz-catch-probe.mjs:5:p.catch(function () {});
+sim/zz-catch-probe.mjs:6:p.catch(function onError(err) {});
+sim/zz-catch-probe.mjs:7:p?.catch(() => {});
+sim/zz-catch-probe.mjs:8:p.catch( ( { message } ) => {} );
+sim/zz-catch-probe.mjs:9:p.catch ( () => {} );
+FAIL guards
+PASS lint
+ℹ node --check ran on sim/balance.mjs
+ℹ node --check ran on sim/zz-catch-probe.mjs
+ℹ tests 569
+ℹ suites 1
+ℹ pass 568
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 16796.1485
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL

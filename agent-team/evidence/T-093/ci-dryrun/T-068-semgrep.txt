@@ -1,0 +1,18 @@
+Command: gh run view --job 150439211250 --log
+Run 48914870656 (task/T-068-blank-check-file-name, pull request #57), security job databaseId 150439211250 (from T-068-jobs.json).
+Ran from the session's starting folder with no cd, no permission prompt, exit 0.
+The whole log is not saved: it holds the CI runner's home folder and temp paths.
+
+Lines printed: 292 (32.3 KB).
+Cut off: gh printed the whole job (the last lines are the "Complete job" lines "Cleaning up orphan processes" and the Node.js 20 warning). The Bash tool, however, did not show it inline: it said "Output too large (32.3KB)", showed a 2 KB preview, and stored the full output in a file of the agent session, which was then searched with the Grep tool. See report.txt.
+Step names: every line of this log is prefixed "security<TAB>UNKNOWN STEP<TAB>", so the semgrep lines were found by their text, as the brief foresaw. The step conclusion is taken from T-068-jobs.json.
+
+Lines as printed (log lines 180, 208, 209, 210; tabs kept):
+security	UNKNOWN STEP	2026-12-12T01:45:33.9665993Z ##[group]Run pipx run semgrep scan --config p/default --config p/owasp-top-ten --error --metrics=off --exclude 'agent-team/**/*.md'
+security	UNKNOWN STEP	2026-12-12T01:45:56.4681599Z  • Findings: 0 (0 blocking)
+security	UNKNOWN STEP	2026-12-12T01:45:56.4681943Z  • Rules run: 262
+security	UNKNOWN STEP	2026-12-12T01:45:56.4682259Z  • Targets scanned: 2068
+(log line 181 repeats the pipx command wrapped in ANSI colour escape codes; not copied because of the escape bytes.)
+
+CI semgrep line as a reviewer would write it (H2b):
+CI semgrep: run 48914870656 on 8d5a8cd, Static analysis success, Findings: 0 (0 blocking), Rules run: 262

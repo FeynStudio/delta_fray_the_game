@@ -87,6 +87,9 @@ async function launchBrowser(exe, profile) {
   await cdp.ready;
 
   return {
+    async version() {
+      return (await cdp.send('Browser.getVersion')).product;
+    },
     async open(url, { width, height, dpr }) {
       const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
       const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
@@ -695,6 +698,8 @@ try {
   if (!exe) throw new Error('No Chrome or Edge found; set CHROME_PATH to a Chromium-based browser');
   server = await startServer(ROOT, 0);
   browser = await launchBrowser(exe, profile);
+  const plain = (s) => String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
+  process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
   result = await FEATURES[feature](browser, `${server.url}/index.html?debug=1`, shots);
 } catch (e) {
   result = { error: e.message };
@@ -703,7 +708,12 @@ try {
 } finally {
   await browser?.close();
   await server?.close();
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  } catch (e) {
+    code = 1;
+    process.stderr.write(`smoke: browser profile folder ${basename(profile)} not removed (${e.code})\n`);
+  }
 }
 
 mkdirSync(dirname(resolve(out)), { recursive: true });
