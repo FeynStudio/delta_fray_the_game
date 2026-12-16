@@ -1,0 +1,31 @@
+T-080 path-filter probes (Done-when 5), for the security reviewer. Every run: <scratch> with the proposed verify.sh, `./scripts/verify.sh T-080-scratch --feature config --label <label> --test <value>`; full commands and outputs in scratch-runs.txt.
+
+Kind                        Value used (label)                                                      Result
+encoded separators          tests%2Fflash-rate.test.js (rej-5)                                      refused
+encoded separators          tests/..%2Fflash-rate.test.js (rej-6)                                   refused
+case variant, prefix        Tests/flash-rate.test.js (rej-9)                                        refused
+case variant, suffix        tests/flash-rate.TEST.JS (rej-10)                                       refused
+case variant, file name     tests/FLASH-RATE.test.js (case-upper)                                   ACCEPTED, ran tests/flash-rate.test.js (known limit, feature-map-line.txt)
+8.3 short name              tests/FLASH-~1.JS (rej-11)                                              refused
+NTFS stream name            'tests/flash-rate.test.js::$DATA' (rej-12)                              refused
+.. parts                    ../tests/flash-rate.test.js (rej-1)                                     refused
+.. parts                    tests/../tests/flash-rate.test.js (rej-2)                               refused
+. part                      agent-team/evidence/T-080-scratch/./probe/named.test.js (rej-16)        refused
+absolute path               C:/Projects/my_ai_agent_company/.worktrees/product-a/T-080-scratch/tests/flash-rate.test.js (rej-3)   refused
+backslash                   'tests\flash-rate.test.js' (rej-4)                                      refused
+another task's folder       agent-team/evidence/T-080-other/probe/named.test.js (rej-15)            refused (that folder does not exist, so the run alone does not show which rule refused it; by reading, the literal prefix test fails first)
+subfolder of tests/         tests/sub/flash-rate.test.js (rej-7)                                    refused
+missing file                tests/none.test.js (rej-8)                                              refused
+not a test file             tests/package.json (rej-13)                                             refused
+file outside both forms     scripts/no-comments.mjs (rej-14)                                        refused
+empty value                 --test '' (rej-17)                                                      refused
+no value                    --test as the last argument (rej-18)                                    refused
+given twice                 --test tests/flash-rate.test.js --test tests/config.test.js (rej-19)    refused
+allowed, tests/ form        tests/flash-rate.test.js (named-pass)                                   accepted, PASS
+allowed, evidence form      agent-team/evidence/T-080-scratch/probe/named.test.js (named-fail)      accepted, FAIL (probe has one failing test)
+
+Every refused run: the run log and terminal hold "FAIL named test (path not allowed)", the value is not in the log (Grep), no *-test-*.log was written (Glob), and RESULT is FAIL with every other step still run.
+
+Links: not probed. No command on this task's allow list makes a symbolic link or junction safely, and `git worktree remove --force` over a junction is not a step the brief will risk. By reading: `[ -L "$TEST" ]` refuses a link only as the last part; a folder link or junction earlier in an allowed path is followed (known limit).
+
+Platform: Windows only (Windows 11 Pro 10.0.26300, from the session environment). node --version: not recorded (the verify.sh logs do not print it, and `node --version` is not on this task's command list).

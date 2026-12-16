@@ -1,0 +1,43 @@
+T-086 precheck (Done-when 1), 2026-12-13
+BASE: f6a60d5 (origin/master after git fetch origin; worktree created with git worktree add -b task/T-086-brief-approval-check origin/master)
+
+Glob tests/brief-approval.test.js on BASE: No files found.
+Read scripts/verify.sh on BASE: line 47 is the check named "unit tests"; it runs node --test over tests/*.test.js (nullglob, fails on an empty list).
+
+READY briefs on BASE (Grep, case-insensitive, ^Status: READY over agent-team/tasks/): 20
+Approval form: auto = "Approval: auto: passes all checks, phase <digits>"; human-request = "Approval: human request in session, YYYY-MM-DD"; other = anything else.
+Tag = a "- Decided by human in session, <date>:" line in the brief's ## Decisions. inDEC = the line without "- " is a whole line of agent-team/DECISIONS.md (DECISIONS line number given). Tag text is not copied here (Done-when 6).
+
+T-072  other  Created 2026-12-03  tags: 2026-12-11 inDEC yes (325); 2026-12-02 inDEC yes (259, before Created); 2026-12-11 inDEC yes (329); 2026-12-13 inDEC yes (337)  C3: pass
+T-073  other  Created 2026-12-03  tags: 2026-12-11 inDEC yes (325); 2026-12-02 inDEC yes (259, before Created)  C3: pass
+T-074  other  Created 2026-12-03  tags: 2026-12-11 inDEC yes (331); 2026-12-11 inDEC yes (325)  C3: pass
+T-075  other  Created 2026-12-03  tags: 2026-12-11 inDEC yes (331); 2026-12-11 inDEC yes (325)  C3: pass
+T-076  auto   Created 2026-12-03  tags: 2026-12-02 inDEC no (trailing text; before Created)  C3: pass (auto form)
+T-078  other  Created 2026-12-04  tags: 2026-12-11 inDEC yes (331); 2026-12-11 inDEC yes (325); 2026-12-02 inDEC yes (259, before Created)  C3: pass
+T-079  other  Created 2026-12-04  tags: 2026-12-11 inDEC yes (331); 2026-12-11 inDEC yes (325); 2026-12-02 inDEC yes (259, before Created)  C3: pass
+T-080  other  Created 2026-12-04  tags: 2026-12-11 inDEC yes (325); 2026-12-02 inDEC yes (259, before Created); 2026-12-11 inDEC yes (329)  C3: pass
+T-083  other  Created 2026-12-06  tags: 2026-12-11 inDEC yes (327); 2026-12-06 not compared (a later tag already counts); 2026-12-13 inDEC yes (337)  C3: pass
+T-084  other  Created 2026-12-10  tags: 2026-12-11 inDEC yes (325)  C3: pass
+T-085  other  Created 2026-12-10  tags: 2026-12-11 inDEC yes (325); 2026-12-02 inDEC yes (259, before Created)  C3: pass
+T-086  auto   Created 2026-12-10  tags: 2026-12-02 inDEC yes (259, before Created)  C3: pass (auto form)
+T-087  other  Created 2026-12-10  tags: 2026-12-11 inDEC yes (325)  C3: pass
+T-088  other  Created 2026-12-10  tags: 2026-12-11 inDEC yes (325)  C3: pass
+T-089  other  Created 2026-12-11  tags: 2026-12-11 inDEC yes (331); 2026-12-11 inDEC yes (325)  C3: pass
+T-090  other  Created 2026-12-11  tags: 2026-12-11 inDEC yes (325)  C3: pass
+T-091  other  Created 2026-12-11  tags: 2026-12-11 inDEC yes (325); 2026-12-10 inDEC no (DECISIONS 318 has trailing text; before Created)  C3: pass
+T-092  other  Created 2026-12-11  tags: 2026-12-11 inDEC yes (325); 2026-12-10 inDEC no (before Created)  C3: pass
+T-093  other  Created 2026-12-11  tags: 2026-12-12 inDEC yes (333); 2026-12-11 inDEC yes (329); 2026-12-11 inDEC yes (325); 2026-12-10 inDEC no (before Created)  C3: pass
+T-101  other  Created 2026-12-12  tags: 2026-12-12 inDEC yes (335); 2026-12-13 inDEC yes (337)  C3: pass
+
+Result: every READY brief on BASE passes C3 by this hand check (20 READY). No BLOCKED stop.
+T-068 on BASE: Status DONE (merged in pull request #57), so it is not READY.
+
+T-079 on BASE (C8 expectation): Status READY (not DRAFT), line 3 starts "Approval: human:", Created 2026-12-04,
+tags dated 2026-12-11, 2026-12-11, 2026-12-02. It does NOT match C8 (it is READY and passes C3).
+No DRAFT brief on BASE matches: T-094 to T-100 are DRAFT with "Approval: human:", Created 2026-12-12, and one
+tag dated 2026-12-12 that is a whole line of DECISIONS.md (335), so each would pass C3 if set READY.
+Substitute used in items 2 and 5: T-050.
+  T-050 on BASE: Status DONE, line 3 starts "Approval: human:", Created 2026-11-23,
+  tags: 2026-11-22 inDEC yes (201, before Created); 2026-11-23 inDEC no (DECISIONS 203 is a longer line).
+  With line 2 set to "Status: READY" it fails C3: one tag is before Created, the other is not a DECISIONS line.
+  Owner choice: T-050 is DONE, not DRAFT. It is the closest match on BASE (Approval: human:, a tag dated before Created that is in DECISIONS), and its Status line is only scratch-edited and reverted, never committed.

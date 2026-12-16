@@ -1,0 +1,51 @@
+T-080 proposed.diff (Done-when 3). BASE 5b77b2f. Copied from the terminal output with the Write tool; Write may drop the trailing space of the last context line (BASE line 48 holds a single space), which is the only difference from the printed output.
+
+$ git -C <wt> diff --no-index --numstat scripts/verify.sh agent-team/evidence/T-080/proposed/scripts/verify.sh
+16	0	{scripts => agent-team/evidence/T-080/proposed/scripts}/verify.sh
+
+$ git -C <wt> diff --no-index scripts/verify.sh agent-team/evidence/T-080/proposed/scripts/verify.sh
+diff --git a/scripts/verify.sh b/agent-team/evidence/T-080/proposed/scripts/verify.sh
+index 39bdc9e..156845d 100644
+--- a/scripts/verify.sh
++++ b/agent-team/evidence/T-080/proposed/scripts/verify.sh
+@@ -3,10 +3,12 @@ set -uo pipefail
+ cd "$(dirname "$0")/.." || exit 2
+ TASK=${1:-adhoc}; shift || true
+ FEATURE=all; LABEL=run
++TEST=; TESTN=0
+ while [ $# -gt 0 ]; do
+   case $1 in
+     --feature) FEATURE=${2:-}; shift 2 || shift;;
+     --label) LABEL=${2:-}; shift 2 || shift;;
++    --test) TEST=${2:-}; TESTN=$((TESTN+1)); shift 2 || shift;;
+     *) shift;;
+   esac
+ done
+@@ -45,6 +47,20 @@ smoke () {
+ check "guards" ./scripts/guards.sh
+ check "lint" bash -c 'shopt -s nullglob; files=(src/*.js tests/*.js scripts/*.mjs); [ ${#files[@]} -gt 0 ] || exit 1; for f in "${files[@]}"; do node --check "$f" || exit 1; done'
+ check "unit tests" bash -c 'shopt -s nullglob; files=(tests/*.test.js); [ ${#files[@]} -gt 0 ] || exit 1; node --test "${files[@]}"'
++if [ "$TESTN" -gt 0 ]; then
++  C='[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-][ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-]*'
++  RT="^tests/${C}\.test\.js$"; RE="^(${C}/)*${C}\.test\.js$"; RP="^${C}$"; PRE="agent-team/evidence/$TASK/"; OK=no
++  [ "$TESTN" = 1 ] && [[ $TEST =~ $RT ]] && OK=yes
++  [ "$TESTN" = 1 ] && [[ $TASK =~ $RP ]] && [ "${TEST:0:${#PRE}}" = "$PRE" ] && [[ ${TEST:${#PRE}} =~ $RE ]] && OK=yes
++  [ "$OK" = yes ] && [ ! -f "$TEST" ] && OK=no
++  [ "$OK" = yes ] && [ -L "$TEST" ] && OK=no
++  if [ "$OK" = yes ]; then
++    NLOG="$OUT/$LABEL-test-$(basename "$TEST" .test.js).log"
++    head -n 2 "$LOG" >"$NLOG"; echo "command: node --test $TEST" >>"$NLOG"
++    if node --test "$TEST" >>"$NLOG" 2>&1; then echo "PASS named test $TEST" | tee -a "$LOG"
++    else echo "FAIL named test $TEST" | tee -a "$LOG"; FAIL=1; fi
++  else echo "FAIL named test (path not allowed)" | tee -a "$LOG"; FAIL=1; fi
++fi
+
+ if want render; then
+   smoke render
+
+Reading: only added lines, 16 (limit 25), 0 deleted. The three message forms are in the added lines exactly as in Coordinator choices: "PASS named test <path>", "FAIL named test <path>", "FAIL named test (path not allowed)" (the refused value is never echoed). The named log is "$OUT/$LABEL-test-<name>.log", starting with the run log's first two lines (head -n 2 "$LOG") and then "command: node --test <path>".
+
+Owner choices inside the brief's rules:
+- The part rule uses spelled-out ASCII letters, not A-Z ranges or [:alnum:], so no locale can widen the set.
+- The <TASK> part of form (E) must itself pass the part rule, and is compared as a literal string prefix (${TEST:0:${#PRE}} = "$PRE"), never as a pattern.
+- The -f and -L tests run only after the value has passed the text rules, so a refused value is never handed to the file system.

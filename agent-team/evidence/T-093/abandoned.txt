@@ -1,0 +1,37 @@
+T-093 Done-when 5: abandoned local-scan work (2026-12-15)
+<old> = the T-093 worktree (branch task/T-093-semgrep-option). <scratch> = the T-093-scratch worktree.
+
+git -C <old> log --oneline -6:
+2253b79 T-093: BLOCKED again, both split scans find blocking findings on BASE
+c911c45 T-093: proposed verify.sh scan split in two runs (human answer 2026-12-14)
+478e2ed T-093: BLOCKED, clean scan finds 5 Markdown findings on Windows
+ee76d51 T-093: proposed verify.sh with --semgrep, precheck and before evidence
+f6a60d5 Merge pull request #65 from FeynStudio/bookkeeping/2026-12-13
+da577c3 T-072, T-083, T-101: READY (human answers 2026-12-13)
+
+git -C <old> status --short:
+(no output: nothing uncommitted)
+
+As expected: ee76d51, 478e2ed, c911c45 and the handoff commit 2253b79 on f6a60d5. <old> and its branch were not changed.
+
+git -C <scratch> log --oneline -1:
+fatal: cannot change to '<scratch>': No such file or directory
+(exit code 128)
+
+git -C <scratch> status --short: not run, the folder does not exist.
+
+git worktree list, before any change (run from the session's starting folder; absolute paths replaced by their folder names):
+product-a (main checkout)  a1d83cc [human/T-093-gh-run-allow]
+bookkeeping                50d5264 [bookkeeping/2026-12-15-4]
+T-073                      3e2dc9e [task/T-073-ban-ts-extensionless]
+T-076                      475be58 [task/T-076-browser-version-log]
+T-080                      1924eed [task/T-080-named-test-log]
+T-086                      c848419 [task/T-086-brief-approval-check]
+T-093                      2253b79 [task/T-093-semgrep-option]
+
+T-093-scratch is not listed and its folder is gone (Glob of the folder found nothing), so it had already been removed before this task started. T-093 is still listed.
+The scratch HEAD is not f6a60d5 (there is no scratch worktree), so per Done-when 5 nothing was removed: no git worktree remove was run.
+
+git worktree list, after creating this task's worktree (same form):
+the list above plus
+T-093-ci                   50d5264 [task/T-093-ci-semgrep-read]

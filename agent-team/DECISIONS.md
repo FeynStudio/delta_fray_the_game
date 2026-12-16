@@ -347,3 +347,26 @@ Context: (1) the main session pushed task/T-061-smoke-profile-remove and task/T-
 Merged by the human, 2026-12-14: task/T-061-smoke-profile-remove at 0e78241
 Merged by the human, 2026-12-14: task/T-072-empty-promise-catch at 305cd73
 Merged by the human, 2026-12-14: task/T-083-bash-guard at da9af5a
+Decided by human in session, 2026-12-14: "T-080: accept the runs with the one failure, like T-061. fix bookkeeping push permission."
+Context: T-080 option (b): the before and after runs with the one stale-handoff unit test failure meet Done-when 2 and 11; Status READY for review. Push permission: no settings change; .claude/settings.json already allows `git -C <worktree> push -u origin bookkeeping/*` (the run-task form), and the refused pushes used the unlisted form `git push origin bookkeeping/...`. Not a merge or push approval.
+Decided by human in session, 2026-12-15: "accept both"
+Context: T-065 close. The main session flagged two items from the Done-when 4 record check of 2026-12-02: (1) T-059 and T-064 Review round 1 approved after a refused negative-control rerun, citing the owner's verify.sh logs and a reading of the test code as the allowed form; (2) three refusal records shortened the command with "..." (T-059 Issue 6, T-063 Issue 10, T-064 Issue 1). Both accepted as they stand; reviewer.md and security-reviewer.md are not changed. T-065 Status set to DONE. Not a merge or push approval.
+Decided by human in session, 2026-12-15: "PR#76 merged. "left for triage" is approval to brief. T-073 choose option a. push T-076 and i will merge PR."
+Context: (1) PR #76 (triage 2026-12-15) merged. (2) "left for triage" (2026-12-12 item 7) is approval to brief: T-107 and T-109 set to READY; T-108, T-110 and T-111 stay READY. (3) T-073 option (a): the reviewer rerun of Done-when 6 is waived, as for T-061 and T-072; Status IN REVIEW; the handoff hash mismatch is left. (4) The main session pushed task/T-076-browser-version-log (475be58) and opened PR #77; its only conflict is agent-team/tasks/T-076.md, where master's copy is a superset. Not a merge approval.
+Merged by the human, 2026-12-15: bookkeeping/2026-12-15-2 (PR #76) at ea5eadd
+Decided by human in session, 2026-12-15: "T-084 done. T-087 done. T-093 H1 and H2 completed."
+Context: T-084 H1, T-087 H1 and H2, T-093 H1 and H2 made by the human in the workspace .claude/ files and product .claude/settings.json. Checked by the main session: all present; owner.md lines 14-15 keep literal backslashes before backticks (to remove); T-093 H1 not yet committed or merged on master. Not a merge approval.
+Decided by human in session, 2026-12-15: "T-087 updated"
+Context: owner.md lines 14-15 fixed by the human (no literal backslashes left), checked by the main session. Not a merge approval.
+Merged by the human, 2026-12-15: task/T-093-ci-semgrep-read (PR #80) at 47364fa
+Merged by the human, 2026-12-15: task/T-076-browser-version-log (PR #77) at 09ebab0
+Merged by the human, 2026-12-15: task/T-080-named-test-log (PR #82) at f8d2537
+Merged by the human, 2026-12-15: task/T-086-brief-approval-check (PR #83) at 2747d73
+Decided by human in session, 2026-12-15: "fix T-076, T-080, T-084, T-086 and T-093 DONE on a bookkeeping pull request"
+Context: T-076, T-080, T-086 and T-093 were merged on master (merge commits above) but their briefs still said IN REVIEW. T-084 has no task branch or merge; it is closed on the human's 2026-12-15 word "T-084 done" (its changes are in the workspace .claude/ files). All five briefs set to Status: DONE on bookkeeping/2026-12-15-6. Not a merge approval.
+Decided by human in session, 2026-12-16: "T-073 accept owner's negative-control logs and how to fix handoff commit to da9af5a."
+Context: confirms T-073 option (a) of 2026-12-15 (reviewer rerun of Done-when 6 waived; the owner's agent-team/evidence/T-073/negative-controls.txt accepted) and asks for the handoff hash fix. The main session committed 354cdf1 on task/T-073-ban-ts-extensionless, so agent-team/evidence/T-073/handoff.md names da9af5a (first-parent rule of scripts/handoff-check.mjs), and updated the T-073 brief's ## Handoff to match. T-073 stays IN REVIEW until the human merges the task branch and copies the proposed files in. Not a merge or push approval.
+Decided by human in session, 2026-12-16: "ready briefs T-113 to T-116"
+Context: build go-ahead for T-113, T-114, T-115 and T-116 (Status set to READY). Route A files still need the human's copy step. Not a merge or push approval.
+Decided by human in session, 2026-12-16: "(a) f4f568d run alone (Recommended)"
+Context: answers T-113 Q1 with option (a): the f4f568d `--label before` run alone counts as T-061's Done-when 2; before-2 (85f4e86) is supporting evidence. T-113 makes the 2026-12-11 T-061 context in this file and in agent-team/tasks/T-061.md read that way. Not a merge or push approval.

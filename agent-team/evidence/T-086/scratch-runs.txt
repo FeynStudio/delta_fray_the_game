@@ -1,0 +1,23 @@
+T-086 scratch runs (Done-when 2 and 5)
+Scratch brief: T-050 in place of T-079 (T-079 is READY on BASE and passes C3; see precheck.txt). Edit: line 2 "Status: DONE" -> "Status: READY", made with the Edit tool in the task worktree only, never staged or committed.
+
+Done-when 2 (BASE f6a60d5)
+- before: dirty: no, RESULT: PASS (before/before-config.log; unit tests: tests 569, pass 568, skipped 1, fail 0)
+- scratch edit of T-050 line 2 made
+- before-ready: dirty: no, RESULT: PASS (before-ready/before-ready-config.log). On BASE nothing refuses a READY brief with a failed check.
+- revert: git -C <wt> checkout -- agent-team/tasks/T-050.md
+- git -C <wt> status --short then printed exactly one line:
+    ?? agent-team/evidence/T-086/
+  That is this task's own untracked evidence folder (not yet committed at that point); no change to agent-team/tasks/T-050.md or any other tracked file was listed.
+
+Done-when 5 (code commit c848419)
+- scratch edit of T-050 line 2 made
+- neg-ready: dirty: no, FAIL unit tests, RESULT: FAIL (neg-ready/neg-ready-config.log)
+  - the log holds "T-050.md: READY without a tagged human go-ahead" (in the deepEqual diff and the actual: line)
+  - no other brief name appears with that reason (the failing list has one entry)
+  - diagnostic: "checked 101 briefs, 21 with Status READY" (20 READY on BASE plus the scratch T-050)
+  - unit tests: tests 588, pass 586, fail 1, skipped 1
+- revert: git -C <wt> checkout -- agent-team/tasks/T-050.md
+- git -C <wt> status --short then printed exactly one line:
+    ?? agent-team/evidence/T-086/
+  Again only the untracked evidence folder; T-050.md was restored.

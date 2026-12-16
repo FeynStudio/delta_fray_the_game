@@ -1,0 +1,69 @@
+T-076 scope, saved before the last commit (branch head 977a13d, BASE aac903b)
+
+git -C <worktree> diff --stat aac903b
+ agent-team/evidence/T-076/after/after-input.log    | 827 ++++++++++++++++++++
+ agent-team/evidence/T-076/after/after-render.log   | 827 ++++++++++++++++++++
+ agent-team/evidence/T-076/after/after-turns.log    | 829 +++++++++++++++++++++
+ .../T-076/after/input-smoke-direction-backward.png | Bin 0 -> 26958 bytes
+ .../evidence/T-076/after/input-smoke-direction.png | Bin 0 -> 27080 bytes
+ .../evidence/T-076/after/input-smoke-power.png     | Bin 0 -> 25212 bytes
+ agent-team/evidence/T-076/after/input-smoke.json   |  12 +
+ agent-team/evidence/T-076/after/input-smoke.png    | Bin 0 -> 25597 bytes
+ .../after/render-smoke-negative-score-1000.png     | Bin 0 -> 42538 bytes
+ .../T-076/after/render-smoke-negative-score.png    | Bin 0 -> 24806 bytes
+ .../T-076/after/render-smoke-title-ship.png        | Bin 0 -> 27176 bytes
+ agent-team/evidence/T-076/after/render-smoke.json  |  12 +
+ agent-team/evidence/T-076/after/render-smoke.png   | Bin 0 -> 25212 bytes
+ .../T-076/after/turns-smoke-backward-end.png       | Bin 0 -> 25593 bytes
+ .../T-076/after/turns-smoke-backward-mid.png       | Bin 0 -> 25422 bytes
+ .../evidence/T-076/after/turns-smoke-explosion.png | Bin 0 -> 25382 bytes
+ agent-team/evidence/T-076/after/turns-smoke.json   |   7 +
+ agent-team/evidence/T-076/after/turns-smoke.png    | Bin 0 -> 24565 bytes
+ agent-team/evidence/T-076/after/turns.json         |  30 +
+ agent-team/evidence/T-076/before/before-render.log | 826 ++++++++++++++++++++
+ .../before/render-smoke-negative-score-1000.png    | Bin 0 -> 42538 bytes
+ .../T-076/before/render-smoke-negative-score.png   | Bin 0 -> 24806 bytes
+ .../T-076/before/render-smoke-title-ship.png       | Bin 0 -> 27176 bytes
+ agent-team/evidence/T-076/before/render-smoke.json |  12 +
+ agent-team/evidence/T-076/before/render-smoke.png  | Bin 0 -> 25212 bytes
+ agent-team/evidence/T-076/feature-map-line.txt     |   1 +
+ agent-team/evidence/T-076/line-check.txt           |  30 +
+ agent-team/tasks/T-076.md                          |  12 +-
+ scripts/smoke.mjs                                  |   5 +
+ 29 files changed, 3429 insertions(+), 1 deletion(-)
+
+The shortened ".../" rows are files under agent-team/evidence/T-076/. Only scripts/smoke.mjs, agent-team/tasks/T-076.md and agent-team/evidence/T-076/ appear. This file (scope.txt) is added by the last commit.
+
+git -C <worktree> diff --numstat aac903b -- scripts/smoke.mjs
+5	0	scripts/smoke.mjs
+
+5 added plus 0 deleted = 5 changed lines (limit 25).
+
+git -C <worktree> diff aac903b -- scripts/smoke.mjs
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index e2d0073..36b2f4f 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -87,6 +87,9 @@ async function launchBrowser(exe, profile) {
+   await cdp.ready;
+
+   return {
++    async version() {
++      return (await cdp.send('Browser.getVersion')).product;
++    },
+     async open(url, { width, height, dpr }) {
+       const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+       const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+@@ -695,6 +698,8 @@ try {
+   if (!exe) throw new Error('No Chrome or Edge found; set CHROME_PATH to a Chromium-based browser');
+   server = await startServer(ROOT, 0);
+   browser = await launchBrowser(exe, profile);
++  const plain = (s) => String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
++  process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
+   result = await FEATURES[feature](browser, `${server.url}/index.html?debug=1`, shots);
+ } catch (e) {
+   result = { error: e.message };
+
+No changed import line, no comment, no catch, no console call, no change to findBrowser, fixedShot or the result object.
+
+Latest code commit: git log -1 --format=%h -- . ":(exclude)agent-team" gives 94982d9; the first-parent walk of scripts/handoff-check.mjs (977a13d, 47679e3 touch agent-team only) gives the same 94982d9.

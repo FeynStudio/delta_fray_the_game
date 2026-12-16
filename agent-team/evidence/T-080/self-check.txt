@@ -1,0 +1,22 @@
+T-080 self-check (Done-when 6). Task worktree at commit 501cb09 (proposed file, scratch-logs copies and every evidence file so far committed).
+
+1. Guards
+$ cd <wt> && ./scripts/guards.sh
+(no output; the command completed with exit code 0)
+no-comments, home-paths and conflict-markers read agent-team/evidence/T-080/, including proposed/scripts/verify.sh and scratch-logs/*.log.
+
+2. No comment line in the proposed file
+Grep `^\s*#` over agent-team/evidence/T-080/proposed/scripts/verify.sh:
+1:#!/usr/bin/env bash
+Only line 1, the shebang. (Grep `#` also finds lines 7, 48, 49 and 54, all `$#` or `${#...}` inside code: 7 and 48-49 are BASE lines 6, 46 and 47; 54 is an added line using `${#PRE}`.)
+
+3. Commands in the added lines (proposed.diff, 16 lines)
+- Test brackets: `[ ... ]` and `[[ ... =~ ... ]]` (lines 1, 4, 5, 6, 7 of the added block).
+- Shell keywords around them: `if`, `then`, `else`, `fi`, `&&`, `||`.
+- `case` arm `--test)` in the existing loop. It uses `shift 2 || shift`, written the same way as the existing `--feature` and `--label` arms, as the brief's "one added case arm in the same style as --label" asks; `shift` is the one built-in not named in the Done-when 6 list, and it is the BASE loop's own idiom.
+- `echo` and `tee -a "$LOG"` for the PASS/FAIL lines, `echo ... >>"$NLOG"` for the command line.
+- `head -n 2 "$LOG" >"$NLOG"`.
+- `basename "$TEST" .test.js` inside `$( )` for the log name.
+- `node --test "$TEST"` with `>>"$NLOG" 2>&1`.
+- Variable assignments: TEST, TESTN (arithmetic `$((TESTN+1))`), C, RT, RE, RP, PRE, OK, NLOG, FAIL.
+No other command (no bash -c, eval, cd, rm, cp, grep, sed, realpath or readlink).

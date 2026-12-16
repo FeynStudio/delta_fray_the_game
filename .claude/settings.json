@@ -12,6 +12,7 @@
       "Bash(npm ci)", "Bash(node --test *)", "Bash(node scripts/*)",
       "Bash(git fetch origin)", "Bash(git remote get-url origin)",
       "Bash(gh pr list --head * --state open)", "Bash(gh pr create --base master --head task/* --title * --body *)", "Bash(gh pr create --base master --head bookkeeping/* --title * --body *)",
+      "Bash(gh run list --branch task/* --json *)", "Bash(gh run view * --json *)", "Bash(gh run view --job * --log)", "Bash(gh run watch * --exit-status)",
       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* status *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* diff *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* log *)",
       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* show *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* rev-parse *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* merge-base *)",
       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* ls-files *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* check-attr *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* hash-object *)",
