@@ -746,3 +746,7 @@ Moved from BACKLOG.md on 2026-12-17 (T-108 closed, human message "T-108 merged")
 Moved from BACKLOG.md on 2026-12-17 (T-113 closed, human message "T-113 merged"):
 
 - Make the T-061 entry in agent-team/DECISIONS.md and the brief's Decisions line agree on whether before-2 is part of what counts as Done-when 2 (from T-061 night shift 2026-12-11; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-113 CLOSED 2026-12-17: T-113 merged (pull request #104, merge 9c75d4c).
+
+Moved from BACKLOG.md on 2026-12-17 (T-107 closed, human message "T-107 merged"):
+
+- Pin the position of T-059's template line (directly after `- [ ] [Observable check 2]`) in tests/template-fixed-text.test.js, as FEATURE_MAP describes, since test a only checks that it is inside "## Done when" (from T-059 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-107 CLOSED 2026-12-17: T-107 merged (pull request #106, merge f52000b).
