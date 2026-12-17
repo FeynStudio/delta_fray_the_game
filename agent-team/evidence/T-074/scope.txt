@@ -1,0 +1,21 @@
+Copied from tool output, 2026-12-17, taken just before the last commit, in the worktree of task/T-074-no-tracked-programs.
+
+$ git -C <your worktree path> diff --stat 1b56bda
+ agent-team/evidence/T-074/apply-steps.txt          |  19 +
+ agent-team/evidence/T-074/before/before-config.log | 864 +++++++++++++++++++++
+ agent-team/evidence/T-074/before/config.json       |  11 +
+ agent-team/evidence/T-074/feature-map-line.txt     |   1 +
+ agent-team/evidence/T-074/guard.probe.mjs          | 143 ++++
+ agent-team/evidence/T-074/precheck.txt             |  17 +
+ agent-team/evidence/T-074/probes.txt               |  47 ++
+ agent-team/evidence/T-074/proposed.diff            |  20 +
+ .../evidence/T-074/proposed/scripts/guards.sh      |  75 ++
+ agent-team/evidence/T-074/self-check.txt           |  12 +
+ agent-team/evidence/T-074/size.txt                 |   4 +
+ 11 files changed, 1213 insertions(+)
+
+Only files under agent-team/evidence/T-074/ (BASE 1b56bda). scripts/guards.sh and every other file are unchanged. The last commit adds only agent-team/evidence/T-074/after/ (the after verify.sh run, untracked when this was taken, so not in the list above), this scope.txt and the updated self-check.txt, all under agent-team/evidence/T-074/. agent-team/tasks/T-074.md is not changed on this branch: the main session writes the Handoff on the bookkeeping branch.
+
+Latest code commit (first-parent, touching a path outside agent-team/), from git -C <your worktree path> log --first-parent --oneline -3 -- . ":(exclude)agent-team/*":
+eeab2d5 Applying T-072
+This branch adds no code commit; its commits touch agent-team/evidence/T-074/ only.

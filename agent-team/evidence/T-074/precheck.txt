@@ -1,0 +1,17 @@
+Copied from tool output, 2026-12-17, in the worktree of task/T-074-no-tracked-programs.
+
+BASE: 1b56bda (origin/master after git fetch origin; Merge pull request #111 from FeynStudio/bookkeeping/2026-12-17-4)
+Branch: task/T-074-no-tracked-programs
+
+$ git -C <your worktree path> log --oneline -5
+1b56bda Merge pull request #111 from FeynStudio/bookkeeping/2026-12-17-4
+124f6d2 T-074: READY
+26157a5 Merge pull request #110 from FeynStudio/bookkeeping/2026-12-17-3
+d774080 Merge branch 'master' into bookkeeping/2026-12-17-3
+eeab2d5 Applying T-072
+
+$ git -C <your worktree path> diff --no-index scripts/guards.sh agent-team/evidence/T-072/proposed/scripts/guards.sh
+(no output, exit 0: T-072's replacement guards.sh is applied on BASE)
+
+$ git -C <your worktree path> ls-files -- ":(icase)*.exe" ":(icase)*.com" ":(icase)*.bat" ":(icase)*.cmd"
+(no output: no tracked .exe, .com, .bat or .cmd file on BASE)
