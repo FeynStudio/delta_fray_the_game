@@ -423,3 +423,5 @@ Context: the human merged task/T-112-feature-map-first-capture (pull request #10
 Merged by the human, 2026-12-17: task/T-116-feature-map-dup-t057 (PR #109) at 34d191e
 Decided by human in session, 2026-12-17: "T-116 merged"
 Context: the human merged task/T-116-feature-map-dup-t057 (pull request #109, merge 34d191e); the branch is an ancestor of origin/master. Status DONE. The BACKLOG item that T-116 briefed is archived.
+Decided by human in session, 2026-12-17: "Apply T-072 first (Recommended)"
+Context: T-074 run. The owner reported BLOCKED: T-072's replacement scripts/guards.sh was never applied to master (last guards.sh commit 51d5763), and T-074 must build on it (T-073 did not change guards.sh). The human applies T-072 by its apply-steps.txt first; T-074 is BLOCKED until then and is re-run cut from the new master. Not a merge or push approval.
