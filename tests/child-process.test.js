@@ -43,6 +43,8 @@ const CLEAN = [
   ['a callback as fourth argument', one("execFile('git', args, { cwd: '.' }, (error, out) => done(out));\n")],
   ['/re/.' + EX + '(x) and obj.' + EX + '(x)', { 'tests/a.js': 'const m = /a(b)/.' + EX + '(x);\nconst n = obj.' + EX + '(x);\n' }],
   ['the smoke exception once in scripts/smoke.mjs', one("const proc = spawn(exe, [\n  '--headless',\n], { stdio: ['ignore', 'ignore', 'pipe'] });\nconst o = { spawn: 1 };\n", 'spawn', 'scripts/smoke.mjs')],
+  ['the full System32 path of tasklist', one("execFileSync('C:\\\\Windows\\\\System32\\\\tasklist.exe', []);\n", 'execFileSync')],
+  ['the full System32 path in upper case', one("execFileSync('C:\\\\WINDOWS\\\\SYSTEM32\\\\TASKLIST.EXE', []);\n", 'execFileSync')],
 ];
 
 const FLAGGED = [
@@ -81,6 +83,13 @@ const FLAGGED = [
   ['a second spawn(exe, in scripts/smoke.mjs', one('spawn(exe, []);\nspawn(exe, []);\n', 'spawn', 'scripts/smoke.mjs'), ['scripts/smoke.mjs:3: command']],
   ['spawn(exe, in another file', one('spawn(exe, []);\n', 'spawn', 'scripts/other.mjs'), ['scripts/other.mjs:2: command']],
   ['spawn(exe, [], { ' + SH + ': true }) in scripts/smoke.mjs', one('spawn(exe, [], { ' + SH + ': true });\n', 'spawn', 'scripts/smoke.mjs'), ['scripts/smoke.mjs:2: ' + SH]],
+  ['a bare tasklist', one("execFile('tasklist', []);\n"), ['tests/a.js:2: system']],
+  ['a bare TaskKill.EXE', one("execFile('TaskKill.EXE', []);\n"), ['tests/a.js:2: system']],
+  ['a forward-slash System32 path', one("execFile('C:/Windows/System32/tasklist.exe', []);\n"), ['tests/a.js:2: system']],
+  ['a SysWOW64 path', one("execFile('C:\\\\Windows\\\\SysWOW64\\\\tasklist.exe', []);\n"), ['tests/a.js:2: system']],
+  ['a relative .\\where.exe', one("execFile('.\\\\where.exe', []);\n"), ['tests/a.js:2: system']],
+  ['an escaped task\\x6cist', one("execFile('task\\x6cist', []);\n"), ['tests/a.js:2: system']],
+  ['a %SystemRoot% path', one("execFile('%SystemRoot%\\\\System32\\\\tasklist.exe', []);\n"), ['tests/a.js:2: system']],
 ];
 
 for (const [name, files] of CLEAN) {
@@ -90,6 +99,12 @@ for (const [name, files] of CLEAN) {
 for (const [name, files, want] of FLAGGED) {
   test(`checkTree flags ${name}`, () => assert.deepEqual(found(files), want));
 }
+
+test('checkTree flags every name in the system tool list given by bare name', () => {
+  const tools = ['attrib', 'certutil', 'chcp', 'clip', 'cmd', 'cscript', 'findstr', 'forfiles', 'hostname', 'icacls', 'ipconfig', 'mshta', 'netsh', 'netstat', 'ping', 'reg', 'regsvr32', 'robocopy', 'rundll32', 'sc', 'schtasks', 'systeminfo', 'taskkill', 'tasklist', 'timeout', 'where', 'whoami', 'wscript', 'wsl', 'xcopy'];
+  const files = Object.fromEntries(tools.map((tool) => [`tests/${tool}.js`, imp('execFile') + `execFile('${tool}', []);\n`]));
+  assert.deepEqual(found(files), tools.map((tool) => `tests/${tool}.js:2: system`).sort());
+});
 
 test('checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else', () => {
   const body = BAD['tests/a.js'];

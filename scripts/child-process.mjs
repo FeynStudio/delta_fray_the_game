@@ -12,6 +12,7 @@ const SPECIFIERS = [MODULE, SPECIFIER];
 const ALLOWED = ['spawn', 'spawnSync', 'execFile', 'execFileSync'];
 const BANNED = ['exec', 'execSync'];
 const EXCEPTION = { file: 'scripts/smoke.mjs', name: 'spawn', command: 'exe' };
+const SYSTEM = ['attrib', 'certutil', 'chcp', 'clip', 'cmd', 'cscript', 'findstr', 'forfiles', 'hostname', 'icacls', 'ipconfig', 'mshta', 'netsh', 'netstat', 'ping', 'reg', 'regsvr32', 'robocopy', 'rundll32', 'sc', 'schtasks', 'systeminfo', 'taskkill', 'tasklist', 'timeout', 'where', 'whoami', 'wscript', 'wsl', 'xcopy'];
 const SHELL = 'shell';
 const OPENERS = ['(', '[', '{', '${'];
 const CLOSERS = [')', ']', '}'];
@@ -181,6 +182,11 @@ function checkText(file, text) {
     const exception = !excepted && file === EXCEPTION.file && token.value === EXCEPTION.name && first.length === 1 && is(first[0], 'name', EXCEPTION.command);
     if (exception) excepted = true;
     else if (!literal && !execPath) add(token.line, 'command');
+    if (literal) {
+      const value = first[0].value;
+      const tool = value.split(/[/\\:]/).pop().toLowerCase().replace(/\.(exe|com)$/, '');
+      if (SYSTEM.includes(tool) && value.toLowerCase() !== 'c:\\windows\\system32\\' + tool + '.exe') add(token.line, 'system');
+    }
     const inside = tokens.slice(at + 2, end);
     const keyed = (value) => inside.some((t) => (t.type === 'name' || t.type === 'str' || t.type === 'tpl') && t.value === value);
     if (keyed(SHELL)) add(token.line, 'shell');
