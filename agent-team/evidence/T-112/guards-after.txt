@@ -1,0 +1,6 @@
+T-112 guards on the final code state
+
+Command: cd <your worktree path> && ./scripts/guards.sh
+Branch head when run: ae8d018 (latest code commit f52000b; the branch changes only agent-team/ files)
+Output: none
+Exit code: 0
