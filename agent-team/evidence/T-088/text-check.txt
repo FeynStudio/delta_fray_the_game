@@ -1,0 +1,12 @@
+T-088 text check, Grep tool, file agent-team/FEATURE_MAP.md on the branch head (task/T-088-feature-map-hb4-gate), 2026-12-16
+
+Search 1, old text, literal:
+  in the HB4 gate, branches not named task/T-###-... stay in paths mode;
+Result: No matches found (0 occurrences in agent-team/FEATURE_MAP.md)
+
+Search 2, start of the new text:
+  in the HB4 gate as amended on 2026-12-06
+Result: 1 occurrence, line 103 (agent-team/FEATURE_MAP.md:103, the "- Merge eligibility check (T-063):" entry)
+
+On BASE (961c39d) the old text occurred exactly once, on line 103, in the Known limits list of the same entry.
+git diff --numstat of the edit before commit: 1	1	agent-team/FEATURE_MAP.md
