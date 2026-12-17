@@ -1,0 +1,30 @@
+T-112 precheck on BASE (Grep-tool and Glob-tool results; files given repo-relative)
+
+(a) BASE
+git rev-parse HEAD on task/T-112-feature-map-first-capture right after creation from origin/master:
+60976c92de1ea1e3bb5f357a364d4db0185bd0e3
+(60976c9 Merge pull request #107 from FeynStudio/task/T-109-feature-map-smoke-remove)
+
+(b) Grep of scripts/smoke.mjs for "--disable-accelerated-2d-canvas": exactly one line
+scripts/smoke.mjs:62:    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-accelerated-2d-canvas', 'about:blank',
+
+(c) agent-team/FEATURE_MAP.md
+- Grep for "disable-accelerated": No matches found
+- Grep for "naming the capture (T-068).": 1 match, line 117
+- Grep for "naming the capture \(T-068\)\.$" (anchored at line end): 1 match, line 117, so the match is at the end of the line
+- Grep for "^  - Fixed-clock captures \(T-027\):": 1 match, line 117, so line 117 starts "  - Fixed-clock captures (T-027):"
+- Line 117 ends: "...fail the run with `<file>: page error: ...` (or `<file>: <time-out message>`), naming the capture (T-068)."
+
+(d) Depends on briefs
+Glob on BASE of agent-team/evidence/<task>/*:
+- T-088: 3 files (handoff.md, scope.txt, text-check.txt)
+- T-101: 9 files (after-tests.txt, before-test.txt, feature-map.diff, handoff.md, negative.txt, precheck.txt, report.txt, scope-check.txt, template.diff)
+- T-107: 9 files (after-test.txt, before-gap.txt, feature-map.diff, handoff.md, negative.txt, precheck.txt, report.txt, scope-check.txt, test.diff)
+- T-109: 4 files (handoff.md, precheck.txt, scope.txt, text-check.txt)
+- T-110: T-110 dropped by the human, 2026-12-16 (brief ## Decisions: "drop T-110"); not checked.
+Grep of agent-team/FEATURE_MAP.md (count mode, then content mode with only-matching):
+- "in the HB4 gate as amended on 2026-12-06" (T-088): 1 match, line 103
+- "Template process rules check (T-101)" (T-101): 1 match, line 109
+- "not removed (" (T-109): 1 match, line 91
+
+Result: every precheck holds on BASE.
