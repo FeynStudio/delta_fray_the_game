@@ -1,0 +1,11 @@
+T-116 text check (Done-when 2), agent-team/FEATURE_MAP.md at the branch head after the edit
+
+Grep tool, pattern "- Brief template check \(T-057\):", content mode with line numbers
+agent-team/FEATURE_MAP.md:105:[long matching line]
+Result: exactly one line.
+
+Grep tool, pattern "^- Brief template check \(T-057\):.*exactly once \(T-070\)", count mode
+agent-team/FEATURE_MAP.md:1
+Result: the one remaining line contains "exactly once (T-070)".
+
+Line 106, the older copy without "(T-070)", is gone; line 105 is unchanged. Line 106 now holds the ".semgrepignore line endings (T-067)" entry that followed it on BASE.
