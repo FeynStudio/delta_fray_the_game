@@ -1,0 +1,16 @@
+T-112 text check of agent-team/FEATURE_MAP.md on the branch head after the edit (Grep-tool results, content mode with only-matching and line numbers unless noted)
+
+1. "naming the capture (T-068). The smoke browser starts with `--disable-accelerated-2d-canvas`"
+agent-team/FEATURE_MAP.md:117:naming the capture (T-068). The smoke browser starts with `--disable-accelerated-2d-canvas`
+-> one match, line 117
+
+2. "and the 12 pictures stay byte-identical (T-069)." searched anchored at line end ("...\(T-069\)\.$")
+agent-team/FEATURE_MAP.md:117:and the 12 pictures stay byte-identical (T-069).
+-> one match, line 117, at its end
+
+3. "disable-accelerated" (count mode)
+agent-team/FEATURE_MAP.md:1
+-> exactly one match in the whole file (line 117)
+
+Line 117 is the entry line: "^  - Fixed-clock captures \(T-027\):" finds
+agent-team/FEATURE_MAP.md:117:  - Fixed-clock captures (T-027):
