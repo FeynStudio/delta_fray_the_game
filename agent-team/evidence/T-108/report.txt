@@ -1,0 +1,15 @@
+T-108 report, 2026-12-17
+
+BASE: 2f15d6611195ab384dcb37057a3ce509c83a891f (short 2f15d66), origin/master after git fetch origin; HEAD equal to it at the master-check run (precheck.txt).
+Source merge commits confirmed in BASE by merge-base: a2b9f23 (T-059), eac1976 (T-062), 50fc5a6 (T-064).
+T-101's tests/template-process-rules.test.js is on BASE (information only); it ran in the same verify.sh unit-test step and passed, but it is not one of the four files this task checks.
+
+master-check run (verify.sh T-108 --feature config --label master-check, before any commit): exit 0; line 1 `commit: 2f15d66  branch: task/T-108-template-tests-together`, line 2 `dirty: no`; PASS guards, PASS lint, PASS unit tests, RESULT: PASS.
+master-check unit-test totals as printed: tests 608, pass 605, fail 0 (cancelled 0, skipped 3, todo 0).
+All 14 test names of the four files appear on ✔ lines; no `not ok` or `✖` line (names.txt).
+
+Direct run of the four files in one node --test process: exit 0; tests 14, pass 14, fail 0 (direct-run.txt).
+
+the three template tests and tests/brief-template.test.js pass together on origin/master `2f15d66`
+
+Saved output check: the master-check log was searched for drive paths, worktree paths, user names, home and temp paths and process ids; it holds none (only test names that mention words like Users or template), so it is left as verify.sh wrote it and no line was changed.

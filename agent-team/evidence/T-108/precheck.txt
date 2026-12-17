@@ -1,0 +1,27 @@
+Copied from tool output on 2026-12-17; each output is pasted unchanged under its command. <wt> is the T-108 task worktree.
+
+$ git -C <wt> rev-parse HEAD
+2f15d6611195ab384dcb37057a3ce509c83a891f
+
+$ git -C <wt> rev-parse origin/master
+2f15d6611195ab384dcb37057a3ce509c83a891f
+
+$ git -C <wt> merge-base HEAD a2b9f23
+a2b9f236005e12b1f7ac4530cb33ce6c73e035bc
+
+$ git -C <wt> merge-base HEAD eac1976
+eac1976e6e8237b7ce21b1cca45de118ea243d73
+
+$ git -C <wt> merge-base HEAD 50fc5a6
+50fc5a604f383db6bdcb45507139406c6068f737
+
+Glob tool on BASE, pattern {tests/brief-template.test.js,tests/template-fixed-text.test.js,tests/template-child-process.test.js,tests/template-decisions.test.js,tests/template-process-rules.test.js,agent-team/tasks/T-108.md}, path <wt>:
+<wt>\agent-team\tasks\T-108.md
+<wt>\tests\brief-template.test.js
+<wt>\tests\template-child-process.test.js
+<wt>\tests\template-decisions.test.js
+<wt>\tests\template-fixed-text.test.js
+<wt>\tests\template-process-rules.test.js
+
+Result: HEAD and origin/master are the same hash (BASE 2f15d66); each merge-base starts with the commit named, so a2b9f23 (T-059), eac1976 (T-062) and 50fc5a6 (T-064) are in BASE; the four test files and agent-team/tasks/T-108.md exist.
+Information only: tests/template-process-rules.test.js (T-101) exists on BASE.
