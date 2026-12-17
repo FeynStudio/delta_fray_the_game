@@ -1,0 +1,38 @@
+Copied from the tool output on 2026-12-17: node --test <wt>/tests/semgrepignore-check.test.js (exit 0)
+
+✔ a. the real repo root gives no finding (43.9312ms)
+✔ b. the approved lines with LF or CRLF line ends give no finding (2.7479ms)
+✔ c. a 21st line tests/ gives not approved and tests entry at line 21 (0.3442ms)
+✔ d. the extra line "/tests/" gives tests entry (0.1964ms)
+✔ d. the extra line "**/test/**" gives tests entry (0.1632ms)
+✔ d. the extra line "TESTS" gives tests entry (0.1125ms)
+✔ d. the extra line " tests/ " gives tests entry (0.091ms)
+✔ d. the extra line "test/*" gives tests entry (0.0819ms)
+✔ d. the extra line "**/**/tests/*" gives tests entry (0.1358ms)
+✔ d. the extra line "//test" gives tests entry (0.144ms)
+✔ d. the extra line "test" gives tests entry (0.0825ms)
+✔ d. lines that only look like tests are not a tests entry (0.2433ms)
+✔ e. a removed line is not approved from its place to the end (0.1377ms)
+✔ e. two swapped lines are not approved at both places (0.1105ms)
+✔ e. a BOM before line 1 is not approved at line 1 (0.1251ms)
+✔ e. an added blank line is not approved from its place to the end (0.1214ms)
+✔ e. a trailing space on one line is not approved at that line (0.1053ms)
+✔ e. a missing final line feed is fine, a doubled one is an extra line (0.0838ms)
+✔ f. no root file, or a folder named .semgrepignore at the root, gives missing (1.9585ms)
+✔ g. copies below the root in any case and as a folder give copy, sorted by path (3.3011ms)
+✔ g. copies under node_modules and .git give nothing (5.0681ms)
+✔ g. a folder named like a skipped one is still walked (2.5183ms)
+✔ h. a folder link named .semgrepignore gives copy and is not followed (5.0721ms)
+﹣ h. a file link named .semgrepignore gives copy and is not followed (2.4716ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+﹣ h. a file link at the root is missing, not read (1.8789ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+✔ i. report gives no lines and code 0 for no finding (0.1407ms)
+✔ i. report gives the message, then one path:line: rule line per finding in order, and code 1 (0.0969ms)
+✔ j. APPROVED is frozen, holds 20 lines and passes checkLines (0.1738ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 145.7525
