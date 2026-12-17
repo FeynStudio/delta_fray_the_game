@@ -420,3 +420,6 @@ Context: the human merged task/T-109-feature-map-smoke-remove (pull request #107
 Merged by the human, 2026-12-17: task/T-112-feature-map-first-capture (PR #108) at 2e55c69
 Decided by human in session, 2026-12-17: "T-112 merged"
 Context: the human merged task/T-112-feature-map-first-capture (pull request #108, merge 2e55c69); the branch is an ancestor of origin/master. Status DONE. The BACKLOG item that T-112 briefed is archived.
+Merged by the human, 2026-12-17: task/T-116-feature-map-dup-t057 (PR #109) at 34d191e
+Decided by human in session, 2026-12-17: "T-116 merged"
+Context: the human merged task/T-116-feature-map-dup-t057 (pull request #109, merge 34d191e); the branch is an ancestor of origin/master. Status DONE. The BACKLOG item that T-116 briefed is archived.

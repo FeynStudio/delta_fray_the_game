@@ -758,3 +758,7 @@ Moved from BACKLOG.md on 2026-12-17 (T-109 closed, human message "T-109 merged")
 Moved from BACKLOG.md on 2026-12-17 (T-112 closed, human message "T-112 merged"):
 
 - After T-069 merges, add the sentence in agent-team/evidence/T-069/feature-map-line.txt to the FEATURE_MAP "Fixed-clock captures (T-027)" line and mark the REPEATS "smoke capture blank" row handled by T-069 (from T-069 night shift 2026-12-03; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-112 CLOSED 2026-12-17: T-112 merged (pull request #108, merge 2e55c69).
+
+Moved from BACKLOG.md on 2026-12-17 (T-116 closed, human message "T-116 merged"):
+
+- agent-team/FEATURE_MAP.md holds two "Brief template check (T-057)" entries (lines 105 and 106 on 8604a75); the second is an older copy without the T-070 sentence; remove it in a small brief (coordinator, from writing T-108, triage 2026-12-15; phase 1). T-116 CLOSED 2026-12-17: T-116 merged (pull request #109, merge 34d191e).
