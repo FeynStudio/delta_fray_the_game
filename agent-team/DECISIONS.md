@@ -401,3 +401,6 @@ Merged by the human, 2026-12-16: bookkeeping/2026-12-16-4 (PR #99) at 961c39d
 Merged by the human, 2026-12-17: task/T-088-feature-map-hb4-gate (PR #100) at a1d0689
 Decided by human in session, 2026-12-17: "T-088 merged"
 Context: the human merged task/T-088-feature-map-hb4-gate (pull request #100, merge a1d0689); the branch is an ancestor of origin/master. Status DONE. The BACKLOG FEATURE_MAP HB4 item is archived; the AUTO_MERGE_CHECKLIST.md "Know before you start" note it fixes is logged as a new BACKLOG item.
+Merged by the human, 2026-12-17: task/T-101-template-process-rules (PR #102) at 2f15d66
+Decided by human in session, 2026-12-17: "T-101 merged"
+Context: the human merged task/T-101-template-process-rules (pull request #102, merge 2f15d66); the branch is an ancestor of origin/master. Status DONE. The five BACKLOG items that T-101 briefed (DECISIONS.md 2026-12-12 "backlog decisions", item 6) are archived.
