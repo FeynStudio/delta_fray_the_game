@@ -1,0 +1,45 @@
+Copied from the tool output of: node --test <worktree>/agent-team/evidence/T-085/repro.probe.mjs (BASE 8145096, BASE module scripts/child-process.mjs, nothing changed)
+Result: no fixture P1-P17 gives any finding; no `system` finding exists on BASE (the rule does not exist yet).
+
+✔ P1 (5.313ms)
+ℹ P1: none
+✔ P2 (2.7945ms)
+ℹ P2: none
+✔ P3 (1.8022ms)
+ℹ P3: none
+✔ P4 (2.0497ms)
+ℹ P4: none
+✔ P5 (1.7226ms)
+ℹ P5: none
+✔ P6 (1.4765ms)
+ℹ P6: none
+✔ P7 (1.9223ms)
+ℹ P7: none
+✔ P8 (1.5324ms)
+ℹ P8: none
+✔ P9 (1.3865ms)
+ℹ P9: none
+✔ P10 (1.6265ms)
+ℹ P10: none
+✔ P11 (1.4272ms)
+ℹ P11: none
+✔ P12 (1.2588ms)
+ℹ P12: none
+✔ P13 (1.5348ms)
+ℹ P13: none
+✔ P14 (1.4038ms)
+ℹ P14: none
+✔ P15 (1.3947ms)
+ℹ P15: none
+✔ P16 (1.406ms)
+ℹ P16: none
+✔ P17 (1.2601ms)
+ℹ P17: none
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.7969

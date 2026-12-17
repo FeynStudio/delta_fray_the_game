@@ -1,0 +1,27 @@
+Steps for the human (agents do not edit these files). Do these only after both reviews (normal and security) approve and the T-085 task branch is merged.
+
+0. Check first: if scripts/child-process.mjs or tests/child-process.test.js on master changed after BASE 8145096 (for example T-073 or another route A copy-in landed later), do not copy these files; tell the coordinator, who has T-085 rebuilt on the new master first. Check with:
+   git log --oneline 8145096..origin/master -- scripts/child-process.mjs tests/child-process.test.js
+   (no output means the files are as on BASE)
+
+1. In product-a, on a branch of your own cut from master:
+   git fetch origin
+   git switch -c apply/T-085-system32 origin/master
+
+2. Copy the two proposed files in:
+   cp agent-team/evidence/T-085/proposed/scripts/child-process.mjs scripts/child-process.mjs
+   cp agent-team/evidence/T-085/proposed/tests/child-process.test.js tests/child-process.test.js
+
+3. Check:
+   git diff --stat
+   (must list exactly scripts/child-process.mjs | 6 + and tests/child-process.test.js | 15 +, 2 files changed, 21 insertions)
+   ./scripts/verify.sh T-085-applied --feature config
+   (must print RESULT: PASS; the unit-test count is 10 higher than the T-085 before count of 594, so 604)
+   ./scripts/guards.sh
+   (must exit 0 with no GUARD FAIL line)
+
+4. Commit as yourself, push the branch, open the pull request with the checks-change label, and merge it with a merge commit when CI passes.
+
+5. Tell the coordinator, who applies agent-team/evidence/T-085/feature-map-line.txt to the FEATURE_MAP child-process line (line 97 on BASE) and closes BACKLOG line 156.
+
+Undo: git revert -m 1 <merge commit of the copy-in pull request>   (or `git revert <copy-in commit>` if it was not a merge), then open and merge that revert as a pull request.

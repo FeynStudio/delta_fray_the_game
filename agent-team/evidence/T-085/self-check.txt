@@ -1,0 +1,11 @@
+Copied from the tool output of the commands and Grep searches below, run in the T-085 worktree at commit 0a5d1b9 (proposed, scratch and probe files committed; working tree clean).
+
+$ cd <worktree> && ./scripts/guards.sh
+(no output; exit 0; no GUARD FAIL line)
+
+Grep, pattern `exec\(|execSync\(|shell:|eval\(|new Function|fetch\(|http://|https://`:
+- agent-team/evidence/T-085/proposed/ (both proposed files): No matches found
+- BASE scripts/child-process.mjs and tests/child-process.test.js: No matches found
+So neither proposed file adds any of those strings (the BASE files build them from pieces, such as 'ex' + 'ec' and 'sh' + 'ell', and the proposed files keep that unchanged).
+
+child_process calls: the proposed module adds no import and no call (its diff is one constant and five lines in checkText); the proposed test file adds no import and no call (new rows only put call text inside fixture strings, and the new test calls only found(), imp() and tools.map()). The scratch real-repo test, which checks the pinned call list against the worktree, passes unchanged (scratch-runs.txt), so the pinned call list is unchanged.
