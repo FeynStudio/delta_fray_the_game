@@ -430,3 +430,6 @@ Context: T-074 set back to READY after T-072's guards.sh was applied on master (
 Merged by the human, 2026-12-17: task/T-074-no-tracked-programs (PR #112) at 2cff215
 Decided by human in session, 2026-12-17: "PR#112 and #113 merged, clean up"
 Context: the human merged task/T-074-no-tracked-programs (pull request #112, merge 2cff215) and bookkeeping pull request #113 (merge 3ed71b0); the branch is an ancestor of origin/master. Status DONE. Not live yet: the human's route A apply step (Left for the human: copy agent-team/evidence/T-074/proposed/scripts/guards.sh into scripts/guards.sh, pull request with the checks-change label) is still to do; the BACKLOG item stays open until then.
+Applied by the human, 2026-12-17: T-074 guards.sh on master at 213ea9d
+Decided by human in session, 2026-12-17: "performed pull and merged T-074"
+Context: T-074's proposed guards.sh copied into scripts/guards.sh and pushed to master directly (213ea9d, no pull request). Local verify.sh T-074-applied --feature all: RESULT: PASS; guards.sh exit 0 on 213ea9d. The coordinator steps (FEATURE_MAP line, BACKLOG archive) done by the main session. T-075 is next in the guards.sh chain.
