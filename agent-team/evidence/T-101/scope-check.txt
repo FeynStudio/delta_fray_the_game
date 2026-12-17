@@ -1,0 +1,30 @@
+Copied from tool output, 2026-12-17, just before the last commit (all evidence staged; this file itself is added in that commit too).
+
+Command: git -C <wt> diff --stat a1d0689
+ agent-team/FEATURE_MAP.md                          |   1 +
+ agent-team/evidence/T-101/after-tests.txt          |  69 ++
+ agent-team/evidence/T-101/after/after-config.log   | 863 +++++++++++++++++++++
+ agent-team/evidence/T-101/after/config.json        |  11 +
+ agent-team/evidence/T-101/before-test.txt          |  39 +
+ agent-team/evidence/T-101/before/before-config.log | 859 ++++++++++++++++++++
+ agent-team/evidence/T-101/before/config.json       |  11 +
+ agent-team/evidence/T-101/feature-map.diff         |  17 +
+ agent-team/evidence/T-101/handoff.md               |  14 +
+ agent-team/evidence/T-101/negative.txt             |  75 ++
+ agent-team/evidence/T-101/precheck.txt             |  19 +
+ agent-team/evidence/T-101/report.txt               |  27 +
+ agent-team/evidence/T-101/template.diff            |  39 +
+ agent-team/tasks/_TEMPLATE.md                      |   5 +
+ tests/template-process-rules.test.js               |  60 ++
+ 15 files changed, 2109 insertions(+)
+
+Result: only agent-team/tasks/_TEMPLATE.md, tests/template-process-rules.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-101/ are listed; agent-team/tasks/T-101.md is not changed. Code and docs lines changed: 66 (5 template, 60 test, 1 FEATURE_MAP); no line removed.
+
+Command: git -C <wt> status --short
+A  agent-team/evidence/T-101/after-tests.txt
+A  agent-team/evidence/T-101/after/after-config.log
+A  agent-team/evidence/T-101/after/config.json
+A  agent-team/evidence/T-101/feature-map.diff
+A  agent-team/evidence/T-101/handoff.md
+A  agent-team/evidence/T-101/negative.txt
+A  agent-team/evidence/T-101/template.diff

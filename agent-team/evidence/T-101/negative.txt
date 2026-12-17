@@ -1,0 +1,75 @@
+Copied from tool output, 2026-12-17. Each control is a scratch edit of agent-team/tasks/_TEMPLATE.md made after commit 101d3a4 (the five lines committed), then undone with git -C <wt> checkout -- agent-team/tasks/_TEMPLATE.md. The worktree path is written as <wt>; node's internal stack frames are left out; test and summary lines are unchanged.
+
+Control a: in R1, `git -C <your worktree path> status --short` changed to `git -C <your worktree path> status` (Edit tool).
+Command: node --test <wt>/tests/template-process-rules.test.js
+Exit code 1
+✖ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.3688ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.1725ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1394ms)
+✖ d. the whole template holds each of the five lines exactly once (0.9873ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.3795
+  a: AssertionError [ERR_ASSERTION]: 0 !== 1 (at <wt>/tests/template-process-rules.test.js:39:43)
+  d: actual: [ 0, 1, 1, 1, 1 ], expected: [ 1, 1, 1, 1, 1 ] (at <wt>/tests/template-process-rules.test.js:59:10)
+Undo: git -C <wt> checkout -- agent-team/tasks/_TEMPLATE.md (no output)
+Result: test a fails, as required (test d fails too, since R1 is no longer in the template).
+
+Control b: R5 removed from ## Allowed (Edit tool).
+Command: node --test <wt>/tests/template-process-rules.test.js
+Exit code 1
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.1783ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.1382ms)
+✖ c. Allowed holds R5 once, directly after the branch line (0.7104ms)
+✖ d. the whole template holds each of the five lines exactly once (0.4659ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.9711
+  c: AssertionError [ERR_ASSERTION]: 0 !== 1 (at <wt>/tests/template-process-rules.test.js:53:10)
+  d: actual: [ 1, 1, 1, 1, 0 ], expected: [ 1, 1, 1, 1, 1 ] (at <wt>/tests/template-process-rules.test.js:59:10)
+Undo: git -C <wt> checkout -- agent-team/tasks/_TEMPLATE.md (no output)
+Result: tests c and d fail, as required.
+
+Control c: R4 added again as a new last line of the template, after "(reviewer fills in)" (Edit tool).
+Command: node --test <wt>/tests/template-process-rules.test.js
+Exit code 1
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.1176ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.1166ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1401ms)
+✖ d. the whole template holds each of the five lines exactly once (0.9019ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.4871
+  d: actual: [ 1, 1, 1, 2, 1 ], expected: [ 1, 1, 1, 1, 1 ] (at <wt>/tests/template-process-rules.test.js:59:10)
+Undo: git -C <wt> checkout -- agent-team/tasks/_TEMPLATE.md (no output)
+Result: test d fails, as required.
+
+After the three undos:
+Command: node --test <wt>/tests/template-process-rules.test.js
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.1249ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.1174ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1291ms)
+✔ d. the whole template holds each of the five lines exactly once (0.1072ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.7315

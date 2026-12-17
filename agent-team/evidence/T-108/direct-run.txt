@@ -1,0 +1,23 @@
+node --test <wt>/tests/brief-template.test.js <wt>/tests/template-fixed-text.test.js <wt>/tests/template-child-process.test.js <wt>/tests/template-decisions.test.js
+✔ the template has each of the twelve headings once, at a line start, in order (2.975ms)
+✔ the Commands the owner runs section holds every worktree command form (0.4912ms)
+✔ the template never bans cd outright (0.109ms)
+✔ every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it (0.3125ms)
+✔ the Out of scope section holds the child-process line exactly once (1.0567ms)
+✔ the whole template holds the child-process line exactly once (0.1667ms)
+✔ a. the Decisions section holds the Agent decision format line exactly once (1.1424ms)
+✔ b. the Decisions note line comes first and no line starts with Open question for the human (1.8883ms)
+✔ c. the Stop rule section holds the decide line and the hard-stop line once each, decide first (0.1728ms)
+✔ d. the template holds none of the old stop-and-ask wording (0.1593ms)
+✔ e. no template line starts with Human feedback or Human answer (0.2393ms)
+✔ the Done when section holds the fixed-text line once, as a whole line (1.0169ms)
+✔ the template holds no backticked lone slash or backslash (0.8743ms)
+✔ the whole template holds the fixed-text line exactly once (0.9693ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.4775

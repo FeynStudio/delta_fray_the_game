@@ -1,0 +1,19 @@
+Copied from tool output (git rev-parse, Grep tool and Glob tool) on BASE, 2026-12-17.
+
+BASE: a1d0689 (origin/master after git fetch origin; "Merge pull request #100 from FeynStudio/task/T-088-feature-map-hb4-gate")
+Command: git -C <wt> rev-parse --short HEAD
+a1d0689
+
+Grep of agent-team/tasks/_TEMPLATE.md for the three anchor lines (each found once):
+11:[Original request or bug report, pasted as-is. Links. Relevant FEATURE_MAP entries.]
+28:Give every other command with an absolute worktree path (for example `node --test <your worktree path>/tests/<name>.test.js`), and list each one below with the .claude/settings.json allow rule that covers it.
+37:- Work only on branch task/T-###-*; commit and push that branch
+
+Grep of agent-team/tasks/_TEMPLATE.md for R1 to R5 (pattern: exact form its allow rule|Commit the real change before|List an allowed command or tool for every scratch|Cite FEATURE_MAP entries and code by name|Add your handoff to ## Handoff):
+No matches found
+
+Grep of agent-team/tasks/_TEMPLATE.md for && on BASE:
+25:Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+
+Glob for tests/template-process-rules.test.js:
+No files found
