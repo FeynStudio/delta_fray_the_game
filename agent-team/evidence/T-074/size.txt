@@ -1,0 +1,4 @@
+Counted from proposed.diff (git -C <your worktree path> diff --no-index scripts/guards.sh agent-team/evidence/T-074/proposed/scripts/guards.sh), 2026-12-17.
+
+guards.sh: 9 added, 0 deleted, 9 changed lines in total (limit 15). No line of an existing check changed or removed; the new lines sit directly after `node scripts/child-process.mjs || FAIL=1` (BASE line 58) and before the smoke-shape lines and `exit $FAIL`.
+guard.probe.mjs: 143 lines (limit 150).

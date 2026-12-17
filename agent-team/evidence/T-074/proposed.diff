@@ -1,0 +1,20 @@
+diff --git a/scripts/guards.sh b/agent-team/evidence/T-074/proposed/scripts/guards.sh
+index 2493218..89ea41e 100644
+--- a/scripts/guards.sh
++++ b/agent-team/evidence/T-074/proposed/scripts/guards.sh
+@@ -56,6 +56,15 @@ fi
+ node scripts/conflict-markers.mjs || FAIL=1
+ node scripts/home-paths.mjs || FAIL=1
+ node scripts/child-process.mjs || FAIL=1
++if tp_list=$(git -c core.fsmonitor=false ls-files -z 2>/dev/null | tr '\n\000' '\001\n'); then
++  tp_hits=$(printf '%s\n' "$tp_list" | grep -iE '\.(exe|com|bat|cmd)$' | tr -d '\001-\011\013-\037\177')
++  if [ -n "$tp_hits" ]; then
++    echo "GUARD FAIL [no-tracked-programs]: Remove the tracked program file; never commit .exe, .com, .bat or .cmd files"
++    echo "$tp_hits"; FAIL=1
++  fi
++else
++  echo "GUARD FAIL [no-tracked-programs]: cannot list tracked files (git ls-files failed)"; FAIL=1
++fi
+ sm=scripts/smoke.mjs
+ smoke_fail () { echo "GUARD FAIL [smoke-shape]: $1"; FAIL=1; }
+ [ "$(grep -o 'p\.screenshot()' "$sm" | wc -l)" = 1 ] || smoke_fail "scripts/smoke.mjs must call p.screenshot() exactly once"

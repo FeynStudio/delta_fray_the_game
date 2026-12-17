@@ -1,0 +1,47 @@
+Copied from tool output, 2026-12-17, on Windows, Node v24 (the run of node --test on the uncommitted probe, before the evidence commit).
+
+$ node --test <your worktree path>/agent-team/evidence/T-074/guard.probe.mjs
+✔ V: bash is Git for Windows bash on Windows (21.1742ms)
+ℹ V: GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)
+✔ P0: baseline repo passes with no output (1215.3438ms)
+ℹ P0: exit 0
+✔ P1: tracked planted.exe at the top fails (1167.7962ms)
+ℹ P1: exit 1
+ℹ P1: GUARD FAIL [no-tracked-programs]: Remove the tracked program file; never commit .exe, .com, .bat or .cmd files
+ℹ P1: planted.exe
+✔ P2: tracked .COM, .Bat and .cmd at depth fail, one message, three paths (1172.3117ms)
+ℹ P2: exit 1
+ℹ P2: GUARD FAIL [no-tracked-programs]: Remove the tracked program file; never commit .exe, .com, .bat or .cmd files
+ℹ P2: a b/run.Bat
+ℹ P2: deep/x/y.cmd
+ℹ P2: tools/Planted.COM
+✔ P3: untracked planted.exe on disk passes (1225.2214ms)
+ℹ P3: exit 0
+✔ P4: tracked near-misses pass (1227.2908ms)
+ℹ P4: exit 0
+✔ P5: planted.exe added then removed from the index passes (1217.5954ms)
+ℹ P5: exit 0
+✔ P6: folder that is not a git repo fails closed (1040.1055ms)
+ℹ P6: exit 1
+ℹ P6: GUARD FAIL [no-tracked-programs]: cannot list tracked files (git ls-files failed)
+✔ C1: BASE guards.sh passes the P1 fixture, so the check is new (1101.6823ms)
+ℹ C1: exit 0
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9459.1247
+
+Result per probe (as named in the brief):
+- V: first line names cygwin (x86_64-pc-cygwin), not linux-gnu: pass. The triple says cygwin, not msys; the brief accepts either.
+- P0: exit 0, no output (stdout and stderr both empty).
+- P1: exit 1, output exactly the message line and planted.exe.
+- P2: exit 1, the message line once, then a b/run.Bat, deep/x/y.cmd, tools/Planted.COM in git's order.
+- P3: exit 0, no output (untracked file not checked).
+- P4: exit 0, no output (exe, planted.exe.txt, planted.command, planted.bat.md, cmd/readme.txt).
+- P5: exit 0, no output (git rm --cached removed it from the index).
+- P6: exit 1, exactly the cannot list tracked files line.
+- C1: BASE scripts/guards.sh on the P1 fixture: exit 0, no output, so the check is new.
