@@ -427,3 +427,6 @@ Decided by human in session, 2026-12-17: "Apply T-072 first (Recommended)"
 Context: T-074 run. The owner reported BLOCKED: T-072's replacement scripts/guards.sh was never applied to master (last guards.sh commit 51d5763), and T-074 must build on it (T-073 did not change guards.sh). The human applies T-072 by its apply-steps.txt first; T-074 is BLOCKED until then and is re-run cut from the new master. Not a merge or push approval.
 Decided by human in session, 2026-12-17: "PR#110 merged. clean up and set T-074 to ready"
 Context: T-074 set back to READY after T-072's guards.sh was applied on master (eeab2d5) and bookkeeping PR #110 merged (26157a5). The brief's precondition now names T-072's guards.sh instead of T-073's. Not a merge or push approval.
+Merged by the human, 2026-12-17: task/T-074-no-tracked-programs (PR #112) at 2cff215
+Decided by human in session, 2026-12-17: "PR#112 and #113 merged, clean up"
+Context: the human merged task/T-074-no-tracked-programs (pull request #112, merge 2cff215) and bookkeeping pull request #113 (merge 3ed71b0); the branch is an ancestor of origin/master. Status DONE. Not live yet: the human's route A apply step (Left for the human: copy agent-team/evidence/T-074/proposed/scripts/guards.sh into scripts/guards.sh, pull request with the checks-change label) is still to do; the BACKLOG item stays open until then.
