@@ -433,3 +433,5 @@ Context: the human merged task/T-074-no-tracked-programs (pull request #112, mer
 Applied by the human, 2026-12-17: T-074 guards.sh on master at 213ea9d
 Decided by human in session, 2026-12-17: "performed pull and merged T-074"
 Context: T-074's proposed guards.sh copied into scripts/guards.sh and pushed to master directly (213ea9d, no pull request). Local verify.sh T-074-applied --feature all: RESULT: PASS; guards.sh exit 0 on 213ea9d. The coordinator steps (FEATURE_MAP line, BACKLOG archive) done by the main session. T-075 is next in the guards.sh chain.
+Decided by human in session, 2026-12-17: "yes, fix T-075's brief"
+Context: T-075's Depends on and File overlaps no longer say T-073 replaced scripts/guards.sh (it changed only the child-process checker and its test); Done-when 1 names agent-team/evidence/T-074/proposed/scripts/guards.sh. The brief's other preconditions were checked against origin/master 213ea9d and still hold. Status stays READY. Not a merge or push approval.
