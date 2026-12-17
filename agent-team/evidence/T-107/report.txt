@@ -1,0 +1,19 @@
+Before, on BASE 9c75d4c: cd <wt> && ./scripts/verify.sh T-107 --feature config --label before
+RESULT: PASS (log: agent-team/evidence/T-107/before/before-config.log)
+Unit-test count from the log, copied unchanged:
+ℹ tests 608
+ℹ pass 605
+ℹ fail 0
+(ℹ skipped 3)
+
+After, on 8dbbe6a (the code commit): cd <wt> && ./scripts/verify.sh T-107 --feature config --label after
+RESULT: PASS (log: agent-team/evidence/T-107/after/after-config.log)
+Unit-test count from the log, copied unchanged:
+ℹ tests 609
+ℹ pass 606
+ℹ fail 0
+(ℹ skipped 3)
+The new test is in the log: "✔ the fixed-text line comes directly after the Observable check 2 line, which the template holds once".
+609 = 608 + 1, as Done-when 10 asks.
+
+cd <wt> && ./scripts/guards.sh: no output, exit 0.

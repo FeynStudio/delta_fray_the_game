@@ -1,0 +1,24 @@
+Copied from tool output: git -C <wt> diff 9c75d4cf4ad09988ccd870e49fb9213201d597a1 -- tests/template-fixed-text.test.js
+Only added lines (one constant, one test); no removed or changed line.
+
+diff --git a/tests/template-fixed-text.test.js b/tests/template-fixed-text.test.js
+index 84c4a04..4428ce3 100644
+--- a/tests/template-fixed-text.test.js
++++ b/tests/template-fixed-text.test.js
+@@ -11,6 +11,7 @@ const SECTION = '## Done when';
+ const FIXED = '- [ ] [Only if the task saves program output: name the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash; text the program prints the same on every machine (its usage line, fixed error lines) is exempt and is saved unchanged]';
+ const TICK = '`';
+ const OLD_FORMS = [['backtick, slash, backtick', TICK + '/' + TICK], ['backtick, backslash, backtick', TICK + '\\' + TICK]];
++const ANCHOR = '- [ ] [Observable check 2]';
+
+ const count = (lines) => lines.filter((line) => line === FIXED).length;
+
+@@ -30,3 +31,8 @@ test('the template holds no backticked lone slash or backslash', () => {
+ test('the whole template holds the fixed-text line exactly once', () => {
+   assert.equal(count(LINES), 1);
+ });
++
++test('the fixed-text line comes directly after the Observable check 2 line, which the template holds once', () => {
++  assert.equal(LINES.filter((line) => line === ANCHOR).length, 1);
++  assert.equal(LINES[LINES.indexOf(ANCHOR) + 1], FIXED);
++});

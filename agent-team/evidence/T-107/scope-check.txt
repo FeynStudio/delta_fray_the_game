@@ -1,0 +1,21 @@
+Copied from tool output, just before the last commit (evidence staged): git -C <wt> diff --stat 9c75d4cf4ad09988ccd870e49fb9213201d597a1
+ agent-team/FEATURE_MAP.md                          |   2 +-
+ agent-team/evidence/T-107/after-test.txt           |  16 +
+ agent-team/evidence/T-107/after/after-config.log   | 864 +++++++++++++++++++++
+ agent-team/evidence/T-107/after/config.json        |  11 +
+ agent-team/evidence/T-107/before-gap.txt           |  17 +
+ agent-team/evidence/T-107/before/before-config.log | 863 ++++++++++++++++++++
+ agent-team/evidence/T-107/before/config.json       |  11 +
+ agent-team/evidence/T-107/feature-map.diff         |  11 +
+ agent-team/evidence/T-107/handoff.md               |  12 +
+ agent-team/evidence/T-107/negative.txt             |  90 +++
+ agent-team/evidence/T-107/precheck.txt             |  23 +
+ agent-team/evidence/T-107/report.txt               |  19 +
+ agent-team/evidence/T-107/test.diff                |  24 +
+ tests/template-fixed-text.test.js                  |   6 +
+ 14 files changed, 1968 insertions(+), 1 deletion(-)
+This file (scope-check.txt) is added in the same commit, also under agent-team/evidence/T-107/.
+Only tests/template-fixed-text.test.js, agent-team/FEATURE_MAP.md and files under agent-team/evidence/T-107/ are listed; agent-team/tasks/_TEMPLATE.md is not listed. agent-team/tasks/T-107.md is not on this branch (the brief lives on the bookkeeping branch; the owner does not edit it).
+Changed lines outside evidence: 8 (7 added, 1 changed).
+
+Done-when 9 check, Grep tool over agent-team/evidence/T-107/ (case-insensitive) for the repo folder name, the account name, AppData, a Temp folder, /tmp/, an absolute drive path of the worktree and "pid": no matches. The before and after logs hold "/Users/" only inside fixed test names of tests/home-paths.test.js, saved unchanged.
