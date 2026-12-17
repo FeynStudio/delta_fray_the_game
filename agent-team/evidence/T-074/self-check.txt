@@ -1,0 +1,12 @@
+Copied from tool output (Grep tool), 2026-12-17, in the worktree of task/T-074-no-tracked-programs.
+
+1. Grep `ls-files` in agent-team/evidence/T-074/proposed/scripts/guards.sh:
+59:if tp_list=$(git -c core.fsmonitor=false ls-files -z 2>/dev/null | tr '\n\000' '\001\n'); then
+66:  echo "GUARD FAIL [no-tracked-programs]: cannot list tracked files (git ls-files failed)"; FAIL=1
+Exactly one ls-files call (line 59), holding core.fsmonitor=false and -z. Line 66 is the fixed text of the fail-closed message, not a call.
+
+2. Grep `shell|exec\(|execSync\(|eval\(|new Function|fetch\(|http` in agent-team/evidence/T-074/guard.probe.mjs:
+No matches found
+
+3. Grep, case-insensitive, of every file under agent-team/evidence/T-074/ for the OS account name, the temp-dir path parts (AppData, Local\Temp, Local/Temp), the fixture prefix followed by its random suffix, and the home-directory forms \Users\, /Users/ and /home/:
+No account name, temp-dir name or fixture folder name found. The only hits are nine unit-test names in before/before-config.log (lines 572 to 578, 592, 593), such as "findHomePaths flags home for /Users/ at the line start" and "findHomePaths does not flag example.com/home/page": test titles from tests/home-paths.test.js with no account name after the separator, which the home-path guard passes (guards.sh exit 0 on BASE). The same grep (account name, temp-dir path parts, fixture folder name) repeated before the last commit, with after/after-config.log and after/config.json present: no hit apart from line 11 of this file, the sentence above that names the searched path parts.

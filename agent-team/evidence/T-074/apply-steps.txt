@@ -1,0 +1,19 @@
+T-074 apply steps for the human (route A; agents cannot edit scripts/guards.sh).
+
+When: after the normal review and the security review approve and the task branch task/T-074-no-tracked-programs is merged.
+Where: product-a, on a branch of your own cut from master, with T-072's guards.sh applied (master has it since eeab2d5).
+
+1. Copy the replacement in:
+   cp agent-team/evidence/T-074/proposed/scripts/guards.sh scripts/guards.sh
+2. Check that only guards.sh changed:
+   git diff --stat
+   It must list exactly scripts/guards.sh, 9 insertions(+), 0 deletions.
+3. Run the full checks:
+   ./scripts/verify.sh T-074-applied --feature all
+   ./scripts/guards.sh
+   Both must pass (guards.sh exit 0, no output). The checkout must be a git repo: the new check fails closed with
+   "GUARD FAIL [no-tracked-programs]: cannot list tracked files (git ls-files failed)" when git ls-files cannot run.
+4. Commit as yourself, open the pull request with the checks-change label, merge when CI passes.
+5. Then T-075 (protect .semgrepignore, also a route A change to scripts/guards.sh) can be built on top of the new master.
+
+Undo: revert the commit of step 4 (git revert <commit>); the 9 lines are the only change.
