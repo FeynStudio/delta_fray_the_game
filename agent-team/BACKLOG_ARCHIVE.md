@@ -726,3 +726,7 @@ Moved from BACKLOG.md on 2026-12-16 (T-085 closed, human message "PR#98 merged")
 Moved from BACKLOG.md on 2026-12-16 (T-087 closed, human message "T-087 done. please check"):
 
 - Needs the human: add the guards.sh `cd <your worktree path> && ./scripts/guards.sh` form and the "no `;`, no `echo`" line to the workspace run-task.md line 15 and owner.md line 13, so they match the T-057 template (from T-057 night shift 2026-12-01; phase 1). APPROVED 2026-12-02 (DECISIONS.md 2026-12-02 "take all recommendations", item 8): ready to brief; protected files go by route A. T-087 CLOSED 2026-12-16: T-087 DONE; the human applied H1 and H2 and committed them in the workspace (commit d11c4f9).
+
+Moved from BACKLOG.md on 2026-12-17 (T-088 closed, human message "T-088 merged"):
+
+- Update agent-team/FEATURE_MAP.md line 101 (Merge eligibility check): it still says branches not named task/T-###- stay in paths mode in the HB4 gate, which is wrong after the HB4 fix of 2026-12-06 (T-082 security round 1 issue 1: such branches now fail the gate). FEATURE_MAP is changed on a task branch, so this needs a small brief (found by the coordinator while writing agent-team/AUTO_MERGE_CHECKLIST.md, 2026-12-06; phase 1). T-088 CLOSED 2026-12-17: T-088 merged (pull request #100, merge a1d0689).
