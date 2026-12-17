@@ -1,0 +1,20 @@
+T-113 precheck, 2026-12-17, bookkeeping worktree on branch bookkeeping/2026-12-17 (main session as owner). Copied from tool output.
+
+BASE: e3e09b64f83cae6377b4ea2b04d525afa634800b (origin/master after git fetch origin; `git -C <bookkeeping worktree> rev-parse HEAD`)
+
+Grep agent-team/DECISIONS.md for "The human accepts that run (with before-2) as Done-when 2": 1 match
+  agent-team/DECISIONS.md:324:Context: T-061 was BLOCKED because the only before run on BASE f4f568d printed RESULT: FAIL, solely from the home-path guard on two master briefs that master has since fixed; its four turns steps passed. The human accepts that run (with before-2) as Done-when 2 for T-061 only. Status set back to READY; the next run goes straight to review. Not a merge or push approval.
+
+Grep agent-team/tasks/T-061.md for `"T-061: before runs meet Done-when 2" (option a:`: 1 match
+  agent-team/tasks/T-061.md:104:- Decided by human in session, 2026-12-11: "T-061: before runs meet Done-when 2" (option a: the f4f568d `--label before` run, whose four turns steps passed and whose only failure was the since-fixed master home-path guard, counts as Done-when 2; Status set back to READY and the next run goes straight to review). Not a merge or push approval.
+
+The human's answer to Q1 (C3), already recorded on 2026-12-16 before this run:
+  agent-team/DECISIONS.md:371:Decided by human in session, 2026-12-16: "(a) f4f568d run alone (Recommended)"
+  It is also in agent-team/tasks/T-113.md under ## Decisions. No new Q1 line is added by this task.
+
+Before run: `cd <bookkeeping worktree> && ./scripts/verify.sh T-113 --feature config --label before` (log: before/before-config.log)
+  commit: e3e09b6  branch: bookkeeping/2026-12-17
+  dirty: no
+  PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output
+  RESULT: PASS
+  unit tests: tests 608, pass 605, fail 0, skipped 3
