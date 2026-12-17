@@ -742,3 +742,23 @@ Moved from BACKLOG.md on 2026-12-17 (T-101 closed, human message "T-101 merged")
 Moved from BACKLOG.md on 2026-12-17 (T-108 closed, human message "T-108 merged"):
 
 - After the last of T-059, T-062 and T-064 merges, run verify.sh --feature config on master to confirm the three template tests and tests/brief-template.test.js still pass together (from T-059, T-062 and T-064 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-108 CLOSED 2026-12-17: T-108 merged (pull request #103, merge 9c7fb36).
+
+Moved from BACKLOG.md on 2026-12-17 (T-113 closed, human message "T-113 merged"):
+
+- Make the T-061 entry in agent-team/DECISIONS.md and the brief's Decisions line agree on whether before-2 is part of what counts as Done-when 2 (from T-061 night shift 2026-12-11; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-113 CLOSED 2026-12-17: T-113 merged (pull request #104, merge 9c75d4c).
+
+Moved from BACKLOG.md on 2026-12-17 (T-107 closed, human message "T-107 merged"):
+
+- Pin the position of T-059's template line (directly after `- [ ] [Observable check 2]`) in tests/template-fixed-text.test.js, as FEATURE_MAP describes, since test a only checks that it is inside "## Done when" (from T-059 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-107 CLOSED 2026-12-17: T-107 merged (pull request #106, merge f52000b).
+
+Moved from BACKLOG.md on 2026-12-17 (T-109 closed, human message "T-109 merged"):
+
+- After the human applies T-061, add the sentence in agent-team/evidence/T-061/feature-map-line.txt to the FEATURE_MAP "smoke.mjs (T-024)" entry (from T-061 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-109 CLOSED 2026-12-17: T-109 merged (pull request #107, merge 60976c9).
+
+Moved from BACKLOG.md on 2026-12-17 (T-112 closed, human message "T-112 merged"):
+
+- After T-069 merges, add the sentence in agent-team/evidence/T-069/feature-map-line.txt to the FEATURE_MAP "Fixed-clock captures (T-027)" line and mark the REPEATS "smoke capture blank" row handled by T-069 (from T-069 night shift 2026-12-03; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-112 CLOSED 2026-12-17: T-112 merged (pull request #108, merge 2e55c69).
+
+Moved from BACKLOG.md on 2026-12-17 (T-116 closed, human message "T-116 merged"):
+
+- agent-team/FEATURE_MAP.md holds two "Brief template check (T-057)" entries (lines 105 and 106 on 8604a75); the second is an older copy without the T-070 sentence; remove it in a small brief (coordinator, from writing T-108, triage 2026-12-15; phase 1). T-116 CLOSED 2026-12-17: T-116 merged (pull request #109, merge 34d191e).
