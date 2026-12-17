@@ -1,0 +1,10 @@
+T-075 steps left for the human (copied from the brief's "Left for the human" section; agents do not edit these files).
+After both reviews approve and the task branch is merged, in one pull request of your own cut from master, labelled checks-change:
+
+- H1. Copy the guard line in: `cp agent-team/evidence/T-075/proposed/scripts/guards.sh scripts/guards.sh`, then `git diff --stat` must list only scripts/guards.sh with 1 line added. Run `./scripts/guards.sh` (exit 0, no output) and `./scripts/verify.sh T-075-applied --feature all` (RESULT: PASS). Optional check: append `tests/` to .semgrepignore, run `./scripts/guards.sh` (it must print `GUARD FAIL [semgrepignore]` and `.semgrepignore:21: tests entry`, exit 1), then `git checkout -- .semgrepignore`.
+- H2. .claude/settings.json, in the "deny" array, add: `"Edit(./.semgrepignore)", "Edit(./scripts/semgrepignore-check.mjs)", "Edit(./tests/semgrepignore-check.test.js)",`
+- H3. .github/workflows/agent-guards.yml line 19, inside the grep -E pattern, after `scripts/serve\.mjs|tests/serve\.test\.js|` add `\.semgrepignore|scripts/semgrepignore-check\.mjs|tests/semgrepignore-check\.test\.js|`. (T-063 H1 inserts after `tests/child-process\.test\.js|`, so the two edits do not overlap.)
+- H4. After H2, `./scripts/verify.sh T-075-applied --feature config` again: tests/merge-eligibility.test.js reads the real .claude/settings.json, so a malformed deny entry fails it.
+- Undo: restore scripts/guards.sh from master, remove the three deny entries and the pattern part.
+
+Note from the owner: the proposed file was cut from BASE 1ec3e91 (scripts/guards.sh as applied by 213ea9d, T-074). If scripts/guards.sh on master changes before H1, the proposed file must be redone on the new master; do not copy it over a different guards.sh.

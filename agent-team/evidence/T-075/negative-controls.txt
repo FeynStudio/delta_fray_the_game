@@ -1,0 +1,43 @@
+Copied from the tool output on 2026-12-17 in the T-075 worktree <wt>, on code commit d4eac64. Each control is an uncommitted scratch change, undone before the next.
+
+N1 negative-tests-entry
+  Change: line "tests/" appended to .semgrepignore (Edit tool).
+  $ cd <wt> && ./scripts/verify.sh T-075 --feature config --label negative-tests-entry
+  commit: d4eac64, dirty: yes, PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL (exit 1)
+  Log agent-team/evidence/T-075/negative-tests-entry/negative-tests-entry-config.log:
+    799: ✖ a. the real repo root gives no finding
+    883: ℹ fail 1
+    893: AssertionError [ERR_ASSERTION]: GUARD FAIL [semgrepignore]: .semgrepignore must hold exactly the approved lines, with no tests/ or test/ entry, and only at the repo root
+    894: .semgrepignore:21: not approved
+    895: .semgrepignore:21: tests entry
+  Undo: git -C <wt> checkout -- .semgrepignore (no output)
+  $ git -C <wt> status --short
+  ?? agent-team/evidence/T-075/
+
+N2 negative-changed-line
+  Change: the line "vendor/" removed from .semgrepignore (Edit tool).
+  $ cd <wt> && ./scripts/verify.sh T-075 --feature config --label negative-changed-line
+  commit: d4eac64, dirty: yes, PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL (exit 1)
+  Log agent-team/evidence/T-075/negative-changed-line/negative-changed-line-config.log:
+    799: ✖ a. the real repo root gives no finding
+    883: ℹ fail 1
+    894 to 907: .semgrepignore:7: not approved ... .semgrepignore:20: not approved (14 findings, lines 7 to 20)
+  Undo: git -C <wt> checkout -- .semgrepignore (no output)
+  $ git -C <wt> status --short
+  ?? agent-team/evidence/T-075/
+
+N3 negative-copy
+  Change: new file agent-team/evidence/T-075/negative-copy/.semgrepignore holding the 20 approved lines (Write tool).
+  $ cd <wt> && ./scripts/verify.sh T-075 --feature config --label negative-copy
+  commit: d4eac64, dirty: no (untracked files under agent-team/ are not counted by verify.sh), PASS guards, PASS lint, FAIL unit tests, RESULT: FAIL (exit 1)
+  Log agent-team/evidence/T-075/negative-copy/negative-copy-config.log:
+    799: ✖ a. the real repo root gives no finding
+    883: ℹ fail 1
+    894: agent-team/evidence/T-075/negative-copy/.semgrepignore:0: copy
+  Undo: git -C <wt> clean -f -- agent-team/evidence/T-075/negative-copy/.semgrepignore
+  Removing agent-team/evidence/T-075/negative-copy/.semgrepignore
+  $ git -C <wt> status --short
+  ?? agent-team/evidence/T-075/
+  Glob agent-team/evidence/T-075/negative-copy/** afterwards lists only config.json and negative-copy-config.log (verify.sh's own output); no .semgrepignore is left there.
+
+In all three runs the unit-test count is 637 (before: 609, plus the 28 new tests).
