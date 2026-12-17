@@ -722,3 +722,7 @@ Moved from BACKLOG.md on 2026-12-16 (human request "backlog items clean up. clea
 Moved from BACKLOG.md on 2026-12-16 (T-085 closed, human message "PR#98 merged"):
 
 - Needs the human: once T-049's scripts/child-process.mjs lands, extend it so every Windows system tool is called by an absolute System32 literal rather than a bare name (from T-055 night shift 2026-11-26; phase 1). APPROVED 2026-12-02 (DECISIONS.md 2026-12-02 "take all recommendations", item 19): ready to brief; protected files go by route A. scripts/child-process.mjs is on master since T-049. T-085 CLOSED 2026-12-16: T-085 merged (pull request #94, merge 77a5cb7) and applied by the human (checks/T-085-apply, pull request #98, merge 8dd88d3); the FEATURE_MAP "Child-process guard (T-049)" entry was updated from agent-team/evidence/T-085/feature-map-line.txt by its text.
+
+Moved from BACKLOG.md on 2026-12-16 (T-087 closed, human message "T-087 done. please check"):
+
+- Needs the human: add the guards.sh `cd <your worktree path> && ./scripts/guards.sh` form and the "no `;`, no `echo`" line to the workspace run-task.md line 15 and owner.md line 13, so they match the T-057 template (from T-057 night shift 2026-12-01; phase 1). APPROVED 2026-12-02 (DECISIONS.md 2026-12-02 "take all recommendations", item 8): ready to brief; protected files go by route A. T-087 CLOSED 2026-12-16: T-087 DONE; the human applied H1 and H2 and committed them in the workspace (commit d11c4f9).
