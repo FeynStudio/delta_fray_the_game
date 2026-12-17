@@ -1,0 +1,9 @@
+Copied from the tool output of `git -C <worktree> diff --no-index --stat` and the two diffs in proposed.diff (lines starting with + or - inside the hunks, counted).
+
+scripts/child-process.mjs   -> proposed/scripts/child-process.mjs   : 6 added, 0 deleted
+  git diff --no-index --stat output: 1 file changed, 6 insertions(+)
+tests/child-process.test.js -> proposed/tests/child-process.test.js : 15 added, 0 deleted
+  (2 CLEAN rows, 7 FLAGGED rows, 6 lines for the new test 'checkTree flags every name in the system tool list given by bare name')
+Total: 21 added + 0 deleted = 21 changed lines (limit 70).
+
+Module diff scope: one new constant SYSTEM (line 15, next to EXCEPTION) and five lines in checkText after the `command` line. MESSAGE, report, the tokenizer (tokenize, cook), walk, checkTree and the run-directly block are not in either hunk.

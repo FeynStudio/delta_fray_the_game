@@ -1,0 +1,28 @@
+The four uncommitted negative-control edits of agent-team/evidence/T-085/scratch/scripts/child-process.mjs (commit 0a5d1b9 as the base of each), each undone before the next.
+Hunk 1 is copied from the tool output of `git -C <worktree> diff agent-team/evidence/T-085/scratch/scripts/child-process.mjs` taken while the edit was in place; hunks 2 to 4 are written in the same form from the exact old and new strings given to the Edit tool (git diff was not run for them).
+
+=== negative-no-rule ===
+@@ -185,7 +185,6 @@ function checkText(file, text) {
+     if (literal) {
+       const value = first[0].value;
+       const tool = value.split(/[/\\:]/).pop().toLowerCase().replace(/\.(exe|com)$/, '');
+-      if (SYSTEM.includes(tool) && value.toLowerCase() !== 'c:\\windows\\system32\\' + tool + '.exe') add(token.line, 'system');
+     }
+
+=== negative-case ===
+@@ -187,1 +187,1 @@
+-      const tool = value.split(/[/\\:]/).pop().toLowerCase().replace(/\.(exe|com)$/, '');
++      const tool = value.split(/[/\\:]/).pop().replace(/\.(exe|com)$/, '');
+
+=== negative-exact ===
+@@ -188,1 +188,1 @@
+-      if (SYSTEM.includes(tool) && value.toLowerCase() !== 'c:\\windows\\system32\\' + tool + '.exe') add(token.line, 'system');
++      if (SYSTEM.includes(tool) && !value.toLowerCase().includes('system32')) add(token.line, 'system');
+
+=== negative-ext ===
+@@ -187,1 +187,1 @@
+-      const tool = value.split(/[/\\:]/).pop().toLowerCase().replace(/\.(exe|com)$/, '');
++      const tool = value.split(/[/\\:]/).pop().toLowerCase();
+
+After the last undo, copied from the tool output of `git -C <worktree> status --short`:
+(no output: no change in the worktree)

@@ -1,0 +1,274 @@
+Copied from the tool output of four runs of: node --test <worktree>/agent-team/evidence/T-085/scratch/tests/child-process.test.js
+Each run follows one uncommitted edit of agent-team/evidence/T-085/scratch/scripts/child-process.mjs only (hunks in scratch-changes.txt), on top of commit 0a5d1b9, undone with `git -C <worktree> checkout -- agent-team/evidence/T-085/scratch/scripts/child-process.mjs` before the next.
+Passing (✔) lines of rows not touched by the rule are the same 53 names as in scratch-runs.txt; they are kept below in full for the first control and shortened to their count for the others. The failing-tests detail is kept; for repeated assertion blocks of the same shape one block per control is kept (the tool output of the first control was itself cut by 4326 characters in the middle of that section).
+
+=== negative-no-rule: the add of the `system` finding removed ===
+Expected: `checkTree flags a bare tasklist` fails. Result: it fails; 8 fail in total (all seven new FLAGGED rows and the list test). Exit code 1.
+✔ checkTree passes a 'git' command (7.3303ms)
+✔ checkTree passes a "git" command (2.9785ms)
+✔ checkTree passes process.execPath as the command (1.2584ms)
+✔ checkTree passes an options literal without the option (1.5221ms)
+✔ checkTree passes a call spread over several lines (1.9239ms)
+✔ checkTree passes an arguments array with spreads (1.8799ms)
+✔ checkTree passes a callback as fourth argument (1.3555ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (1.5936ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (1.5132ms)
+✔ checkTree passes the full System32 path of tasklist (1.6366ms)
+✔ checkTree passes the full System32 path in upper case (1.4174ms)
+✔ checkTree flags shell: true (1.4766ms)
+✔ checkTree flags shell: false (1.4489ms)
+✔ checkTree flags 'shell': true (1.3591ms)
+✔ checkTree flags { shell } (1.2955ms)
+✔ checkTree flags { ...opts } (1.2505ms)
+✔ checkTree flags options passed as a variable (2.3623ms)
+✔ checkTree flags a variable as the command (1.667ms)
+✔ checkTree flags a member as the command (1.6447ms)
+✔ checkTree flags a call as the command (1.4197ms)
+✔ checkTree flags a template literal as the command (1.511ms)
+✔ checkTree flags bare exec( without an import (1.1269ms)
+✔ checkTree flags bare execSync( with an import (1.2912ms)
+✔ checkTree flags bare exec( with an import (1.4477ms)
+✔ checkTree flags bare execSync( without an import (1.4582ms)
+✔ checkTree flags a computed options key (1.2778ms)
+✔ checkTree flags a __proto__ options key (1.8393ms)
+✔ checkTree flags a third argument that only starts like a function (1.5607ms)
+✔ checkTree flags a variable named async as third argument (1.5001ms)
+✔ checkTree flags an octal escape in the specifier (1.476ms)
+✔ checkTree flags a regular expression after ) holding a backtick (1.4008ms)
+✔ checkTree flags an octal escape in the options key (1.5417ms)
+✔ checkTree flags importing exec (1.6025ms)
+✔ checkTree flags importing execSync (1.2781ms)
+✔ checkTree flags importing fork (1.2468ms)
+✔ checkTree flags a namespace import (1.557ms)
+✔ checkTree flags a default import (1.5969ms)
+✔ checkTree flags an as rename (1.4692ms)
+✔ checkTree flags the specifier 'child_process' (1.2879ms)
+✔ checkTree flags require('node:child_process') (1.328ms)
+✔ checkTree flags import('node:child_process') (1.2543ms)
+✔ checkTree flags promisify(execFile) (1.1638ms)
+✔ checkTree flags const run = spawn (1.4197ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (1.3398ms)
+✔ checkTree flags spawn(exe, in another file (1.9459ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (1.3517ms)
+✖ checkTree flags a bare tasklist (2.6705ms)
+✖ checkTree flags a bare TaskKill.EXE (1.5733ms)
+✖ checkTree flags a forward-slash System32 path (1.3732ms)
+✖ checkTree flags a SysWOW64 path (1.5353ms)
+✖ checkTree flags a relative .\where.exe (1.5894ms)
+✖ checkTree flags an escaped task\x6cist (1.4482ms)
+✖ checkTree flags a %SystemRoot% path (1.3289ms)
+✖ checkTree flags every name in the system tool list given by bare name (19.1026ms)
+✔ checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else (7.0143ms)
+✔ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (3.617ms)
+✔ checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/ (6.8053ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (2.7945ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (2.9295ms)
+✔ report gives no lines and code 0 for no finding (0.148ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.0843ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (163.2894ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (93.9221ms)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 55
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 509.3728
+
+✖ failing tests:
+
+test at ..\T-085\agent-team\evidence\T-085\scratch\tests\child-process.test.js:101:3
+✖ checkTree flags a bare tasklist (2.6705ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'tests/a.js:2: system'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-085/agent-team/evidence/T-085/scratch/tests/child-process.test.js:101:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+
+... [4326 characters truncated] ...
+
+test at ..\T-085\agent-team\evidence\T-085\scratch\tests\child-process.test.js:104:1
+✖ checkTree flags every name in the system tool list given by bare name (19.1026ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'tests/attrib.js:2: system',
+  -   'tests/certutil.js:2: system',
+  -   'tests/chcp.js:2: system',
+  -   'tests/clip.js:2: system',
+  -   'tests/cmd.js:2: system',
+  -   'tests/cscript.js:2: system',
+  -   'tests/findstr.js:2: system',
+  -   'tests/forfiles.js:2: system',
+  -   'tests/hostname.js:2: system',
+  -   'tests/icacls.js:2: system',
+  -   'tests/ipconfig.js:2: system',
+  -   'tests/mshta.js:2: system',
+  -   'tests/netsh.js:2: system',
+  -   'tests/netstat.js:2: system',
+  -   'tests/ping.js:2: system',
+  -   'tests/reg.js:2: system',
+  -   'tests/regsvr32.js:2: system',
+  -   'tests/robocopy.js:2: system',
+  -   'tests/rundll32.js:2: system',
+  -   'tests/sc.js:2: system',
+  -   'tests/schtasks.js:2: system',
+  -   'tests/systeminfo.js:2: system',
+  -   'tests/taskkill.js:2: system',
+  -   'tests/tasklist.js:2: system',
+  -   'tests/timeout.js:2: system',
+  -   'tests/where.js:2: system',
+  -   'tests/whoami.js:2: system',
+  -   'tests/wscript.js:2: system',
+  -   'tests/wsl.js:2: system',
+  -   'tests/xcopy.js:2: system'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-085/agent-team/evidence/T-085/scratch/tests/child-process.test.js:107:10)
+
+=== negative-case: the name not lower-cased ===
+Expected: `checkTree flags a bare TaskKill.EXE` fails. Result: it fails, and it is the only failure. Exit code 1.
+(46 ✔ lines for the BASE rows, CLEAN rows and the first FLAGGED rows, as above)
+✔ checkTree flags a bare tasklist (1.2794ms)
+✖ checkTree flags a bare TaskKill.EXE (2.3811ms)
+✔ checkTree flags a forward-slash System32 path (1.2548ms)
+✔ checkTree flags a SysWOW64 path (1.258ms)
+✔ checkTree flags a relative .\where.exe (1.349ms)
+✔ checkTree flags an escaped task\x6cist (1.5421ms)
+✔ checkTree flags a %SystemRoot% path (1.2529ms)
+✔ checkTree flags every name in the system tool list given by bare name (19.2317ms)
+(9 ✔ lines for the remaining BASE tests, including the real-repo test, as above)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 62
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 497.3754
+
+✖ failing tests:
+
+test at ..\T-085\agent-team\evidence\T-085\scratch\tests\child-process.test.js:101:3
+✖ checkTree flags a bare TaskKill.EXE (2.3811ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'tests/a.js:2: system'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-085/agent-team/evidence/T-085/scratch/tests/child-process.test.js:101:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'tests/a.js:2: system' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+=== negative-exact: the exact-path comparison replaced by "the lower-cased value contains system32" ===
+Expected: `checkTree flags a forward-slash System32 path` fails. Result: it fails; 2 fail in total (also `a %SystemRoot% path`). Exit code 1.
+(46 ✔ lines as above)
+✔ checkTree flags a bare tasklist (1.2469ms)
+✔ checkTree flags a bare TaskKill.EXE (1.3436ms)
+✖ checkTree flags a forward-slash System32 path (2.3964ms)
+✔ checkTree flags a SysWOW64 path (1.3153ms)
+✔ checkTree flags a relative .\where.exe (1.2896ms)
+✔ checkTree flags an escaped task\x6cist (1.1145ms)
+✖ checkTree flags a %SystemRoot% path (1.5831ms)
+✔ checkTree flags every name in the system tool list given by bare name (21.9979ms)
+(9 ✔ lines as above)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 61
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 519.8727
+
+✖ failing tests:
+
+test at ..\T-085\agent-team\evidence\T-085\scratch\tests\child-process.test.js:101:3
+✖ checkTree flags a forward-slash System32 path (2.3964ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'tests/a.js:2: system'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-085/agent-team/evidence/T-085/scratch/tests/child-process.test.js:101:48)
+
+test at ..\T-085\agent-team\evidence\T-085\scratch\tests\child-process.test.js:101:3
+✖ checkTree flags a %SystemRoot% path (1.5831ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'tests/a.js:2: system'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-085/agent-team/evidence/T-085/scratch/tests/child-process.test.js:101:48)
+
+=== negative-ext: the removal of a trailing .exe or .com dropped ===
+Expected: `checkTree flags a bare TaskKill.EXE` fails. Result: it fails; 5 fail in total (also forward-slash, SysWOW64, relative .\where.exe and %SystemRoot%, whose commands end in .exe). Exit code 1.
+(46 ✔ lines as above)
+✔ checkTree flags a bare tasklist (1.4656ms)
+✖ checkTree flags a bare TaskKill.EXE (2.375ms)
+✖ checkTree flags a forward-slash System32 path (1.5919ms)
+✖ checkTree flags a SysWOW64 path (1.443ms)
+✖ checkTree flags a relative .\where.exe (1.5235ms)
+✔ checkTree flags an escaped task\x6cist (1.5289ms)
+✖ checkTree flags a %SystemRoot% path (1.4319ms)
+✔ checkTree flags every name in the system tool list given by bare name (19.4193ms)
+(9 ✔ lines as above)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 58
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 483.1926
+
+✖ failing tests:
+
+test at ..\T-085\agent-team\evidence\T-085\scratch\tests\child-process.test.js:101:3
+✖ checkTree flags a bare TaskKill.EXE (2.375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'tests/a.js:2: system'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Projects/my_ai_agent_company/.worktrees/product-a/T-085/agent-team/evidence/T-085/scratch/tests/child-process.test.js:101:48)
+(the other four failures have the same assertion block at line 101)
