@@ -1,0 +1,54 @@
+Copied from the tool output of: node --test <worktree>/agent-team/evidence/T-085/scratch/tests/system32.probe.mjs (proposed module, commit 0a5d1b9; Windows 11 only; no system tool was planted or started).
+
+Fixtures (one execFile call in tests/a.js, string escapes as written in the JavaScript text):
+P1 'tasklist'; P2 'TASKLIST'; P3 'tasklist.exe'; P4 'C:\\Windows\\System32\\tasklist.exe'; P5 'c:\\windows\\system32\\tasklist.exe'; P6 'C:/Windows/System32/tasklist.exe'; P7 'C:%5CWindows%5CSystem32%5Ctasklist.exe'; P8 'C:\\Windows\\SYSTEM~1\\tasklist.exe'; P9 'TASKLI~1.EXE'; P10 'tasklist.exe::$DATA'; P11 'C:\\Windows\\System32\\tasklist.exe::$DATA'; P12 'C:\\link\\tasklist.exe'; P13 '\\\\?\\C:\\Windows\\System32\\tasklist.exe'; P14 'tasklist.'; P15 'tasklist '; P16 'task\x6cist'; P17 'git'.
+
+Result against the brief's expectation:
+- P4, P5, P17: no finding (as expected).
+- P1, P2, P3, P6, P8, P12, P13, P16: exactly one tests/a.js:2: system (as expected).
+- P11: no finding. The brief expected `system`. Cause: the rule as written splits the decoded value at `:` too, so the last piece of 'C:\Windows\System32\tasklist.exe::$DATA' is '$DATA', which is not a listed name. The value names the default data stream of the real System32 tasklist.exe, so it cannot reach a planted program. Kept the rule as written; P11 is listed as a known limit (Agent decision in the handoff).
+- P7, P9, P10, P14, P15: no finding; known limits as the brief expected (P7 cannot start tasklist because Windows does not decode %5C; whether Windows starts tasklist from P9, P10, P14 or P15 was not run).
+Known limits named in the handoff and feature-map-line.txt: P7, P9, P10, P11, P14, P15.
+
+✔ P1 (6.9294ms)
+ℹ P1: tests/a.js:2: system
+✔ P2 (4.042ms)
+ℹ P2: tests/a.js:2: system
+✔ P3 (3.129ms)
+ℹ P3: tests/a.js:2: system
+✔ P4 (4.2174ms)
+ℹ P4: none
+✔ P5 (3.1044ms)
+ℹ P5: none
+✔ P6 (1.5027ms)
+ℹ P6: tests/a.js:2: system
+✔ P7 (2.1842ms)
+ℹ P7: none
+✔ P8 (1.4693ms)
+ℹ P8: tests/a.js:2: system
+✔ P9 (1.6112ms)
+ℹ P9: none
+✔ P10 (2.5259ms)
+ℹ P10: none
+✔ P11 (3.1838ms)
+ℹ P11: none
+✔ P12 (2.4215ms)
+ℹ P12: tests/a.js:2: system
+✔ P13 (1.6421ms)
+ℹ P13: tests/a.js:2: system
+✔ P14 (1.2928ms)
+ℹ P14: none
+✔ P15 (1.4026ms)
+ℹ P15: none
+✔ P16 (1.3793ms)
+ℹ P16: tests/a.js:2: system
+✔ P17 (1.2603ms)
+ℹ P17: none
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.7038

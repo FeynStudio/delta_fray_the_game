@@ -1,0 +1,69 @@
+Copied from the tool output of the two commands below, run in the T-085 worktree on BASE 8145096 with the proposed files at commit 0a5d1b9.
+
+$ git -C <worktree> diff --no-index scripts/child-process.mjs agent-team/evidence/T-085/proposed/scripts/child-process.mjs
+diff --git a/scripts/child-process.mjs b/agent-team/evidence/T-085/proposed/scripts/child-process.mjs
+index 77cbf19..1b1a444 100644
+--- a/scripts/child-process.mjs
++++ b/agent-team/evidence/T-085/proposed/scripts/child-process.mjs
+@@ -12,6 +12,7 @@ const SPECIFIERS = [MODULE, SPECIFIER];
+ const ALLOWED = ['spawn', 'spawnSync', 'execFile', 'execFileSync'];
+ const BANNED = ['exec', 'execSync'];
+ const EXCEPTION = { file: 'scripts/smoke.mjs', name: 'spawn', command: 'exe' };
++const SYSTEM = ['attrib', 'certutil', 'chcp', 'clip', 'cmd', 'cscript', 'findstr', 'forfiles', 'hostname', 'icacls', 'ipconfig', 'mshta', 'netsh', 'netstat', 'ping', 'reg', 'regsvr32', 'robocopy', 'rundll32', 'sc', 'schtasks', 'systeminfo', 'taskkill', 'tasklist', 'timeout', 'where', 'whoami', 'wscript', 'wsl', 'xcopy'];
+ const SHELL = 'shell';
+ const OPENERS = ['(', '[', '{', '${'];
+ const CLOSERS = [')', ']', '}'];
+@@ -181,6 +182,11 @@ function checkText(file, text) {
+     const exception = !excepted && file === EXCEPTION.file && token.value === EXCEPTION.name && first.length === 1 && is(first[0], 'name', EXCEPTION.command);
+     if (exception) excepted = true;
+     else if (!literal && !execPath) add(token.line, 'command');
++    if (literal) {
++      const value = first[0].value;
++      const tool = value.split(/[/\\:]/).pop().toLowerCase().replace(/\.(exe|com)$/, '');
++      if (SYSTEM.includes(tool) && value.toLowerCase() !== 'c:\\windows\\system32\\' + tool + '.exe') add(token.line, 'system');
++    }
+     const inside = tokens.slice(at + 2, end);
+     const keyed = (value) => inside.some((t) => (t.type === 'name' || t.type === 'str' || t.type === 'tpl') && t.value === value);
+     if (keyed(SHELL)) add(token.line, 'shell');
+
+$ git -C <worktree> diff --no-index tests/child-process.test.js agent-team/evidence/T-085/proposed/tests/child-process.test.js
+diff --git a/tests/child-process.test.js b/agent-team/evidence/T-085/proposed/tests/child-process.test.js
+index 6e89507..32bd1d0 100644
+--- a/tests/child-process.test.js
++++ b/agent-team/evidence/T-085/proposed/tests/child-process.test.js
+@@ -43,6 +43,8 @@ const CLEAN = [
+   ['a callback as fourth argument', one("execFile('git', args, { cwd: '.' }, (error, out) => done(out));\n")],
+   ['/re/.' + EX + '(x) and obj.' + EX + '(x)', { 'tests/a.js': 'const m = /a(b)/.' + EX + '(x);\nconst n = obj.' + EX + '(x);\n' }],
+   ['the smoke exception once in scripts/smoke.mjs', one("const proc = spawn(exe, [\n  '--headless',\n], { stdio: ['ignore', 'ignore', 'pipe'] });\nconst o = { spawn: 1 };\n", 'spawn', 'scripts/smoke.mjs')],
++  ['the full System32 path of tasklist', one("execFileSync('C:\\\\Windows\\\\System32\\\\tasklist.exe', []);\n", 'execFileSync')],
++  ['the full System32 path in upper case', one("execFileSync('C:\\\\WINDOWS\\\\SYSTEM32\\\\TASKLIST.EXE', []);\n", 'execFileSync')],
+ ];
+
+ const FLAGGED = [
+@@ -81,6 +83,13 @@ const FLAGGED = [
+   ['a second spawn(exe, in scripts/smoke.mjs', one('spawn(exe, []);\nspawn(exe, []);\n', 'spawn', 'scripts/smoke.mjs'), ['scripts/smoke.mjs:3: command']],
+   ['spawn(exe, in another file', one('spawn(exe, []);\n', 'spawn', 'scripts/other.mjs'), ['scripts/other.mjs:2: command']],
+   ['spawn(exe, [], { ' + SH + ': true }) in scripts/smoke.mjs', one('spawn(exe, [], { ' + SH + ': true });\n', 'spawn', 'scripts/smoke.mjs'), ['scripts/smoke.mjs:2: ' + SH]],
++  ['a bare tasklist', one("execFile('tasklist', []);\n"), ['tests/a.js:2: system']],
++  ['a bare TaskKill.EXE', one("execFile('TaskKill.EXE', []);\n"), ['tests/a.js:2: system']],
++  ['a forward-slash System32 path', one("execFile('C:/Windows/System32/tasklist.exe', []);\n"), ['tests/a.js:2: system']],
++  ['a SysWOW64 path', one("execFile('C:\\\\Windows\\\\SysWOW64\\\\tasklist.exe', []);\n"), ['tests/a.js:2: system']],
++  ['a relative .\\where.exe', one("execFile('.\\\\where.exe', []);\n"), ['tests/a.js:2: system']],
++  ['an escaped task\\x6cist', one("execFile('task\\x6cist', []);\n"), ['tests/a.js:2: system']],
++  ['a %SystemRoot% path', one("execFile('%SystemRoot%\\\\System32\\\\tasklist.exe', []);\n"), ['tests/a.js:2: system']],
+ ];
+
+ for (const [name, files] of CLEAN) {
+@@ -91,6 +100,12 @@ for (const [name, files, want] of FLAGGED) {
+   test(`checkTree flags ${name}`, () => assert.deepEqual(found(files), want));
+ }
+
++test('checkTree flags every name in the system tool list given by bare name', () => {
++  const tools = ['attrib', 'certutil', 'chcp', 'clip', 'cmd', 'cscript', 'findstr', 'forfiles', 'hostname', 'icacls', 'ipconfig', 'mshta', 'netsh', 'netstat', 'ping', 'reg', 'regsvr32', 'robocopy', 'rundll32', 'sc', 'schtasks', 'systeminfo', 'taskkill', 'tasklist', 'timeout', 'where', 'whoami', 'wscript', 'wsl', 'xcopy'];
++  const files = Object.fromEntries(tools.map((tool) => [`tests/${tool}.js`, imp('execFile') + `execFile('${tool}', []);\n`]));
++  assert.deepEqual(found(files), tools.map((tool) => `tests/${tool}.js:2: system`).sort());
++});
++
+ test('checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else', () => {
+   const body = BAD['tests/a.js'];
+   assert.deepEqual(found({
