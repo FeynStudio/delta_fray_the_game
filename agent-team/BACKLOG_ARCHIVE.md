@@ -750,3 +750,7 @@ Moved from BACKLOG.md on 2026-12-17 (T-113 closed, human message "T-113 merged")
 Moved from BACKLOG.md on 2026-12-17 (T-107 closed, human message "T-107 merged"):
 
 - Pin the position of T-059's template line (directly after `- [ ] [Observable check 2]`) in tests/template-fixed-text.test.js, as FEATURE_MAP describes, since test a only checks that it is inside "## Done when" (from T-059 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-107 CLOSED 2026-12-17: T-107 merged (pull request #106, merge f52000b).
+
+Moved from BACKLOG.md on 2026-12-17 (T-109 closed, human message "T-109 merged"):
+
+- After the human applies T-061, add the sentence in agent-team/evidence/T-061/feature-map-line.txt to the FEATURE_MAP "smoke.mjs (T-024)" entry (from T-061 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-109 CLOSED 2026-12-17: T-109 merged (pull request #107, merge 60976c9).

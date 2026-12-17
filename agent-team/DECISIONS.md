@@ -414,3 +414,6 @@ Context: the human merged bookkeeping/2026-12-17 (pull request #104, merge 9c75d
 Merged by the human, 2026-12-17: task/T-107-pin-fixed-text-position (PR #106) at f52000b
 Decided by human in session, 2026-12-17: "T-107 merged"
 Context: the human merged task/T-107-pin-fixed-text-position (pull request #106, merge f52000b); the branch is an ancestor of origin/master. Status DONE. The BACKLOG item that T-107 briefed is archived.
+Merged by the human, 2026-12-17: task/T-109-feature-map-smoke-remove (PR #107) at 60976c9
+Decided by human in session, 2026-12-17: "T-109 merged"
+Context: the human merged task/T-109-feature-map-smoke-remove (pull request #107, merge 60976c9); the branch is an ancestor of origin/master. Status DONE. The BACKLOG item that T-109 briefed is archived.
