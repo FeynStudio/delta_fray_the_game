@@ -18,6 +18,12 @@ guard "no-debug-prints" 'console\.(log|warn|error|info|debug)\(|debugger' \
   src "Use the project logger in src/log.js" "log.js"
 guard "no-silent-catch" 'catch[[:space:]]*(\([^)]*\))?[[:space:]]*\{[[:space:]]*\}' \
   src "Handle the error or log it with src/log.js"
+pc_fn='(async[[:space:]]*)?(\([^)]*\)|[[:alnum:]_$]+)[[:space:]]*=>|function[[:space:]]*[[:alnum:]_$]*[[:space:]]*\([^)]*\)'
+pc_hits=$(grep -rnE --exclude-dir=node_modules --include='*.js' --include='*.mjs' -- "\.[[:space:]]*catch[[:space:]]*\([[:space:]]*($pc_fn)[[:space:]]*\{[[:space:]]*\}" src scripts tests sim 2>/dev/null)
+if [ -n "$pc_hits" ]; then
+  echo "GUARD FAIL [no-silent-catch]: A promise catch must not be empty; handle the error, log it with src/log.js in src/, or write it to stderr elsewhere"
+  echo "$pc_hits"; FAIL=1
+fi
 guard "no-frameworks" "from ['\"](react|vue|phaser|pixi|three|lodash|babylon|kaboom)" \
   src "Plain JavaScript only, no frameworks or game engines"
 guard "no-cdn-engines" "<script[^>]*src=['\"][^'\"]*(react|vue|phaser|pixi|three|lodash|babylon|kaboom)" \
