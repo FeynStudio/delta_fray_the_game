@@ -1,0 +1,27 @@
+Copied from tool output on BASE a1d0689, 2026-12-17.
+
+Command: cd <wt> && ./scripts/verify.sh T-101 --feature config --label before
+commit: a1d0689  branch: task/T-101-template-process-rules  2026-12-17T05:03:10Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test summary lines from agent-team/evidence/T-101/before/before-config.log (unchanged):
+ℹ tests 604
+ℹ suites 1
+ℹ pass 601
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+
+The four existing template tests on BASE, each run as node --test <wt>/tests/<name>.test.js:
+tests/brief-template.test.js: ℹ tests 4, ℹ pass 4, ℹ fail 0
+tests/template-fixed-text.test.js: ℹ tests 3, ℹ pass 3, ℹ fail 0
+tests/template-child-process.test.js: ℹ tests 2, ℹ pass 2, ℹ fail 0
+tests/template-decisions.test.js: ℹ tests 5, ℹ pass 5, ℹ fail 0
