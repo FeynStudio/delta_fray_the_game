@@ -742,3 +742,7 @@ Moved from BACKLOG.md on 2026-12-17 (T-101 closed, human message "T-101 merged")
 Moved from BACKLOG.md on 2026-12-17 (T-108 closed, human message "T-108 merged"):
 
 - After the last of T-059, T-062 and T-064 merges, run verify.sh --feature config on master to confirm the three template tests and tests/brief-template.test.js still pass together (from T-059, T-062 and T-064 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-108 CLOSED 2026-12-17: T-108 merged (pull request #103, merge 9c7fb36).
+
+Moved from BACKLOG.md on 2026-12-17 (T-113 closed, human message "T-113 merged"):
+
+- Make the T-061 entry in agent-team/DECISIONS.md and the brief's Decisions line agree on whether before-2 is part of what counts as Done-when 2 (from T-061 night shift 2026-12-11; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-113 CLOSED 2026-12-17: T-113 merged (pull request #104, merge 9c75d4c).
