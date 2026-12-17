@@ -7,7 +7,7 @@ agent-team/tasks/T-061.md
 
 agent-team/DECISIONS.md
   line 323 (whole line, unchanged): `Decided by human in session, 2026-12-11: "T-061: before runs meet Done-when 2"`
-  line 324: `Context: T-061 was BLOCKED because the only before run on BASE f4f568d printed RESULT: FAIL, solely from the home-path guard on two master briefs that master has since fixed; its four turns steps passed. The human accepts it for T-061 only: the f4f568d `--label before` run alone counts as Done-when 2; before-2 (85f4e86, branch head) is supporting evidence, not part of it. Status set back to READY; the next run goes straight to review. Not a merge or push approval.`
+  line 324: `Context: T-061 was BLOCKED because the only before run on BASE f4f568d printed RESULT: FAIL, solely from the home-path guard on two master briefs that master has since fixed; its four turns steps passed. The human accepts that run for T-061 only: the f4f568d `--label before` run alone counts as Done-when 2; before-2 (85f4e86, branch head) is supporting evidence, not part of it. Status set back to READY; the next run goes straight to review. Not a merge or push approval.`
   matches for "(with before-2)": 0 (answer is (a))
 
 The C2 sentence for answer (a), "the f4f568d `--label before` run alone counts as Done-when 2; before-2 (85f4e86, branch head) is supporting evidence, not part of it": 1 match in agent-team/DECISIONS.md (line 324), 1 match in agent-team/tasks/T-061.md (line 105).

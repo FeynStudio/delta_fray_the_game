@@ -3,7 +3,7 @@ T-113 scope, 2026-12-17. Range: BASE e3e09b6 to the uncommitted working tree of 
 
 agent-team/DECISIONS.md: 1 line changed, 0 added (--numstat 1 1), line 324, the context line under the T-061 decision. Line 323, the human's quoted words, is unchanged.
   - removed: "... its four turns steps passed. The human accepts that run (with before-2) as Done-when 2 for T-061 only. Status set back to READY; ..."
-  + added:   "... its four turns steps passed. The human accepts it for T-061 only: the f4f568d `--label before` run alone counts as Done-when 2; before-2 (85f4e86, branch head) is supporting evidence, not part of it. Status set back to READY; ..."
+  + added:   "... its four turns steps passed. The human accepts that run for T-061 only: the f4f568d `--label before` run alone counts as Done-when 2; before-2 (85f4e86, branch head) is supporting evidence, not part of it. Status set back to READY; ..."
 
 agent-team/tasks/T-061.md: 1 line changed plus 1 line added (--numstat 2 1), lines 104 and 105.
   - removed: `- Decided by human in session, 2026-12-11: "T-061: before runs meet Done-when 2" (option a: the f4f568d `--label before` run, whose four turns steps passed and whose only failure was the since-fixed master home-path guard, counts as Done-when 2; Status set back to READY and the next run goes straight to review). Not a merge or push approval.`
@@ -12,4 +12,4 @@ agent-team/tasks/T-061.md: 1 line changed plus 1 line added (--numstat 2 1), lin
 
 No quoted human text changed: "T-061: before runs meet Done-when 2" reads the same before and after in both files.
 No Q1 answer line is added by this task (C3): it was recorded on 2026-12-16 (agent-team/DECISIONS.md line 371).
-Other files changed by this task: agent-team/evidence/T-113/ (new) and agent-team/tasks/T-113.md (Status and Handoff, written by the main session). Other bookkeeping commits on bookkeeping/2026-12-17 are left out (rule (10)).
+Other files changed by this task: agent-team/evidence/T-113/ (new) and agent-team/tasks/T-113.md (## Handoff only in the T-113 commit; Status and ## Review are written by the main session in later bookkeeping commits). Other bookkeeping commits on bookkeeping/2026-12-17 are left out (rule (10)).
