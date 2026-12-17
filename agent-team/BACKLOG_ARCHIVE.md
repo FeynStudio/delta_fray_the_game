@@ -762,3 +762,7 @@ Moved from BACKLOG.md on 2026-12-17 (T-112 closed, human message "T-112 merged")
 Moved from BACKLOG.md on 2026-12-17 (T-116 closed, human message "T-116 merged"):
 
 - agent-team/FEATURE_MAP.md holds two "Brief template check (T-057)" entries (lines 105 and 106 on 8604a75); the second is an older copy without the T-070 sentence; remove it in a small brief (coordinator, from writing T-108, triage 2026-12-15; phase 1). T-116 CLOSED 2026-12-17: T-116 merged (pull request #109, merge 34d191e).
+
+Moved from BACKLOG.md on 2026-12-17 (T-074 applied on master by the human, 213ea9d; human message "performed pull and merged T-074"):
+
+- Needs the human (T-052 security promote-to-guard, repeated by the T-055 security review; not in this file before): a guards.sh check that fails when an .exe, .com, .bat or .cmd file is tracked in the repo, so no literal-command child process can pick up a planted program from the current folder. scripts/guards.sh is protected. APPROVED 2026-12-02 (DECISIONS.md 2026-12-02 "take all recommendations", item 16): ready to brief; protected files go by route A. T-074 T-074 CLOSED 2026-12-17: T-074 merged (pull request #112, merge 2cff215) and its guards.sh applied on master (213ea9d).
