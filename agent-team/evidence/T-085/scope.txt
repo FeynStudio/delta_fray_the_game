@@ -1,0 +1,40 @@
+Copied from the tool output of the commands below, run in the T-085 worktree.
+
+$ git -C <worktree> diff --stat 8145096   (at evidence commit 440e434)
+ agent-team/evidence/T-085/apply-steps.txt          |  27 +
+ agent-team/evidence/T-085/before-repro.txt         |  45 ++
+ agent-team/evidence/T-085/before.txt               |  34 +
+ agent-team/evidence/T-085/before/before-config.log | 849 +++++++++++++++++++++
+ agent-team/evidence/T-085/before/config.json       |  11 +
+ agent-team/evidence/T-085/feature-map-line.txt     |   1 +
+ agent-team/evidence/T-085/negative-controls.txt    | 274 +++++++
+ agent-team/evidence/T-085/probes.txt               |  54 ++
+ agent-team/evidence/T-085/proposed.diff            |  69 ++
+ .../T-085/proposed/scripts/child-process.mjs       | 250 ++++++
+ .../T-085/proposed/tests/child-process.test.js     | 192 +++++
+ agent-team/evidence/T-085/repro.probe.mjs          |  39 +
+ agent-team/evidence/T-085/scratch-changes.txt      |  28 +
+ agent-team/evidence/T-085/scratch-match.txt        |  44 ++
+ agent-team/evidence/T-085/scratch-runs.txt         | 141 ++++
+ .../T-085/scratch/scripts/child-process.mjs        | 250 ++++++
+ .../T-085/scratch/tests/child-process.test.js      | 193 +++++
+ .../T-085/scratch/tests/system32.probe.mjs         |  39 +
+ agent-team/evidence/T-085/self-check.txt           |  11 +
+ agent-team/evidence/T-085/size.txt                 |   9 +
+ 20 files changed, 2560 insertions(+)
+Every file is under agent-team/evidence/T-085/ (the shortened .../T-085/ paths are agent-team/evidence/T-085/proposed/ and agent-team/evidence/T-085/scratch/). The final commit adds only scope.txt, handoff.md and the after/ verify log, all under agent-team/evidence/T-085/.
+
+$ cd <worktree> && ./scripts/verify.sh T-085 --feature config --label after   (log: agent-team/evidence/T-085/after/after-config.log)
+commit: 440e434  branch: task/T-085-system32-literals  2026-12-17T03:10:56Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test count: tests 594 (pass 593, fail 0, skipped 1), equal to N = 594 before (nothing under tests/ changed).
+
+$ cd <worktree> && ./scripts/guards.sh   (at 440e434)
+(no output; exit 0)

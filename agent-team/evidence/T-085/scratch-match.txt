@@ -1,0 +1,44 @@
+Copied from the tool output of the three commands below, run in the T-085 worktree at commit 0a5d1b9.
+
+$ git -C <worktree> diff --no-index --exit-code agent-team/evidence/T-085/proposed/scripts/child-process.mjs agent-team/evidence/T-085/scratch/scripts/child-process.mjs
+(no output; exit 0: the scratch module is a byte copy of the proposed module)
+
+$ git -C <worktree> diff --no-index --exit-code agent-team/evidence/T-085/proposed/tests/child-process.test.js agent-team/evidence/T-085/scratch/tests/child-process.test.js
+(exit 1; exactly the two changes named in the brief: the REPO line after ROOT, and checkTree(REPO) in the real-repo test)
+diff --git a/agent-team/evidence/T-085/proposed/tests/child-process.test.js b/agent-team/evidence/T-085/scratch/tests/child-process.test.js
+index 32bd1d0..077f3df 100644
+--- a/agent-team/evidence/T-085/proposed/tests/child-process.test.js
++++ b/agent-team/evidence/T-085/scratch/tests/child-process.test.js
+@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
+ import { checkTree, report } from '../scripts/child-process.mjs';
+
+ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
++const REPO = resolve(ROOT, '..', '..', '..', '..');
+ const SCRIPT = 'scripts/child-process.mjs';
+ const MESSAGE = 'GUARD FAIL [child-process]: Start child processes with execFile, execFileSync, spawn or spawnSync, a fixed command (a string literal or process.execPath) and no shell option';
+ const CP = 'child' + '_process';
+@@ -180,7 +181,7 @@ test('run directly, the checker is silent with exit 0 on a clean tree and prints
+ });
+
+ test('every child_process call in scripts/ and tests/ of this repo follows the rules', () => {
+-  const { calls, findings } = checkTree(ROOT);
++  const { calls, findings } = checkTree(REPO);
+   const listed = findings.map((f) => `${f.file}:${f.line}: ${f.rule}`);
+   assert.equal(listed.length, 0, [MESSAGE, ...listed].join('\n'));
+   assert.notEqual(calls.length, 0, 'the checker found no child_process call at all');
+
+$ git -C <worktree> diff --no-index --exit-code agent-team/evidence/T-085/repro.probe.mjs agent-team/evidence/T-085/scratch/tests/system32.probe.mjs
+(exit 1; only the import line differs)
+diff --git a/agent-team/evidence/T-085/repro.probe.mjs b/agent-team/evidence/T-085/scratch/tests/system32.probe.mjs
+index eb76716..2090bf4 100644
+--- a/agent-team/evidence/T-085/repro.probe.mjs
++++ b/agent-team/evidence/T-085/scratch/tests/system32.probe.mjs
+@@ -2,7 +2,7 @@ import { test } from 'node:test';
+ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join, resolve } from 'node:path';
+-import { checkTree } from '../../../scripts/child-process.mjs';
++import { checkTree } from '../scripts/child-process.mjs';
+
+ const FIXTURES = [
+   ['P1', String.raw`'tasklist'`],
