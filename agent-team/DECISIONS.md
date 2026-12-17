@@ -404,3 +404,6 @@ Context: the human merged task/T-088-feature-map-hb4-gate (pull request #100, me
 Merged by the human, 2026-12-17: task/T-101-template-process-rules (PR #102) at 2f15d66
 Decided by human in session, 2026-12-17: "T-101 merged"
 Context: the human merged task/T-101-template-process-rules (pull request #102, merge 2f15d66); the branch is an ancestor of origin/master. Status DONE. The five BACKLOG items that T-101 briefed (DECISIONS.md 2026-12-12 "backlog decisions", item 6) are archived.
+Merged by the human, 2026-12-17: task/T-108-template-tests-together (PR #103) at 9c7fb36
+Decided by human in session, 2026-12-17: "T-108 merged"
+Context: the human merged task/T-108-template-tests-together (pull request #103, merge 9c7fb36); the branch is an ancestor of origin/master. Status DONE. The BACKLOG item that T-108 briefed is archived.
