@@ -1,0 +1,18 @@
+Copied from the tool output on 2026-12-17 in the T-075 worktree <wt>, BASE 1ec3e91.
+
+before: cd <wt> && ./scripts/verify.sh T-075 --feature config --label before
+  dirty: no, PASS guards, PASS lint, PASS unit tests (tests 609, pass 606, fail 0, skipped 3), RESULT: PASS
+  log: agent-team/evidence/T-075/before/before-config.log
+
+Scratch change: line "tests/" appended to .semgrepignore (Edit tool, uncommitted).
+before-tests-entry: cd <wt> && ./scripts/verify.sh T-075 --feature config --label before-tests-entry
+  dirty: yes, PASS guards, PASS lint, PASS unit tests, RESULT: PASS (nothing catches the tests/ entry on BASE)
+  log: agent-team/evidence/T-075/before-tests-entry/before-tests-entry-config.log
+
+Undo: git -C <wt> checkout -- .semgrepignore
+(no output)
+
+$ git -C <wt> status --short
+?? agent-team/evidence/T-075/
+
+.semgrepignore is not listed: it is unchanged.

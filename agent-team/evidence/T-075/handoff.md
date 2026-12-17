@@ -1,0 +1,27 @@
+# T-075 Handoff
+
+- Status: DONE
+- What changed:
+  - scripts/semgrepignore-check.mjs (new, 107 lines): APPROVED (frozen, the 20 lines of BASE's .semgrepignore), checkLines, checkTree, report; run directly it prints the report and exits with its code. Imports only node:fs, node:path, node:url; no child process, no network, writes nothing.
+  - tests/semgrepignore-check.test.js (new, 186 lines, 28 tests): cases a to j of the brief, plus near variants.
+  - agent-team/evidence/T-075/proposed/scripts/guards.sh: BASE's scripts/guards.sh (byte copy by checkout-index) plus one line `node scripts/semgrepignore-check.mjs || FAIL=1` directly above `exit $FAIL`.
+  - agent-team/evidence/T-075/: precheck.txt, before-undo.txt, unit-run.txt, proposed.diff, negative-controls.txt, scope.txt, apply-steps.txt (H1 to H4), feature-map-line.txt, and the verify.sh logs (before, before-tests-entry, negative-tests-entry, negative-changed-line, negative-copy, after).
+  - Not edited: scripts/guards.sh, scripts/verify.sh, .semgrepignore (only uncommitted scratch changes, each undone), .claude/, .github/, agent-team/FEATURE_MAP.md, BACKLOG/DECISIONS/REPEATS, the brief.
+- Evidence: BASE 1ec3e91 (origin/master after git fetch; T-072 and T-074 guards.sh applied, `git diff --no-index scripts/guards.sh agent-team/evidence/T-074/proposed/scripts/guards.sh` empty). Latest code commit: d4eac64.
+  - before (1ec3e91): verify --feature config --label before: dirty: no, RESULT: PASS, 609 tests (606 pass, 3 skipped). With `tests/` appended to .semgrepignore: RESULT: PASS (nothing caught it). Undone; status clean. agent-team/evidence/T-075/before/, before-tests-entry/, before-undo.txt.
+  - negative controls (d4eac64): N1 tests/ appended -> FAIL unit tests, RESULT: FAIL, `.semgrepignore:21: not approved` and `.semgrepignore:21: tests entry`; N2 vendor/ removed -> FAIL unit tests, `.semgrepignore:7` to `:20: not approved`; N3 copy at agent-team/evidence/T-075/negative-copy/.semgrepignore -> FAIL unit tests, `agent-team/evidence/T-075/negative-copy/.semgrepignore:0: copy`. Each log names test a. Each undone, status checked. agent-team/evidence/T-075/negative-controls.txt.
+  - after (4725d5a, code as d4eac64): verify --feature config --label after: dirty: no, RESULT: PASS, 637 tests (632 pass, 5 skipped) = 609 + 28 new. `./scripts/guards.sh` exit 0, no output. agent-team/evidence/T-075/after/.
+  - node --test <wt>/tests/semgrepignore-check.test.js: 28 tests, 26 pass, 2 skipped (file symlinks, EPERM), 0 fail. agent-team/evidence/T-075/unit-run.txt.
+  - proposed.diff: exactly one added line above `exit $FAIL`, no deleted line; BASE's missing final line feed kept; `git diff --stat 1ec3e91 -- scripts/guards.sh` empty.
+  - scope.txt: only the two new files plus agent-team/evidence/T-075/; scripts+tests 293 added, 0 deleted (limit 330).
+- Not verified:
+  - The guards.sh line and the protection are NOT live until the human does H1 to H3 (agent-team/evidence/T-075/apply-steps.txt). The owner did not run the proposed guards.sh (no allowed command runs it); today the checker runs only through the unit-test step (test a).
+  - File-symlink cases (a file link named .semgrepignore below the root gives copy; a file link at the root gives missing) were skipped: this OS user cannot make file symlinks (EPERM). The folder-link (junction) forms of both ran and passed.
+  - The `cannot read` finding for an unlistable folder is in the code but has no test (no allowed way to make an unreadable folder on this machine).
+  - The CI semgrep run itself was not run.
+- Owner choices:
+  - Leading `/` and `**/` are removed repeatedly in any mix (so `//test` and `/**/tests` count as a tests entry), a little wider than "any leading /" read as one slash.
+  - At the root, an entry whose name is exactly `.semgrepignore` is the root file; a case variant at the root (for example `.SemgrepIgnore`) is reported as `copy`. On a case-insensitive file system such a variant is also read as the root file, so it fails either way.
+  - The walk reports `cannot read` for a folder it cannot list and still checks the rest; the root .semgrepignore is checked with lstat, so a link or folder there is `missing`.
+- Near variants not covered (working rule 9): Unicode look-alike names (for example a Cyrillic letter or a full-width dot in `.semgrepignore`) are not matched; names with trailing dots or spaces (Windows drops them) and 8.3 short names (SEMGRE~1) are not matched; entries like `src/tests/`, `tests.js`, `tests/**/x` or a negated `!tests` are not a `tests entry` (each still fails as `not approved`, since any extra line does); a .semgrepignore inside a skipped `.git` or `node_modules` folder is not reported.
+- Follow-ups: (1) After H1 to H3, the coordinator adds agent-team/evidence/T-075/feature-map-line.txt to FEATURE_MAP section 9. (2) Possible later hardening: a unit test for `cannot read` once a way to make an unreadable folder is allowed. None added to BACKLOG.md by the owner.

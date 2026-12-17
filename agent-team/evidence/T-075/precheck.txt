@@ -1,0 +1,47 @@
+Copied from the tool output (git, Read, Grep and Glob tools) on 2026-12-17 in the T-075 worktree <wt>.
+
+BASE: 1ec3e91 (origin/master after git fetch origin; Merge pull request #114 from FeynStudio/bookkeeping/2026-12-17-6)
+
+$ git -C <wt> rev-parse --short HEAD
+1ec3e91
+
+$ git -C <wt> log --oneline -8 -- scripts/guards.sh
+213ea9d Applying T-074
+eeab2d5 Applying T-072
+51d5763 T-049 applied: guard line, deny list, CI protection
+98d23c9 Update guards.sh
+edd0677 Apply T-038 and T-039 proposed files; hook up and protect the T-041 home-path guard
+3931bdf Protect the conflict-marker and syntax-check files from agent edits
+d47fac1 Apply T-036 replacement files
+4e83e53 Potect the no comments guard and run it from guards.sh
+
+$ git -C <wt> diff --no-index scripts/guards.sh agent-team/evidence/T-074/proposed/scripts/guards.sh
+(no output: T-074 is applied)
+
+Read .semgrepignore on BASE (20 lines, matching Context in order):
+1	.git
+2	.svn
+3	.hg
+4	_darcs
+5	CVS
+6	build/
+7	vendor/
+8	dist/
+9	*.min.js
+10	.env/
+11	.tox/
+12	node_modules/
+13	.npm/
+14	.yarn/
+15	.venv/
+16	_opam/
+17	_build/
+18	_cargo/
+19	testsuite/
+20	*_test.go
+
+Grep pattern "semgrepignore" in {.claude/settings.json,.github/workflows/agent-guards.yml,scripts/guards.sh}:
+No matches found
+
+Glob scripts/semgrepignore-check.mjs:
+No files found

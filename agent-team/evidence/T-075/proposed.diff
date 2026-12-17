@@ -1,0 +1,20 @@
+Copied from the tool output on 2026-12-17 in the T-075 worktree <wt>, BASE 1ec3e91.
+The proposed file was made with `git -C <wt> checkout-index --force --prefix=agent-team/evidence/T-075/proposed/ scripts/guards.sh` (BASE's exact bytes), then the one line was inserted with the Edit tool.
+
+$ git -C <wt> diff --no-index scripts/guards.sh agent-team/evidence/T-075/proposed/scripts/guards.sh
+diff --git a/scripts/guards.sh b/agent-team/evidence/T-075/proposed/scripts/guards.sh
+index 89ea41e..2c61332 100644
+--- a/scripts/guards.sh
++++ b/agent-team/evidence/T-075/proposed/scripts/guards.sh
+@@ -72,4 +72,5 @@ smoke_fail () { echo "GUARD FAIL [smoke-shape]: $1"; FAIL=1; }
+ [ "$(grep -E '^import ' "$sm" | tr -d '\r' | sha256sum | cut -c1-64)" = "df989a638c055a6a8bbd922ea1c0e95ff7a8d607b49fa84169a56c322cef3e23" ] || smoke_fail "scripts/smoke.mjs top-level imports changed"
+ grep -E 'import\(' "$sm" | grep -vqE "import\('/src/[a-z]+\.js'\)" && smoke_fail "every in-page import() in scripts/smoke.mjs must use a fixed '/src/...' path"
+ sed '2d' "$sm" | grep -qE 'child_process|exec|taskkill|tasklist|/IM' && smoke_fail "scripts/smoke.mjs may name child_process only in its line-2 import; no exec, taskkill, tasklist or /IM"
++node scripts/semgrepignore-check.mjs || FAIL=1
+ exit $FAIL
+\ No newline at end of file
+
+One added line, directly above `exit $FAIL`, no deleted line. BASE's file has no final line feed, and the proposed file keeps that.
+
+$ git -C <wt> diff --stat 1ec3e91 -- scripts/guards.sh
+(no output: scripts/guards.sh in the worktree is unchanged)

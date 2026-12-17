@@ -1,0 +1,31 @@
+Copied from the tool output on 2026-12-17 in the T-075 worktree <wt>, just before the last commit (HEAD 4725d5a; the last commit adds only after/, scope.txt and handoff.md under agent-team/evidence/T-075/).
+
+$ git -C <wt> diff --stat 1ec3e91
+ agent-team/evidence/T-075/apply-steps.txt          |  10 +
+ .../before-tests-entry-config.log                  | 864 +++++++++++++++++++
+ .../evidence/T-075/before-tests-entry/config.json  |  11 +
+ agent-team/evidence/T-075/before-undo.txt          |  18 +
+ agent-team/evidence/T-075/before/before-config.log | 864 +++++++++++++++++++
+ agent-team/evidence/T-075/before/config.json       |  11 +
+ agent-team/evidence/T-075/feature-map-line.txt     |   1 +
+ .../T-075/negative-changed-line/config.json        |  11 +
+ .../negative-changed-line-config.log               | 944 +++++++++++++++++++++
+ agent-team/evidence/T-075/negative-controls.txt    |  43 +
+ .../evidence/T-075/negative-copy/config.json       |  11 +
+ .../T-075/negative-copy/negative-copy-config.log   | 918 ++++++++++++++++++++
+ .../T-075/negative-tests-entry/config.json         |  11 +
+ .../negative-tests-entry-config.log                | 920 ++++++++++++++++++++
+ agent-team/evidence/T-075/precheck.txt             |  47 +
+ agent-team/evidence/T-075/proposed.diff            |  20 +
+ .../evidence/T-075/proposed/scripts/guards.sh      |  76 ++
+ agent-team/evidence/T-075/unit-run.txt             |  38 +
+ scripts/semgrepignore-check.mjs                    | 107 +++
+ tests/semgrepignore-check.test.js                  | 186 ++++
+ 20 files changed, 5111 insertions(+)
+
+$ git -C <wt> diff --numstat 1ec3e91 -- scripts tests
+107	0	scripts/semgrepignore-check.mjs
+186	0	tests/semgrepignore-check.test.js
+
+Total in scripts and tests: 293 added, 0 deleted (limit 330; checker 107 of 140, test 186 of 190).
+The brief itself is not on this branch (it lives on the bookkeeping branch), so it is not listed.
