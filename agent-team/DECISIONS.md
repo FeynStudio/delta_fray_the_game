@@ -397,3 +397,13 @@ Decided by human in session, 2026-12-16: "T-087 done. please check"
 Context: the human committed the workspace .claude/ files (workspace commit d11c4f9, which also holds the 2026-12-14 CI steps in reviewer.md and security-reviewer.md and the 2026-12-16 paste-ins in run-task.md and night-shift.md). The main session checked with grep -F that the H1 sentence is in run-task.md once and the old sentence is gone, that the H2 sentence is in owner.md once and line 15 is the no-pipe line directly before the "Leave the worktree" line, and that the workspace .claude/ folder has no uncommitted change. Review item 5 PASS; Status DONE.
 Decided by human in session, 2026-12-16: "drop T-110"
 Context: answers the coordinator recommendation in T-112 and T-116 (Depends on notes): T-110 is dropped from the Depends on of T-112 and T-116, so neither waits for the T-102/T-097 chain. Done-when 1d of each checks only the other briefs and writes "T-110 dropped by the human, 2026-12-16" for T-110. T-110 itself stays READY; it edits a different FEATURE_MAP entry ("Child-process guard (T-049)").
+Merged by the human, 2026-12-16: bookkeeping/2026-12-16-4 (PR #99) at 961c39d
+Merged by the human, 2026-12-17: task/T-088-feature-map-hb4-gate (PR #100) at a1d0689
+Decided by human in session, 2026-12-17: "T-088 merged"
+Context: the human merged task/T-088-feature-map-hb4-gate (pull request #100, merge a1d0689); the branch is an ancestor of origin/master. Status DONE. The BACKLOG FEATURE_MAP HB4 item is archived; the AUTO_MERGE_CHECKLIST.md "Know before you start" note it fixes is logged as a new BACKLOG item.
+Merged by the human, 2026-12-17: task/T-101-template-process-rules (PR #102) at 2f15d66
+Decided by human in session, 2026-12-17: "T-101 merged"
+Context: the human merged task/T-101-template-process-rules (pull request #102, merge 2f15d66); the branch is an ancestor of origin/master. Status DONE. The five BACKLOG items that T-101 briefed (DECISIONS.md 2026-12-12 "backlog decisions", item 6) are archived.
+Merged by the human, 2026-12-17: task/T-108-template-tests-together (PR #103) at 9c7fb36
+Decided by human in session, 2026-12-17: "T-108 merged"
+Context: the human merged task/T-108-template-tests-together (pull request #103, merge 9c7fb36); the branch is an ancestor of origin/master. Status DONE. The BACKLOG item that T-108 briefed is archived.
