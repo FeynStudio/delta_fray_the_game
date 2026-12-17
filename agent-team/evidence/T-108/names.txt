@@ -1,0 +1,25 @@
+Grep tool on agent-team/evidence/T-108/master-check/master-check-config.log, one pattern holding the 14 test names; results copied unchanged (line number:line).
+
+261:✔ the template has each of the twelve headings once, at a line start, in order (3.5412ms)
+262:✔ the Commands the owner runs section holds every worktree command form (0.4465ms)
+263:✔ the template never bans cd outright (0.2081ms)
+264:✔ every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it (0.275ms)
+829:✔ the Out of scope section holds the child-process line exactly once (1.2979ms)
+830:✔ the whole template holds the child-process line exactly once (0.2236ms)
+831:✔ a. the Decisions section holds the Agent decision format line exactly once (1.7125ms)
+832:✔ b. the Decisions note line comes first and no line starts with Open question for the human (27.3839ms)
+833:✔ c. the Stop rule section holds the decide line and the hard-stop line once each, decide first (0.2873ms)
+834:✔ d. the template holds none of the old stop-and-ask wording (0.2309ms)
+835:✔ e. no template line starts with Human feedback or Human answer (0.3264ms)
+836:✔ the Done when section holds the fixed-text line once, as a whole line (1.3705ms)
+837:✔ the template holds no backticked lone slash or backslash (1.0728ms)
+838:✔ the whole template holds the fixed-text line exactly once (1.3709ms)
+
+14 of 14 names found, each on a spec-form ✔ line.
+
+Grep tool on the same log, pattern not ok|✖ (plus the totals lines):
+851:ℹ tests 608
+853:ℹ pass 605
+854:ℹ fail 0
+
+No line holds `not ok` or `✖`; no test is marked failed.
