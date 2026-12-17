@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const DIRS = ['scripts', 'tests'];
 const EXTS = ['.js', '.mjs', '.cjs'];
+const TYPES = ['', '.', '.ts', '.mts', '.cts'];
 const SKIP_DIR = 'node_modules';
 const MODULE = 'child' + '_process';
 const SPECIFIER = 'node:' + MODULE;
@@ -196,13 +197,17 @@ function checkText(file, text) {
   return { calls, findings: [...found.values()] };
 }
 
-function walk(base, rel, files, links) {
+function walk(base, rel, files, links, typed) {
   for (const entry of readdirSync(join(base, rel), { withFileTypes: true })) {
     const path = rel + '/' + entry.name;
     if (entry.isSymbolicLink()) links.push(path);
     else if (entry.isDirectory()) {
-      if (entry.name !== SKIP_DIR) walk(base, path, files, links);
-    } else if (entry.isFile() && EXTS.includes(extname(entry.name).toLowerCase())) files.push(path);
+      if (entry.name !== SKIP_DIR) walk(base, path, files, links, typed);
+    } else if (entry.isFile()) {
+      const ext = extname(entry.name).toLowerCase();
+      if (TYPES.includes(ext)) typed.push(path);
+      else if (EXTS.includes(ext)) files.push(path);
+    }
   }
 }
 
@@ -210,13 +215,14 @@ export function checkTree(root) {
   const base = resolve(root);
   const files = [];
   const links = [];
+  const typed = [];
   for (const dir of DIRS) {
     const stat = lstatSync(join(base, dir), { throwIfNoEntry: false });
     if (stat?.isSymbolicLink()) links.push(dir);
-    else if (stat?.isDirectory()) walk(base, dir, files, links);
+    else if (stat?.isDirectory()) walk(base, dir, files, links, typed);
   }
   const calls = [];
-  const findings = links.map((file) => ({ file, line: 0, rule: 'link' }));
+  const findings = [...links.map((file) => ({ file, line: 0, rule: 'link' })), ...typed.map((file) => ({ file, line: 0, rule: 'type' }))];
   for (const file of files) {
     const result = checkText(file, readFileSync(join(base, file), 'utf8'));
     calls.push(...result.calls);

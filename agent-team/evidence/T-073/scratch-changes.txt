@@ -1,0 +1,50 @@
+Copied from the Bash tool output of git -C <wt> diff agent-team/evidence/T-073/scratch/scripts/child-process.mjs, taken with each negative control in place (never committed), and of git -C <wt> status --short after the last undo. <wt> stands for the worktree path.
+
+=== negative-no-type ===
+diff --git a/agent-team/evidence/T-073/scratch/scripts/child-process.mjs b/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
+index 77cbf19..333631e 100644
+--- a/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
++++ b/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
+@@ -205,8 +205,7 @@ function walk(base, rel, files, links, typed) {
+       if (entry.name !== SKIP_DIR) walk(base, path, files, links, typed);
+     } else if (entry.isFile()) {
+       const ext = extname(entry.name).toLowerCase();
+-      if (TYPES.includes(ext)) typed.push(path);
+-      else if (EXTS.includes(ext)) files.push(path);
++      if (EXTS.includes(ext)) files.push(path);
+     }
+   }
+ }
+
+=== negative-no-extensionless ===
+diff --git a/agent-team/evidence/T-073/scratch/scripts/child-process.mjs b/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
+index 77cbf19..e5ebf1e 100644
+--- a/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
++++ b/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
+@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
+
+ const DIRS = ['scripts', 'tests'];
+ const EXTS = ['.js', '.mjs', '.cjs'];
+-const TYPES = ['', '.', '.ts', '.mts', '.cts'];
++const TYPES = ['.ts', '.mts', '.cts'];
+ const SKIP_DIR = 'node_modules';
+ const MODULE = 'child' + '_process';
+ const SPECIFIER = 'node:' + MODULE;
+
+=== negative-case ===
+diff --git a/agent-team/evidence/T-073/scratch/scripts/child-process.mjs b/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
+index 77cbf19..ca6e552 100644
+--- a/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
++++ b/agent-team/evidence/T-073/scratch/scripts/child-process.mjs
+@@ -205,7 +205,7 @@ function walk(base, rel, files, links, typed) {
+       if (entry.name !== SKIP_DIR) walk(base, path, files, links, typed);
+     } else if (entry.isFile()) {
+       const ext = extname(entry.name).toLowerCase();
+-      if (TYPES.includes(ext)) typed.push(path);
++      if (TYPES.includes(extname(entry.name))) typed.push(path);
+       else if (EXTS.includes(ext)) files.push(path);
+     }
+   }
+
+=== git -C <wt> status --short after the last undo ===
+(no output: no change in the worktree)
