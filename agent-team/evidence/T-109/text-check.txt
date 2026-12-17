@@ -1,0 +1,11 @@
+T-109 text check on the branch head (Grep-tool searches of agent-team/FEATURE_MAP.md, file given repo-relative, only the matched part shown)
+
+1. "before deleting the profile. If deleting the profile folder fails, it prints one stderr line": one match
+agent-team/FEATURE_MAP.md:91:before deleting the profile. If deleting the profile folder fails, it prints one stderr line
+
+2. "and the screenshots (T-061). The probe functions are sent": one match
+agent-team/FEATURE_MAP.md:91:and the screenshots (T-061). The probe functions are sent
+
+3. "before deleting the profile. The probe functions": no match
+
+Line 91 is the line that starts "- smoke.mjs (T-024):" (Grep of "^- smoke\.mjs \(T-024\):" finds agent-team/FEATURE_MAP.md:91:- smoke.mjs (T-024):).

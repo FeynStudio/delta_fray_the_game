@@ -1,0 +1,21 @@
+# T-116 Handoff
+
+- Status: DONE
+- What changed:
+  - agent-team/FEATURE_MAP.md: removed the older "Brief template check (T-057)" line (the copy without "exactly once (T-070)"); the kept line and every other line unchanged (C1).
+  - agent-team/evidence/T-116/precheck.txt: Done-when 1 prechecks on BASE.
+  - agent-team/evidence/T-116/before/: before run of verify.sh (config).
+  - agent-team/evidence/T-116/text-check.txt: Done-when 2 Grep results.
+  - agent-team/evidence/T-116/after/: after run of verify.sh (config).
+  - agent-team/evidence/T-116/guards-after.txt: guards.sh result on the final code state.
+  - agent-team/evidence/T-116/scope.txt: Done-when 3 diff --numstat and FEATURE_MAP diff.
+  - agent-team/evidence/T-116/handoff.md: this file.
+- BASE: 2e55c692fcd78da752c3f80bbcd3e079dba15e86 (origin/master, merge of pull request #108, T-112).
+- Latest code commit: f52000b (the commit `git log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"` prints; this branch changes only agent-team/ files, C3).
+- Evidence: before (2e55c69, verify.sh T-116 --feature config --label before: dirty: no, PASS guards, PASS lint, PASS unit tests, RESULT: PASS; FEATURE_MAP held two "Brief template check (T-057)" lines, 105 with "(T-070)" and 106 without, otherwise identical) -> after (branch head 515ecae, code commit f52000b, verify.sh T-116 --feature config --label after: dirty: no, PASS guards, PASS lint, PASS unit tests, RESULT: PASS; guards.sh exit 0; FEATURE_MAP holds one "Brief template check (T-057)" line, line 105, which contains "exactly once (T-070)"). Paths: agent-team/evidence/T-116/precheck.txt, before/before-config.log, text-check.txt, after/after-config.log, guards-after.txt, scope.txt.
+- Not verified: the handoff test in the unit tests skips for T-116 ("handoff not filled in") because the brief's Handoff on the branch is still the placeholder, so the commit named above was checked only with the git log command, not by scripts/handoff-check.mjs. The after verify.sh run was made at 515ecae; the two later commits (6c4f347 after evidence, then the last one adding scope.txt and this file) are evidence-only and change no file outside agent-team/evidence/T-116/.
+- Follow-ups: none.
+- Agent decision (2026-12-17, T-116): the Handoff is saved as agent-team/evidence/T-116/handoff.md and the brief is not edited, as the main session instructed; agent-team/tasks/T-116.md is therefore not in the branch diff, which Done-when 3 allows ("if present on the branch").
+- Agent decision (2026-12-17, T-116): scope.txt saves the FEATURE_MAP diff in its -U0 form, because the default form's unchanged context lines (the Leftover counter entry) hold a drive-letter path that Done-when 4 keeps out of evidence; the removed line is the same in both forms.
+- Agent decision (2026-12-17, T-116): scope.txt covers BASE..6c4f347, the head just before the last commit; it and this file are committed in that last evidence-only commit, so neither appears in its own listing.
+- Commands run that are not in the brief's command list: `git -C <product folder> fetch origin` (the brief lists `git fetch origin`; the main session gave this form); `git worktree add <your worktree path> -b task/T-116-feature-map-dup-t057 origin/master` (absolute path instead of ../, as the main session gave it); `git -C <your worktree path> diff --numstat` (no range, after the edit, before the first commit; the brief's diff allow rule for the product-a worktrees); `git -C <your worktree path> diff -U0 <BASE>..HEAD -- agent-team/FEATURE_MAP.md` (same rule); `git -C <your worktree path> add agent-team/FEATURE_MAP.md agent-team/evidence/T-116` and `git -C <your worktree path> add agent-team/evidence/T-116` (the brief's add without agent-team/tasks/T-116.md, which is unchanged); `git -C <your worktree path> commit -m "T-116: after evidence"` and `git -C <your worktree path> commit -m "T-116: handoff and scope evidence"` (other one-line messages under the same commit rule). Every other command was in the brief's list, with <your worktree path> filled in. No push was made (the main session pushes).

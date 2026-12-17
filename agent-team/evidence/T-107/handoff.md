@@ -1,0 +1,12 @@
+## Handoff (owner, T-107, 2026-12-17)
+- Status: DONE
+- What changed:
+  - tests/template-fixed-text.test.js: one new constant ANCHOR and one new test 'the fixed-text line comes directly after the Observable check 2 line, which the template holds once' (the anchor line exactly once in the whole template, the next line equals FIXED); the three old tests, FIXED and OLD_FORMS unchanged.
+  - agent-team/FEATURE_MAP.md: entry "Template fixed-text check (T-059)", clause (c) extended with (d) as worded in Coordinator choices; nothing else.
+  - agent-team/evidence/T-107/: precheck.txt, report.txt, before-gap.txt, after-test.txt, negative.txt, test.diff, feature-map.diff, scope-check.txt, before/ and after/ verify logs, this handoff.
+- Evidence: BASE 9c75d4cf4ad09988ccd870e49fb9213201d597a1 (origin/master after git fetch origin; T-088 and T-101 merged in it). Before (9c75d4c): verify.sh --feature config RESULT: PASS, 608 tests, 605 pass, 0 fail; the moved-line scratch edit passed all 3 old tests (the gap, before-gap.txt). After (latest code commit 8dbbe6a): the test file reports 4 tests, 4 pass on the unedited template (after-test.txt); negative controls a, b and c each fail only the new test, the three old tests pass, template restored (negative.txt); verify.sh --feature config RESULT: PASS, 609 tests, 606 pass, 0 fail (report.txt); guards.sh exit 0. Diffs: test.diff (added lines only), feature-map.diff (one changed line); scope-check.txt.
+- Not verified: the handoff check of verify.sh SKIPs on this branch because the brief agent-team/tasks/T-107.md is not on the task branch (it lives on the bookkeeping branch), so the check that this handoff names 8dbbe6a was not run by the tool; the check was made by hand with git log --first-parent. Negative controls were run on Windows only.
+- Follow-ups: none.
+- Owner choice: the anchor constant ANCHOR sits with the other constants at the top of the test file (the brief allows one new constant and does not fix its place); the diff is still added lines only.
+- Owner choice: feature-map.diff is saved from `git diff -U0` to leave out three very long unchanged context lines; the plain `git diff <BASE> -- agent-team/FEATURE_MAP.md` was run too and showed the same one-line change.
+- Line numbers: on BASE the anchor is _TEMPLATE.md line 16 and the fixed line 17 (the brief cites 15 and 16 on 8604a75); still adjacent, recorded in precheck.txt.

@@ -1,0 +1,47 @@
+T-116 precheck on BASE (Done-when 1)
+
+(a) BASE full hash
+git -C <worktree> rev-parse HEAD (right after git worktree add from origin/master)
+2e55c692fcd78da752c3f80bbcd3e079dba15e86
+
+(b) Grep tool, pattern "- Brief template check \(T-057\):", file agent-team/FEATURE_MAP.md, content mode with line numbers
+agent-team/FEATURE_MAP.md:105:[long matching line]
+agent-team/FEATURE_MAP.md:106:[long matching line]
+Result: exactly two lines, 105 and 106.
+
+(c) Which line holds the T-070 clause, and how the two compare
+Grep tool, pattern "exactly once \(T-070\)", file agent-team/FEATURE_MAP.md, only-matching with line numbers
+agent-team/FEATURE_MAP.md:105:exactly once (T-070)
+Result: line 105 holds "exactly once (T-070)"; line 106 does not.
+
+Comparison 1, shared start: Grep tool, count mode, pattern
+^- Brief template check \(T-057\): tests/brief-template\.test\.js reads agent-team/tasks/_TEMPLATE\.md from disk \(CRLF read as LF; nothing run\) and pins its "## Commands the owner runs" section, the owner-command rule that matches run-task's worktree instruction: \(a\) .* `git worktree remove \.\./\.worktrees/<product>/<name>` exactly
+agent-team/FEATURE_MAP.md:2
+Result: both lines.
+
+Comparison 2, shared end: Grep tool, only-matching with line numbers, pattern from "\(c\) the template nowhere holds" to "and so in CI on pull requests\.$"
+agent-team/FEATURE_MAP.md:105:(c) the template nowhere holds "no `cd`" in any case; (d) every `&&` in the template is directly preceded by `cd <your worktree path> ` and directly followed by ` ./scripts/verify.sh`, ` ./scripts/guards.sh` or a backtick after one space (the bare prefix), or is the rule's own mention "the only `&&` allowed". Runs in the unit tests of every verify.sh run (any --feature) and so in CI on pull requests.
+agent-team/FEATURE_MAP.md:106:(c) the template nowhere holds "no `cd`" in any case; (d) every `&&` in the template is directly preceded by `cd <your worktree path> ` and directly followed by ` ./scripts/verify.sh`, ` ./scripts/guards.sh` or a backtick after one space (the bare prefix), or is the rule's own mention "the only `&&` allowed". Runs in the unit tests of every verify.sh run (any --feature) and so in CI on pull requests.
+Result: both lines.
+
+Comparison 3, whole line: Grep tool, count mode, one pattern anchored at ^ and \r?$ that spells out the full text of line 106 with every regex character escaped and the only optional group being
+(, and holds the whole line starting "No pipe, no `;`, no redirection and no `echo`:" exactly once \(T-070\))?
+placed directly after "`git worktree remove \.\./\.worktrees/<product>/<name>` exactly" and before "; \(c\)".
+agent-team/FEATURE_MAP.md:2
+Result: both lines match the same full-line pattern whose only optional part is the T-070 clause, so apart from that clause the two lines are the same.
+
+(d) Depends on briefs
+Glob on BASE, pattern agent-team/evidence/{T-088,T-101,T-107,T-109,T-110,T-112}/*
+T-088: 3 files (handoff.md, scope.txt, text-check.txt) - merged
+T-101: 10 files (handoff.md, precheck.txt, report.txt and others) - merged
+T-107: 9 files (handoff.md, precheck.txt, report.txt and others) - merged
+T-109: 4 files (handoff.md, precheck.txt, scope.txt, text-check.txt) - merged
+T-110: no file - T-110 dropped by the human, 2026-12-16 (brief ## Decisions: "drop T-110")
+T-112: 5 files (handoff.md, precheck.txt, scope.txt, text-check.txt, guards-after.txt) - merged
+
+Before run
+./scripts/verify.sh T-116 --feature config --label before
+commit: 2e55c69  dirty: no; PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output, RESULT: PASS
+Log: agent-team/evidence/T-116/before/before-config.log
+
+All prechecks hold on BASE.

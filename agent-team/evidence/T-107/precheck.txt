@@ -1,0 +1,23 @@
+Copied from tool output (git rev-parse, Grep tool and Read tool on BASE in <wt>), 2026-12-17.
+
+BASE: 9c75d4cf4ad09988ccd870e49fb9213201d597a1 (origin/master after git fetch origin; 9c75d4c Merge pull request #104)
+T-088 (merge a1d0689, PR #100) and T-101 (merge 2f15d66, PR #102) are in BASE; FEATURE_MAP.md holds the T-101 entry "Template process rules check (T-101)".
+
+Grep "Observable check 2" in agent-team/tasks/_TEMPLATE.md (one match):
+16:- [ ] [Observable check 2]
+
+Grep "Only if the task saves program output" in agent-team/tasks/_TEMPLATE.md (one match, the FIXED line of the test, on the next line):
+17:- [ ] [Only if the task saves program output: name the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash; text the program prints the same on every machine (its usage line, fixed error lines) is exempt and is saved unchanged]
+
+Section bounds: 14:## Done when, 20:## Out of scope. (The brief cited lines 15 and 16 on 8604a75; on BASE the anchor is line 16 and the fixed line 17, still adjacent.)
+
+tests/template-fixed-text.test.js test names on BASE:
+17:test('the Done when section holds the fixed-text line once, as a whole line', () => {
+26:test('the template holds no backticked lone slash or backslash', () => {
+30:test('the whole template holds the fixed-text line exactly once', () => {
+No test named 'the fixed-text line comes directly after the Observable check 2 line, which the template holds once'.
+
+agent-team/FEATURE_MAP.md line 99, entry "Template fixed-text check (T-059)", holds:
+(c) that line exactly once in the whole template.
+
+All preconditions hold.

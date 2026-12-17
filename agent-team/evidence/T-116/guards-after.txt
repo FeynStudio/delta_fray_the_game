@@ -1,0 +1,6 @@
+T-116 guards on the final code state (Done-when 5)
+
+Command: ./scripts/guards.sh, run from the T-116 worktree
+Branch head at the run: 515ecae (FEATURE_MAP edit already committed; working tree clean apart from the uncommitted after/ log of the after run)
+Output: none
+Exit: 0 (the Bash tool reported a completed command with no output and no error)

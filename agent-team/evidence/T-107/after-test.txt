@@ -1,0 +1,16 @@
+After adding the new test, on the unedited template. Copied from tool output.
+Command: node --test <wt>/tests/template-fixed-text.test.js
+Output (durations kept as printed):
+✔ the Done when section holds the fixed-text line once, as a whole line (0.6578ms)
+✔ the template holds no backticked lone slash or backslash (0.5287ms)
+✔ the whole template holds the fixed-text line exactly once (0.7289ms)
+✔ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (0.1049ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.5363
+Result: 4 tests, 4 pass, 0 fail.
