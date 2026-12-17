@@ -1,0 +1,90 @@
+Negative controls, made after commit 8dbbe6a (the new test). Copied from tool output; the only change is that the worktree path in the "test at" and stack lines is written as <wt>.
+Each run: node --test <wt>/tests/template-fixed-text.test.js
+Each undone with: git -C <wt> checkout -- agent-team/tasks/_TEMPLATE.md
+
+a. Edit: the fixed-text line moved to directly before "- [ ] [Observable check 2]" (the Done-when 3 scratch edit).
+✔ the Done when section holds the fixed-text line once, as a whole line (0.6904ms)
+✔ the template holds no backticked lone slash or backslash (1.297ms)
+✔ the whole template holds the fixed-text line exactly once (1.698ms)
+✖ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (1.2699ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.618
+
+✖ failing tests:
+
+test at <wt>\tests\template-fixed-text.test.js:35:1
+✖ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (1.2699ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '- [ ] Before/after evidence saved; ./scripts/verify.sh and guards pass'
+  - '- [ ] [Only if the task saves program output: name the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash; text the program prints the same on every machine (its usage line, fixed error lines) is exempt and is saved unchanged]'
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-fixed-text.test.js:37:10)
+    code: 'ERR_ASSERTION', operator: 'strictEqual'
+Result: the new test fails, the three old tests pass.
+
+b. Edit: an empty line inserted between "- [ ] [Observable check 2]" and the fixed-text line.
+✔ the Done when section holds the fixed-text line once, as a whole line (0.6987ms)
+✔ the template holds no backticked lone slash or backslash (0.5074ms)
+✔ the whole template holds the fixed-text line exactly once (0.6849ms)
+✖ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (1.4184ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.1529
+
+✖ failing tests:
+
+test at <wt>\tests\template-fixed-text.test.js:35:1
+✖ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (1.4184ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + ''
+  - '- [ ] [Only if the task saves program output: name the kinds of text a saved line must not hold (a machine path, a user name, a process id, a temp-dir path), never single characters such as a slash or a backslash; text the program prints the same on every machine (its usage line, fixed error lines) is exempt and is saved unchanged]'
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-fixed-text.test.js:37:10)
+    code: 'ERR_ASSERTION', operator: 'strictEqual'
+Result: the new test fails, the three old tests pass.
+
+c. Edit: a second copy of "- [ ] [Observable check 2]" added as the last line of "## Done when" (after the Before/after line, before the empty line above "## Out of scope").
+✔ the Done when section holds the fixed-text line once, as a whole line (1.2874ms)
+✔ the template holds no backticked lone slash or backslash (0.7652ms)
+✔ the whole template holds the fixed-text line exactly once (1.6231ms)
+✖ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (0.8521ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.2511
+
+✖ failing tests:
+
+test at <wt>\tests\template-fixed-text.test.js:35:1
+✖ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (0.8521ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  2 !== 1
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-fixed-text.test.js:36:10)
+    code: 'ERR_ASSERTION', actual: 2, expected: 1, operator: 'strictEqual'
+Result: the new test fails, the three old tests pass.
+
+(Node-internal stack frames and the repeated actual/expected fields of the error objects are left out of a and b and c; the lines kept are copied unchanged apart from <wt>.)
+
+After the last undo: git -C <wt> status --short
+(no output: no change to agent-team/tasks/_TEMPLATE.md or any other file)
