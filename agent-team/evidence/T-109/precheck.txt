@@ -1,0 +1,19 @@
+T-109 precheck on BASE (Grep-tool results, files given repo-relative)
+
+(a) BASE full hash (git rev-parse HEAD in the new worktree, origin/master after git fetch origin):
+f52000b20b7d0d476c553f0aaa4246ef3b30ea45
+
+(b) Grep of scripts/smoke.mjs for "not removed (": exactly one line
+scripts/smoke.mjs:715:    process.stderr.write(`smoke: browser profile folder ${basename(profile)} not removed (${e.code})\n`);
+
+(c) Grep of agent-team/FEATURE_MAP.md for "not removed": no match.
+Grep of agent-team/FEATURE_MAP.md for "before deleting the profile. The probe functions": exactly one match
+agent-team/FEATURE_MAP.md:91 (the line that starts "- smoke.mjs (T-024):")
+
+(d) Grep of agent-team/FEATURE_MAP.md for "Template process rules check (T-101)": one match
+agent-team/FEATURE_MAP.md:109
+Grep of agent-team/FEATURE_MAP.md for "in the HB4 gate as amended on 2026-12-06": one match
+agent-team/FEATURE_MAP.md:103
+T-101 and T-088 are both on BASE.
+
+Note on T-076 (C2): on BASE the "smoke.mjs (T-024)" entry (line 91) already ends with the T-076 sentence ("... and the browser's path is never printed (T-076)."), placed after the "The probe functions are sent ..." sentence. The C1 insertion point "before deleting the profile." followed by " The probe functions" is unchanged, so the insert still fits as written.
