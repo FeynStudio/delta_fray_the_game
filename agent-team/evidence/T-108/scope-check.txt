@@ -1,0 +1,16 @@
+Copied from tool output on 2026-12-17, just before the last commit (after/ log, scope-check.txt and the handoff update not yet added, so they do not show). BASE = 2f15d6611195ab384dcb37057a3ce509c83a891f.
+
+$ git -C <wt> diff --stat 2f15d6611195ab384dcb37057a3ce509c83a891f
+ agent-team/evidence/T-108/direct-run.txt           |  23 +
+ agent-team/evidence/T-108/handoff.md               |  19 +
+ agent-team/evidence/T-108/master-check/config.json |  11 +
+ .../T-108/master-check/master-check-config.log     | 863 +++++++++++++++++++++
+ agent-team/evidence/T-108/names.txt                |  25 +
+ agent-team/evidence/T-108/precheck.txt             |  27 +
+ agent-team/evidence/T-108/report.txt               |  15 +
+ 7 files changed, 983 insertions(+)
+
+$ git -C <wt> diff --stat 2f15d6611195ab384dcb37057a3ce509c83a891f -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ AGENTS.md package.json agent-team/tasks/_TEMPLATE.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+(no output)
+
+Result: only files under agent-team/evidence/T-108/ changed; nothing in code, tests, scripts, settings, CI, the template, FEATURE_MAP or BACKLOG.

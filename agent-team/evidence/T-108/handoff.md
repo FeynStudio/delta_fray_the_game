@@ -7,9 +7,11 @@
   - agent-team/evidence/T-108/names.txt: the 14 Grep results, all on ✔ lines, no failure lines
   - agent-team/evidence/T-108/direct-run.txt: node --test of the four files alone, 14 tests, 14 pass, 0 fail
   - agent-team/evidence/T-108/report.txt: BASE, source commits, totals, the one-line result
+  - agent-team/evidence/T-108/after/after-config.log (and config.json): verify.sh config run after the evidence commit
+  - agent-team/evidence/T-108/scope-check.txt: diff --stat against BASE, evidence files only
   - agent-team/evidence/T-108/handoff.md: this handoff
   - No code, test, script, template, FEATURE_MAP, BACKLOG or brief file changed.
-- Evidence: before (2f15d66, BASE = origin/master after git fetch origin; verify.sh T-108 --feature config --label master-check RESULT: PASS, dirty: no, unit tests 608 / pass 605 / fail 0 / skipped 3; direct run 14 / 14 / 0) → after (latest code commit 2f15d66, the master merge commit of T-101's pull request #102, since this branch changes only agent-team/ files; verify.sh --label after result below); paths in agent-team/evidence/T-108/
+- Evidence: before (2f15d66, BASE = origin/master after git fetch origin; verify.sh T-108 --feature config --label master-check RESULT: PASS, dirty: no, unit tests 608 / pass 605 / fail 0 / skipped 3; direct run 14 / 14 / 0) → after (latest code commit 2f15d66, the master merge commit of T-101's pull request #102, since this branch changes only agent-team/ files; verify.sh T-108 --feature config --label after at 57e1fc0: dirty: no, RESULT: PASS, unit tests 608 / pass 605 / fail 0 / skipped 3, the same totals as master-check; guards.sh exit 0); paths in agent-team/evidence/T-108/
 - Not verified: nothing in scope left unchecked. Which 3 tests are skipped in the full run was not looked into (not one of the 14; out of scope).
 - Follow-ups: none.
 
