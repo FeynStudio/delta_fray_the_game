@@ -1,0 +1,12 @@
+git -C <worktree> diff --numstat 961c39db74dad8e9ac8bb4fd291a5ecde22eaa65..HEAD
+HEAD = 4110740, taken just before the last commit, which adds only this file (agent-team/evidence/T-088/scope.txt).
+
+1	1	agent-team/FEATURE_MAP.md
+859	0	agent-team/evidence/T-088/after/after-config.log
+11	0	agent-team/evidence/T-088/after/config.json
+859	0	agent-team/evidence/T-088/before/before-config.log
+11	0	agent-team/evidence/T-088/before/config.json
+11	0	agent-team/evidence/T-088/handoff.md
+12	0	agent-team/evidence/T-088/text-check.txt
+
+No file outside agent-team/ changes. agent-team/tasks/T-088.md is not on the branch.
