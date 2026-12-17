@@ -1,12 +1,15 @@
 T-109 scope, saved just before the last commit.
-Range: f52000b20b7d0d476c553f0aaa4246ef3b30ea45..ca72ccf (BASE..HEAD at that moment). The last commit adds only agent-team/evidence/T-109/after/, this file and an update of agent-team/evidence/T-109/handoff.md.
+Range: f52000b20b7d0d476c553f0aaa4246ef3b30ea45..df2c9c2 (BASE..HEAD at that moment). The last commit only edits this file and agent-team/evidence/T-109/handoff.md (machine paths replaced by placeholders, Done-when 4).
 
 git -C <worktree> diff --numstat f52000b20b7d0d476c553f0aaa4246ef3b30ea45..HEAD
 1	1	agent-team/FEATURE_MAP.md
+864	0	agent-team/evidence/T-109/after/after-config.log
+11	0	agent-team/evidence/T-109/after/config.json
 864	0	agent-team/evidence/T-109/before/before-config.log
 11	0	agent-team/evidence/T-109/before/config.json
-15	0	agent-team/evidence/T-109/handoff.md
+16	0	agent-team/evidence/T-109/handoff.md
 19	0	agent-team/evidence/T-109/precheck.txt
+18	0	agent-team/evidence/T-109/scope.txt
 11	0	agent-team/evidence/T-109/text-check.txt
 
 No file outside agent-team/ changes. agent-team/tasks/T-109.md is not changed on the branch.
