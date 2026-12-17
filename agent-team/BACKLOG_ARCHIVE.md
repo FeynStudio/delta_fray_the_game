@@ -754,3 +754,7 @@ Moved from BACKLOG.md on 2026-12-17 (T-107 closed, human message "T-107 merged")
 Moved from BACKLOG.md on 2026-12-17 (T-109 closed, human message "T-109 merged"):
 
 - After the human applies T-061, add the sentence in agent-team/evidence/T-061/feature-map-line.txt to the FEATURE_MAP "smoke.mjs (T-024)" entry (from T-061 night shift 2026-12-02; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-109 CLOSED 2026-12-17: T-109 merged (pull request #107, merge 60976c9).
+
+Moved from BACKLOG.md on 2026-12-17 (T-112 closed, human message "T-112 merged"):
+
+- After T-069 merges, add the sentence in agent-team/evidence/T-069/feature-map-line.txt to the FEATURE_MAP "Fixed-clock captures (T-027)" line and mark the REPEATS "smoke capture blank" row handled by T-069 (from T-069 night shift 2026-12-03; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-112 CLOSED 2026-12-17: T-112 merged (pull request #108, merge 2e55c69).
