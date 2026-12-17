@@ -1,0 +1,39 @@
+Copied from tool output, 2026-12-17, on commit 993146e (new test committed, template still as on BASE a1d0689). The worktree path is written as <wt>; node's internal stack frames are left out; test and summary lines are unchanged.
+
+Command: node --test <wt>/tests/template-process-rules.test.js
+Exit code 1
+✖ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.2754ms)
+✖ b. Context holds R4 once, directly after the original-request line (0.1838ms)
+✖ c. Allowed holds R5 once, directly after the branch line (0.9656ms)
+✖ d. the whole template holds each of the five lines exactly once (1.2001ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.5499
+
+✖ failing tests:
+
+✖ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.2754ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  0 !== 1
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:39:43)
+
+✖ b. Context holds R4 once, directly after the original-request line (0.1838ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  0 !== 1
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:46:10)
+
+✖ c. Allowed holds R5 once, directly after the branch line (0.9656ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  0 !== 1
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:53:10)
+
+✖ d. the whole template holds each of the five lines exactly once (1.2001ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+    actual: [ 0, 0, 0, 0, 0 ]
+    expected: [ 1, 1, 1, 1, 1 ]
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:59:10)

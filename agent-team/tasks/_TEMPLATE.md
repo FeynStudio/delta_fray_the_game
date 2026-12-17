@@ -9,6 +9,7 @@ Verify feature: [render | input | movement | hits | turns | config | all]  (pass
 
 ## Context
 [Original request or bug report, pasted as-is. Links. Relevant FEATURE_MAP entries.]
+[Cite FEATURE_MAP entries and code by name (entry title, function, constant), not by line number; any line number the brief still cites is re-read on origin/master just before Status is set to READY, and that commit is named next to it.]
 
 ## Done when
 - [ ] [Observable check 1, e.g. verify.sh --feature export passes on a double click]
@@ -26,6 +27,9 @@ Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh 
 Run git only as `git -C <your worktree path> <command>`; never put `cd` before git. Create or remove your own worktree with plain `git worktree add ../.worktrees/<product>/<name> ...` or `git worktree remove ../.worktrees/<product>/<name>` from the product folder, without `-C` and without a `cd`.
 No pipe, no `;`, no redirection and no `echo`: verify.sh writes its own log, and any other output goes into an evidence file with the Write tool.
 Give every other command with an absolute worktree path (for example `node --test <your worktree path>/tests/<name>.test.js`), and list each one below with the .claude/settings.json allow rule that covers it.
+Write every git command in the exact form its allow rule matches, for example `git -C <your worktree path> status --short` (the status rule needs an argument after status) and `git -C <your worktree path> push -u origin task/T-###-short-name` (the push rule needs -u); a form no rule matches asks for permission, which stops an unattended run.
+Commit the real change before the first negative-control scratch edit, because the undo `git -C <your worktree path> checkout -- <file>` also drops an uncommitted real edit.
+List an allowed command or tool for every scratch file the owner or a reviewer creates, copies or deletes; when no listed command does such a step, write BLOCKED, and never use `node --test` for an action that is not a test.
 - [command]: rule `[allow rule]`
 
 ## Finish line
@@ -35,6 +39,7 @@ Done means ALL of:
 
 ## Allowed
 - Work only on branch task/T-###-*; commit and push that branch
+- Add your handoff to ## Handoff: replace the line (owner fills in) if it is still there, keep every other line in that section, and add a later round below the earlier ones, so the main session's notes stay and the branch and bookkeeping copies of the brief do not conflict at merge
 
 ## Not allowed
 - Merge, deploy, delete data, send anything outside the repo, add paid services
