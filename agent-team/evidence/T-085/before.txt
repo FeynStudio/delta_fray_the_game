@@ -1,0 +1,34 @@
+Copied from the tool output of the commands and Grep searches named below, run in the T-085 worktree.
+
+BASE: origin/master after `git fetch origin` on 2026-12-16 = 8145096 (Merge pull request #93 from FeynStudio/bookkeeping/2026-12-16)
+
+1. ./scripts/verify.sh T-085 --feature config --label before  (log: agent-team/evidence/T-085/before/before-config.log)
+commit: 8145096  branch: task/T-085-system32-literals  2026-12-17T03:02:30Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test count N: tests 594 (pass 593, fail 0, skipped 1: "the Handoff of the brief for the current task branch names the latest code commit in this repo # handoff not filled in")
+
+2. Depends-on case
+Grep of scripts/child-process.mjs for '.ts':
+7:const TYPES = ['', '.', '.ts', '.mts', '.cts'];
+=> case (a) holds: T-073's files are on BASE.
+Grep of agent-team/tasks/T-085.md on BASE for "before T-073": hits on line 11 (Depends on) and line 71 (Done-when 1) only; no human line in ## Decisions says T-085 goes before T-073. Case (b) does not hold; case (a) is the one that holds.
+
+3. git -C <worktree> log --oneline -1 -- scripts/child-process.mjs tests/child-process.test.js
+f7251b0 Commiting T-073
+
+4. Grep of {scripts,tests}/**/*.{js,mjs,cjs}, case-insensitive, for any SYSTEM name (optionally .exe/.com) as a whole quoted string, and for System32:
+scripts/bash-guard-lib.mjs:16: 'cmd' and 'wsl' inside const BLOCKED = new Set([...]) (a list of blocked shell words; not a child_process call)
+scripts/count-leftovers.mjs:36:  return execFileSync('C:\\Windows\\System32\\tasklist.exe', ['/FI', 'IMAGENAME eq ' + image, '/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+tests/count-leftovers.test.js:76:test('the one tasklist call uses the full System32 path', () => {
+tests/count-leftovers.test.js:82:  assert.ok(text.startsWith("'C:\\\\Windows\\\\System32\\\\tasklist.exe', ", at + call.length));
+tests/count-leftovers.test.js:83:  assert.ok(!text.includes("'tasklist'"));
+tests/count-leftovers.test.js:89:  const timers = () => process.getActiveResourcesInfo().filter((kind) => kind === 'Timeout').length;
+tests/serve.test.js:113:  req.on('timeout', () => req.destroy(new Error(`${path} timed out`)));
+Reading: the only child_process call naming a SYSTEM tool is count-leftovers.mjs:36 with the exact System32 path, and its test. The other hits are not child_process commands (a Set of shell words, an assert on file text, a resource-kind name, an event name). No Stop-rule case.
