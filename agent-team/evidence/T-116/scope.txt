@@ -1,0 +1,27 @@
+T-116 scope (Done-when 3)
+Range: 2e55c692fcd78da752c3f80bbcd3e079dba15e86..6c4f347 (BASE..HEAD at the moment this file was written, just before the last commit)
+Commits in the range: 515ecae "T-116: FEATURE_MAP drop duplicate T-057 entry", 6c4f347 "T-116: after evidence"
+The last commit adds this file and agent-team/evidence/T-116/handoff.md, both under agent-team/evidence/T-116/, so they are not in the listing below.
+
+git -C <worktree> diff --numstat 2e55c692fcd78da752c3f80bbcd3e079dba15e86..HEAD
+0	1	agent-team/FEATURE_MAP.md
+864	0	agent-team/evidence/T-116/after/after-config.log
+11	0	agent-team/evidence/T-116/after/config.json
+864	0	agent-team/evidence/T-116/before/before-config.log
+11	0	agent-team/evidence/T-116/before/config.json
+6	0	agent-team/evidence/T-116/guards-after.txt
+47	0	agent-team/evidence/T-116/precheck.txt
+11	0	agent-team/evidence/T-116/text-check.txt
+
+Result: agent-team/FEATURE_MAP.md is 0 added, 1 removed; every other file is under agent-team/evidence/T-116/; agent-team/tasks/T-116.md is not changed on the branch; no file outside agent-team/ changes.
+
+git -C <worktree> diff -U0 2e55c692fcd78da752c3f80bbcd3e079dba15e86..HEAD -- agent-team/FEATURE_MAP.md
+diff --git a/agent-team/FEATURE_MAP.md b/agent-team/FEATURE_MAP.md
+index 680fcfa..384cccb 100644
+--- a/agent-team/FEATURE_MAP.md
++++ b/agent-team/FEATURE_MAP.md
+@@ -106 +105,0 @@ Command-line checks: ./scripts/verify.sh T-### --feature <name> (<name>: render,
+-- Brief template check (T-057): tests/brief-template.test.js reads agent-team/tasks/_TEMPLATE.md from disk (CRLF read as LF; nothing run) and pins its "## Commands the owner runs" section, the owner-command rule that matches run-task's worktree instruction: (a) the twelve headings Goal, Context, Done when, Out of scope, Commands the owner runs, Finish line, Allowed, Not allowed, Stop rule, Decisions, Handoff, Review each appear once as a whole line, in that order; (b) the text between "## Commands the owner runs" and "## Finish line" holds `cd <your worktree path> && ./scripts/verify.sh ...`, `cd <your worktree path> && ./scripts/guards.sh`, `git -C <your worktree path> <command>`, `git worktree add ../.worktrees/<product>/<name> ...` and `git worktree remove ../.worktrees/<product>/<name>` exactly; (c) the template nowhere holds "no `cd`" in any case; (d) every `&&` in the template is directly preceded by `cd <your worktree path> ` and directly followed by ` ./scripts/verify.sh`, ` ./scripts/guards.sh` or a backtick after one space (the bare prefix), or is the rule's own mention "the only `&&` allowed". Runs in the unit tests of every verify.sh run (any --feature) and so in CI on pull requests.
+
+Result: one removed line, the older copy without "(T-070)" (its item (b) ends "... `git worktree remove ../.worktrees/<product>/<name>` exactly;"), and no added line.
+The diff was also run with default context (the brief's form `diff <BASE>..HEAD -- agent-team/FEATURE_MAP.md`) and showed the same single removed line; it is saved here with -U0 because its unchanged context lines (the Leftover counter entry) hold a drive-letter path, which Done-when 4 keeps out of evidence.
