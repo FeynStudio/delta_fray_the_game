@@ -19,3 +19,22 @@ $ git -C <wt> status --short
 The untracked files above (and this scope.txt) are added by the last commit; all are under agent-team/evidence/T-090/.
 Only scripts/evidence-deletes.mjs and tests/evidence-deletes.test.js are code; 309 code lines in total.
 agent-team/tasks/T-090.md is not changed on this branch (the brief lives on the bookkeeping branch; the owner does not edit it).
+
+CI fix round (semgrep detect-non-literal-regexp), just before the last commit, copied from tool output:
+$ git -C <wt> diff --stat 009a613
+ agent-team/evidence/T-090/after/after-config.log |  900 ++++++++++++++++++
+ agent-team/evidence/T-090/after/config.json      |   11 +
+ agent-team/evidence/T-090/apply-steps.txt        |   25 +
+ agent-team/evidence/T-090/feature-map-line.txt   |    1 +
+ agent-team/evidence/T-090/grandfathered.txt      |   35 +
+ agent-team/evidence/T-090/handoff.md             |   23 +
+ agent-team/evidence/T-090/neg/config.json        |   11 +
+ agent-team/evidence/T-090/neg/neg-config.log     | 1060 ++++++++++++++++++++++
+ agent-team/evidence/T-090/negative-control.txt   |   43 +
+ agent-team/evidence/T-090/precheck.txt           |   45 +
+ agent-team/evidence/T-090/scope.txt              |   21 +
+ agent-team/evidence/T-090/self-check.txt         |   23 +
+ scripts/evidence-deletes.mjs                     |  155 ++++
+ tests/evidence-deletes.test.js                   |  151 +++
+ 14 files changed, 2504 insertions(+)
+Only scripts/evidence-deletes.mjs (155 lines) and tests/evidence-deletes.test.js (151 lines) are code; every other path is under agent-team/evidence/T-090/.

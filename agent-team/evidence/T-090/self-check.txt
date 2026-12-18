@@ -19,5 +19,9 @@ Copied from tool output (Grep and Glob tool results of the T-090 owner session, 
 
 5. Line counts (Grep count of ^): scripts/evidence-deletes.mjs 158 (limit 160), tests/evidence-deletes.test.js 151 (limit 220).
 
+7. CI fix round, on 8953b61: Grep of scripts/evidence-deletes.mjs for
+   RegExp|rmSync|unlinkSync|rmdirSync|writeFileSync|child_process|exec|spawn|http|eval\(|fetch\(|new Function
+   result: No matches found (no RegExp constructor left; both patterns are fixed literals). Line count 155 (limit 160).
+
 6. ./scripts/guards.sh in <wt> before the first commit: no output, exit 0 (no-comments, format-string, home-path,
    conflict-marker and child-process guards read both new files).
