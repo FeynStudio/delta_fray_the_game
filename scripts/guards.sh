@@ -72,5 +72,13 @@ smoke_fail () { echo "GUARD FAIL [smoke-shape]: $1"; FAIL=1; }
 [ "$(grep -E '^import ' "$sm" | tr -d '\r' | sha256sum | cut -c1-64)" = "df989a638c055a6a8bbd922ea1c0e95ff7a8d607b49fa84169a56c322cef3e23" ] || smoke_fail "scripts/smoke.mjs top-level imports changed"
 grep -E 'import\(' "$sm" | grep -vqE "import\('/src/[a-z]+\.js'\)" && smoke_fail "every in-page import() in scripts/smoke.mjs must use a fixed '/src/...' path"
 sed '2d' "$sm" | grep -qE 'child_process|exec|taskkill|tasklist|/IM' && smoke_fail "scripts/smoke.mjs may name child_process only in its line-2 import; no exec, taskkill, tasklist or /IM"
+[ "$(grep -c 'page close failed after an earlier error' "$sm")" = 1 ] || smoke_fail "scripts/smoke.mjs must hold exactly one 'page close failed after an earlier error'"
+[ "$(grep -oF '.close().catch(' "$sm" | wc -l)" = 1 ] || smoke_fail "scripts/smoke.mjs must hold exactly one .close().catch("
+sm_wp=$(sed -n '/^async function withPage(/,/^}/p' "$sm")
+grep -qF 'finally {' <<< "$sm_wp" && grep -qF '.close().catch(' <<< "$sm_wp" && grep -qF 'page close failed after an earlier error' <<< "$sm_wp" || smoke_fail "withPage in scripts/smoke.mjs must close its page in a finally block"
+for sm_fn in scoreShot stateShot phaseShot; do
+  sm_body=$(sed -n "/^async function $sm_fn(/,/^}/p" "$sm")
+  grep -qF 'withPage(browser,' <<< "$sm_body" && ! grep -q 'open' <<< "$sm_body" || smoke_fail "$sm_fn in scripts/smoke.mjs must open its page through withPage only"
+done
 node scripts/semgrepignore-check.mjs || FAIL=1
 exit $FAIL
