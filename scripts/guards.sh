@@ -56,6 +56,7 @@ fi
 node scripts/conflict-markers.mjs || FAIL=1
 node scripts/home-paths.mjs || FAIL=1
 node scripts/child-process.mjs || FAIL=1
+node scripts/evidence-deletes.mjs || FAIL=1
 if tp_list=$(git -c core.fsmonitor=false ls-files -z 2>/dev/null | tr '\n\000' '\001\n'); then
   tp_hits=$(printf '%s\n' "$tp_list" | grep -iE '\.(exe|com|bat|cmd)$' | tr -d '\001-\011\013-\037\177')
   if [ -n "$tp_hits" ]; then
