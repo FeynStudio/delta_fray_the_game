@@ -1,0 +1,15 @@
+T-078 report (copied from verify.sh logs)
+
+Before, BASE 4ad0972, task worktree:
+$ cd <wt> && ./scripts/verify.sh T-078 --feature config --label before
+commit: 4ad0972  branch: task/T-078-smoke-close-shape  2026-12-18T03:30:15Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit tests (before/before-config.log lines 880-886): tests 637, pass 636, fail 0, cancelled 0, skipped 1, todo 0
+Log: agent-team/evidence/T-078/before/before-config.log
