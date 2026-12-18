@@ -56,6 +56,15 @@ c908ac3 T-081: ao rows A37 and A38 so the fence and Text negative controls fail 
 
 Result: Done-when 1 does not hold. tests/merge-eligibility.test.js (added by T-081/T-082 after this brief was written on 2026-12-04) holds raw `<!--` and `-->` in string literals on lines 342, 343 and 585. The proposed html-open and html-close rules would report 6 findings on clean BASE (lines 342, 343 and 585, each html-open and html-close), so the real-repo test would fail. Per the Stop rule no existing file was changed and no rule or folder was narrowed.
 
+Addendum after the resume (2026-12-18), copied from the Grep tool output:
+The human chose option (a) (brief, ## Decisions, 2026-12-18). The six hits above (tests/merge-eligibility.test.js lines 342, 343 and 585, html-open and html-close each) are recorded as the known pre-existing hits on BASE 03892c4 that this task fixes; there is no other hit on BASE. The brief's attribution names T-071 ffd3927 and T-082 5d9b04f as the commits that added them; the git log above lists the last three commits touching the file, and I did not check which commit added each line. The three lines were rewritten with pieces ('<' + '!--', '--' + '>', and '<' + '!-- note --' + '>') in commit 3fa3685; what the tests check is unchanged (the joined strings are the same). After the fix, on the task branch:
+
+Grep tool, path = the worktree, glob = {scripts,tests,src,sim}/**, pattern <!--|-->|[\x{2028}\x{2029}]
+No matches found
+
+Grep tool, same path and glob, multiline, pattern \r[^\n]
+No matches found
+
 git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 ls-files scripts tests src sim
 scripts/bash-guard-lib.mjs
 scripts/bash-guard.mjs
