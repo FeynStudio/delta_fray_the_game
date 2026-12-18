@@ -9,8 +9,8 @@ const SKIP_DIR = 'node_modules';
 const SUFFIX = '.test.js';
 const NEWLINE = '\n';
 const MESSAGE = 'GUARD FAIL [evidence-deletes]: A *.test.js under agent-team/evidence/ may delete only a folder it made with mkdtempSync under the OS temp dir; list a delete command in the brief instead';
-const DELETES = ['rm' + 'Sync', 'unlink' + 'Sync', 'rmdir' + 'Sync', 'rm', 'unlink', 'rmdir'];
-const CALL = new RegExp('(?<![A-Za-z0-9_$])(?:' + DELETES.join('|') + ')[ \\t]*\\(', 'g');
+const CALL = /(?<![A-Za-z0-9_$])(?:rm(?:dir)?(?:Sync)?|unlink(?:Sync)?)[ \t]*\(/g;
+const DECLARED = /(?<![\w$.])(?:(?:const|let|var|class)\s+|function\s*\*?\s*)([A-Za-z_$][\w$]*)|(?<![\w$.])([A-Za-z_$][\w$]*)\s*=(?![=>])/g;
 const TEMP_LINE = /^const ([A-Za-z_$][\w$]*) = mkdtempSync\(join\((tmpdir\(\)|os\.tmpdir\(\)|resolve\(tmpdir\(\)\)|resolve\(os\.tmpdir\(\)\)), '[A-Za-z0-9_-]+'\)\);?$/;
 const JOIN_ARG = /^join\(\s*([A-Za-z_$][\w$]*)\s*((?:,\s*'[A-Za-z0-9_.-]+'\s*)*)\)$/;
 const IMPORT = /import\s+([^;'"]*?)\s*from\s*(['"])([^'"\n]*)\2/g;
@@ -24,8 +24,7 @@ const GRANDFATHERED = new Map([
   ['agent-team/evidence/T-060/scratch/serve.test.js', '3865197ab0df0035179831b93697f527a0d2d1bc'],
 ]);
 
-const quoteName = (name) => name.replace(/\$/g, '\\$');
-const declares = (name) => new RegExp('(?<![\\w$.])(?:(?:const|let|var|class)\\s+|function\\s*\\*?\\s*)' + quoteName(name) + '(?![\\w$])|(?<![\\w$.])' + quoteName(name) + '\\s*=(?![=>])');
+const declares = (line, name) => [...line.matchAll(DECLARED)].some((match) => (match[1] ?? match[2]) === name);
 const blobId = (bytes) => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
 const clean = (text) => String(text).replace(/[\u0000-\u001f\u007f]/g, '');
 const tempMatch = (line) => line.trim().match(TEMP_LINE);
@@ -50,8 +49,7 @@ function sourceOk(lines, list, name) {
   const [from, names] = SOURCES[name];
   const mine = list.filter((entry) => entry.local === name);
   if (mine.length !== 1 || mine[0].from !== from || !names.includes(mine[0].imported)) return false;
-  const pattern = declares(name);
-  return !lines.some((line) => pattern.test(line));
+  return !lines.some((line) => declares(line, name));
 }
 
 function tempNames(text, lines) {
@@ -69,8 +67,7 @@ function tempNames(text, lines) {
   if (candidates.size === 0 || ![...needed].every((name) => sourceOk(lines, list, name))) return new Set();
   const names = new Set();
   for (const name of candidates.keys()) {
-    const pattern = declares(name);
-    if (lines.every((line) => !pattern.test(line) || (tempMatch(line) ?? [])[1] === name)) names.add(name);
+    if (lines.every((line) => !declares(line, name) || (tempMatch(line) ?? [])[1] === name)) names.add(name);
   }
   return names;
 }
