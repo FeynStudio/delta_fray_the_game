@@ -1,0 +1,23 @@
+Copied from tool output (Grep and Glob tool results of the T-090 owner session, on the committed change fffe570 after the negative-control restore).
+
+1. Grep of scripts/evidence-deletes.mjs and tests/evidence-deletes.test.js
+   pattern: child_process|exec|spawn|fetch\(|http|eval\(|new Function
+   result: No matches found
+
+2. Grep of scripts/evidence-deletes.mjs
+   pattern: writeFileSync|rmSync|unlinkSync|rmdirSync
+   result: No matches found
+   (the checker names the three Sync deletes as 'rm' + 'Sync', 'unlink' + 'Sync', 'rmdir' + 'Sync', so the file holds none of those words)
+
+3. Grep of every file under agent-team/evidence/T-090/ (case-insensitive)
+   pattern: <account name of this machine> | AppData | \Temp | /tmp/ | <drive>:\users or <drive>:/users
+   result: No matches found
+   (the account name was searched for literally; it is not written here, by the brief's rule)
+
+4. Glob agent-team/evidence/T-090/**/*.{js,mjs,cjs,sh,ps1,bat,cmd,html}
+   result: No files found (no *.test.js or other runnable file under agent-team/evidence/T-090/)
+
+5. Line counts (Grep count of ^): scripts/evidence-deletes.mjs 158 (limit 160), tests/evidence-deletes.test.js 151 (limit 220).
+
+6. ./scripts/guards.sh in <wt> before the first commit: no output, exit 0 (no-comments, format-string, home-path,
+   conflict-marker and child-process guards read both new files).

@@ -1,0 +1,23 @@
+# T-090 Handoff (owner)
+
+- Status: DONE
+- BASE: 009a613 (origin/master after git fetch origin, 2026-12-17)
+- Branch: task/T-090-evidence-deletes (not pushed; the main session pushes)
+- Latest code commit: fffe570
+- What changed:
+  - scripts/evidence-deletes.mjs (new, 158 lines): the checker. It exports RULE_NAMES, checkText, checkTree, report and run. It walks agent-team/evidence/ for files whose name ends .test.js in any case, gives delete, link and read findings, and pins three grandfathered files by path and git blob id.
+  - tests/evidence-deletes.test.js (new, 151 lines): rows a to h, one named test per row. Every fixture is built in mkdtempSync(join(resolve(tmpdir()), 'evidence-deletes-')) and removed with rmSync in a finally. It starts no child process.
+  - agent-team/evidence/T-090/: precheck.txt, grandfathered.txt, negative-control.txt, self-check.txt, scope.txt, apply-steps.txt, feature-map-line.txt, handoff.md, and the logs before (in the base worktree, see below), neg/ and after/.
+- Evidence: before (009a613, verify --feature config RESULT: PASS, dirty: no, 637 unit tests, guards exit 0; precheck.txt) → after (fffe570, verify --feature config RESULT: PASS, dirty: no, 645 unit tests = 637 + the 8 new ones, guards exit 0; agent-team/evidence/T-090/after/after-config.log). Negative control: with checkText returning [], the neg run gave RESULT: FAIL with rows a, b, c, d, f and h failing, and the file was restored (negative-control.txt). The flagged set on BASE is exactly the three files in the brief: agent-team/evidence/T-036/proposed/tests/handoff-check.test.js (5bcb0ffe934e7d8d4897e71a35b45da77b384be1), agent-team/evidence/T-060/proposed/tests/serve.test.js (52eec9326b50cc47944c5522a73e012989ad2970) and agent-team/evidence/T-060/scratch/serve.test.js (3865197ab0df0035179831b93697f527a0d2d1bc). The other nine pass (grandfathered.txt).
+- Not live yet: the guards.sh line `node scripts/evidence-deletes.mjs || FAIL=1`, the two .claude/settings.json deny entries and the CI step entry are NOT live until the human applies agent-team/evidence/T-090/apply-steps.txt after the merge. The owner did not run guards.sh with the new line in place. Until then the guard runs only through the unit tests (row g) in every verify.sh run and in CI.
+- Not verified:
+  - Only run on Windows (Node on this machine). Linux and macOS behaviour of the junction and symlink row (e) was not run. On this machine both links were made, so row e ran and was not skipped.
+  - guards.sh with the new line in place was not run (route A, the human's step).
+  - The checker was never run directly as `node scripts/evidence-deletes.mjs`: that command is not on the brief's list. Its run() output is covered by rows a, g and h.
+- Follow-ups:
+  - The Glob on BASE found 12 *.test.js files under agent-team/evidence/, not the 8 the brief listed: T-073 and T-085 added four since. All four pass the rule.
+  - Known limits are listed in feature-map-line.txt. Beyond the brief's list, two were added: a destructured declaration such as `const { join } = x` is not seen, and import statements are read with a pattern, not a parser.
+  - The base worktree .worktrees/product-a/T-090-base (detached at 009a613, holding the untracked before log) was left in place for the human to remove: `git worktree remove --force` is needed because of the untracked log.
+- Agent decision: the before run of Done-when 1 was made in a separate detached worktree at BASE (.worktrees/product-a/T-090-base), not in the task worktree. The task worktree already held the uncommitted new checker when the before run was due, so a run there would have shown dirty: yes and would have scanned non-BASE files. The other options were to delete the draft or use git stash, and neither command is on the brief's list. Running at BASE exactly is the most reversible choice. Its summary lines are copied into precheck.txt.
+- Agent decision: a link whose target is a folder is found by statSync on the link (a type check only; the folder is never walked). A broken link whose name does not end .test.js gives no finding. A stat error other than "not found" gives a read finding (fail closed).
+- Agent decision: the temp-name line is matched with exact single spaces, as written in the brief (`const T = mkdtempSync(join(B, 'P'));`). Other spacing makes the name not a temp name, so it fails closed. The join(T, ...) argument form allows blanks around commas and brackets.

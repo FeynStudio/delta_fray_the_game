@@ -1,0 +1,21 @@
+Copied from tool output (Bash tool results of the T-090 owner session, just before the last commit).
+
+$ git -C <wt> diff --stat 009a613
+ agent-team/evidence/T-090/apply-steps.txt      |  25 ++++
+ agent-team/evidence/T-090/feature-map-line.txt |   1 +
+ agent-team/evidence/T-090/grandfathered.txt    |  35 ++++++
+ agent-team/evidence/T-090/precheck.txt         |  45 +++++++
+ scripts/evidence-deletes.mjs                   | 158 +++++++++++++++++++++++++
+ tests/evidence-deletes.test.js                 | 151 +++++++++++++++++++++++
+ 6 files changed, 415 insertions(+)
+
+$ git -C <wt> status --short
+?? agent-team/evidence/T-090/after/
+?? agent-team/evidence/T-090/handoff.md
+?? agent-team/evidence/T-090/neg/
+?? agent-team/evidence/T-090/negative-control.txt
+?? agent-team/evidence/T-090/self-check.txt
+
+The untracked files above (and this scope.txt) are added by the last commit; all are under agent-team/evidence/T-090/.
+Only scripts/evidence-deletes.mjs and tests/evidence-deletes.test.js are code; 309 code lines in total.
+agent-team/tasks/T-090.md is not changed on this branch (the brief lives on the bookkeeping branch; the owner does not edit it).
