@@ -56,7 +56,7 @@ test('a. the T-060 shape: a cleanup test deleting a file next to itself gives on
   assert.deepEqual(RULE_NAMES, ['delete', 'link', 'read']);
 });
 
-test('b. deletes of a literal, another name, .., a nested literal, a member, a parameter or an unclosed call are findings', () => {
+test('b. deletes of a literal, another name, .., a nested literal, a member, a parameter, an unclosed or split call, ?. or a comment before ( are findings', () => {
   const bad = [
     "rmSync('x.txt');",
     'unlinkSync(ROOT);',
@@ -65,6 +65,11 @@ test('b. deletes of a literal, another name, .., a nested literal, a member, a p
     'await rm(repo.root, { recursive: true });',
     'unlink(p);',
     'rmSync(T',
+    "rmSync\n('x.txt');",
+    "rmSync /" + "* c *" + "/ ('x.txt');",
+    "rmSync?.('x.txt');",
+    'const del = unlinkSync;',
+    "rmSync`x`;",
   ];
   for (const line of bad) {
     assert.deepEqual(checkText(HEAD + DECL + line + '\n'), deletesAt(HEAD_LINES + 2), line);

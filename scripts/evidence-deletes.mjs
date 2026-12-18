@@ -9,7 +9,9 @@ const SKIP_DIR = 'node_modules';
 const SUFFIX = '.test.js';
 const NEWLINE = '\n';
 const MESSAGE = 'GUARD FAIL [evidence-deletes]: A *.test.js under agent-team/evidence/ may delete only a folder it made with mkdtempSync under the OS temp dir; list a delete command in the brief instead';
-const CALL = /(?<![A-Za-z0-9_$])(?:rm(?:dir)?(?:Sync)?|unlink(?:Sync)?)[ \t]*\(/g;
+const NAME = /(?<![A-Za-z0-9_$])(?:rm(?:dir)?(?:Sync)?|unlink(?:Sync)?)(?![A-Za-z0-9_$])/g;
+const OPEN = /^[ \t]*\(/;
+const LISTED = /^[ \t]*[,}]/;
 const DECLARED = /(?<![\w$.])(?:(?:const|let|var|class)\s+|function\s*\*?\s*)([A-Za-z_$][\w$]*)|(?<![\w$.])([A-Za-z_$][\w$]*)\s*=(?![=>])/g;
 const TEMP_LINE = /^const ([A-Za-z_$][\w$]*) = mkdtempSync\(join\((tmpdir\(\)|os\.tmpdir\(\)|resolve\(tmpdir\(\)\)|resolve\(os\.tmpdir\(\)\)), '[A-Za-z0-9_-]+'\)\);?$/;
 const JOIN_ARG = /^join\(\s*([A-Za-z_$][\w$]*)\s*((?:,\s*'[A-Za-z0-9_.-]+'\s*)*)\)$/;
@@ -95,8 +97,11 @@ export function checkText(text) {
   const names = tempNames(text, lines);
   const findings = [];
   lines.forEach((line, index) => {
-    for (const match of line.matchAll(CALL)) {
-      if (!allowed(firstArg(line, match.index + match[0].length), names)) findings.push({ line: index + 1, rule: 'delete' });
+    for (const match of line.matchAll(NAME)) {
+      const rest = line.slice(match.index + match[0].length);
+      const open = rest.match(OPEN);
+      const ok = open ? allowed(firstArg(rest, open[0].length), names) : LISTED.test(rest);
+      if (!ok) findings.push({ line: index + 1, rule: 'delete' });
     }
   });
   return findings;

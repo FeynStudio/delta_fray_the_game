@@ -33,3 +33,12 @@ $ git -C <wt> hash-object agent-team/evidence/T-036/proposed/tests/handoff-check
    (in order: T-036 handoff-check.test.js, T-060 proposed serve.test.js, T-060 scratch serve.test.js)
    .gitattributes sets *.js text eol=lf, so the bytes on disk equal the blob bytes and the checker's own
    sha1("blob <length>\0<bytes>") gives the same ids; row g passing after the skip was restored confirms it.
+
+3. Review round 1 recheck (new delete rule: a delete name not followed by `(`, `,` or `}` is a finding). Same scratch
+   switch-off of the grandfather skip, never committed, restored before the commit:
+$ node --test --test-name-pattern="^g\." <wt>/tests/evidence-deletes.test.js
+   Row g listed the same lines as in step 1 plus one:
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:366: delete'
+   (line 366 is `await repo.git('rm', '-r', '-q', '--cached', 'agent-team');`, the word rm inside a string, a false hit.)
+   The flagged set is still exactly the same three files and the blob ids are unchanged; the other nine files still pass,
+   and row g passes with the skip restored.
