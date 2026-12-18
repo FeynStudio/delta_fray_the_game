@@ -13,3 +13,22 @@ PASS config output
 RESULT: PASS
 Unit tests (before/before-config.log lines 880-886): tests 637, pass 636, fail 0, cancelled 0, skipped 1, todo 0
 Log: agent-team/evidence/T-078/before/before-config.log
+
+After, task branch at d8c8686 (handoff committed; latest code commit 4ad0972, the branch changes only agent-team/evidence/T-078/):
+$ cd <wt> && ./scripts/verify.sh T-078 --feature config --label after
+commit: d8c8686  branch: task/T-078-smoke-close-shape  2026-12-18T03:35:51Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit tests (after/after-config.log lines 880-886): tests 637, pass 636, fail 0, cancelled 0, skipped 1, todo 0 (same as before)
+Log: agent-team/evidence/T-078/after/after-config.log
+
+$ cd <wt> && ./scripts/guards.sh
+(no output, exit 0)
+
+Scratch (proposed guards in place, BASE code): verify.sh RESULT: PASS with the same counts (scratch-clean-config.log).
