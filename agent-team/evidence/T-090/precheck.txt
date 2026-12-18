@@ -1,0 +1,45 @@
+Copied from tool output (Bash and Glob tool results of the T-090 owner session, 2026-12-17/18 UTC).
+
+BASE: 009a613 (origin/master after git fetch origin; "Merge pull request #117 from FeynStudio/bookkeeping/2026-12-17-8")
+Task branch: task/T-090-evidence-deletes, cut from origin/master at 009a613, worktree <wt> = .worktrees/product-a/T-090
+
+Where the before run was made: a second, detached worktree at BASE, .worktrees/product-a/T-090-base (git worktree add ... --detach 009a613),
+because the task worktree already held the uncommitted new checker when the before run was due (see the Agent decision in handoff.md).
+The before log lives there at agent-team/evidence/T-090/before/before-config.log; its summary lines are copied below.
+
+$ cd <base wt> && ./scripts/verify.sh T-090 --feature config --label before
+commit: 009a613  branch:   2026-12-18T03:03:50Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+(unit-test summary lines from the log)
+tests 637
+suites 1
+pass 636
+fail 0
+cancelled 0
+skipped 1
+todo 0
+(the one skip is the existing handoff-check row "no task: not on a task branch", since the base worktree is a detached HEAD)
+
+$ cd <base wt> && ./scripts/guards.sh
+(no output, exit 0)
+
+Glob agent-team/evidence/**/*.test.js on BASE (12 files; the brief expected 8, T-073 and T-085 added four since the brief was written):
+agent-team/evidence/T-025/proposed/no-comments.test.js
+agent-team/evidence/T-036/proposed/tests/handoff-check.test.js
+agent-team/evidence/T-038/proposed/tests/syntax-check.test.js
+agent-team/evidence/T-039/proposed/tests/conflict-markers.test.js
+agent-team/evidence/T-049/probes.test.js
+agent-team/evidence/T-060/proposed/tests/serve.test.js
+agent-team/evidence/T-060/scratch/serve.test.js
+agent-team/evidence/T-066/probes.test.js
+agent-team/evidence/T-073/proposed/tests/child-process.test.js
+agent-team/evidence/T-073/scratch/tests/child-process.test.js
+agent-team/evidence/T-085/proposed/tests/child-process.test.js
+agent-team/evidence/T-085/scratch/tests/child-process.test.js
