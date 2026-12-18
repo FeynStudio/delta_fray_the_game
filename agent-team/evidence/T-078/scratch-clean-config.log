@@ -1,0 +1,19 @@
+Copy (excerpt: lines 1-4 and 880-892) of <scratch>/agent-team/evidence/T-078-scratch/clean/clean-config.log, made with the Read and Write tools before the scratch worktree was removed. Lines 5-879 are the individual unit-test lines and are left out.
+commit: 4ad0972  branch:   2026-12-18T03:32:11Z
+dirty: yes
+PASS guards
+PASS lint
+...
+ℹ tests 637
+ℹ suites 1
+ℹ pass 636
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 16016.923
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS

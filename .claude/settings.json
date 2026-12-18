@@ -57,6 +57,7 @@
       "Bash(gh * -R*)", "Bash(gh *--web*)", "Bash(gh * -w*)", "Bash(gh *--recover*)", "Bash(gh api*)", "Bash(gh auth*)",
       "Bash(gh gist*)", "Bash(gh release*)", "Bash(gh ext*)", "Bash(gh alias*)", "Bash(gh pr edit*)", "Bash(gh pr review*)",
       "Bash(git -C *../*)", "Edit(./tests/brief-approval.test.js)", "Edit(./.claude/hooks/**)",
+      "Edit(./.semgrepignore)", "Edit(./scripts/semgrepignore-check.mjs)", "Edit(./tests/semgrepignore-check.test.js)",
       "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)"
     ]
   }

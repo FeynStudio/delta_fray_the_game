@@ -1,0 +1,19 @@
+T-078 apply steps for the human (from the brief's "Left for the human"; agents do not edit scripts/guards.sh)
+
+When: after both reviews (normal and security) approve and the task branch is merged. The proposed file was cut from BASE 4ad0972, after T-075's guards.sh was applied.
+
+On a branch of your own cut from master, in product-a:
+  cp agent-team/evidence/T-078/proposed/scripts/guards.sh scripts/guards.sh
+  git diff --stat
+  ./scripts/guards.sh
+  ./scripts/verify.sh T-078-applied --feature all
+
+Checks:
+- git diff --stat must list exactly scripts/guards.sh, with only added lines (8 insertions, 0 deletions).
+- ./scripts/guards.sh and the verify.sh run must both pass.
+
+Then: commit as yourself, open the pull request with the checks-change label, merge when CI passes. The coordinator then adds feature-map-line.txt to FEATURE_MAP section 9 and closes BACKLOG lines 132 and 157.
+
+Overlap with T-090 (IN REVIEW, not on master): T-090 asks you to insert `node scripts/evidence-deletes.mjs || FAIL=1` after the `node scripts/child-process.mjs || FAIL=1` line of scripts/guards.sh. T-078's file does not hold that line, and T-078's 8 lines go after the last smoke-shape line (the /IM line), not near the child-process line. Whichever of the two is applied second must keep the other's line: if T-090's line is already in scripts/guards.sh when you apply T-078, do not use cp; insert T-078's 8 lines (proposed lines 75-82) after the /IM line by hand instead, or `git diff` will show T-090's line deleted.
+
+Undo: restore scripts/guards.sh from the commit before (git checkout <commit-before> -- scripts/guards.sh, on a new branch and pull request).

@@ -1,0 +1,35 @@
+Copied from tool output (Grep and Glob tool results of the T-090 owner session, on the committed change fffe570 after the negative-control restore).
+
+1. Grep of scripts/evidence-deletes.mjs and tests/evidence-deletes.test.js
+   pattern: child_process|exec|spawn|fetch\(|http|eval\(|new Function
+   result: No matches found
+
+2. Grep of scripts/evidence-deletes.mjs
+   pattern: writeFileSync|rmSync|unlinkSync|rmdirSync
+   result: No matches found
+   (the checker names the three Sync deletes as 'rm' + 'Sync', 'unlink' + 'Sync', 'rmdir' + 'Sync', so the file holds none of those words)
+
+3. Grep of every file under agent-team/evidence/T-090/ (case-insensitive)
+   pattern: <account name of this machine> | AppData | \Temp | /tmp/ | <drive>:\users or <drive>:/users
+   result: No matches found
+   (the account name was searched for literally; it is not written here, by the brief's rule)
+
+4. Glob agent-team/evidence/T-090/**/*.{js,mjs,cjs,sh,ps1,bat,cmd,html}
+   result: No files found (no *.test.js or other runnable file under agent-team/evidence/T-090/)
+
+5. Line counts (Grep count of ^): scripts/evidence-deletes.mjs 158 (limit 160), tests/evidence-deletes.test.js 151 (limit 220).
+
+7. CI fix round, on 8953b61: Grep of scripts/evidence-deletes.mjs for
+   RegExp|rmSync|unlinkSync|rmdirSync|writeFileSync|child_process|exec|spawn|http|eval\(|fetch\(|new Function
+   result: No matches found (no RegExp constructor left; both patterns are fixed literals). Line count 155 (limit 160).
+
+8. Review round 1 fix, on e69163b: Grep of scripts/evidence-deletes.mjs for
+   RegExp|rmSync|unlinkSync|rmdirSync|writeFileSync|child_process|exec|spawn|http|eval\(|fetch\(|new Function
+   result: No matches found (count 0); Grep of tests/evidence-deletes.test.js for
+   child_process|exec|spawn|http|eval\(|fetch\(|new Function: No matches found (count 0).
+   Line counts: scripts/evidence-deletes.mjs 160 (limit 160), tests/evidence-deletes.test.js 156 (limit 220).
+   All patterns in the checker are fixed regex literals (NAME, OPEN, LISTED, DECLARED, TEMP_LINE, JOIN_ARG, IMPORT).
+   Glob for runnable files under agent-team/evidence/T-090/: none added in this round.
+
+6. ./scripts/guards.sh in <wt> before the first commit: no output, exit 0 (no-comments, format-string, home-path,
+   conflict-marker and child-process guards read both new files).

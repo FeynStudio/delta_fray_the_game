@@ -1,0 +1,44 @@
+Copied from tool output (Bash tool results of the T-090 owner session).
+
+1. The set the rule flags on BASE (009a613), seen by running the unit tests once with the grandfather skip switched off
+   in a scratch edit of scripts/evidence-deletes.mjs (never committed; the skip was put back before the first commit).
+   Row g ("the real tree gives exit 0 and no lines") then failed with exactly these lines:
+
+$ node --test <wt>/tests/evidence-deletes.test.js
+  'GUARD FAIL [evidence-deletes]: A *.test.js under agent-team/evidence/ may delete only a folder it made with mkdtempSync under the OS temp dir; list a delete command in the brief instead',
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:92: delete',
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:103: delete',
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:306: delete',
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:345: delete',
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:363: delete',
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:442: delete',
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:447: delete',
+  'agent-team/evidence/T-060/proposed/tests/serve.test.js:62: delete',
+  'agent-team/evidence/T-060/proposed/tests/serve.test.js:64: delete',
+  'agent-team/evidence/T-060/scratch/serve.test.js:62: delete',
+  'agent-team/evidence/T-060/scratch/serve.test.js:64: delete'
+
+   So the flagged set is exactly the three files named in the brief's Coordinator choices. The other nine *.test.js files
+   (T-025, T-038, T-039, T-049, T-066, T-073 x2, T-085 x2) use only rmSync(<temp name>, ...) and pass.
+   T-036 lines: 92 rmSync(marker), 103 rmSync(file), 306/345/363 rmSync(join(repo.root, ...)), 442 rmSync(graph), 447 rmSync(layer()).
+   T-060 lines (both copies): 62 unlinkSync(link), 64 rmdirSync(link).
+
+2. Blob ids, pinned in GRANDFATHERED in scripts/evidence-deletes.mjs:
+
+$ git -C <wt> hash-object agent-team/evidence/T-036/proposed/tests/handoff-check.test.js agent-team/evidence/T-060/proposed/tests/serve.test.js agent-team/evidence/T-060/scratch/serve.test.js
+5bcb0ffe934e7d8d4897e71a35b45da77b384be1
+52eec9326b50cc47944c5522a73e012989ad2970
+3865197ab0df0035179831b93697f527a0d2d1bc
+
+   (in order: T-036 handoff-check.test.js, T-060 proposed serve.test.js, T-060 scratch serve.test.js)
+   .gitattributes sets *.js text eol=lf, so the bytes on disk equal the blob bytes and the checker's own
+   sha1("blob <length>\0<bytes>") gives the same ids; row g passing after the skip was restored confirms it.
+
+3. Review round 1 recheck (new delete rule: a delete name not followed by `(`, `,` or `}` is a finding). Same scratch
+   switch-off of the grandfather skip, never committed, restored before the commit:
+$ node --test --test-name-pattern="^g\." <wt>/tests/evidence-deletes.test.js
+   Row g listed the same lines as in step 1 plus one:
+  'agent-team/evidence/T-036/proposed/tests/handoff-check.test.js:366: delete'
+   (line 366 is `await repo.git('rm', '-r', '-q', '--cached', 'agent-team');`, the word rm inside a string, a false hit.)
+   The flagged set is still exactly the same three files and the blob ids are unchanged; the other nine files still pass,
+   and row g passes with the skip restored.

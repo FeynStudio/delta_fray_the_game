@@ -1,0 +1,26 @@
+# T-078 handoff
+
+- Status: DONE
+- BASE: 4ad0972 (origin/master "Applying T-075", after git fetch origin)
+- Latest code commit: 4ad0972 (the branch changes only files under agent-team/evidence/T-078/, so the latest commit touching a file outside agent-team/ is the BASE master commit)
+- What changed:
+  - agent-team/evidence/T-078/proposed/scripts/guards.sh: complete replacement guards.sh, BASE bytes (checkout-index) plus 8 added lines after the last smoke-shape line (C1 to C4), 0 deleted
+  - agent-team/evidence/T-078/proposed.diff: diff and numstat against BASE scripts/guards.sh (8 added, 0 deleted)
+  - agent-team/evidence/T-078/precheck.txt: Done-when 1 preconditions on BASE
+  - agent-team/evidence/T-078/report.txt: before and after verify.sh results and unit-test counts
+  - agent-team/evidence/T-078/scratch-runs.txt: scratch proof 4a to 4e (clean pass, N1 to N8, old guards miss them, scratch removed)
+  - agent-team/evidence/T-078/scratch-clean-config.log: excerpt copy of the scratch verify.sh log
+  - agent-team/evidence/T-078/self-check.txt: guards pass in <wt>, no '#' but the shebang, only allowed commands in the new lines
+  - agent-team/evidence/T-078/feature-map-line.txt: new FEATURE_MAP section 9 line
+  - agent-team/evidence/T-078/apply-steps.txt: the human's copy-in steps, with the T-090 overlap note
+  - agent-team/evidence/T-078/scope-check.txt: scope diff against BASE
+  - agent-team/evidence/T-078/before/, after/: verify.sh logs
+- Evidence: before (4ad0972, `verify.sh T-078 --feature config --label before`: dirty: no, PASS guards, RESULT: PASS, tests 637 / pass 636 / fail 0 / skipped 1) → after (task branch HEAD, latest code commit 4ad0972, `--label after`: dirty: no, PASS guards, RESULT: PASS, same counts; see report.txt). Scratch proof: proposed guards pass on clean BASE (guards.sh silent, verify.sh RESULT: PASS); N1 to N8 each give exactly the expected single GUARD FAIL [smoke-shape] line; with BASE guards N1+N5+N6+N7 together pass silently. Paths: agent-team/evidence/T-078/.
+- Nothing is live until the human copies agent-team/evidence/T-078/proposed/scripts/guards.sh into scripts/guards.sh (apply-steps.txt). The owner did not do the full run with the real file in place in a real checkout (`verify.sh --feature all` with the applied file); that is the human's step.
+- File overlap: T-090 (IN REVIEW, not on master) asks the human to insert `node scripts/evidence-deletes.mjs || FAIL=1` after the child-process line of scripts/guards.sh. This proposed file does not hold that line. Whichever of T-078 and T-090 is applied second must keep the other's line (apply-steps.txt says how).
+- Not verified: the applied guards.sh in a real checkout with `--feature all` (human step); the new checks under CI's Linux bash (only Git Bash on Windows was run; the commands are plain grep, sed, wc and here-strings); semgrep on the new evidence files (CI runs it; no RegExp is built from a variable anywhere).
+- Follow-ups: none new. BACKLOG lines 132 and 157 close when the human applies the file (coordinator).
+- Agent decision, 2026-12-17: wrote the proposed lines into <scratch>/scripts/guards.sh with the Edit tool (inserting the same 8 lines after line 74) instead of overwriting the whole file with the Write tool. Options: Write the whole file; Edit in the 8 lines. Why: BASE guards.sh has whitespace-only lines (14 and 31) and no final newline, which a full Write could silently change; Edit keeps every BASE byte, and 4a's diff --no-index against the proposed file printed nothing, so the result is the same file. Undo: none needed; the scratch worktree is removed.
+- Agent decision, 2026-12-17: C3 and C4 feed the function body to grep with bash here-strings (`<<< "$sm_wp"`) rather than `printf ... | grep -q`. Options: printf pipe; here-string. Why: Done-when 5 allows only grep, sed, wc, test brackets, for and smoke_fail in the new lines (printf is not on the list), and a here-string avoids a pipe whose writer could be cut off by `grep -q` under `set -o pipefail`. Undo: rewrite the two lines with printf pipes in a new route A file.
+- Agent decision, 2026-12-17: created the worktrees with the full path form (`git worktree add C:/Projects/my_ai_agent_company/.worktrees/product-a/T-078 -b task/T-078-smoke-close-shape origin/master`, scratch likewise at 4ad0972) and fetched with `git -C <bookkeeping worktree> fetch origin`, as the main session instructed, instead of the brief's relative `../.worktrees/...` from the product folder and local `master`. Options: brief's relative form; full path. Why: a `cd` does not carry between commands, and `git -C <product folder> fetch origin` asked for approval; origin/master and local master are both 4ad0972, so BASE is the same. Undo: none needed.
+- Agent decision, 2026-12-17: the copy of the scratch verify.sh log (scratch-clean-config.log) is an excerpt (header and summary lines), labelled as such on line 1, not all 893 lines. Options: full copy; excerpt. Why: the left-out lines are the individual unit-test lines; the counts and every PASS line are kept. Undo: none possible (the scratch worktree is removed); rerun 4b if a full log is wanted.
