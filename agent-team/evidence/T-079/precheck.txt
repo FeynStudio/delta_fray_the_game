@@ -1,0 +1,113 @@
+Copied from the tool output (git commands, the Read tool and the Grep tool) on 2026-12-18, worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079, branch task/T-079-hidden-code-guard cut from origin/master.
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 rev-parse --short HEAD
+03892c4
+
+BASE = 03892c4
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 log --oneline -3 -- scripts/guards.sh
+93c960e Applying T-090
+5f171f4 Applying T-078
+4ad0972 Applying T-075
+
+scripts/guards.sh on BASE (Read tool, 85 lines):
+- T-072 empty-promise-catch block: lines 21-26 (pc_fn= line 21, pc_hits= line 22, message "A promise catch must not be empty; ..." line 24).
+- T-075 line: line 84 `node scripts/semgrepignore-check.mjs || FAIL=1`.
+- T-078 smoke-shape lines: lines 76-83, after the earlier smoke-shape checks (lines 69-75):
+  line 76 "scripts/smoke.mjs must hold exactly one 'page close failed after an earlier error'"
+  line 79 "withPage in scripts/smoke.mjs must close its page in a finally block"
+  line 82 "$sm_fn in scripts/smoke.mjs must open its page through withPage only"
+- T-090 line: line 59 `node scripts/evidence-deletes.mjs || FAIL=1`.
+- Last line: line 85 `exit $FAIL`.
+- Every `node scripts/<name>.mjs || FAIL=1` line:
+  45: node scripts/no-comments.mjs || FAIL=1
+  56: node scripts/conflict-markers.mjs || FAIL=1
+  57: node scripts/home-paths.mjs || FAIL=1
+  58: node scripts/child-process.mjs || FAIL=1
+  59: node scripts/evidence-deletes.mjs || FAIL=1
+  84: node scripts/semgrepignore-check.mjs || FAIL=1
+Precondition on guards.sh: met (T-072, T-075, T-078 and T-090 are on BASE).
+
+Grep tool, path = the worktree, glob = {scripts,tests,src,sim}/** (every file), output_mode content:
+
+pattern: <!--
+tests/merge-eligibility.test.js:342:  for (const text of [hidden('<!--', '-->'), hidden('```', '```'), hidden('~~~', '~~~')]) assert.deepEqual(checkBrief(text, TESTS_ONLY), [HIDDEN, UNREAD]);
+tests/merge-eligibility.test.js:343:  assert.deepEqual(checkBrief(brief({ review: APPROVED, context: '<!-- note -->' }), TESTS_ONLY), [HIDDEN]);
+tests/merge-eligibility.test.js:585:  const comment = ['# T-999 Fixture', '<!--', 'Status: IN REVIEW', '-->', 'Status: CHANGES NEEDED', ''].join('\n');
+
+pattern: -->
+tests/merge-eligibility.test.js:342:  for (const text of [hidden('<!--', '-->'), hidden('```', '```'), hidden('~~~', '~~~')]) assert.deepEqual(checkBrief(text, TESTS_ONLY), [HIDDEN, UNREAD]);
+tests/merge-eligibility.test.js:343:  assert.deepEqual(checkBrief(brief({ review: APPROVED, context: '<!-- note -->' }), TESTS_ONLY), [HIDDEN]);
+tests/merge-eligibility.test.js:585:  const comment = ['# T-999 Fixture', '<!--', 'Status: IN REVIEW', '-->', 'Status: CHANGES NEEDED', ''].join('\n');
+
+pattern: \x{2028}
+No matches found
+
+pattern: \x{2029}
+No matches found
+
+pattern: \r[^\n]   (multiline)
+No matches found
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 log --oneline -3 -- tests/merge-eligibility.test.js
+5d9b04f T-082 record mode for the merge eligibility check
+79da6c7 T-081 fix round 1: tab underline, Decisions ends only at a column-0 heading, no continuation after a round heading or verdict, B6 across continuation lines, look-alike letters before the zone; ao rows A39 to A57
+c908ac3 T-081: ao rows A37 and A38 so the fence and Text negative controls fail ao
+
+Result: Done-when 1 does not hold. tests/merge-eligibility.test.js (added by T-081/T-082 after this brief was written on 2026-12-04) holds raw `<!--` and `-->` in string literals on lines 342, 343 and 585. The proposed html-open and html-close rules would report 6 findings on clean BASE (lines 342, 343 and 585, each html-open and html-close), so the real-repo test would fail. Per the Stop rule no existing file was changed and no rule or folder was narrowed.
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 ls-files scripts tests src sim
+scripts/bash-guard-lib.mjs
+scripts/bash-guard.mjs
+scripts/child-process.mjs
+scripts/conflict-markers.mjs
+scripts/count-leftovers.mjs
+scripts/evidence-deletes.mjs
+scripts/guards.sh
+scripts/handoff-check.mjs
+scripts/home-paths.mjs
+scripts/merge-eligibility.mjs
+scripts/no-comments.mjs
+scripts/run-scenario.mjs
+scripts/semgrepignore-check.mjs
+scripts/serve.mjs
+scripts/smoke.mjs
+scripts/verify.sh
+sim/balance.mjs
+src/config.js
+src/game.js
+src/input.js
+src/log.js
+src/render.js
+src/rules.js
+tests/bash-guard.test.js
+tests/brief-approval.test.js
+tests/brief-template.test.js
+tests/child-process.test.js
+tests/config.test.js
+tests/conflict-markers.test.js
+tests/count-leftovers.test.js
+tests/evidence-deletes.test.js
+tests/flash-rate.test.js
+tests/game.test.js
+tests/gitattributes.test.js
+tests/handoff-check.test.js
+tests/hits.test.js
+tests/home-paths.test.js
+tests/input.test.js
+tests/merge-eligibility.test.js
+tests/movement.test.js
+tests/no-comments.test.js
+tests/render.test.js
+tests/review-exclude.test.js
+tests/rules.test.js
+tests/score.test.js
+tests/semgrepignore-check.test.js
+tests/serve.test.js
+tests/spawn.test.js
+tests/syntax-check.test.js
+tests/template-child-process.test.js
+tests/template-decisions.test.js
+tests/template-fixed-text.test.js
+tests/template-process-rules.test.js
+tests/turns.test.js
