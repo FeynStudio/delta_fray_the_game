@@ -1,6 +1,6 @@
 Copied from tool output (Edit, Bash and Grep tool results of the T-090 owner session).
 
-Real change committed first: fffe570 (scripts/evidence-deletes.mjs, tests/evidence-deletes.test.js and T-090 evidence).
+Refreshed in review round 1 on the new code (commit e69163b). The first run, on fffe570, is kept at the end of this file.
 
 1. Scratch edit of scripts/evidence-deletes.mjs only, so checkText returns [] (the hunk):
 
@@ -9,7 +9,7 @@ Real change committed first: fffe570 (scripts/evidence-deletes.mjs, tests/eviden
    const lines = text.split(NEWLINE);
 
 2. $ cd <wt> && ./scripts/verify.sh T-090 --feature config --label neg
-commit: fffe570  branch: task/T-090-evidence-deletes  2026-12-18T03:07:17Z
+commit: e69163b  branch: task/T-090-evidence-deletes  2026-12-18T03:20:01Z
 dirty: yes
 PASS guards
 PASS lint
@@ -21,7 +21,7 @@ RESULT: FAIL
 
    Failing lines from agent-team/evidence/T-090/neg/neg-config.log (Grep for the cross mark and the counts):
 ✖ a. the T-060 shape: a cleanup test deleting a file next to itself gives one delete finding and run fails with the message first
-✖ b. deletes of a literal, another name, .., a nested literal, a member, a parameter or an unclosed call are findings
+✖ b. deletes of a literal, another name, .., a nested literal, a member, a parameter, an unclosed or split call, ?. or a comment before ( are findings
 ✖ c. a temp name from each of the four tmpdir forms passes; other roots, a reassignment or an own tmpdir fail
 ✖ d. only names ending .test.js in any case are checked, and node_modules is skipped
 ✖ f. a grandfathered file passes only with its pinned bytes at its pinned path
@@ -30,8 +30,8 @@ tests 645
 pass 638
 fail 6
 
-   Row a failed with: actual [] , expected [ 'agent-team/evidence/T-999/scratch/controls/cleanup.test.js:4: delete' ]
-   Row b failed on its first case rmSync('x.txt'); with: actual [] , expected [ { line: 6, rule: 'delete' } ]
+   Row a: AssertionError, expected values to be strictly deep-equal (actual [], expected the cleanup.test.js:4 delete line).
+   Row b: AssertionError on its first case rmSync('x.txt');
    Rows e (links are found by the walk, not by checkText) and g (the real tree is clean either way) still passed, as expected.
    dirty: yes is the scratch edit itself.
 
@@ -39,5 +39,8 @@ fail 6
 $ git -C <wt> checkout -- scripts/evidence-deletes.mjs
 (no output)
 $ git -C <wt> status --short
-?? agent-team/evidence/T-090/neg/
+ M agent-team/evidence/T-090/neg/neg-config.log
    (no scripts/ path listed)
+
+First run (fffe570, before review round 1), same hunk: RESULT: FAIL with rows a, b, c, d, f and h failing
+(645 tests, 638 pass, 6 fail); restored with git checkout --, status listed only ?? agent-team/evidence/T-090/neg/.
