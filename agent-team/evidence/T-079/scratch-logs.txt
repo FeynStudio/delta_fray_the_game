@@ -1,0 +1,87 @@
+Copy (excerpt) of the two verify.sh logs written inside the scratch worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch, read with the Read tool on 2026-12-18 before the scratch worktree was removed. Each excerpt keeps the lines exactly as they appear in the log, with their log line numbers; the lines left out (marked "[lines a-b not copied]") are the per-test lines of the other test files. The clean log is 908 lines, the planted log 978 lines.
+
+=== agent-team/evidence/T-079-scratch/clean/clean-config.log ===
+1	commit: f87df04  branch:   2026-12-18T18:38:18Z
+2	dirty: yes
+3	PASS guards
+4	PASS lint
+[lines 5-551 not copied]
+552	✔ findHidden reports a lone CR, U+2028 and U+2029 in any file (5.2507ms)
+553	✔ findHidden reports HTML comment markers only in .js, .mjs and .cjs in any case (0.4461ms)
+554	✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (17.7197ms)
+555	✔ checkTree reports links without following them (10.1891ms)
+556	ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+557	✔ report gives the message and one line per finding (0.5454ms)
+558	✔ scripts/, tests/, src/ and sim/ of this repo have no hidden code (25.5042ms)
+[lines 559-676 not copied]
+677	✔ ah. an HTML comment or a code fence anywhere blocks (0.9402ms)
+[lines 678-691 not copied]
+692	✔ aw. brief line 1 must name the task and line 2 must be exactly Status IN REVIEW (0.8253ms)
+[lines 693-895 not copied]
+896	ℹ tests 651
+897	ℹ suites 1
+898	ℹ pass 646
+899	ℹ fail 0
+900	ℹ cancelled 0
+901	ℹ skipped 5
+902	ℹ todo 0
+903	ℹ duration_ms 14432.2602
+904	PASS unit tests
+905	PASS config: no magic numbers
+906	PASS config: override honored
+907	PASS config output
+908	RESULT: PASS
+
+=== agent-team/evidence/T-079-scratch/planted/planted-config.log ===
+1	commit: f87df04  branch:   2026-12-18T18:38:58Z
+2	dirty: yes
+3	GUARD FAIL [hidden-code]: Use LF or CRLF line ends only (no lone CR, U+2028 or U+2029) and no HTML comment markers in .js, .mjs or .cjs files
+4	src/zz-hidden.js:2: html-open
+5	src/zz-hidden.js:3: html-close
+6	tests/zz-hidden.mjs:2: html-open
+7	tests/zz-hidden.mjs:3: html-close
+8	tests/zz-sep.mjs:1: u2028
+9	FAIL guards
+10	C:\Projects\my_ai_agent_company\.worktrees\product-a\T-079-scratch\src\zz-hidden.js:2
+11	export const c = 0 <!--b;
+12	                      ^
+13
+14	SyntaxError: HTML comments are not allowed in modules
+15	    at checkSyntax (node:internal/main/check_syntax:72:5)
+16
+17	Node.js v24.15.0
+18	FAIL lint
+[lines 19-565 not copied]
+566	✔ findHidden reports a lone CR, U+2028 and U+2029 in any file (5.6719ms)
+567	✔ findHidden reports HTML comment markers only in .js, .mjs and .cjs in any case (0.4246ms)
+568	✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (15.4763ms)
+569	✔ checkTree reports links without following them (11.9581ms)
+570	ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+571	✔ report gives the message and one line per finding (0.5205ms)
+572	✖ scripts/, tests/, src/ and sim/ of this repo have no hidden code (53.2237ms)
+[lines 573-909 not copied]
+910	ℹ tests 651
+911	ℹ suites 1
+912	ℹ pass 645
+913	ℹ fail 1
+914	ℹ cancelled 0
+915	ℹ skipped 5
+916	ℹ todo 0
+917	ℹ duration_ms 14802.8716
+918
+919	✖ failing tests:
+920
+921	test at tests\hidden-code.test.js:92:1
+922	✖ scripts/, tests/, src/ and sim/ of this repo have no hidden code (53.2237ms)
+923	  AssertionError [ERR_ASSERTION]: GUARD FAIL [hidden-code]: Use LF or CRLF line ends only (no lone CR, U+2028 or U+2029) and no HTML comment markers in .js, .mjs or .cjs files
+924	  src/zz-hidden.js:2: html-open
+925	  src/zz-hidden.js:3: html-close
+926	  tests/zz-hidden.mjs:2: html-open
+927	  tests/zz-hidden.mjs:3: html-close
+928	  tests/zz-sep.mjs:1: u2028
+[lines 929-973 not copied: the assertion diff and stack, which repeat lines 924-928]
+974	FAIL unit tests
+975	PASS config: no magic numbers
+976	PASS config: override honored
+977	PASS config output
+978	RESULT: FAIL

@@ -339,8 +339,8 @@ test('ag. emphasis, numbered markers and label spacing in Review are not read', 
 });
 
 test('ah. an HTML comment or a code fence anywhere blocks', () => {
-  for (const text of [hidden('<!--', '-->'), hidden('```', '```'), hidden('~~~', '~~~')]) assert.deepEqual(checkBrief(text, TESTS_ONLY), [HIDDEN, UNREAD]);
-  assert.deepEqual(checkBrief(brief({ review: APPROVED, context: '<!-- note -->' }), TESTS_ONLY), [HIDDEN]);
+  for (const text of [hidden('<' + '!--', '--' + '>'), hidden('```', '```'), hidden('~~~', '~~~')]) assert.deepEqual(checkBrief(text, TESTS_ONLY), [HIDDEN, UNREAD]);
+  assert.deepEqual(checkBrief(brief({ review: APPROVED, context: '<' + '!-- note --' + '>' }), TESTS_ONLY), [HIDDEN]);
   const fenced = brief({ review: '(reviewer fills in)', context: '```\n## Review\n### Review round 1\n- Verdict: APPROVE\n```' });
   assert.ok(checkBrief(fenced, TESTS_ONLY).includes(HIDDEN));
   assert.ok(checkBrief(brief({ review: APPROVED, context: '```\nnpm ci' }), TESTS_ONLY).includes(HIDDEN));
@@ -582,7 +582,7 @@ test('av. verdict, required kind, design, handoff and question rules of the reco
 
 test('aw. brief line 1 must name the task and line 2 must be exactly Status IN REVIEW', () => {
   for (const status of ['Status: CHANGES NEEDED', '**Status:** IN REVIEW', 'Status: IN REVIEW ']) assert.deepEqual(chk(rec(), { brief: brief({ status, review: 'anything' }) }), [S2], status);
-  const comment = ['# T-999 Fixture', '<!--', 'Status: IN REVIEW', '-->', 'Status: CHANGES NEEDED', ''].join('\n');
+  const comment = ['# T-999 Fixture', '<' + '!--', 'Status: IN REVIEW', '--' + '>', 'Status: CHANGES NEEDED', ''].join('\n');
   assert.deepEqual(chk(rec(), { brief: comment }), [S2, B10]);
   for (const title of ['# T-998 Fixture', '# T-9990 Fixture', '#T-999 Fixture']) assert.deepEqual(chk(rec(), { brief: PLAIN.replace('# T-999 Fixture', title) }), [S1], title);
   assert.deepEqual(chk('{', { brief: brief({ status: 'Status: DONE', review: 'anything' }) }), [S2, R1]);

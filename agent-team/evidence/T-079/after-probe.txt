@@ -1,0 +1,40 @@
+Copied unchanged from the tool output on 2026-12-18, run on commit fd5569e (completed probe), Windows (win32). Linux and macOS were not run.
+
+node --test C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079/agent-team/evidence/T-079/probes.probe.mjs
+✔ N1 to N8: no-comments.mjs and Node on the same text (9.5116ms)
+ℹ N1: findComments none; import ok, t079 = 1
+ℹ N2: findComments line 1 "// a /* hidden */ globalThis.t079 = 2;"; import ok, t079 = 2
+ℹ N3: findComments line 1 "// a /* hidden */ globalThis.t079 = 3;"; import ok, t079 = 3
+ℹ N4: findComments line 1 "// a\r/* hidden */ globalThis.t079 = 4;"; import ok, t079 = 4
+ℹ N5: findComments none; import ok, t079 = 5
+ℹ N6: findComments line 3 "/* hidden */"; import ok, t079 = 6
+ℹ N7: findComments none; import failed SyntaxError
+ℹ N8: findComments none; import failed SyntaxError
+✔ N1 to N5 through findHidden (0.3848ms)
+ℹ N1: findHidden line 1 lone-cr
+ℹ N2: findHidden line 1 u2028
+ℹ N3: findHidden line 1 u2029
+ℹ N4: findHidden line 1 lone-cr
+ℹ N5: findHidden none
+✔ P1 to P5: rule (9) filter probes through checkTree (13.745ms)
+ℹ platform: win32
+ℹ P1 encoded separators: reported tests/a%2Fb.mjs:1 lone-cr, tests/a%5Cb.mjs:1 lone-cr
+ℹ P2 file name case: reported tests/X.MJS:1 html-open, tests/y.Cjs:1 html-open
+ℹ P2 folder TESTS: reported tests/a.mjs:1 lone-cr
+ℹ P2 folder Scripts: reported scripts/a.mjs:1 lone-cr
+ℹ P3 long names: reported tests/longfoldername/longfilename.mjs:1 lone-cr
+ℹ P3 8.3 short form of the root: present
+ℹ P3 8.3 short form of tests/longfoldername: present
+ℹ P3 root given by its short form: reported tests/longfoldername/longfilename.mjs:1 lone-cr
+ℹ P4 NTFS stream tests/c.mjs:s.mjs made: not reported
+ℹ P5 junction made, file symlink not made (EPERM): reported tests/j:0 link
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.1136
+
+Note: in N2 and N3 the text after "// a" holds the raw U+2028 and U+2029 (JSON.stringify does not escape them); the tool output displayed them as a space, and this copy holds a plain space there, so that no raw separator enters the evidence.

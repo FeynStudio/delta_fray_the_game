@@ -1,0 +1,36 @@
+T-079 report (owner). BASE 03892c4. Windows 11, Node v24.15.0. Linux and macOS were not run.
+
+Done-when 1 (precheck.txt): guards.sh preconditions hold on BASE (T-072, T-075, T-078, T-090 present; last node checker line 84, `exit $FAIL` line 85). The four folders hold no raw U+2028, U+2029 or lone CR. The only `<!--` / `-->` hits were tests/merge-eligibility.test.js lines 342, 343, 585 (known pre-existing, fixed by this task after the human's 2026-12-18 decision, option (a)); after the fix the Grep finds none.
+
+Done-when 2 (before/before-config.log, commit 027bce1 = BASE plus evidence only): dirty: no, RESULT: PASS. Unit tests: tests 645, pass 640, fail 0, skipped 5.
+
+Done-when 3 (before-probe.txt, probe commit ac3121d), did no-comments.mjs find the hidden comment:
+- N1 shebang + lone CR: not found (no finding at all); import ok, t079 = 1.
+- N2 `//` + U+2028: not found as its own finding; the one finding is the `//` comment on line 1, whose text swallows the hidden line; import ok, t079 = 2.
+- N3 `//` + U+2029: same as N2; import ok, t079 = 3.
+- N4 `//` + lone CR: same as N2; import ok, t079 = 4.
+- N5 `of / g + \`/ x\``: not found (no finding); import ok, t079 = 5.
+- N6 control with `ofs`: found (line 3 "/* hidden */"); import ok, t079 = 6.
+- N7 `await`: not found; import failed SyntaxError.
+- N8 `yield`: not found; import failed SyntaxError.
+Owner reading of the stop rule: N6 is found; for N1 to N4 the hidden `/* hidden */` comment is never reported as a comment of its own and the hidden code runs in Node. For N2 to N4 the file still fails no-comments, because the `//` before the break is itself a comment; the hiding is live where the line before the break is allowed (a shebang on line 1, N1, or one of the two allowed nosemgrep lines). So I did not treat N2 to N4 as "found" and did not stop.
+
+Done-when 4 (test-run.txt, commit 3fa3685): scripts/hidden-code.mjs 75 lines, tests/hidden-code.test.js 95 lines; all six tests pass by their exact names; no child_process, no raw U+2028/U+2029/`<!--`/`-->`, no comment.
+
+Done-when 5 (after-probe.txt, probe commit fd5569e, probe 110 lines): N1 lone-cr, N2 u2028, N3 u2029, N4 lone-cr, N5 none (expected: N5 has no hidden character). Filter probes on Windows:
+- P1 encoded separators (tests/a%2Fb.mjs, tests/a%5Cb.mjs): reported, lone-cr each.
+- P2 case variants: tests/X.MJS and tests/y.Cjs reported html-open; folder TESTS reported (as tests/a.mjs, lone-cr); folder Scripts reported (as scripts/a.mjs, lone-cr).
+- P3 8.3 short names: short forms present (root LONGRO~1 and tests/LONGFO~1); the long-named file reported lone-cr, also when checkTree is given the root by its 8.3 short form.
+- P4 NTFS stream tests/c.mjs:s.mjs (stream made): not reported. In the Known limits of feature-map-line.txt.
+- P5 links: junction made and reported (tests/j:0 link); file symlink not made (EPERM), so not run. In the Known limits of feature-map-line.txt as not run.
+
+Done-when 6 (scratch-runs.txt, scratch-logs.txt): a. scratch guards.sh equals the proposed file (empty diff), numstat 1 0 (after a Write-tool attempt that dropped the whitespace-only lines; see deviations). b. clean: guards.sh silent exit 0; verify PASS guards, PASS lint, PASS unit tests, RESULT: PASS. c. planted (two html files plus a third file with a raw U+2028, which the Write tool could make): guards.sh exit 1 with exactly the five expected lines under MESSAGE and nothing from any other guard; verify FAIL guards, FAIL lint (not PASS as the brief expected: Node refuses `<!--` in a module, "SyntaxError: HTML comments are not allowed in modules"), FAIL unit tests (only the real-repo test), RESULT: FAIL. d. committed guards.sh with fixtures kept: exit 0. e. u2028 rule removed: the named test fails (and the real-repo test, which drops the zz-sep.mjs finding); after checkout the named test passes; the real-repo test kept failing on the planted files until they were overwritten with clean content, then 6 of 6 pass. f. scratch removed; git worktree list no longer shows it.
+
+Deviations from the brief:
+- 6a: the Write tool cannot write the two whitespace-only lines of guards.sh (it drops the single space), so the scratch guards.sh was made with `git -C <scratch> checkout -- scripts/guards.sh` plus one Edit, the same method as the proposed file (2026-12-11 decision, T-072 option a). The result is byte-identical to the proposed file (empty diff --no-index).
+- 6c: FAIL lint instead of PASS lint (the brief's fixture is not valid module code for Node).
+- 6e: the "passes" run needed the planted files neutralised first (brief kept them from 6d).
+- 6f: the two scratch verify.sh logs were copied as line-numbered excerpts (header, status lines, the hidden-code and merge-eligibility test lines, counts, the failure block), not in full (908 and 978 lines); the full logs went with the scratch worktree.
+- Write tool behaviour: a ` ` escape typed in Write content can be stored as the raw character. The first drafts of the checker and test were caught by their own real-repo test; the final files use String.fromCharCode. The probe commit ac3121d held raw U+2028/U+2029 in its LS/PS constants (outside the four folders, so no guard saw it); fd5569e replaced them.
+
+Done-when 11: see after/ and handoff.md.
