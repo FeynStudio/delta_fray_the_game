@@ -1,0 +1,30 @@
+Copied unchanged from the tool output on 2026-12-18, run in C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 before the checker commit.
+
+node --test C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079/tests/hidden-code.test.js
+✔ findHidden reports a lone CR, U+2028 and U+2029 in any file (2.0655ms)
+✔ findHidden reports HTML comment markers only in .js, .mjs and .cjs in any case (0.1696ms)
+✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (8.5215ms)
+✔ checkTree reports links without following them (3.4055ms)
+ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+✔ report gives the message and one line per finding (0.2157ms)
+✔ scripts/, tests/, src/ and sim/ of this repo have no hidden code (11.5673ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.61
+
+Grep tool, pattern child_process|<!--|-->|/\*|(^|[^:])//  over scripts/hidden-code.mjs and tests/hidden-code.test.js:
+No matches found
+
+Grep tool, multiline, pattern [\x{2028}\x{2029}\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]|\r[^\n]  over the same two files:
+No matches found
+
+Line counts (Read tool): scripts/hidden-code.mjs 75 lines, tests/hidden-code.test.js 95 lines.
+
+Note: on this machine the OS user may not create file symlinks (EPERM), so the file-symlink half of 'checkTree reports links without following them' was skipped with a diagnostic; the junction half ran.
+
+Note on authoring: a first draft written with the Write tool used the escapes \u2028 and \u2029 inside string literals, and the Write tool stored them as the raw characters; the real-repo test caught this (scripts/hidden-code.mjs:6: u2028, :7: u2029, tests/hidden-code.test.js:13: u2028, :14: u2029). Both files were rewritten with String.fromCharCode(0x2028) and String.fromCharCode(0x2029) before this run.

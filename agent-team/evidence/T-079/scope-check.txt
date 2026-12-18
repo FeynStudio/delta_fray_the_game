@@ -1,0 +1,51 @@
+Copied unchanged from the tool output on 2026-12-18, run on commit 04456dc (the last code commit is 3fa3685; later commits touch agent-team/evidence/T-079/ only). BASE 03892c4. Written just before the last commit, which adds this file, after/ and handoff.md under agent-team/evidence/T-079/ only.
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 diff --stat 03892c4
+ agent-team/evidence/T-079/after-probe.txt          |  40 +
+ agent-team/evidence/T-079/apply-steps.txt          |  20 +
+ agent-team/evidence/T-079/before-probe.txt         |  22 +
+ agent-team/evidence/T-079/before/before-config.log | 901 +++++++++++++++++++++
+ agent-team/evidence/T-079/before/config.json       |  11 +
+ agent-team/evidence/T-079/feature-map-line.txt     |   1 +
+ agent-team/evidence/T-079/handoff.md               |  14 +
+ agent-team/evidence/T-079/no-comments-limits.txt   |   1 +
+ agent-team/evidence/T-079/precheck.txt             | 122 +++
+ agent-team/evidence/T-079/probes.probe.mjs         | 110 +++
+ .../evidence/T-079/proposed/scripts/guards.sh      |  86 ++
+ agent-team/evidence/T-079/report.txt               |  36 +
+ agent-team/evidence/T-079/scratch-logs.txt         |  87 ++
+ agent-team/evidence/T-079/scratch-runs.txt         | 196 +++++
+ agent-team/evidence/T-079/test-run.txt             |  30 +
+ scripts/hidden-code.mjs                            |  75 ++
+ tests/hidden-code.test.js                          |  95 +++
+ tests/merge-eligibility.test.js                    |   6 +-
+ 18 files changed, 1850 insertions(+), 3 deletions(-)
+
+Only scripts/hidden-code.mjs, tests/hidden-code.test.js, tests/merge-eligibility.test.js (in scope since the human's 2026-12-18 decision, option (a)) and files under agent-team/evidence/T-079/.
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 diff --stat 03892c4 -- scripts/guards.sh scripts/verify.sh scripts/no-comments.mjs scripts/child-process.mjs tests/no-comments.test.js tests/child-process.test.js src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md agent-team/tasks/
+(no output)
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079 diff --numstat 03892c4
+40	0	agent-team/evidence/T-079/after-probe.txt
+20	0	agent-team/evidence/T-079/apply-steps.txt
+22	0	agent-team/evidence/T-079/before-probe.txt
+901	0	agent-team/evidence/T-079/before/before-config.log
+11	0	agent-team/evidence/T-079/before/config.json
+1	0	agent-team/evidence/T-079/feature-map-line.txt
+14	0	agent-team/evidence/T-079/handoff.md
+1	0	agent-team/evidence/T-079/no-comments-limits.txt
+122	0	agent-team/evidence/T-079/precheck.txt
+110	0	agent-team/evidence/T-079/probes.probe.mjs
+86	0	agent-team/evidence/T-079/proposed/scripts/guards.sh
+36	0	agent-team/evidence/T-079/report.txt
+87	0	agent-team/evidence/T-079/scratch-logs.txt
+196	0	agent-team/evidence/T-079/scratch-runs.txt
+30	0	agent-team/evidence/T-079/test-run.txt
+75	0	scripts/hidden-code.mjs
+95	0	tests/hidden-code.test.js
+3	3	tests/merge-eligibility.test.js
+
+Size budget: checker 75 + test 95 + probe 110 + proposed guards.sh line 1 = 281 added lines (360 or fewer). With the 3 changed lines of tests/merge-eligibility.test.js: 284.
+
+Grep tool over agent-team/evidence/T-079 (case-insensitive) for AppData|\\Temp\\|/tmp/|[A-Za-z]:[\\/]+users[\\/]: No matches found. ./scripts/guards.sh (home-paths guard included) exits 0 on 04456dc.

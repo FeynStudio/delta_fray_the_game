@@ -1,0 +1,20 @@
+T-079 apply steps for the human (route A; agents do not edit scripts/guards.sh, .claude/ or .github/).
+
+After both reviews approve and the task branch task/T-079-hidden-code-guard is merged, on a branch of your own cut from master, in product-a (T-075 and T-078 are already on master: 4ad0972 and 5f171f4; T-090 93c960e too):
+
+H1. Copy the proposed guards.sh in and check it:
+    cp agent-team/evidence/T-079/proposed/scripts/guards.sh scripts/guards.sh
+    git diff --stat
+    ./scripts/guards.sh
+    ./scripts/verify.sh T-079-applied --feature all
+  `git diff --stat` must list exactly scripts/guards.sh with 1 added line (`node scripts/hidden-code.mjs || FAIL=1`, directly after `node scripts/semgrepignore-check.mjs || FAIL=1`, before `exit $FAIL`); both runs must pass. If master's scripts/guards.sh has changed since BASE 03892c4, do not copy: the proposed file is BASE's file plus one line, and copying it would undo the later change; add the one line by hand instead or ask for a rebuilt proposed file.
+
+H2. Optional, as for T-041 and T-049: protect the new pair.
+  In .claude/settings.json add to the deny list:
+    "Edit(./scripts/hidden-code.mjs)", "Edit(./tests/hidden-code.test.js)"
+  In .github/workflows/agent-guards.yml add to the "Block changes to the checks" pattern:
+    scripts/hidden-code\.mjs|tests/hidden-code\.test\.js|
+
+H3. Commit as yourself, open the pull request with the checks-change label, merge when CI passes.
+
+H4. Then the coordinator applies agent-team/evidence/T-079/feature-map-line.txt (new FEATURE_MAP section 9 line) and agent-team/evidence/T-079/no-comments-limits.txt (one sentence appended to the end of the "No-comments guard (T-023, T-025)" line), and the main session closes BACKLOG lines 138 and 139 and logs the two later items named in the brief (no-comments.mjs fix for division after `of`; the hidden-file case in agent-team/evidence/ and index.html).

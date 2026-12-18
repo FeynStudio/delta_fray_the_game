@@ -1,0 +1,196 @@
+Copied from the tool output on 2026-12-18. <scratch> is C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch, <wt> is C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079. Each command is on the line above its output; "(no output)" means the tool printed nothing and the command exited 0.
+
+=== 6a ===
+git worktree add --detach C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch f87df04
+Preparing worktree (detached HEAD f87df04)
+HEAD is now at f87df04 T-079: proposed guards.sh (BASE plus the hidden-code line) and after-probe output
+(the "Updating files: NN% (n/4044)" progress lines are left out)
+
+Deviation, first attempt: the proposed guards.sh was written over <scratch>/scripts/guards.sh with the Write tool. The Write tool dropped the single space on BASE lines 14 and 31 (whitespace-only lines), so the check failed:
+git -C <scratch> diff --no-index scripts/guards.sh <wt>/agent-team/evidence/T-079/proposed/scripts/guards.sh
+diff --git a/scripts/guards.sh b/C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079/agent-team/evidence/T-079/proposed/scripts/guards.sh
+index 65082fd..0a44277 100644
+--- a/scripts/guards.sh
++++ b/C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079/agent-team/evidence/T-079/proposed/scripts/guards.sh
+@@ -11,7 +11,7 @@ guard () {
+ need () {
+   if [ ! -e "$2" ]; then echo "GUARD FAIL [$1]: $3"; FAIL=1; fi
+ }
+-
++
+ guard "no-hack-markers" 'TODO|FIXME|HACK|XXX' \
+   src "Fix it now or log it in agent-team/BACKLOG.md"
+ guard "no-debug-prints" 'console\.(log|warn|error|info|debug)\(|debugger' \
+@@ -28,7 +28,7 @@ guard "no-frameworks" "from ['\"](react|vue|phaser|pixi|three|lodash|babylon|kab
+   src "Plain JavaScript only, no frameworks or game engines"
+ guard "no-cdn-engines" "<script[^>]*src=['\"][^'\"]*(react|vue|phaser|pixi|three|lodash|babylon|kaboom)" \
+   index.html "Plain JavaScript only, no frameworks or game engines"
+-
++
+ need "rules-exists" src/rules.js "src/rules.js must exist and hold all game rules"
+ guard "rules-no-dom" '(^|[^[:alnum:]_$])(document|window|canvas|getContext|addEventListener)([^[:alnum:]_$]|$)' \
+   src/rules.js "rules.js stays pure; move DOM and canvas code to render.js or input.js"
+git -C <scratch> diff --numstat
+3	2	scripts/guards.sh
+An Edit to put the spaces back was refused by the tool as "old_string and new_string are exactly the same" (the tool input loses a trailing space). So, as for the proposed file itself (human decision 2026-12-11, T-072 option a):
+git -C <scratch> checkout -- scripts/guards.sh
+(no output)
+then one Edit in <scratch>/scripts/guards.sh inserting `node scripts/hidden-code.mjs || FAIL=1` after line 84 `node scripts/semgrepignore-check.mjs || FAIL=1`. Result:
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch diff --no-index scripts/guards.sh C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079/agent-team/evidence/T-079/proposed/scripts/guards.sh
+(no output)
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch diff --numstat
+1	0	scripts/guards.sh
+
+=== 6b clean ===
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+cd <scratch> && ./scripts/verify.sh T-079-scratch --feature config --label clean
+commit: f87df04  branch:   2026-12-18T18:38:18Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+(log: scratch-logs.txt, clean part; unit tests 651, pass 646, fail 0, skipped 5)
+
+=== 6c planted ===
+Written with the Write tool: <scratch>/tests/zz-hidden.mjs and <scratch>/src/zz-hidden.js, each holding the three lines `let b = 1;` / `export const c = 0 <!--b;` / `export const d = b-->0;` with LF ends.
+Raw U+2028 through the Write tool: a first try (typing the character) gave a file without it (Grep tool, pattern \x{2028} on tests/zz-sep.mjs: No matches found). A second try with the content `export const e = '\u2028';` gave a raw U+2028 (Grep tool, pattern \x{2028}, count: tests/zz-sep.mjs:1, Found 1 total occurrence across 1 file). So the Write tool can put a raw U+2028 into a file, and the third planted file <scratch>/tests/zz-sep.mjs holds one on line 1 (inside a string literal, valid JavaScript since ES2019).
+
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [hidden-code]: Use LF or CRLF line ends only (no lone CR, U+2028 or U+2029) and no HTML comment markers in .js, .mjs or .cjs files
+src/zz-hidden.js:2: html-open
+src/zz-hidden.js:3: html-close
+tests/zz-hidden.mjs:2: html-open
+tests/zz-hidden.mjs:3: html-close
+tests/zz-sep.mjs:1: u2028
+(no other guard printed anything)
+
+cd <scratch> && ./scripts/verify.sh T-079-scratch --feature config --label planted
+Exit code 1
+commit: f87df04  branch:   2026-12-18T18:38:58Z
+dirty: yes
+FAIL guards
+FAIL lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Difference from the brief's expectation: the brief expected `PASS lint`; the result is `FAIL lint`. The log (scratch-logs.txt, planted part, lines 10-18) shows node --check rejecting src/zz-hidden.js line 2 with "SyntaxError: HTML comments are not allowed in modules" (Node v24.15.0). The fixture is therefore not valid module code for Node: V8 reads `<!--` as an HTML comment opener even in a module and refuses it. FAIL guards and FAIL unit tests (only the real-repo test, 'scripts/, tests/, src/ and sim/ of this repo have no hidden code') are as expected.
+
+=== 6d negative control of the guards.sh line ===
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch checkout -- scripts/guards.sh
+(no output)
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch status --short
+?? agent-team/evidence/T-079-scratch/
+?? src/zz-hidden.js
+?? tests/zz-hidden.mjs
+?? tests/zz-sep.mjs
+(planted files kept, guards.sh back to the committed file: the bare guards.sh run passes them, so the added line is what catches them)
+
+=== 6e negative control of the checker ===
+Edit in <scratch>/scripts/hidden-code.mjs only: removed the line `  ['u2028', (line) => line.includes(LS), false],`.
+node --test C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch/tests/hidden-code.test.js
+Exit code 1
+✖ findHidden reports a lone CR, U+2028 and U+2029 in any file (2.6832ms)
+✔ findHidden reports HTML comment markers only in .js, .mjs and .cjs in any case (0.4097ms)
+✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (8.4467ms)
+✔ checkTree reports links without following them (3.3647ms)
+ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+✔ report gives the message and one line per finding (0.1852ms)
+✖ scripts/, tests/, src/ and sim/ of this repo have no hidden code (11.8836ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.2325
+
+✖ failing tests:
+
+test at ..\T-079-scratch\tests\hidden-code.test.js:33:1
+✖ findHidden reports a lone CR, U+2028 and U+2029 in any file (2.6832ms)
+  AssertionError [ERR_ASSERTION]: x.sh
+  + actual - expected
+
+    [
+      {
+        line: 2,
+        rule: 'lone-cr'
+      },
+      {
+  -     line: 2,
+  -     rule: 'u2028'
+  -   },
+  -   {
+        line: 3,
+        rule: 'u2029'
+      },
+      {
+        line: 4,
+
+(stack lines left out)
+    actual: [ { line: 2, rule: 'lone-cr' }, { line: 3, rule: 'u2029' }, { line: 4, rule: 'lone-cr' } ],
+    expected: [ { line: 2, rule: 'lone-cr' }, { line: 2, rule: 'u2028' }, { line: 3, rule: 'u2029' }, { line: 4, rule: 'lone-cr' } ],
+
+test at ..\T-079-scratch\tests\hidden-code.test.js:92:1
+✖ scripts/, tests/, src/ and sim/ of this repo have no hidden code (11.8836ms)
+  AssertionError [ERR_ASSERTION]: GUARD FAIL [hidden-code]: Use LF or CRLF line ends only (no lone CR, U+2028 or U+2029) and no HTML comment markers in .js, .mjs or .cjs files
+  src/zz-hidden.js:2: html-open
+  src/zz-hidden.js:3: html-close
+  tests/zz-hidden.mjs:2: html-open
+  tests/zz-hidden.mjs:3: html-close
+(diff and stack left out; note tests/zz-sep.mjs:1: u2028 is missing here because the rule was removed)
+
+git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch checkout -- scripts/hidden-code.mjs
+(no output)
+node --test C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch/tests/hidden-code.test.js
+Exit code 1
+✔ findHidden reports a lone CR, U+2028 and U+2029 in any file (1.9711ms)
+✔ findHidden reports HTML comment markers only in .js, .mjs and .cjs in any case (0.1894ms)
+✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (9.3055ms)
+✔ checkTree reports links without following them (3.7813ms)
+ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+✔ report gives the message and one line per finding (0.2081ms)
+✖ scripts/, tests/, src/ and sim/ of this repo have no hidden code (13.2561ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+(the failing test lists the five planted findings of 6c; output after this point left out)
+Difference from the brief: the brief expected this run to pass, but the planted files of 6c were still in <scratch> (6d keeps them), so the real-repo test fails on them. The named test passes again. To show a full pass, the three planted files were overwritten with the Write tool with clean content (`export const z = 0;` in tests/zz-hidden.mjs and src/zz-hidden.js, `export const e = 0;` in tests/zz-sep.mjs), then:
+node --test C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch/tests/hidden-code.test.js
+✔ findHidden reports a lone CR, U+2028 and U+2029 in any file (1.968ms)
+✔ findHidden reports HTML comment markers only in .js, .mjs and .cjs in any case (0.1735ms)
+✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (8.8315ms)
+✔ checkTree reports links without following them (3.7038ms)
+ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+✔ report gives the message and one line per finding (0.2127ms)
+✔ scripts/, tests/, src/ and sim/ of this repo have no hidden code (11.7552ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.9034
+
+=== 6f ===
+The two verify.sh logs written in <scratch> were read with the Read tool and copied (as excerpts, see its first line) to agent-team/evidence/T-079/scratch-logs.txt before removal.
+git worktree remove --force C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079-scratch
+(no output)
+git worktree list
+C:/Projects/my_ai_agent_company/product-a                        03892c4 [master]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/bookkeeping 902bbc4 [bookkeeping/2026-12-18-2]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079       f87df04 [task/T-079-hidden-code-guard]
+(T-079-scratch is no longer listed)

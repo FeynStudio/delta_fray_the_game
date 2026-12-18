@@ -1,0 +1,22 @@
+Copied unchanged from the tool output on 2026-12-18, run on commit ac3121d (probe with its N1 to N8 part only).
+
+node --test C:/Projects/my_ai_agent_company/.worktrees/product-a/T-079/agent-team/evidence/T-079/probes.probe.mjs
+✔ N1 to N8: no-comments.mjs and Node on the same text (9.551ms)
+ℹ N1: findComments none; import ok, t079 = 1
+ℹ N2: findComments line 1 "// a /* hidden */ globalThis.t079 = 2;"; import ok, t079 = 2
+ℹ N3: findComments line 1 "// a /* hidden */ globalThis.t079 = 3;"; import ok, t079 = 3
+ℹ N4: findComments line 1 "// a\r/* hidden */ globalThis.t079 = 4;"; import ok, t079 = 4
+ℹ N5: findComments none; import ok, t079 = 5
+ℹ N6: findComments line 3 "/* hidden */"; import ok, t079 = 6
+ℹ N7: findComments none; import failed SyntaxError
+ℹ N8: findComments none; import failed SyntaxError
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.9738
+
+Note: in N2 and N3 the text after "// a" holds the raw U+2028 and U+2029 (JSON.stringify does not escape them); the tool output displayed them as a space, and this copy holds a plain space there, so that no raw separator enters the evidence.
