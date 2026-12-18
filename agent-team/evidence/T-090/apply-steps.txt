@@ -1,0 +1,25 @@
+T-090 apply steps for the human (route A). Agents do not edit these files.
+After both reviews approve and the task branch is merged, on a branch of your own cut from master, in product-a:
+
+1. scripts/guards.sh: insert this line directly after the line `node scripts/child-process.mjs || FAIL=1`:
+
+node scripts/evidence-deletes.mjs || FAIL=1
+
+   On master 009a613 that is a new line 59, between `node scripts/child-process.mjs || FAIL=1` (line 58) and the
+   no-tracked-programs block that starts `if tp_list=$(git -c core.fsmonitor=false ls-files -z 2>/dev/null ...`.
+   If a replacement guards.sh from T-072 to T-079 or T-089 is applied later, it must keep this line.
+
+2. .claude/settings.json: add these two entries to permissions.deny:
+
+"Edit(./scripts/evidence-deletes.mjs)", "Edit(./tests/evidence-deletes.test.js)"
+
+3. .github/workflows/agent-guards.yml, step "Block changes to the checks": add both files to the grep -E list, as done for
+   scripts/child-process.mjs. In the pattern, after `scripts/child-process\.mjs|tests/child-process\.test\.js|` insert:
+
+scripts/evidence-deletes\.mjs|tests/evidence-deletes\.test\.js|
+
+4. Run `./scripts/verify.sh T-090-applied --feature all` and `./scripts/guards.sh`; both must pass.
+   Commit as yourself, open the pull request with the checks-change label, merge when CI passes.
+
+5. FEATURE_MAP: the coordinator adds the section 9 entry from agent-team/evidence/T-090/feature-map-line.txt at the close;
+   once step 1 is applied, its last sentence can name the guards.sh line number.
