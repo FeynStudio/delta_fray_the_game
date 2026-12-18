@@ -1,0 +1,22 @@
+T-078 scope check, copied from tool output on 2026-12-17 just before the last commit (branch HEAD d8c8686 plus the uncommitted after/ log, report.txt and this file).
+
+$ git -C <wt> diff --stat 4ad0972
+ agent-team/evidence/T-078/apply-steps.txt          |  19 +
+ agent-team/evidence/T-078/before/before-config.log | 892 +++++++++++++++++++++
+ agent-team/evidence/T-078/before/config.json       |  11 +
+ agent-team/evidence/T-078/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-078/handoff.md               |  26 +
+ agent-team/evidence/T-078/precheck.txt             |  50 ++
+ agent-team/evidence/T-078/proposed.diff            |  25 +
+ .../evidence/T-078/proposed/scripts/guards.sh      |  84 ++
+ agent-team/evidence/T-078/report.txt               |  15 +
+ agent-team/evidence/T-078/scratch-clean-config.log |  19 +
+ agent-team/evidence/T-078/scratch-runs.txt         | 134 ++++
+ agent-team/evidence/T-078/self-check.txt           |  21 +
+ 12 files changed, 1299 insertions(+)
+(the last commit adds after/after-config.log, after/config.json and this file, and updates report.txt, all under agent-team/evidence/T-078/; the brief itself is not changed on this branch)
+
+$ git -C <wt> diff --stat 4ad0972 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md
+(no output)
+
+Home and temp paths: Grep of agent-team/evidence/T-078 for users/, appdata, /tmp/, /temp/ and /home/ (case-insensitive) finds only unit-test names in the before and after logs (findHomePaths test titles such as "flags home for /Users/ at the line start"), no real home-directory or temp path. Worktree paths are written as <wt> and <scratch> or as the workspace path under C:/Projects. guards.sh (home-paths check included) passes in <wt>.

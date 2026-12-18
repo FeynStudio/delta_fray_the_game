@@ -1,0 +1,134 @@
+T-078 scratch proof, copied unchanged from tool output on 2026-12-17. Each command is on the line above its output. <wt> is the task worktree, <scratch> the detached scratch worktree C:/Projects/my_ai_agent_company/.worktrees/product-a/T-078-scratch. "(no output)" means the command printed nothing; the Bash tool prints "Exit code 1" for a non-zero exit and nothing for exit 0.
+
+== 4a. Scratch worktree at BASE, proposed guards written in ==
+$ git worktree add --detach C:/Projects/my_ai_agent_company/.worktrees/product-a/T-078-scratch 4ad0972
+Preparing worktree (detached HEAD 4ad0972)
+HEAD is now at 4ad0972 Applying T-075
+(the proposed file's 8 new lines inserted after line 74 of <scratch>/scripts/guards.sh with the Edit tool; see handoff Agent decision)
+$ git -C <scratch> diff --no-index scripts/guards.sh C:/Projects/my_ai_agent_company/.worktrees/product-a/T-078/agent-team/evidence/T-078/proposed/scripts/guards.sh
+(no output)
+
+== 4b. Clean scratch, proposed guards ==
+$ cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+$ cd <scratch> && ./scripts/verify.sh T-078-scratch --feature config --label clean
+commit: 4ad0972  branch:   2026-12-18T03:32:11Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+(dirty: yes is the modified scripts/guards.sh in <scratch>; excerpt of the log in scratch-clean-config.log)
+
+== 4c. Negative controls, one at a time, proposed guards ==
+-- N1: scoreShot opens a page (first line inside scoreShot: "  const extra = await browser.open(url, size);")
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scoreShot in scripts/smoke.mjs must open its page through withPage only
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+-- N2: stateShot opens a page (first line inside stateShot: "  const extra = await browser.open(url, FULL_HD);")
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: stateShot in scripts/smoke.mjs must open its page through withPage only
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+-- N3: phaseShot opens a page (first line inside phaseShot: "  const extra = await browser.open(url, FULL_HD);")
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: phaseShot in scripts/smoke.mjs must open its page through withPage only
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+-- N4: phaseShot bypasses withPage ("withPage(browser," changed to "withPageCopy(browser," in phaseShot)
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: phaseShot in scripts/smoke.mjs must open its page through withPage only
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+-- N5: no finally in withPage ("} finally {" changed to "} catch (e) {" in withPage)
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: withPage in scripts/smoke.mjs must close its page in a finally block
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+-- N6: second close message ("const closeNote = 'page close failed after an earlier error';" appended at the end of the file)
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must hold exactly one 'page close failed after an earlier error'
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+-- N7: second close block ("const closeCopy = (q) => q.close().catch(() => null);" appended at the end of the file)
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must hold exactly one .close().catch(
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+-- N8: helper renamed ("async function stateShot(" changed to "async function stateShotCopy(")
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: stateShot in scripts/smoke.mjs must open its page through withPage only
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+ M scripts/guards.sh
+?? agent-team/evidence/T-078-scratch/
+
+Each of N1 to N8 printed exactly the expected line and no other GUARD FAIL line. The untracked agent-team/evidence/T-078-scratch/ is the log folder of the 4b verify.sh run, never committed, and removed with the scratch worktree in 4e.
+
+== 4d. Old guards miss them (N1, N5, N6 and N7 applied together) ==
+$ cd <scratch> && ./scripts/guards.sh   (proposed guards still in place, extra run for contrast)
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must hold exactly one 'page close failed after an earlier error'
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must hold exactly one .close().catch(
+GUARD FAIL [smoke-shape]: withPage in scripts/smoke.mjs must close its page in a finally block
+GUARD FAIL [smoke-shape]: scoreShot in scripts/smoke.mjs must open its page through withPage only
+$ git -C <scratch> checkout -- scripts/guards.sh
+(no output)
+$ cd <scratch> && ./scripts/guards.sh   (BASE guards)
+(no output, exit 0)
+$ git -C <scratch> checkout -- scripts/smoke.mjs
+(no output)
+$ git -C <scratch> status --short
+?? agent-team/evidence/T-078-scratch/
+
+== 4e. Scratch worktree removed ==
+$ git worktree remove --force C:/Projects/my_ai_agent_company/.worktrees/product-a/T-078-scratch
+(no output)
+$ git worktree list
+C:/Projects/my_ai_agent_company/product-a                        4ad0972 [master]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/bookkeeping 193cae5 [bookkeeping/2026-12-17-9]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-078       d3e8df4 [task/T-078-smoke-close-shape]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-090       18a1c78 [task/T-090-evidence-deletes]
+C:/Projects/my_ai_agent_company/.worktrees/product-a/T-090-base  009a613 (detached HEAD)
+(T-078-scratch is no longer listed)

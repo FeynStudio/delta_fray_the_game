@@ -1,0 +1,50 @@
+Copied from tool output (git, Grep and Read tools) in <wt> on 2026-12-17, before any change.
+
+BASE: 4ad0972 (origin/master "Applying T-075", after git fetch origin)
+Branch: task/T-078-smoke-close-shape, created with git worktree add <wt> -b task/T-078-smoke-close-shape origin/master
+
+1. T-075 applied
+$ git -C <wt> diff --no-index scripts/guards.sh agent-team/evidence/T-075/proposed/scripts/guards.sh
+(no output)
+
+2. Status lines on BASE (Grep ^Status: in agent-team/tasks)
+agent-team/tasks/T-061.md:2:Status: DONE
+agent-team/tasks/T-068.md:2:Status: DONE
+agent-team/tasks/T-069.md:2:Status: DONE
+agent-team/tasks/T-076.md:2:Status: DONE
+
+3. scripts/smoke.mjs on BASE (717 lines; Grep and Read)
+571:async function withPage(browser, url, size, work) {
+572:  const p = await browser.open(url, size);
+574:  try {
+578:  } finally {
+579:    await p.close().catch((e) => {
+581:      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+584:}
+586:async function scoreShot(browser, url, shots, suffix, size, scores) {
+587:  const problems = await withPage(browser, url, size, async (p) => {
+596:}
+598:async function stateShot(browser, url, shots, suffix, setup, setupArgs, wrong) {
+599:  await withPage(browser, url, FULL_HD, async (p) => {
+604:}
+606:async function phaseShot(browser, url, shots, suffix, keys, want) {
+607:  await withPage(browser, url, FULL_HD, async (p) => {
+612:}
+- 'page close failed after an earlier error': one line, 581, inside withPage (571-584), after '} finally {' at 578.
+- '.close().catch(': once, line 579, inside withPage, after '} finally {' at 578.
+- scoreShot (586-596), stateShot (598-604), phaseShot (606-612): each holds 'withPage(browser,' and no 'open' text (Grep 'open' hits are lines 42, 93, 572, 616, 619, 639, 642, 644, 668 only).
+- 'finally' hits: 114 (eval race), 578 (withPage), 708 (main block).
+
+4. scripts/guards.sh on BASE (76 lines; Read)
+68:sm=scripts/smoke.mjs
+69:smoke_fail () { echo "GUARD FAIL [smoke-shape]: $1"; FAIL=1; }
+70:[ "$(grep -o 'p\.screenshot()' "$sm" | wc -l)" = 1 ] || smoke_fail "scripts/smoke.mjs must call p.screenshot() exactly once"
+71:[ "$(grep -c 'nosemgrep' "$sm")" = 1 ] || smoke_fail "scripts/smoke.mjs must hold exactly one nosemgrep line"
+72:[ "$(grep -E '^import ' "$sm" | tr -d '\r' | sha256sum | cut -c1-64)" = "df989a638c055a6a8bbd922ea1c0e95ff7a8d607b49fa84169a56c322cef3e23" ] || smoke_fail "scripts/smoke.mjs top-level imports changed"
+73:grep -E 'import\(' "$sm" | grep -vqE "import\('/src/[a-z]+\.js'\)" && smoke_fail "every in-page import() in scripts/smoke.mjs must use a fixed '/src/...' path"
+74:sed '2d' "$sm" | grep -qE 'child_process|exec|taskkill|tasklist|/IM' && smoke_fail "scripts/smoke.mjs may name child_process only in its line-2 import; no exec, taskkill, tasklist or /IM"
+75:node scripts/semgrepignore-check.mjs || FAIL=1
+76:exit $FAIL
+- The smoke-shape section is the same five checks as the brief's Context; it now sits at lines 68-74 (the brief, written before T-072, T-074 and T-075 were applied, said 53-59). The last smoke-shape line is 74. T-075's line is 75, 'exit $FAIL' is the last line (76).
+
+Result: every precondition of Done-when 1 holds; no Stop rule applies.
