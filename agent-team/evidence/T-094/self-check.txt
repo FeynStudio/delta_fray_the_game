@@ -1,0 +1,20 @@
+Copied from Grep tool output, 2026-12-18.
+
+1. Grep of agent-team/evidence/T-094/apply-rule.probe.mjs, pattern child_process|//|/\*|console\.
+189:const NEW_ALLOW = [`Bash(git -C ${P}/* apply agent-team/evidence/*)`];
+191:  'Bash(git -C * * apply agent-team/*)',
+192:  'Bash(git -C * apply agent-team/* *)',
+193:  'Bash(git -C *..* apply agent-team/*)',
+194:  'Bash(git -C * apply agent-team/*..*)',
+195:  'Bash(git -C * apply agent-team/*$*)',
+196:  `Bash(git -C ${P}/*/* apply agent-team/*)`
+Every hit is the text /* inside a string literal (a settings glob), not a comment: each line opens a quote or backtick before the /*. No child_process, no //, no console. hit. guards.sh (comment ban) is run on this tree before the last commit; see report.txt.
+
+2. Grep of every file under agent-team/evidence/T-094/, pattern Users|AppData|Temp
+before/before-config.log:586: findHomePaths flags home for /Users/ at the line start
+before/before-config.log:587: findHomePaths flags home for /Users/ after a space
+before/before-config.log:588: findHomePaths flags home for /Users/ after a quote
+before/before-config.log:605: findHomePaths does not flag Users or home with nothing after the separator
+before/before-config.log:606: findHomePaths does not flag \Users\ with no drive letter
+before/before-config.log:609: findHomePaths does not flag the word Users alone
+Allowed: these are names of unit tests of the home-path guard, written by verify.sh into its own log; none is a path of this machine. The same lines appear in the after log written by verify.sh. This file also holds the word in the lines above, as the record the brief asks for. No AppData or Temp hit.

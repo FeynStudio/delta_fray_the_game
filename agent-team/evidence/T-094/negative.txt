@@ -1,0 +1,35 @@
+Copied from tool output, 2026-12-18. Negative control as in Done-when 6, run although Done-when 5 did not pass, to show the matcher's result for the blocker.
+
+Step 1: Edit tool on agent-team/evidence/T-094/proposed/settings.json removed the D-c entry "Bash(git -C *..* apply agent-team/*)" (scratch edit, not committed).
+
+Step 2: node --test <wt>/agent-team/evidence/T-094/apply-rule.probe.mjs, exit code 1:
+✔ base
+ℹ A01 none
+✔ allow
+ℹ A01 allow ... ℹ A08 allow (all eight allow)
+✔ deny
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+✔ not-allow
+ℹ N01 none, N02 none, N03 deny, N04 none, N05 none, N06 none, N07 none, N08 none, N09 none
+✖ each-deny-needed: AssertionError 112 !== 111 (the deny list is one entry short of BASE plus six)
+✖ layout: AssertionError, the deny array is missing 'Bash(git -C *..* apply agent-team/*)'
+ℹ tests 6, pass 4, fail 2
+
+Result: 'layout' fails as the brief expects. 'deny' does NOT fail and does not name D01: without D-c, D01 is still denied, by the BASE entry "Bash(git -C *../*)". The brief's expected result for this control cannot be reached with the entries above.
+
+Step 3: git -C <wt> checkout -- agent-team/evidence/T-094/proposed/settings.json (no output); git -C <wt> status --short then showed only the probe edit and probe.txt, not settings.json.
+
+Step 4: node --test <wt>/agent-team/evidence/T-094/apply-rule.probe.mjs gives the same result as probe.txt (base, allow, deny, not-allow pass; each-deny-needed fails on D01, D02, D03, D05; layout fails on lines 37 and 44). It does not "pass again" because it did not pass before the control (see probe.txt).

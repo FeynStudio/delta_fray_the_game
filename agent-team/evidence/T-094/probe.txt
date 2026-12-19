@@ -1,0 +1,88 @@
+Copied from tool output, 2026-12-18, with proposed/settings.json committed (6bdfd77) and the full six-test probe. The absolute worktree path in the stack lines is written as <wt>.
+
+node --test <wt>/agent-team/evidence/T-094/apply-rule.probe.mjs
+exit code 1
+✔ base (2.4607ms)
+ℹ A01 none
+✔ allow (3.2564ms)
+ℹ A01 allow
+ℹ A02 allow
+ℹ A03 allow
+ℹ A04 allow
+ℹ A05 allow
+ℹ A06 allow
+ℹ A07 allow
+ℹ A08 allow
+✔ deny (2.0695ms)
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+✔ not-allow (1.423ms)
+ℹ N01 none
+ℹ N02 none
+ℹ N03 deny
+ℹ N04 none
+ℹ N05 none
+ℹ N06 none
+ℹ N07 none
+ℹ N08 none
+ℹ N09 none
+✖ each-deny-needed (2.7154ms)
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 allow
+ℹ D05 deny
+ℹ D06 allow
+ℹ D07 allow
+ℹ D08 allow
+ℹ D09 allow
+ℹ D10 allow
+ℹ D11 allow
+ℹ D12 allow
+ℹ D13 allow
+ℹ D14 allow
+✖ layout (0.7567ms)
+ℹ layout: lines 68, expected 68, differing 2
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.5118
+
+✖ failing tests:
+
+test at <wt>/agent-team/evidence/T-094/apply-rule.probe.mjs:215:1
+✖ each-deny-needed (2.7154ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + [ 'D01', 'D02', 'D03', 'D05' ]
+  - []
+  (stack lines inside node:internal omitted)
+
+test at <wt>/agent-team/evidence/T-094/apply-rule.probe.mjs:222:1
+✖ layout (0.7567ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + [ 37, 44 ]
+  - []
+  (stack lines inside node:internal omitted)
+
+Reading:
+- allow, deny and not-allow pass: with the proposed file every A row is allow, every D row is deny, every N row is deny or none.
+- each-deny-needed fails on D01, D02, D03 and D05: without the six new deny entries they still give deny, because BASE already holds the deny entry "Bash(git -C *../*)" (precheck.txt), which matches each of these four rows (each holds ../ after git -C). The brief expects allow for every D row here. The stop rule says: "A row cannot give its result with the entries above: stop BLOCKED with the row and the matcher's result; do not add or change entries."
+- layout fails on proposed lines 37 and 44 only: BASE ends these lines with one trailing space; the Write and Edit tools strip a trailing space at a line end, so proposed lacks them. Every other line matches, allow and deny equal BASE plus exactly the 1 and 6 new entries in order (those asserts run before the line compare and passed), there is no \r and both files lack a final newline.

@@ -1,0 +1,14 @@
+## For the human (after both reviews approve and the task branch is merged)
+- H1. In product-a, on a branch of your own, open .claude/settings.json. At the end of "allow" (after `"Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)"`, which gets a comma) add:
+  ```
+  "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* apply agent-team/evidence/*)"
+  ```
+  At the end of "deny" (after `"Bash(gh secret*)"`, which gets a comma) add:
+  ```
+  "Bash(git -C * * apply agent-team/*)", "Bash(git -C * apply agent-team/* *)", "Bash(git -C *..* apply agent-team/*)",
+  "Bash(git -C * apply agent-team/*..*)", "Bash(git -C * apply agent-team/*$*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/*/* apply agent-team/*)"
+  ```
+  Or copy agent-team/evidence/T-094/proposed/settings.json over .claude/settings.json if master's file still equals the probe's BASE (`git diff --stat` must then list only .claude/settings.json).
+- H2. `./scripts/verify.sh T-094-applied --feature config` must print RESULT: PASS (tests/merge-eligibility.test.js reads this file). Commit as yourself, open the pull request with the checks-change label, merge with a merge commit. Restart agent sessions so they load the new rules.
+- H3. Live check (optional, about two minutes): in a new session, ask for `git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/bookkeeping apply agent-team/evidence/none.diff`: it must run without a prompt (git then reports that the file does not exist; nothing changes). Then ask for the same with ` --unsafe-paths` added: it must be refused.
+- Undo: remove the seven entries through a pull request.

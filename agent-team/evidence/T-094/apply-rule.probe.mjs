@@ -186,9 +186,64 @@ function check(t, settings, prefix, accepted) {
   assert.deepEqual(failed, []);
 }
 
+const NEW_ALLOW = [`Bash(git -C ${P}/* apply agent-team/evidence/*)`];
+const NEW_DENY = [
+  'Bash(git -C * * apply agent-team/*)',
+  'Bash(git -C * apply agent-team/* *)',
+  'Bash(git -C *..* apply agent-team/*)',
+  'Bash(git -C * apply agent-team/*..*)',
+  'Bash(git -C * apply agent-team/*$*)',
+  `Bash(git -C ${P}/*/* apply agent-team/*)`
+];
+
 test('base', (t) => {
   const decide = decider(load(BASE_PATH));
   const result = decide(ROWS[0][1]);
   t.diagnostic(ROWS[0][0] + ' ' + result);
   assert.equal(result, 'none');
+});
+
+test('allow', (t) => {
+  assert.equal(ROWS.length, 31);
+  check(t, load(PROPOSED_PATH), 'A', ['allow']);
+});
+
+test('deny', (t) => check(t, load(PROPOSED_PATH), 'D', ['deny']));
+
+test('not-allow', (t) => check(t, load(PROPOSED_PATH), 'N', ['deny', 'none']));
+
+test('each-deny-needed', (t) => {
+  const settings = load(PROPOSED_PATH);
+  const deny = settings.permissions.deny.filter((entry) => !NEW_DENY.includes(entry));
+  assert.equal(deny.length, settings.permissions.deny.length - NEW_DENY.length);
+  check(t, { permissions: { allow: settings.permissions.allow, deny } }, 'D', ['allow']);
+});
+
+test('layout', (t) => {
+  const baseText = readFileSync(BASE_PATH, 'utf8');
+  const text = readFileSync(PROPOSED_PATH, 'utf8');
+  assert.equal(text.includes('\r'), false);
+  assert.equal(text.endsWith('\n'), baseText.endsWith('\n'));
+  const base = JSON.parse(baseText);
+  const proposed = JSON.parse(text);
+  assert.deepEqual(proposed.permissions.allow, [...base.permissions.allow, ...NEW_ALLOW]);
+  assert.deepEqual(proposed.permissions.deny, [...base.permissions.deny, ...NEW_DENY]);
+  const baseLines = baseText.split('\n');
+  const lines = text.split('\n');
+  const allowEnd = baseLines.findIndex((line) => line.trim() === '],') - 1;
+  const denyEnd = baseLines.findLastIndex((line) => line.trim() === ']') - 1;
+  const expected = [
+    ...baseLines.slice(0, allowEnd),
+    baseLines[allowEnd] + ',',
+    `      "${NEW_ALLOW[0]}"`,
+    ...baseLines.slice(allowEnd + 1, denyEnd),
+    baseLines[denyEnd] + ',',
+    `      "${NEW_DENY[0]}", "${NEW_DENY[1]}", "${NEW_DENY[2]}",`,
+    `      "${NEW_DENY[3]}", "${NEW_DENY[4]}", "${NEW_DENY[5]}"`,
+    ...baseLines.slice(denyEnd + 1)
+  ];
+  const differ = expected.map((line, i) => (line === lines[i] ? null : i + 1)).filter((n) => n !== null);
+  t.diagnostic('layout: lines ' + lines.length + ', expected ' + expected.length + ', differing ' + differ.length);
+  assert.deepEqual(differ, []);
+  assert.equal(lines.length, expected.length);
 });
