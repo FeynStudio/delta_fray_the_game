@@ -1,0 +1,25 @@
+Copied from tool output, 2026-12-18, at b1efc85, just before the last commit (which adds only after/, scope-check.txt, report.txt and handoff.md under agent-team/evidence/T-094/).
+
+git -C <wt> diff --stat 01e7bb4
+ agent-team/evidence/T-094/apply-rule.probe.mjs     | 249 ++++++
+ agent-team/evidence/T-094/apply-steps.txt          |  14 +
+ agent-team/evidence/T-094/before-probe.txt         |  15 +
+ agent-team/evidence/T-094/before/before-config.log | 906 +++++++++++++++++++++
+ agent-team/evidence/T-094/before/config.json       |  11 +
+ agent-team/evidence/T-094/negative.txt             |  35 +
+ agent-team/evidence/T-094/precheck.txt             |  32 +
+ agent-team/evidence/T-094/probe.txt                |  88 ++
+ agent-team/evidence/T-094/proposed.diff            |  51 ++
+ agent-team/evidence/T-094/proposed/settings.json   |  68 ++
+ agent-team/evidence/T-094/report.txt               |   6 +
+ agent-team/evidence/T-094/reviewer-note.txt        |   1 +
+ agent-team/evidence/T-094/self-check.txt           |  20 +
+ 13 files changed, 1496 insertions(+)
+
+git -C <wt> diff --stat 01e7bb4 -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ AGENTS.md package.json agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md
+(no output)
+
+git -C <wt> status --short
+?? agent-team/evidence/T-094/after/
+
+Only files under agent-team/evidence/T-094/ change. agent-team/tasks/T-094.md is not changed on this branch (process rule of the main session: the owner does not edit the brief; the handoff is in handoff.md).

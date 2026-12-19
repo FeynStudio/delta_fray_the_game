@@ -4,3 +4,13 @@ Before (Done-when 2), on BASE 01e7bb4:
 cd <wt> && ./scripts/verify.sh T-094 --feature config --label before
 dirty: no, RESULT: PASS (log: agent-team/evidence/T-094/before/before-config.log)
 Unit tests: tests 651, pass 650, fail 0, skipped 1 (the skipped one is the handoff check of this branch: "handoff not filled in").
+
+After (Done-when 12), at b1efc85:
+cd <wt> && ./scripts/verify.sh T-094 --feature config --label after
+dirty: no, RESULT: PASS (log: agent-team/evidence/T-094/after/after-config.log)
+Unit tests: tests 651, pass 650, fail 0, skipped 1. Same count as before.
+
+cd <wt> && ./scripts/guards.sh
+Run at the b1efc85 content before that commit and again after the last commit: no output, exit 0.
+
+Probe (Done-when 3 and 5): 'base' passes alone (before-probe.txt). The full probe fails 2 of 6 tests (probe.txt): each-deny-needed (D01, D02, D03, D05 give deny) and layout (lines 37 and 44). Task is BLOCKED; see handoff.md.
