@@ -545,16 +545,17 @@ const GAUGE = { power: 0.6, needle: 30 };
 
 async function fixedShot(p, shots, suffix, wrong = () => null) {
   const file = `${basename(out).replace(/\.json$/, '')}${suffix}.png`;
-  await p.eval(freezeLoopProbe);
-  const alpha = await p.eval(fixedClockProbe, FIXED_CLOCK_MS);
-  const before = await p.eval(drawnStateProbe);
+  const named = (...a) => p.eval(...a).catch((e) => { throw new Error(`${file}: ${e.message}`); });
+  await named(freezeLoopProbe);
+  const alpha = await named(fixedClockProbe, FIXED_CLOCK_MS);
+  const before = await named(drawnStateProbe);
   const png = await p.screenshot();
-  const after = await p.eval(stateProbe);
+  const after = await named(stateProbe);
   const problems = [['before', before], ['after', after]].map(([when, s]) => {
     const problem = wrong(s);
     return problem && `${problem} ${when} the capture`;
   });
-  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')).catch((e) => { throw new Error(`${file}: ${e.message}`); }));
+  problems.push(...await named(blankCaptureProbe, png.toString('base64')));
   if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
   if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
   if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
@@ -590,7 +591,7 @@ async function scoreShot(browser, url, shots, suffix, size, scores) {
     await p.eval(steadyProbe, GAUGE.power);
     await fixedShot(p, shots, suffix, (s) => (JSON.stringify(s.scores) === JSON.stringify(scores) ? null
       : `wanted scores ${JSON.stringify(scores)}, got ${JSON.stringify(s.scores)}`));
-    return p.eval(scorePixelsProbe, scores);
+    return p.eval(scorePixelsProbe, scores).catch((e) => { throw new Error(`${basename(out).replace(/\.json$/, '')}${suffix}.png: ${e.message}`); });
   });
   if (problems.length) throw new Error(`${basename(out).replace(/\.json$/, '')}${suffix}.png: ${problems.join('; ')}`);
 }
@@ -706,8 +707,14 @@ try {
   code = 1;
   process.stderr.write(`smoke ${feature}: ${e.message}\n`);
 } finally {
-  await browser?.close();
-  await server?.close();
+  for (const [name, part] of [['browser', browser], ['server', server]]) {
+    try {
+      await part?.close();
+    } catch (e) {
+      code = 1;
+      process.stderr.write(`smoke: ${name} close failed (${e.code ?? e.name})\n`);
+    }
+  }
   try {
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   } catch (e) {
