@@ -1,0 +1,6 @@
+T-094 report
+
+Before (Done-when 2), on BASE 01e7bb4:
+cd <wt> && ./scripts/verify.sh T-094 --feature config --label before
+dirty: no, RESULT: PASS (log: agent-team/evidence/T-094/before/before-config.log)
+Unit tests: tests 651, pass 650, fail 0, skipped 1 (the skipped one is the handoff check of this branch: "handoff not filled in").

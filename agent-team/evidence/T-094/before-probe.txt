@@ -1,0 +1,15 @@
+Copied from tool output, 2026-12-18, on BASE 01e7bb4 with the probe holding only its 'base' test.
+
+node --test <wt>/agent-team/evidence/T-094/apply-rule.probe.mjs
+✔ base (3.2328ms)
+ℹ A01 none
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.7006
+
+Result: with BASE .claude/settings.json, A01 (a reviewer apply in a review worktree) gives none: no allow entry covers it today, so it asks, and a night-shift run refuses it.

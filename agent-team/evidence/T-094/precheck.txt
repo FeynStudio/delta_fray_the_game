@@ -1,0 +1,32 @@
+Copied from tool output (git, Grep and Glob tools), 2026-12-18. <wt> is the T-094 task worktree.
+
+BASE: 01e7bb4 (origin/master after git fetch origin)
+
+git -C <wt> log --oneline -3
+01e7bb4 Merge branch 'master' of https://github.com/FeynStudio/delta_fray_the_game
+ed81780 T-124
+8d8acb9 Merge pull request #123 from FeynStudio/task/T-079-hidden-code-guard
+
+Grep on <wt>/.claude/settings.json, pattern ` apply |Edit\(\./\.claude/settings\.json\)|"hooks"|git -C \*\.\./\*`
+2:  "hooks": {
+4:      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-backslash-parent.mjs\"" } ] }
+36:      "Edit(./.claude/settings.json)", "Edit(./agent-team/design/DESIGN.md)",
+59:      "Bash(git -C *../*)", "Edit(./tests/brief-approval.test.js)", "Edit(./.claude/hooks/**)",
+
+Result: no entry with ` apply `. `Edit(./.claude/settings.json)` is present (line 36).
+
+Glob on <wt>, pattern {scripts/bash-guard.mjs,.claude/hooks/*}
+<wt>/.claude/hooks/block-backslash-parent.mjs
+<wt>/scripts/bash-guard.mjs
+
+agent-team/evidence/T-077/commands.probe.mjs: exists (read whole with the Read tool).
+
+T-083 hook check:
+- scripts/bash-guard.mjs exists (git -C <wt> log --oneline -2 -- scripts/bash-guard.mjs gives 67a63de T-083: bash guard hook, rules and tests).
+- .claude/settings.json holds a "hooks" key, added in f5c1e23 Settings update (git log -S"block-backslash-parent" -- .claude/settings.json).
+- The only hook command in that key is node "$CLAUDE_PROJECT_DIR/.claude/hooks/block-backslash-parent.mjs". No hook command names scripts/bash-guard.mjs, so T-083's hook is not wired: not live.
+- block-backslash-parent.mjs (read whole) exits 2 only for a command matching /git\s+-C\b.*\.\.\\/s (a ..\ path); none of the A rows holds a backslash.
+
+Differences from the brief's reading of 2026-12-12 (found on BASE):
+- BASE deny already holds "Bash(git -C *../*)" (line 59). It matches D01, D02, D03 and D05 without any T-094 entry.
+- The last deny entry is now "Edit(./tests/evidence-deletes.test.js)", not "Bash(gh secret*)".
