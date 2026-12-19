@@ -1,0 +1,39 @@
+Output lines of node scripts/count-leftovers.mjs, copied unchanged from the tool output, in run order. Run from the bookkeeping worktree, where this session started (it counts the OS temp dir and browser processes, the same for every checkout).
+
+baseline, before the first run (`node scripts/count-leftovers.mjs`):
+counted 2026-12-19T03:34:59.516Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label before on BASE 01e7bb4 (`node scripts/count-leftovers.mjs 15`):
+counted 2026-12-19T03:35:44.404Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label before-nc1 on BASE plus NC1 (the reproduced bug: the close throw skips the rmSync, so this run's profile folder stays):
+counted 2026-12-19T03:36:36.292Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label before-nc3 on BASE plus NC3:
+counted 2026-12-19T03:37:35.068Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label after-nc1 on caf6269 plus NC1:
+counted 2026-12-19T03:39:01.550Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label after-nc2 on caf6269 plus NC2:
+counted 2026-12-19T03:39:55.299Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label after-nc3 on caf6269 plus NC3:
+counted 2026-12-19T03:40:48.027Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label after-nc4 on caf6269 plus NC4:
+counted 2026-12-19T03:41:37.436Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label after-nc5 on caf6269 plus NC5:
+counted 2026-12-19T03:42:29.670Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --label after (render) on 6bdff5a (code commit caf6269):
+counted 2026-12-19T03:44:40.711Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --feature input --label after-input on 6bdff5a:
+counted 2026-12-19T03:45:26.516Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+after verify.sh --feature turns --label after-turns on 6bdff5a:
+counted 2026-12-19T03:46:11.745Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 9; msedge.exe processes 7
+
+Reading: the line after before (BASE, clean) equals the baseline. before-nc1 is the reproduce step of Done-when 3 and left exactly one profile folder, as the bug predicts; owners may not run rm, so that folder stays. Every later line equals the line after before-nc1 (1 folder, 9 chrome.exe, 7 msedge.exe): no run on the fixed code, including after-nc1 and after-nc2 where a close throws, left a new folder or a browser process. Agent decision recorded in handoff.md.
