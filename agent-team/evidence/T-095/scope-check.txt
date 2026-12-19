@@ -1,0 +1,59 @@
+Scope check just before the last commit: `git -C <wt> diff --stat 01e7bb4` (BASE 01e7bb4, working tree with the last commit's files staged; scope-check.txt itself is written after the command and is the only file added after it). Output copied from the tool, rows shortened by git as shown:
+
+ .../T-095/after-input/after-input-input.log        | 906 ++++++++++++++++++++
+ .../after-input/input-smoke-direction-backward.png | Bin 0 -> 26958 bytes
+ .../T-095/after-input/input-smoke-direction.png    | Bin 0 -> 27080 bytes
+ .../T-095/after-input/input-smoke-power.png        | Bin 0 -> 25212 bytes
+ .../evidence/T-095/after-input/input-smoke.json    |  12 +
+ .../evidence/T-095/after-input/input-smoke.png     | Bin 0 -> 25597 bytes
+ .../evidence/T-095/after-nc1/after-nc1-render.log  | 907 ++++++++++++++++++++
+ .../after-nc1/render-smoke-negative-score-1000.png | Bin 0 -> 42538 bytes
+ .../after-nc1/render-smoke-negative-score.png      | Bin 0 -> 24806 bytes
+ .../T-095/after-nc1/render-smoke-title-ship.png    | Bin 0 -> 27176 bytes
+ .../evidence/T-095/after-nc1/render-smoke.json     |  12 +
+ .../evidence/T-095/after-nc1/render-smoke.png      | Bin 0 -> 25212 bytes
+ .../evidence/T-095/after-nc2/after-nc2-render.log  | 907 ++++++++++++++++++++
+ .../after-nc2/render-smoke-negative-score-1000.png | Bin 0 -> 42538 bytes
+ .../after-nc2/render-smoke-negative-score.png      | Bin 0 -> 24806 bytes
+ .../T-095/after-nc2/render-smoke-title-ship.png    | Bin 0 -> 27176 bytes
+ .../evidence/T-095/after-nc2/render-smoke.json     |  12 +
+ .../evidence/T-095/after-nc2/render-smoke.png      | Bin 0 -> 25212 bytes
+ .../evidence/T-095/after-nc3/after-nc3-render.log  | 925 +++++++++++++++++++++
+ .../evidence/T-095/after-nc3/render-smoke.json     |   3 +
+ .../evidence/T-095/after-nc4/after-nc4-render.log  | 925 +++++++++++++++++++++
+ .../evidence/T-095/after-nc4/render-smoke.json     |   3 +
+ .../evidence/T-095/after-nc5/after-nc5-render.log  | 925 +++++++++++++++++++++
+ .../after-nc5/render-smoke-negative-score.png      | Bin 0 -> 24806 bytes
+ .../evidence/T-095/after-nc5/render-smoke.json     |   3 +
+ .../evidence/T-095/after-nc5/render-smoke.png      | Bin 0 -> 25212 bytes
+ .../T-095/after-turns/after-turns-turns.log        | 908 ++++++++++++++++++++
+ .../T-095/after-turns/turns-smoke-backward-end.png | Bin 0 -> 25593 bytes
+ .../T-095/after-turns/turns-smoke-backward-mid.png | Bin 0 -> 25422 bytes
+ .../T-095/after-turns/turns-smoke-explosion.png    | Bin 0 -> 25382 bytes
+ .../evidence/T-095/after-turns/turns-smoke.json    |   7 +
+ .../evidence/T-095/after-turns/turns-smoke.png     | Bin 0 -> 24565 bytes
+ agent-team/evidence/T-095/after-turns/turns.json   |  30 +
+ agent-team/evidence/T-095/after/after-render.log   | 906 ++++++++++++++++++++
+ .../after/render-smoke-negative-score-1000.png     | Bin 0 -> 42538 bytes
+ .../T-095/after/render-smoke-negative-score.png    | Bin 0 -> 24806 bytes
+ .../T-095/after/render-smoke-title-ship.png        | Bin 0 -> 27176 bytes
+ agent-team/evidence/T-095/after/render-smoke.json  |  12 +
+ agent-team/evidence/T-095/after/render-smoke.png   | Bin 0 -> 25212 bytes
+ agent-team/evidence/T-095/before-negative.txt      |  35 +
+ agent-team/evidence/T-095/before/before-render.log | 906 ++++++++++++++++++++
+ .../before/render-smoke-negative-score-1000.png    | Bin 0 -> 42538 bytes
+ .../T-095/before/render-smoke-negative-score.png   | Bin 0 -> 24806 bytes
+ .../T-095/before/render-smoke-title-ship.png       | Bin 0 -> 27176 bytes
+ agent-team/evidence/T-095/before/render-smoke.json |  12 +
+ agent-team/evidence/T-095/before/render-smoke.png  | Bin 0 -> 25212 bytes
+ agent-team/evidence/T-095/feature-map-line.txt     |   1 +
+ agent-team/evidence/T-095/handoff.md               |  14 +
+ agent-team/evidence/T-095/leftover-counts.txt      |  39 +
+ agent-team/evidence/T-095/negative-after.txt       |  45 +
+ agent-team/evidence/T-095/precheck.txt             |  63 ++
+ agent-team/evidence/T-095/scratch-changes.txt      |  43 +
+ agent-team/evidence/T-095/self-check.txt           |   9 +
+ scripts/smoke.mjs                                  |  23 +-
+ 54 files changed, 8585 insertions(+), 8 deletions(-)
+
+Every ".../T-095/..." row is under agent-team/evidence/T-095/. The only file outside it is scripts/smoke.mjs (23 changed lines: 15 insertions, 8 deletions). agent-team/tasks/T-095.md is not changed (the main session writes the Handoff into the brief on the bookkeeping branch). The untracked raw logs before-nc1/ and before-nc3/ are not in the diff and are not committed.
