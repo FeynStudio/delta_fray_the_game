@@ -1,0 +1,65 @@
+T-091 report (2026-12-18, owner). <wt> is the task worktree, <scratch> the detached scratch worktree (removed at the end). BASE = 01e7bb4 (origin/master after git fetch origin).
+
+== Done-when 2: before, on BASE ==
+cd <wt> && ./scripts/verify.sh T-091 --feature config --label before
+commit: 01e7bb4  branch: task/T-091-workspace-paths  2026-12-19T03:02:29Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit tests (log agent-team/evidence/T-091/before/before-config.log, lines 894-900): tests 651, suites 1, pass 650, fail 0, cancelled 0, skipped 1, todo 0.
+
+== Done-when 3: the frozen list compared with the Grep result ==
+Checker (guards.sh with the proposed checker and an empty list, before-scratch.txt): 253 finding lines in 78 files.
+Grep tool (precheck.txt): drive-path pattern 78 files / 253 matching lines; file-url pattern 15 files / 63 matching lines; every file-url file is also a drive-path file, so the union is 78 files.
+File by file: the 78 files named by the checker are exactly the 78 files of the drive-path Grep list, in the same order (both lists are in precheck.txt and before-scratch.txt), and the per-file counts agree: every Grep count equals the number of checker lines for that file (for example T-060/negative-controls.txt 27 and 27, T-083/negative.txt 11 and 11, T-058/live-remove.txt 10 and 10, T-079/scratch-runs.txt 16 and 16). The checker gives one entry per line with the kind of the first hit; every line with a file address to a drive letter also matches the drive-path pattern (the drive letter follows a slash), which is why the file-url files add no new file and the line totals are both 253.
+Differences: none between the checker and the Grep tool. Against the coordinator's expectation (53 files, 155 matches, read on 2026-12-11): 25 more files and 98 more lines, from evidence merged after 2026-12-11 (T-072 scratch-runs and scope-check, T-073, T-077, T-078, T-079, T-080, T-081, T-082, T-083, T-085, among others). 78 is under the stop limit of 80, and no hit is outside agent-team/evidence/ (the checker only looks for workspace paths in that scope; precheck's Grep was over agent-team/evidence/ only).
+
+== Done-when 4: proposed files ==
+Committed in c809a91 before any scratch edit of Done-when 5 (5 started with the checkout reset after that commit). Grep results in proposed-check.txt: no comment (every // match is inside a string), exactly one execFileSync call (inside runCopy), every BASE test name present once.
+
+== Done-when 5: scratch proof (scratch-runs.txt, scratch-logs.txt) ==
+- 5a: both diffs --no-index empty; numstat 119/4 scripts/home-paths.mjs and 104/4 tests/home-paths.test.js, nothing else.
+- 5b: node --test 76 tests, 76 pass (45 BASE + 31 new); guards.sh silent, exit 0; verify.sh clean: PASS guards, PASS unit tests, RESULT: PASS, tests 682 = 651 + 31.
+- 5c: guards.sh exit 1 with exactly WORKSPACE_MESSAGE and planted.txt lines 1 (file-url) and 2 (drive-path), nothing else; verify.sh planted: FAIL guards, FAIL unit tests (the real-repo test), RESULT: FAIL. planted.log and planted.md: same guards output, no workspace finding.
+- 5d: a new file-address line appended to the first listed file (T-016/negative-control.txt) is not reported (guards.sh exit 0). Case-variant copy: not possible on this OS (the upper-case name opens the same file); checked by unit test and probe P2 instead. File restored with git checkout.
+- 5e: inWorkspaceScope forced false: 6 tests fail, including both required names; restored, 76 pass.
+- 5f: made-up entry agent-team/evidence/T-000/none.txt: only 'every listed file exists in this repo and still holds a workspace path' fails; restored, 76 pass.
+- 5g: probe below.
+- 5h: logs copied (excerpts), scratch removed, git worktree list no longer shows it.
+
+== Done-when 5g: probe results (Windows only; Linux and macOS not run) ==
+P1 encoded separators:
+  - root file named agent-team%2Fevidence%2FT-999%2Fa.txt: not reported (its path does not start with agent-team/evidence/)
+  - folder agent-team/evidence%5CT-999/ holding a.txt: not reported (same reason)
+  - file address with %3A for the colon, in an in-scope file: reported (file-url; a letter follows the slashes)
+  - drive path written C%3A%5Cx, in an in-scope file: not reported
+P2 case variants (probed alone, the volume folds case):
+  - AGENT-TEAM/EVIDENCE/T-999/A.TXT: reported
+  - first listed path with its file name upper-cased: reported (the frozen list compares in exact case)
+  - extension .TXT: reported
+  - name ending .txt. (trailing dot), written by Node: not reported
+  - name ending ".txt " (trailing space), written by Node: not reported
+P3 8.3 short names:
+  - long-named root folder and file: reported
+  - 8.3 short form of the fixture root: present; checkTree given the short form: reported
+P4 NTFS streams:
+  - streams a.txt:s.txt and b.md:s.txt written with a hit, main streams clean: not reported
+  - path c.txt::$DATA written (it is the main stream): reported
+P5 links:
+  - folder junction and file symlink (both made; this OS user could create a file symlink) pointing outside the tree at hit files: not reported (the walk does not follow links)
+Every "not reported" result is in the Known limits of feature-map-line.txt and of the handoff.
+
+== Deviations from the brief, and why ==
+- Line numbers: guards.sh runs the checker on line 57 (the brief says 51) and ends with exit $FAIL on line 85 (brief 60); tests/child-process.test.js pins home-paths on line 190 (brief 160). Lines were added by tasks merged after the brief was written; the content is as the brief says.
+- Done-when 3b and 5e: the Bash tool cut the middle of long outputs, so the full lists were taken from verify.sh logs of the same unchanged tree (labels listbuild and scope-negative, both allowed by the verify.sh rule). Two extra verify.sh runs in <scratch>; their logs are in scratch-logs.txt.
+- Done-when 5c to 5f: planted.txt was emptied again with the Write tool after 5c, so the real-repo test could pass in 5e and 5f.
+- Done-when 7: the clean scratch run did not read this task's evidence (the scratch worktree was at BASE and held none of agent-team/evidence/T-091/ except the probe copy, a .mjs file). The self-check Grep in self-check.txt covers this task's evidence instead.
+- Done-when 5d: the case-variant copy was recorded as not possible on this OS, as the brief allows.
+
+== Size (Done-when 8) ==
+Proposed checker 119 added lines + proposed test 104 added lines (numstat in 5a) + probe (line count in scope-check.txt) = under 360; see scope-check.txt for the total.
