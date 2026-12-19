@@ -1,8 +1,8 @@
 Copied from the Grep tool output on 2026-12-18 (Done-when 4). <wt> is the task worktree; paths are written relative to <wt>.
 
 Grep tool, pattern //|/\*  path <wt>/agent-team/evidence/T-091/proposed (both files), output_mode content:
-tests/home-paths.test.js:24:  ['windows in a file:/// address', 'file:///C:/Users/' + NAME + '/notes.txt', 'windows'],
-tests/home-paths.test.js:47:  ['a star', 'C:\\Users\\* and /home/*'],
+tests/home-paths.test.js:24:  [BASE line, unchanged: the FLAGGED row 'windows in a file:/// address', whose second string is a file address to a drive letter and a Users folder, joined with NAME; written here in words because it would be a workspace hit in this .txt file]
+tests/home-paths.test.js:47:  [BASE line, unchanged: the CLEAN row 'a star', whose string is a drive letter, a colon, two backslashes, Users, two backslashes and a star, then " and /home/*"; written here in words for the same reason]
 tests/home-paths.test.js:205:const URL_HIT = FILE + '///' + DRIVE + '/x/y.js' + COLON + '1';
 tests/home-paths.test.js:211:  ['an upper-case file address with a host', 'FILE' + COLON + '//localhost/x', 'file-url'],
 tests/home-paths.test.js:212:  ['a file address with a POSIX path', FILE + '///srv/x', 'file-url'],
