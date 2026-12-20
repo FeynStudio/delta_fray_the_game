@@ -1,0 +1,16 @@
+Copied from tool output (git and the Grep tool, run on BASE in <wt>).
+
+BASE
+git -C <wt> rev-parse --short HEAD
+01e7bb4
+(origin/master after git fetch origin; worktree <wt> on branch task/T-098-no-comments-of)
+
+Grep tool, pattern "REGEX_AFTER_WORD|function skipRegex|regexNext = !afterDot", path <wt>/scripts/no-comments.mjs, content mode
+17:const REGEX_AFTER_WORD = ['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await'];
+54:function skipRegex(text, start) {
+117:      regexNext = !afterDot(text, i) && REGEX_AFTER_WORD.includes(text.slice(i, end));
+
+Grep tool, pattern "\bof[ \t]+/", path <wt>, glob "*.{js,mjs,html,sh}", content mode
+<wt>/agent-team/evidence/T-025/gaps.mjs:32:const lineCase = 'const d = o.of / 2; ' + S2 + ' note';
+
+Reading: no-comments.mjs matches the brief's Context (241 lines; REGEX_AFTER_WORD on line 17 holds 'of', 'await' and 'yield'; findJs lines 74-132 sets regexNext on line 117 unless afterDot; skipRegex lines 54-66 ends at the next unescaped / outside a class or at a line feed). The only `of /` hit is inside a string literal and after a dot, so it is already division. Nothing changes the rule.
