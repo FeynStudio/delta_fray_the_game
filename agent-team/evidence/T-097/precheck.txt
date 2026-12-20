@@ -1,0 +1,36 @@
+Copied from tool output (git and the Grep tool) on BASE in <wt>, 2026-12-19 night shift.
+
+BASE
+$ git -C <wt> rev-parse --short HEAD
+01e7bb4
+(origin/master after git fetch origin; worktree made with git worktree add <wt> -b task/T-097-child-process-evidence origin/master)
+
+Predecessor T-085 (and T-073) applied
+$ git -C <wt> log --oneline -3 -- scripts/child-process.mjs tests/child-process.test.js
+75bba84 Applying T-085
+f7251b0 Commiting T-073
+16c05e6 T-058: add review-exclude spawnSync to the pinned call list (human)
+
+T-085's apply-steps.txt names its two proposed files as the text to copy in. BASE's files equal them byte for byte:
+$ git -C <wt> diff --no-index --numstat agent-team/evidence/T-085/proposed/scripts/child-process.mjs scripts/child-process.mjs
+(no output)
+$ git -C <wt> diff --no-index --numstat agent-team/evidence/T-085/proposed/tests/child-process.test.js tests/child-process.test.js
+(no output)
+
+Grep of scripts/child-process.mjs on BASE (pattern ^const (DIRS|EXTS|TYPES|SYSTEM) |TYPES.includes|SYSTEM.includes):
+5:const DIRS = ['scripts', 'tests'];
+6:const EXTS = ['.js', '.mjs', '.cjs'];
+7:const TYPES = ['', '.', '.ts', '.mts', '.cts'];
+15:const SYSTEM = ['attrib', 'certutil', 'chcp', 'clip', 'cmd', 'cscript', 'findstr', 'forfiles', 'hostname', 'icacls', 'ipconfig', 'mshta', 'netsh', 'netstat', 'ping', 'reg', 'regsvr32', 'robocopy', 'rundll32', 'sc', 'schtasks', 'systeminfo', 'taskkill', 'tasklist', 'timeout', 'where', 'whoami', 'wscript', 'wsl', 'xcopy'];
+188:      if (SYSTEM.includes(tool) && value.toLowerCase() !== 'c:\\windows\\system32\\' + tool + '.exe') add(token.line, 'system');
+214:      if (TYPES.includes(ext)) typed.push(path);
+(TYPES and the type rule are T-073's change; SYSTEM and the System32 rule are T-085's change.)
+
+Grep of tests/child-process.test.js on BASE (pattern ^test\('(checkTree walks|every child_process call)):
+109:test('checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else', () => {
+182:test('every child_process call in scripts/ and tests/ of this repo follows the rules', () => {
+
+Grep of .claude/settings.json on BASE (pattern child-process):
+42:      "Edit(./scripts/child-process.mjs)", "Edit(./tests/child-process.test.js)",
+
+Result: T-085 is applied on BASE; no BLOCKED.
