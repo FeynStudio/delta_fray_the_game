@@ -1,0 +1,38 @@
+Scope check (Done-when 8), run just before the last commit; output pasted unchanged.
+
+$ git -C <wt> diff --stat 01e7bb4
+ agent-team/evidence/T-097/apply-steps.txt          |  29 +
+ agent-team/evidence/T-097/before/before-config.log | 906 +++++++++++++++++++++
+ agent-team/evidence/T-097/before/config.json       |  11 +
+ agent-team/evidence/T-097/feature-map-line.txt     |   1 +
+ agent-team/evidence/T-097/handoff.md               |  14 +
+ agent-team/evidence/T-097/inventory.txt            |  61 ++
+ agent-team/evidence/T-097/precheck.txt             |  36 +
+ agent-team/evidence/T-097/proposed.diff            | 189 +++++
+ .../T-097/proposed/scripts/child-process.mjs       | 277 +++++++
+ .../T-097/proposed/tests/child-process.test.js     | 227 ++++++
+ agent-team/evidence/T-097/report.txt               |  22 +
+ agent-team/evidence/T-097/scratch-runs.txt         |  63 ++
+ agent-team/evidence/T-097/self-check.txt           |  41 +
+ 13 files changed, 1877 insertions(+)
+
+$ git -C <wt> diff --stat 01e7bb4 -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ AGENTS.md package.json agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+(no output)
+
+$ git -C <wt> status --short
+?? agent-team/evidence/T-097/after/
+
+The last commit adds this file and agent-team/evidence/T-097/after/ (verify.sh's after log and config.json), both under agent-team/evidence/T-097/. agent-team/tasks/T-097.md is not changed on this branch (the main session writes the Handoff into the brief).
+
+After run (Done-when 10), on b9e9146:
+$ cd <wt> && ./scripts/verify.sh T-097 --feature config --label after
+commit: b9e9146  branch: task/T-097-child-process-evidence  2026-12-20T03:20:56Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+From after/after-config.log: ℹ tests 651, ℹ pass 650, ℹ fail 0, ℹ skipped 1 (same as before).
