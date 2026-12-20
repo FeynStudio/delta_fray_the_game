@@ -23,3 +23,17 @@ Grep tool, pattern "[A-Za-z]:[/\\]|Projects|AIAgent|\.worktrees", path <wt>/agen
 <wt>/agent-team/evidence/T-098/before/before-config.log:582:✔ findHomePaths flags windows in a file:/// address (0.2823ms)
 <wt>/agent-team/evidence/T-098/proposed/tests/no-comments.test.js:50:  ['js', 'comment marks in a regular expression', 'const m = s.match(/ws:\\/\\/\\S+/); const n = ' + RE + '.test(s);'],
 Reading: neither is a machine path (an existing test name, and an existing test line unchanged from BASE). The Grep tool prints the absolute path of each matching file; those prefixes are written here as <wt>.
+
+==================== Fix round 1 (2026-12-19), same three Greps re-run on the fix-1 files ====================
+1. Grep tool, pattern "//|/\*|child_process", path <wt>/agent-team/evidence/T-098/proposed, content mode
+No matches found
+
+2. Grep tool, pattern "Users|AppData|Temp", path <wt>/agent-team/evidence/T-098, content mode
+Hits, by file (each is the same kind as above):
+- after/after-config.log lines 586, 587, 588, 605, 606, 609 and before/before-config.log the same six lines: names of the existing findHomePaths unit tests in verify.sh's own log.
+- proposed/scripts/no-comments.mjs lines 75 and 89: the existing function name skipTemplateText.
+- handoff.md lines 10 and 19 and this file (self-check.txt) lines 9 to 19: the words Users, AppData and Temp quoted while describing this check.
+No hit is a user name, a home-directory path or a temp-dir path.
+
+3. Grep tool, pattern "[A-Za-z]:[/\\]|Projects|AIAgent|\.worktrees", path <wt>/agent-team/evidence/T-098, content mode
+Hits: after/after-config.log:582 and before/before-config.log:582 (the existing test name "findHomePaths flags windows in a file:/// address"), proposed/tests/no-comments.test.js:50 (existing test line unchanged from BASE, `s.match(/ws:\\/...`), and this file's own quotes of those lines. No machine or worktree path.
