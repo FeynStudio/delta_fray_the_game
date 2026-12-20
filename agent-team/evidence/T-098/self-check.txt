@@ -1,0 +1,25 @@
+Copied from tool output (Grep tool, run in <wt> on task/T-098-no-comments-of).
+
+1. Comments and child_process in the proposed files
+Grep tool, pattern "//|/\*|child_process", path <wt>/agent-team/evidence/T-098/proposed, content mode
+No matches found
+(No `//` or `/*` anywhere in either proposed file, so no comment; comment marks in the tests are built from pieces such as '/' + '*' and '/'.repeat(2). The two nosemgrep lines live in scripts/run-scenario.mjs and scripts/smoke.mjs, not here. No child_process.)
+
+2. User, home and temp paths in every file under agent-team/evidence/T-098/
+Grep tool, pattern "Users|AppData|Temp", path <wt>/agent-team/evidence/T-098, content mode
+<wt>/agent-team/evidence/T-098/before/before-config.log:586:✔ findHomePaths flags home for /Users/ at the line start (0.1769ms)
+<wt>/agent-team/evidence/T-098/before/before-config.log:587:✔ findHomePaths flags home for /Users/ after a space (0.2579ms)
+<wt>/agent-team/evidence/T-098/before/before-config.log:588:✔ findHomePaths flags home for /Users/ after a quote (0.1499ms)
+<wt>/agent-team/evidence/T-098/before/before-config.log:605:✔ findHomePaths does not flag Users or home with nothing after the separator (0.0647ms)
+<wt>/agent-team/evidence/T-098/before/before-config.log:606:✔ findHomePaths does not flag \Users\ with no drive letter (0.0816ms)
+<wt>/agent-team/evidence/T-098/before/before-config.log:609:✔ findHomePaths does not flag the word Users alone (0.0796ms)
+<wt>/agent-team/evidence/T-098/proposed/scripts/no-comments.mjs:75:function skipTemplateText(text, start) {
+<wt>/agent-team/evidence/T-098/proposed/scripts/no-comments.mjs:89:    const stop = skipTemplateText(text, from);
+
+Reading: no hit is a user name, a home-directory path or a temp-dir path. The six log hits are names of existing unit tests (tests of the home-path guard) in verify.sh's own log, which Done-when 9 requires to be saved unchanged; the two code hits are the existing function name skipTemplateText, unchanged from BASE (the Grep is case-sensitive, so "Temp" matches "skipTemplateText"). See the Agent decision line in the handoff.
+
+3. Absolute paths (extra check for Done-when 9)
+Grep tool, pattern "[A-Za-z]:[/\\]|Projects|AIAgent|\.worktrees", path <wt>/agent-team/evidence/T-098, content mode
+<wt>/agent-team/evidence/T-098/before/before-config.log:582:✔ findHomePaths flags windows in a file:/// address (0.2823ms)
+<wt>/agent-team/evidence/T-098/proposed/tests/no-comments.test.js:50:  ['js', 'comment marks in a regular expression', 'const m = s.match(/ws:\\/\\/\\S+/); const n = ' + RE + '.test(s);'],
+Reading: neither is a machine path (an existing test name, and an existing test line unchanged from BASE). The Grep tool prints the absolute path of each matching file; those prefixes are written here as <wt>.
