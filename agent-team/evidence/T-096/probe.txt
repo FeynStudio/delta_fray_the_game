@@ -1,0 +1,33 @@
+Copied from tool output in <wt> on BASE 01e7bb4 plus the committed T-096 evidence.
+
+node --test <wt>/agent-team/evidence/T-096/own.probe.mjs
+✔ base-noassign (64.7199ms)
+ℹ base-noassign host=127.0.0.1:undefined 200
+ℹ base-noassign host=localhost:undefined 200
+ℹ base-noassign host=127.0.0.1:unset 421
+ℹ base-noassign host=127.0.0.1:UNSET 421
+ℹ base-noassign host=127.0.0.1:<real port> 421
+✔ proposed-noassign (13.3451ms)
+ℹ proposed-noassign host=127.0.0.1:undefined 421
+ℹ proposed-noassign host=localhost:undefined 421
+ℹ proposed-noassign host=127.0.0.1:unset 421
+ℹ proposed-noassign host=127.0.0.1:UNSET 421
+ℹ proposed-noassign host=127.0.0.1:<real port> 421
+✔ proposed (14.7127ms)
+ℹ proposed host=127.0.0.1:undefined 421
+ℹ proposed host=localhost:undefined 421
+ℹ proposed host=127.0.0.1:unset 421
+ℹ proposed host=127.0.0.1:UNSET 421
+ℹ proposed host=127.0.0.1:<real port> 200
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.9888
+
+Reading: base-noassign (BASE without the port assignment) serves /index.html with 200 to Host 127.0.0.1:undefined and localhost:undefined, which is the gap. proposed-noassign (the proposed file without the port assignment) refuses all five with 421. The proposed file serves only the real port (200) and refuses the other four with 421.
+"<real port>" is the literal case id printed by the probe; the number itself is not printed.
+For the two noassign copies the returned url holds no real port (the assignment is gone), so the probe reserves a free port with node:net (listen on 0, read it, close) and passes it to startServer; for the proposed file it calls startServer(root, 0) and reads the port from the returned url, as the brief says.
