@@ -1,0 +1,20 @@
+Copied from tool output, run in <wt> before the commit that adds the handoff and the after log (BASE 01e7bb4, HEAD 23f1afa at the time). That last commit adds only agent-team/evidence/T-098/handoff.md, scope-check.txt and after/ on top of this list.
+
+git -C <wt> diff --stat 01e7bb4
+ agent-team/evidence/T-098/apply-steps.txt          |  16 +
+ agent-team/evidence/T-098/before/before-config.log | 906 +++++++++++++++++++++
+ agent-team/evidence/T-098/before/config.json       |  11 +
+ agent-team/evidence/T-098/feature-map-line.txt     |   4 +
+ agent-team/evidence/T-098/precheck.txt             |  16 +
+ agent-team/evidence/T-098/proposed.diff            |  98 +++
+ .../T-098/proposed/scripts/no-comments.mjs         | 253 ++++++
+ .../T-098/proposed/tests/no-comments.test.js       | 196 +++++
+ agent-team/evidence/T-098/report.txt               |  22 +
+ agent-team/evidence/T-098/scratch-runs.txt         |  88 ++
+ agent-team/evidence/T-098/self-check.txt           |  25 +
+ 11 files changed, 1635 insertions(+)
+
+git -C <wt> diff --stat 01e7bb4 -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ AGENTS.md package.json agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+(no output)
+
+Only files under agent-team/evidence/T-098/ are changed. agent-team/tasks/T-098.md is not changed on this branch: the main session writes the Status and Handoff into the brief on the bookkeeping branch.

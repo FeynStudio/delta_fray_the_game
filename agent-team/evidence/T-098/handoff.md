@@ -1,0 +1,20 @@
+## Handoff (owner, T-098, 2026-12-19)
+- Status: DONE
+- What changed (all under agent-team/evidence/T-098/; no file outside it changed, nothing is live until the human copies the two proposed files in, see apply-steps.txt):
+  - proposed/scripts/no-comments.mjs: BASE's checker plus the `of` rule (QUOTES, AMBIGUOUS, prevEnd, ofEnd; 14 added, 2 removed lines)
+  - proposed/tests/no-comments.test.js: BASE's tests plus the four named tests (21 added lines)
+  - proposed.diff: diff and numstat of both against BASE (37 changed lines; MESSAGE and REGEX_AFTER_WORD unchanged)
+  - precheck.txt: BASE hash, Grep of REGEX_AFTER_WORD / regexNext / skipRegex, Grep for `of` followed by blanks and `/`
+  - report.txt: before run and unit-test counts (651 tests, 650 pass, 1 skipped)
+  - scratch-runs.txt: reproduce, written-over check, clean run, failing run, negative control, scratch removal
+  - self-check.txt: no comment or child_process in the proposed files; Users/AppData/Temp Grep with each hit explained
+  - feature-map-line.txt: the sentence for the "No-comments guard (T-023, T-025)" line, and which T-079 clause it replaces
+  - apply-steps.txt: "Left for the human" with exact commands
+  - scope-check.txt: diff --stat against BASE
+  - before/ and after/: verify.sh logs
+- Evidence: BASE 01e7bb4 (origin/master after git fetch origin). Latest code commit on the branch: 01e7bb4 (no branch commit touches a file outside agent-team/). Before (01e7bb4): verify.sh T-098 --feature config --label before printed dirty: no, RESULT: PASS (651 unit tests); in the scratch worktree with BASE files and the planted N5 file, guards.sh exited 0, so the block comment on line 3 was hidden (reproduced). After: in scratch with the proposed files, the clean run printed PASS guards, PASS unit tests, RESULT: PASS with 655 tests and the four new tests passing by name; with the N5 file planted again guards.sh exited 1 with `scripts/of-probe.mjs:2: ambiguous / after of: rename the variable or add brackets` and `scripts/of-probe.mjs:3: /* hidden note */`; with BASE's checker put back it exited 0 again. On the task branch, verify.sh T-098 --feature config --label after printed dirty: no, RESULT: PASS with 651 unit tests (same as before), and guards.sh exited 0. Paths: agent-team/evidence/T-098/report.txt, scratch-runs.txt, proposed.diff, before/before-config.log, after/after-config.log.
+- Not verified: the proposed files were run only in the scratch worktree on Windows (Node as installed here), not on Linux or macOS and not in CI; CI sees them only after the human copies them in. The clean-run log lived in the scratch worktree and was removed with it; its lines are pasted in scratch-runs.txt.
+- Follow-ups: none new (the out-of-scope items `await`, `yield`, numbers ending in a dot, `/` after `)`, `]` or `}`, and the same reading in scripts/child-process.mjs are already in BACKLOG per the brief).
+- Agent decision: after an ambiguous `/` the proposed checker reads the slash as division rather than going on with the regex reading; Coordinator choices say "goes on reading as today", but Done-when 5c and the first new test require the block comment on line 3 to be reported, and the regex reading hides it (the closing backtick opens a template). The line is reported either way, so the guard fails closed; reverting is a two-line change in proposed/scripts/no-comments.mjs.
+- Agent decision: Done-when 6 asks that a Grep for `Users`, `AppData` and `Temp` under agent-team/evidence/T-098/ list no hit; it lists six names of existing home-path unit tests in verify.sh's before log and the existing function name skipTemplateText. None is a user name or path, and Done-when 9 requires verify.sh output saved unchanged, so the hits are kept and explained in self-check.txt rather than edited out.
+- Agent decision: T-079 is already merged, but its no-comments-limits.txt sentence is not yet in FEATURE_MAP; feature-map-line.txt therefore holds the new sentence to append and also names the T-079 clause to drop if that sentence is applied first.
