@@ -1,0 +1,41 @@
+Self-check (Done-when 6), copied from Grep tool output in <wt>.
+
+1. No comment in either proposed file
+Grep pattern `//|/\*` in agent-team/evidence/T-097/proposed/ (both files):
+No matches found
+
+2. No new child_process call
+Grep pattern `child_process` in agent-team/evidence/T-097/proposed/:
+proposed/tests/child-process.test.js:7:import { execFileSync } from 'node:child_process';
+proposed/tests/child-process.test.js:206:test('every child_process call in scripts/ and tests/ of this repo follows the rules', () => {
+proposed/tests/child-process.test.js:210:  assert.notEqual(calls.filter(inCode).length, 0, 'the checker found no child_process call at all');
+(the checker builds its specifier from pieces, as on BASE; the one import is BASE's line 7)
+Grep count, pattern `child_process|execFile\(|execFileSync\(|spawn\(|spawnSync\(`:
+BASE tests/child-process.test.js: 41
+proposed/tests/child-process.test.js: 41
+BASE scripts/child-process.mjs and proposed/scripts/child-process.mjs: 0 each
+Grep pattern `(execFileSync|execFile|spawnSync|spawn)\((process|'|")` in the proposed test lists fixture strings inside quotes and one real call:
+190:    return { code: 0, out: execFileSync(process.execPath, [resolve(root, SCRIPT)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) };
+(BASE line 168, unchanged)
+
+3. Pinned call list equal to BASE
+Grep pattern `^    '(scripts|tests)/.* (execFileSync|execFile|spawn|spawnSync)',`
+BASE tests/child-process.test.js:
+188:    'scripts/count-leftovers.mjs execFileSync', 'scripts/handoff-check.mjs execFileSync', 'scripts/smoke.mjs spawn', 'tests/child-process.test.js execFileSync',
+189:    'tests/conflict-markers.test.js execFileSync', 'tests/count-leftovers.test.js execFileSync','tests/handoff-check.test.js execFile',
+190:    'tests/home-paths.test.js execFileSync', 'tests/review-exclude.test.js spawnSync', 'tests/syntax-check.test.js execFileSync',
+proposed/tests/child-process.test.js:
+212:    'scripts/count-leftovers.mjs execFileSync', 'scripts/handoff-check.mjs execFileSync', 'scripts/smoke.mjs spawn', 'tests/child-process.test.js execFileSync',
+213:    'tests/conflict-markers.test.js execFileSync', 'tests/count-leftovers.test.js execFileSync','tests/handoff-check.test.js execFile',
+214:    'tests/home-paths.test.js execFileSync', 'tests/review-exclude.test.js spawnSync', 'tests/syntax-check.test.js execFileSync',
+(same three lines, moved down by 24 lines)
+
+4. No machine path in evidence
+Grep pattern `Users|AppData|Temp` in every file under agent-team/evidence/T-097/:
+before/before-config.log:586:✔ findHomePaths flags home for /Users/ at the line start (1.7956ms)
+before/before-config.log:587:✔ findHomePaths flags home for /Users/ after a space (0.5125ms)
+before/before-config.log:588:✔ findHomePaths flags home for /Users/ after a quote (0.1728ms)
+before/before-config.log:605:✔ findHomePaths does not flag Users or home with nothing after the separator (0.1257ms)
+before/before-config.log:606:✔ findHomePaths does not flag \Users\ with no drive letter (0.1113ms)
+before/before-config.log:609:✔ findHomePaths does not flag the word Users alone (0.0998ms)
+These six hits are names of tests in tests/home-paths.test.js as printed by node --test in the log verify.sh wrote, not paths; the log is kept unchanged. The after log has the same six lines. No hit names a user, home folder or temp folder.
