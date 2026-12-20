@@ -15,7 +15,7 @@ const HTML_CLOSE = '--' + '>';
 const WORD = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$';
 const BLANK = ' \t\r\n\f\v';
 const REGEX_AFTER_WORD = ['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await'];
-const QUOTES = ['`', '\'', '"'];
+const MARKERS = ['`', '\'', '"', BLOCK_OPEN, LINE_OPEN];
 const AMBIGUOUS = 'ambiguous / after of: rename the variable or add brackets';
 const KINDS = { '.js': 'js', '.mjs': 'js', '.sh': 'sh', '.html': 'html' };
 const CODE_DIRS = [
@@ -114,7 +114,7 @@ function findJs(text) {
       i = end;
     } else if (ch === SLASH) {
       const end = regexNext ? skipRegex(text, i) : i + 1;
-      const ambiguous = regexNext && ofEnd === prevEnd(text, i) && QUOTES.some((q) => text.slice(i, end).includes(q));
+      const ambiguous = regexNext && ofEnd === prevEnd(text, i) && MARKERS.some((m) => text.slice(i, lineEnd(text, i)).includes(m));
       if (ambiguous) found.push({ line: lineOf(text, i), text: AMBIGUOUS });
       i = ambiguous ? i + 1 : end;
       regexNext = ambiguous || !regexNext;

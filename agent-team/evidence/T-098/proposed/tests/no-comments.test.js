@@ -92,6 +92,23 @@ test('a slash after of with a quote in its regular-expression reading is reporte
   for (const q of ['\'', '"']) assert.deepEqual(findComments(OF_TEXT(q), 'js'), OF_FOUND);
 });
 
+const OF_LINE = (rest) => 'const of = 4, g = 2;\nconst a = of / g ' + rest + '\n' + OPEN + ' hidden ' + CLOSE + '\nconst b = ' + TICK + TICK + ';\n';
+
+test('a slash after of followed by a block comment holding a backtick is reported', () => {
+  const found = [{ line: 2, text: AMBIGUOUS }, { line: 2, text: OPEN + ' note' }, { line: 4, text: OPEN + ' hidden ' + CLOSE }];
+  assert.deepEqual(findComments(OF_LINE(OPEN + ' note\n' + TICK + ' ' + CLOSE), 'js'), found);
+});
+
+test('a slash after of followed by a line comment and a backtick is reported', () => {
+  const found = [{ line: 2, text: AMBIGUOUS }, { line: 2, text: S2 + ' x ' + TICK }, { line: 3, text: OPEN + ' hidden ' + CLOSE }];
+  assert.deepEqual(findComments(OF_LINE(S2 + ' x ' + TICK), 'js'), found);
+});
+
+test('a slash after of with a backtick after its regular-expression reading is reported', () => {
+  const found = [{ line: 2, text: AMBIGUOUS }, { line: 3, text: OPEN + ' hidden ' + CLOSE }];
+  assert.deepEqual(findComments(OF_LINE('+ /x' + TICK + '/.source.length;'), 'js'), found);
+});
+
 test('a plain regular expression after of passes', () => {
   assert.deepEqual(findComments('for (const m of /a+/g.exec(s)) n += 1;', 'js'), []);
 });
