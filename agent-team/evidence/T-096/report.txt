@@ -1,0 +1,23 @@
+Copied from tool output: agent-team/evidence/T-096/before/before-config.log (verify.sh T-096 --feature config --label before, on BASE 01e7bb4).
+
+commit: 01e7bb4  branch: task/T-096-serve-own-start
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test counts (before):
+tests 651
+suites 1
+pass 650
+fail 0
+cancelled 0
+skipped 1
+todo 0
+
+The one skipped test is the handoff check ("handoff not filled in"), expected while the Handoff is the placeholder.
+tests/serve.test.js: all serve tests (a to i, folder link, root rejection) pass, including "g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets".
