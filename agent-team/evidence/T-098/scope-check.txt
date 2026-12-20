@@ -18,3 +18,30 @@ git -C <wt> diff --stat 01e7bb4 -- scripts/ tests/ src/ sim/ index.html .claude/
 (no output)
 
 Only files under agent-team/evidence/T-098/ are changed. agent-team/tasks/T-098.md is not changed on this branch: the main session writes the Status and Handoff into the brief on the bookkeeping branch.
+
+==================== Fix round 1 (2026-12-19), taken just before the last commit (HEAD 5d6d9a5; the working tree held only the refreshed after-fix1 log; the last commit adds that log and this section) ====================
+
+git -C <wt> diff --stat 01e7bb4
+ .../T-098/after-fix1/after-fix1-config.log         | 906 +++++++++++++++++++++
+ agent-team/evidence/T-098/after-fix1/config.json   |  11 +
+ agent-team/evidence/T-098/after/after-config.log   | 906 +++++++++++++++++++++
+ agent-team/evidence/T-098/after/config.json        |  11 +
+ agent-team/evidence/T-098/apply-steps.txt          |  16 +
+ agent-team/evidence/T-098/before/before-config.log | 906 +++++++++++++++++++++
+ agent-team/evidence/T-098/before/config.json       |  11 +
+ agent-team/evidence/T-098/feature-map-line.txt     |   4 +
+ agent-team/evidence/T-098/handoff.md               |  37 +
+ agent-team/evidence/T-098/precheck.txt             |  16 +
+ agent-team/evidence/T-098/proposed.diff            | 115 +++
+ .../T-098/proposed/scripts/no-comments.mjs         | 253 ++++++
+ .../T-098/proposed/tests/no-comments.test.js       | 213 +++++
+ agent-team/evidence/T-098/report.txt               |  22 +
+ agent-team/evidence/T-098/scope-check.txt          |  20 +
+ agent-team/evidence/T-098/scratch-runs.txt         | 226 +++++
+ agent-team/evidence/T-098/self-check.txt           |  39 +
+ 17 files changed, 3712 insertions(+)
+
+git -C <wt> diff --stat 01e7bb4 -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ AGENTS.md package.json agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+(no output)
+
+Only files under agent-team/evidence/T-098/ are changed.
