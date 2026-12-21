@@ -1,0 +1,31 @@
+Copied from tool output (git commands and the Grep tool) on 2026-12-20 night shift, task worktree <wt>, before any change.
+
+BASE
+command: git fetch origin
+(no output)
+command: git worktree add ../.worktrees/product-a/T-089 -b task/T-089-serve-address-guard origin/master
+Preparing worktree (new branch 'task/T-089-serve-address-guard')
+branch 'task/T-089-serve-address-guard' set up to track 'origin/master'.
+HEAD is now at c118d9b Merge pull request #129 from FeynStudio/task/T-098-no-comments-of
+command: git -C <wt> rev-parse --short HEAD
+c118d9b
+BASE = c118d9b, branch task/T-089-serve-address-guard (cut from origin/master)
+
+Predecessor T-079 applied
+command: git -C <wt> log --oneline -3 -- scripts/guards.sh
+edff92a Applying T-079
+93c960e Applying T-090
+5f171f4 Applying T-078
+Grep tool, pattern `hidden-code\.mjs \|\| FAIL=1|^exit \$FAIL`, file scripts/guards.sh:
+85:node scripts/hidden-code.mjs || FAIL=1
+86:exit $FAIL
+Result: T-079's line is present and the file ends with `exit $FAIL` (line 86, last line, no trailing newline).
+Note: T-090 was applied (93c960e) before T-079 (edff92a) on master, so T-090 is already in BASE. This task's proposed file is BASE plus new lines only, so it undoes neither.
+
+scripts/serve.mjs shape
+Grep tool, pattern `\baddress\b|\blisten\b`, file scripts/serve.mjs:
+72:    server.listen(port, host, () => {
+73:      own = server.address().port;
+Result: exactly one line with the word `listen` (line 72, `server.listen(port, host, () => {`) and exactly one line with the word `address` (line 73, `own = server.address().port;`), directly after it. Line 39 is `let own;`; line 42 is the Host check using `${own}`.
+
+Both preconditions hold; no stop.

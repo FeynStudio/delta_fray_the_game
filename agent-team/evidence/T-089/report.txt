@@ -1,0 +1,22 @@
+T-089 report (owner, night shift 2026-12-20). Output below copied from tool output; paths written as <wt>.
+
+BASE: c118d9b (origin/master after git fetch origin), branch task/T-089-serve-address-guard.
+
+Before (Done-when 2), on BASE c118d9b in <wt>:
+command: cd <wt> && ./scripts/verify.sh T-089 --feature config --label before
+commit: c118d9b  branch: task/T-089-serve-address-guard  2026-12-21T03:01:54Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Log: agent-team/evidence/T-089/before/before-config.log
+Unit-test counts (log lines 894 to 900): tests 651, pass 650, fail 0, skipped 1 (cancelled 0, todo 0).
+
+Proposed file: agent-team/evidence/T-089/proposed/scripts/guards.sh (BASE bytes via checkout-index, then 8 lines inserted above `exit $FAIL`; proposed.diff).
+Scratch proof: scratch-runs.txt (gap on BASE, clean pass, N1 to N6 each fail, negative control, scratch removed) and scratch-verify-clean.txt.
+
+After (Done-when 11): recorded in the handoff and in agent-team/evidence/T-089/after/ (written by verify.sh).
