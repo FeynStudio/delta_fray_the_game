@@ -32,11 +32,13 @@
   - I did not do the run in the human's main checkout (node scripts/home-paths.mjs, guards.sh, verify.sh T-091-applied --feature all with the files in place). Only the scratch runs with --feature config were done.
   - Evidence .txt files with absolute paths that merge after a682013 will fail the day-one check again.
   - Linux and macOS were not run. The probes were not rerun this round; they are out of scope and unchanged.
-- Agent decision: the worktree add and remove commands used the full worktree path (`git worktree add C:/Projects/my_ai_agent_company/.worktrees/product-a/<name> ...`), as the main session instructed, instead of the brief's relative `../.worktrees/...` form. The effect is the same, and both forms match the same allow rule.
+- Agent decision: the worktree add and remove commands used the full worktree path (`git worktree add <workspace>/.worktrees/product-a/<name> ...`), as the main session instructed, instead of the brief's relative `../.worktrees/...` form. The effect is the same, and both forms match the same allow rule.
 - Agent decision: before-scratch.txt and scratch-runs.txt leave out the passing per-test lines of the direct node --test runs and the node:internal stack frames. The committed verify.sh log copies hold the full per-test list for the same test file.
 - Agent decision: each commit message has a second line with the Co-Authored-By attribution the session requires. The message holds no quote, no # and not the word merge.
+- Agent decision: scope-check.txt uses `git diff --stat --cached <BASE>` instead of the brief's `git diff --stat <BASE>`. With `--cached`, the files already staged for the last commit (handoff.md and r2-final/) are listed too. Only scope-check.txt itself is missing from the list.
+- Agent decision (review round 1 fix): the full worktree path and the drive-letter fragment in this file are replaced by `<workspace>` and `<drive>`. self-check.txt was rerun over every file in round2/, this one included.
 - Agent decision: feature-map-line.txt names the source of the list ("78 frozen on 01e7bb4 and 3 added in fix round 1"), which the brief marks as optional.
 - Human decision carried: Decided by human in session, 2026-12-20: "yes"
 - Follow-ups:
   - None new. The round 1 follow-ups and the review round 1 Known-limits note still stand: a drive path whose first folder starts with `.`, `-` or `~` is not reported, and the coordinator adds this at the close.
-  - Risk to note: READY briefs that merge an evidence .txt holding an absolute path before the human applies this round will need another refresh. T-111 Done-when 8 allows a `C:/Projects` hit.
+  - Risk to note: READY briefs that merge an evidence .txt holding an absolute path before the human applies this round will need another refresh. T-111 Done-when 8 allows a `<drive>:/Projects` hit.
