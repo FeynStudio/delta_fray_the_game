@@ -1,0 +1,29 @@
+Left for the human (agents do not edit scripts/child-process.mjs or tests/child-process.test.js). Copied from the brief's "Left for the human" section (agent-team/tasks/T-097.md), with exact commands. Nothing in T-097 is live until these steps are done.
+
+When: after both reviews (normal and security) approve and the task branch task/T-097-child-process-evidence is merged.
+
+0. Check first: if scripts/child-process.mjs or tests/child-process.test.js on master changed after BASE 01e7bb4, do not copy these files; tell the main session, who has T-097 rebuilt on the newer master first. Check with:
+   git log --oneline 01e7bb4..origin/master -- scripts/child-process.mjs tests/child-process.test.js
+   (no output means both files are as on BASE)
+
+1. In product-a, on a branch of your own cut from master:
+   git fetch origin
+   git switch -c checks/T-097-apply origin/master
+
+2. Copy the two proposed files in:
+   cp agent-team/evidence/T-097/proposed/scripts/child-process.mjs scripts/child-process.mjs
+   cp agent-team/evidence/T-097/proposed/tests/child-process.test.js tests/child-process.test.js
+
+3. Check:
+   git diff --stat
+   (must list exactly scripts/child-process.mjs and tests/child-process.test.js: 32 insertions and 5 deletions, then 42 insertions and 7 deletions, as in agent-team/evidence/T-097/proposed.diff)
+   ./scripts/verify.sh T-097-applied --feature all
+   ./scripts/guards.sh
+   (both must pass; the unit-test count is 4 higher than the T-097 before count of 651, so 655, if no other test landed on master after BASE)
+   If an evidence file changed on master after BASE, the test 'every frozen evidence finding is still found' fails; if a new evidence file on master breaks a rule (for example T-083's agent-team/evidence/T-083/entry.probe.mjs, which plans a spawnSync call), the test 'agent-team/evidence/ of this repo has no child-process finding outside the frozen list' and guards.sh fail: tell the main session, and the owner refreshes FROZEN_EVIDENCE in a fix round on the newer master.
+
+4. Commit as yourself, push the branch, open the pull request with the checks-change label, and merge it with a merge commit when CI passes.
+
+5. Tell the main session, who applies agent-team/evidence/T-097/feature-map-line.txt to the "Child-process guard (T-049)" line of agent-team/FEATURE_MAP.md (line 97 on BASE) and closes the BACKLOG line this brief came from.
+
+Undo: git revert -m 1 <merge commit of the copy-in pull request> (or git revert <copy-in commit> if it was not a merge), then open and merge that revert as a pull request. This restores both files exactly as on BASE 01e7bb4; nothing else changes.

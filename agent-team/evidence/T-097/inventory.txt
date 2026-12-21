@@ -1,0 +1,61 @@
+Inventory of child-process findings under agent-team/evidence/ on BASE 01e7bb4 (Done-when 3).
+
+Step 1, BASE checker, planted file agent-team/evidence/T-097-probe/bad.mjs in <scratch>:
+$ cd <scratch> && ./scripts/guards.sh
+(no output, exit 0: the gap, the planted file is not checked)
+
+Step 2, proposed walk with an empty FROZEN_EVIDENCE written over scripts/child-process.mjs in <scratch>:
+$ cd <scratch> && ./scripts/guards.sh
+GUARD FAIL [child-process]: Start child processes with execFile, execFileSync, spawn or spawnSync, a fixed command (a string literal or process.execPath) and no shell option
+agent-team/evidence/T-010/capture-blink.mjs:15: import
+agent-team/evidence/T-010/capture-blink.mjs:240: exec
+agent-team/evidence/T-011/capture-title.mjs:12: import
+agent-team/evidence/T-011/capture-title.mjs:188: exec
+agent-team/evidence/T-011/capture-title.mjs:189: exec
+agent-team/evidence/T-012/capture-r1.mjs:29: command
+agent-team/evidence/T-015/capture.mjs:1: import
+agent-team/evidence/T-015/capture.mjs:220: exec
+agent-team/evidence/T-015/capture.mjs:221: exec
+agent-team/evidence/T-033/gaps.mjs:58: options
+agent-team/evidence/T-033/gaps.mjs:91: options
+agent-team/evidence/T-033/gaps.mjs:133: options
+agent-team/evidence/T-034/graph.mjs:66: options
+agent-team/evidence/T-035/git-test-vars.mjs:72: options
+agent-team/evidence/T-035/graph.mjs:64: options
+agent-team/evidence/T-036/proof.mjs:44: command
+agent-team/evidence/T-038/proof.mjs:69: command
+agent-team/evidence/T-039/proof.mjs:47: command
+agent-team/evidence/T-039/proof.mjs:47: options
+agent-team/evidence/T-040/count-leftovers.mjs:10: system
+agent-team/evidence/T-041/proof.mjs:66: command
+agent-team/evidence/T-049/probes.test.js:97: options
+agent-team/evidence/T-097-probe/bad.mjs:2: command
+(exit 1)
+
+Inventory (the list above with the message line and the planted file's line removed), which is FROZEN_EVIDENCE:
+agent-team/evidence/T-010/capture-blink.mjs:15: import
+agent-team/evidence/T-010/capture-blink.mjs:240: exec
+agent-team/evidence/T-011/capture-title.mjs:12: import
+agent-team/evidence/T-011/capture-title.mjs:188: exec
+agent-team/evidence/T-011/capture-title.mjs:189: exec
+agent-team/evidence/T-012/capture-r1.mjs:29: command
+agent-team/evidence/T-015/capture.mjs:1: import
+agent-team/evidence/T-015/capture.mjs:220: exec
+agent-team/evidence/T-015/capture.mjs:221: exec
+agent-team/evidence/T-033/gaps.mjs:58: options
+agent-team/evidence/T-033/gaps.mjs:91: options
+agent-team/evidence/T-033/gaps.mjs:133: options
+agent-team/evidence/T-034/graph.mjs:66: options
+agent-team/evidence/T-035/git-test-vars.mjs:72: options
+agent-team/evidence/T-035/graph.mjs:64: options
+agent-team/evidence/T-036/proof.mjs:44: command
+agent-team/evidence/T-038/proof.mjs:69: command
+agent-team/evidence/T-039/proof.mjs:47: command
+agent-team/evidence/T-039/proof.mjs:47: options
+agent-team/evidence/T-040/count-leftovers.mjs:10: system
+agent-team/evidence/T-041/proof.mjs:66: command
+agent-team/evidence/T-049/probes.test.js:97: options
+
+Count: 22 entries (cap 150), in 14 files across 13 folders:
+T-010 2, T-011 3, T-012 1, T-015 3, T-033 3, T-034 1, T-035 2, T-036 1, T-038 1, T-039 2, T-040 1, T-041 1, T-049 1.
+No finding comes from the T-073 or T-085 proposed copies under agent-team/evidence/.

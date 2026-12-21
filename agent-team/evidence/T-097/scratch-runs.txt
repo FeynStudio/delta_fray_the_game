@@ -1,0 +1,63 @@
+Scratch proof (Done-when 5). <scratch> is a detached worktree made with `git worktree add --detach <scratch> 01e7bb4` (BASE). Each output is pasted unchanged with its command on the line above; only absolute paths are written as <wt>, <scratch> and <workspace>.
+The proposed files were committed on the task branch as 91e6d62 before these runs.
+
+a. Proposed files over the real ones
+The proposed files were written over <scratch>/scripts/child-process.mjs and <scratch>/tests/child-process.test.js (the checker first with an empty FROZEN_EVIDENCE for the inventory, then with the 22 entries; see inventory.txt). After commit 91e6d62:
+$ git -C <scratch> diff --no-index scripts/child-process.mjs <wt>/agent-team/evidence/T-097/proposed/scripts/child-process.mjs
+(no output)
+$ git -C <scratch> diff --no-index tests/child-process.test.js <wt>/agent-team/evidence/T-097/proposed/tests/child-process.test.js
+(no output)
+
+b. Clean run (planted file overwritten with Write to the one line `export const probe = 1;`)
+$ cd <scratch> && ./scripts/verify.sh T-097-scratch --feature config --label clean
+commit: 01e7bb4  branch:   2026-12-20T03:17:46Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Lines from its log (<scratch>/agent-team/evidence/T-097-scratch/clean/clean-config.log, removed with <scratch>), found with the Grep tool; durations as printed:
+319:✔ checkTree walks scripts/, tests/ and agent-team/evidence/ at any depth for .js, .mjs and .cjs in any case, and nothing else (31.1968ms)
+323:✔ checkTree reports a link under agent-team/evidence/ and does not follow it (29.5197ms)
+324:✔ checkTree drops only the exact frozen evidence findings (31.3396ms)
+329:✔ every child_process call in scripts/ and tests/ of this repo follows the rules (537.0997ms)
+330:✔ agent-team/evidence/ of this repo has no child-process finding outside the frozen list (353.5529ms)
+331:✔ every frozen evidence finding is still found (364.0698ms)
+898:ℹ tests 655
+900:ℹ pass 654
+901:ℹ fail 0
+903:ℹ skipped 1
+(655 = BASE 651 plus the 4 new tests; the walk test is renamed, not added. The one skip is the handoff-check test "# no task: not on a task branch", as <scratch> is detached.)
+
+c. Planted file written back with its two lines
+$ cd <scratch> && ./scripts/guards.sh
+GUARD FAIL [child-process]: Start child processes with execFile, execFileSync, spawn or spawnSync, a fixed command (a string literal or process.execPath) and no shell option
+agent-team/evidence/T-097-probe/bad.mjs:2: command
+(exit 1; no other line)
+
+d. Negative control (BASE checker back, planted file kept)
+$ git -C <scratch> checkout -- scripts/child-process.mjs
+(no output)
+$ cd <scratch> && ./scripts/guards.sh
+(no output, exit 0: the BASE checker misses the planted file, so the new walk is what catches it)
+$ git -C <scratch> status --short
+ M tests/child-process.test.js
+?? agent-team/evidence/T-097-probe/
+?? agent-team/evidence/T-097-scratch/
+
+e. Scratch removed
+$ git worktree remove --force <scratch>
+(no output)
+$ git worktree list
+<workspace>/product-a                        01e7bb4 [master]
+<workspace>/.worktrees/product-a/bookkeeping 3eba84f [bookkeeping/2026-12-18-3]
+<workspace>/.worktrees/product-a/T-091       f212da1 [task/T-091-workspace-paths]
+<workspace>/.worktrees/product-a/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<workspace>/.worktrees/product-a/T-095       65b0c2b [task/T-095-smoke-close-guard]
+<workspace>/.worktrees/product-a/T-096       9bff403 [task/T-096-serve-own-start]
+<workspace>/.worktrees/product-a/T-097       91e6d62 [task/T-097-child-process-evidence]
+(no T-097-scratch line)
