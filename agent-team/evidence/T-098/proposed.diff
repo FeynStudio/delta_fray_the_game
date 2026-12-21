@@ -1,0 +1,115 @@
+Copied from tool output (git diff --no-index runs in <wt>, BASE 01e7bb4), fix round 1 (proposed files as committed in b40ee56). Total changed lines: 14 + 2 + 38 + 0 = 54 (limit 60). The MESSAGE and REGEX_AFTER_WORD lines are unchanged (they appear only as context or not at all). The round-0 version of this file (37 changed lines, QUOTES checked over the regex reading only) is in git history at 23f1afa.
+
+git -C <wt> diff --no-index --numstat scripts/no-comments.mjs agent-team/evidence/T-098/proposed/scripts/no-comments.mjs
+14	2	{scripts => agent-team/evidence/T-098/proposed/scripts}/no-comments.mjs
+
+git -C <wt> diff --no-index --numstat tests/no-comments.test.js agent-team/evidence/T-098/proposed/tests/no-comments.test.js
+38	0	{tests => agent-team/evidence/T-098/proposed/tests}/no-comments.test.js
+
+git -C <wt> diff --no-index scripts/no-comments.mjs agent-team/evidence/T-098/proposed/scripts/no-comments.mjs
+diff --git a/scripts/no-comments.mjs b/agent-team/evidence/T-098/proposed/scripts/no-comments.mjs
+index 2836823..bc5cab8 100644
+--- a/scripts/no-comments.mjs
++++ b/agent-team/evidence/T-098/proposed/scripts/no-comments.mjs
+@@ -15,6 +15,8 @@ const HTML_CLOSE = '--' + '>';
+ const WORD = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$';
+ const BLANK = ' \t\r\n\f\v';
+ const REGEX_AFTER_WORD = ['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await'];
++const MARKERS = ['`', '\'', '"', BLOCK_OPEN, LINE_OPEN];
++const AMBIGUOUS = 'ambiguous / after of: rename the variable or add brackets';
+ const KINDS = { '.js': 'js', '.mjs': 'js', '.sh': 'sh', '.html': 'html' };
+ const CODE_DIRS = [
+   { dir: 'src', exts: ['.js', '.mjs'] },
+@@ -43,6 +45,11 @@ const afterDot = (text, at) => {
+   while (j >= 0 && BLANK.includes(text[j])) j -= 1;
+   return text[j] === '.' && text[j - 1] !== '.';
+ };
++const prevEnd = (text, at) => {
++  let j = at - 1;
++  while (j >= 0 && BLANK.includes(text[j])) j -= 1;
++  return j + 1;
++};
+
+ function skipQuoted(text, start) {
+   const quote = text[start];
+@@ -75,6 +82,7 @@ function findJs(text) {
+   const found = [];
+   const stack = [];
+   let regexNext = true;
++  let ofEnd = -1;
+   let i = 0;
+   const report = (start, end) => found.push({ line: lineOf(text, start), text: firstLine(text.slice(start, end)) });
+   const template = (from) => {
+@@ -105,8 +113,11 @@ function findJs(text) {
+       report(i, end);
+       i = end;
+     } else if (ch === SLASH) {
+-      i = regexNext ? skipRegex(text, i) : i + 1;
+-      regexNext = !regexNext;
++      const end = regexNext ? skipRegex(text, i) : i + 1;
++      const ambiguous = regexNext && ofEnd === prevEnd(text, i) && MARKERS.some((m) => text.slice(i, lineEnd(text, i)).includes(m));
++      if (ambiguous) found.push({ line: lineOf(text, i), text: AMBIGUOUS });
++      i = ambiguous ? i + 1 : end;
++      regexNext = ambiguous || !regexNext;
+     } else if (ch === '\'' || ch === '"') {
+       i = skipQuoted(text, i);
+       regexNext = false;
+@@ -115,6 +126,7 @@ function findJs(text) {
+       let end = i;
+       while (isWord(text[end])) end += 1;
+       regexNext = !afterDot(text, i) && REGEX_AFTER_WORD.includes(text.slice(i, end));
++      if (regexNext && text.slice(i, end) === 'of') ofEnd = end;
+       i = end;
+     } else if (ch === '{') {
+       stack.push('brace');
+
+git -C <wt> diff --no-index tests/no-comments.test.js agent-team/evidence/T-098/proposed/tests/no-comments.test.js
+diff --git a/tests/no-comments.test.js b/agent-team/evidence/T-098/proposed/tests/no-comments.test.js
+index 6afe8ba..a8955b0 100644
+--- a/tests/no-comments.test.js
++++ b/agent-team/evidence/T-098/proposed/tests/no-comments.test.js
+@@ -79,6 +79,44 @@ test('findComments returns the comment text and rejects an unknown kind', () =>
+   assert.throws(() => findComments('', 'css'));
+ });
+
++const TICK = String.fromCharCode(96);
++const AMBIGUOUS = 'ambiguous / after of: rename the variable or add brackets';
++const OF_TEXT = (q) => 'const of = 4, g = 2;\nconst a = of / g + ' + q + '/ x' + q + ';\n' + OPEN + ' note ' + CLOSE + '\nconst b = ' + q + q + ';\n';
++const OF_FOUND = [{ line: 2, text: AMBIGUOUS }, { line: 3, text: OPEN + ' note ' + CLOSE }];
++
++test('a slash after of whose regular-expression reading holds a backtick is reported', () => {
++  assert.deepEqual(findComments(OF_TEXT(TICK), 'js'), OF_FOUND);
++});
++
++test('a slash after of with a quote in its regular-expression reading is reported', () => {
++  for (const q of ['\'', '"']) assert.deepEqual(findComments(OF_TEXT(q), 'js'), OF_FOUND);
++});
++
++const OF_LINE = (rest) => 'const of = 4, g = 2;\nconst a = of / g ' + rest + '\n' + OPEN + ' hidden ' + CLOSE + '\nconst b = ' + TICK + TICK + ';\n';
++
++test('a slash after of followed by a block comment holding a backtick is reported', () => {
++  const found = [{ line: 2, text: AMBIGUOUS }, { line: 2, text: OPEN + ' note' }, { line: 4, text: OPEN + ' hidden ' + CLOSE }];
++  assert.deepEqual(findComments(OF_LINE(OPEN + ' note\n' + TICK + ' ' + CLOSE), 'js'), found);
++});
++
++test('a slash after of followed by a line comment and a backtick is reported', () => {
++  const found = [{ line: 2, text: AMBIGUOUS }, { line: 2, text: S2 + ' x ' + TICK }, { line: 3, text: OPEN + ' hidden ' + CLOSE }];
++  assert.deepEqual(findComments(OF_LINE(S2 + ' x ' + TICK), 'js'), found);
++});
++
++test('a slash after of with a backtick after its regular-expression reading is reported', () => {
++  const found = [{ line: 2, text: AMBIGUOUS }, { line: 3, text: OPEN + ' hidden ' + CLOSE }];
++  assert.deepEqual(findComments(OF_LINE('+ /x' + TICK + '/.source.length;'), 'js'), found);
++});
++
++test('a plain regular expression after of passes', () => {
++  assert.deepEqual(findComments('for (const m of /a+/g.exec(s)) n += 1;', 'js'), []);
++});
++
++test('of after a dot is still a property name', () => {
++  assert.deepEqual(findComments('const d = o.of / 2 + ' + TICK + '/ x' + TICK + ';', 'js'), []);
++});
++
+ function inTree(files, run) {
+   const root = mkdtempSync(join(tmpdir(), 'no-comments-'));
+   try {
