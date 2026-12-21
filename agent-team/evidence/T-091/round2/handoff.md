@@ -25,7 +25,9 @@
   - Task branch:
     - r2-after ran on a97e0a8: dirty: no, RESULT: PASS, tests 651, pass 646, skipped 5 (r2-after/r2-after-config.log). guards.sh exited 0.
     - r2-final ran on 700493c, the commit that adds the r2-after log: dirty: no, RESULT: PASS (r2-final/r2-final-config.log). guards.sh exited 0.
-    - The last commit adds only this handoff, scope-check.txt and the r2-final log, so no run is on it.
+    - Commit 77708c5 added only this handoff, scope-check.txt and the r2-final log.
+    - Review round 1 fix: commit b6b7baf changes this handoff and self-check.txt only. On b6b7baf, `verify.sh T-091-r2-fix1 --feature config` gave dirty: no, PASS guards, PASS unit tests and RESULT: PASS (log at agent-team/evidence/T-091-r2-fix1/run/run-config.log, folder named by the coordinator). guards.sh exited 0.
+    - The commit after b6b7baf adds only that log and this line, so no run is on it.
   - Size: 122 + 104 + 98 (probe, unchanged) = 324, which is 360 or less (size.txt).
 - Not verified:
   - The new rule is still not live. It only takes effect when the human copies both proposed files in (apply-steps.txt). Until then guards.sh on master runs the old checker.
