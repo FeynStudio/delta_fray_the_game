@@ -1,0 +1,34 @@
+- **Status:** DONE. Nothing is live yet. The new guard only takes effect once you copy the proposed file over `scripts/guards.sh` (the steps are in `apply-steps.txt`). I did not run the real `scripts/guards.sh` with the change in place outside the scratch worktree.
+- **What changed** (only files under `<wt>/agent-team/evidence/T-089/`; no file in scripts/, tests/ or src/, and the brief itself, was touched):
+  - `proposed/scripts/guards.sh`: the replacement file. It is BASE's file plus 8 lines directly above `exit $FAIL`, which add a check called `serve-address`. 8 lines added, 0 deleted, and the error message text is exactly as the brief gives it.
+  - `proposed.diff`: the diff and line counts against BASE `scripts/guards.sh`.
+  - `precheck.txt`: BASE hash, proof that T-079 is applied (`edff92a`), and the shape of `scripts/serve.mjs` (line 72 is `server.listen(port, host, () => {`, line 73 is `own = server.address().port;`, and they are the only lines with those words).
+  - `report.txt`: the before run and its unit-test counts.
+  - `scratch-runs.txt`: every run in the scratch worktree.
+  - `scratch-verify-clean.txt`: an excerpt of the verify log from the scratch worktree.
+  - `self-check.txt`: comment, command and path checks on the evidence.
+  - `feature-map-line.txt`: the new FEATURE_MAP section 9 line.
+  - `apply-steps.txt`: your copy-in steps.
+  - `scope-check.txt`: proof the branch changes nothing outside `agent-team/evidence/T-089/`.
+  - `before/` and `after/`: the verify.sh logs.
+- **Evidence:**
+  - BASE is `c118d9b`, which is origin/master after `git fetch origin`.
+  - **Before** (commit `c118d9b`): verify.sh `--feature config` showed `dirty: no` and `RESULT: PASS`. Unit tests: 651 total, 650 pass, 0 fail, 1 skipped.
+  - **Scratch worktree** (detached at BASE, later removed and gone from `git worktree list`):
+    - With the BASE guards.sh, putting back the (42c) bug (probe N1) exits 0. That is the gap this task closes.
+    - With the proposed file in place, the unchanged `serve.mjs` passes guards (no output, exit 0), and verify.sh `--feature config` shows `PASS guards` and `RESULT: PASS`.
+    - Each of the six probes N1 to N6, applied alone, exits 1 and prints the `serve-address` failure message exactly once, with no other guard failure. N6 is an empty `serve.mjs`, which also fails.
+    - Negative control: with BASE guards.sh put back, N1 passes again, so the new lines are what catch it.
+  - **After** (commit `755abea`): verify.sh `--feature config` showed `dirty: no` and `RESULT: PASS` with the same counts (651 / 650 / 0 / 1), and `./scripts/guards.sh` exits 0 on the task branch.
+  - **Branch:** the latest commit is `df58229` (it adds the after log). The latest code commit the handoff check reports is `33b59e1`, a master commit, because this branch only changes `agent-team/`.
+- **Not verified:**
+  - Exit 0 for commands that printed nothing is read from the Bash tool not reporting a non-zero exit code. Every exit 1 was reported explicitly.
+  - CI was not run on the new guard.
+  - Every evidence line other than the shebang, so you can paste them in without breaking the no-comments rule.
+- **Agent decisions** (the main session should copy these into the brief):
+  - Agent decision: Done-when 5a says to write the proposed file over the scratch `guards.sh` with the Write tool. That tool dropped the single space on BASE lines 14 and 31, which the diff showed. So I put BASE back with `git -C <scratch> checkout -- scripts/guards.sh` and inserted the 8 lines with Edit, the same method used to make the proposed file. After that the diff printed nothing.
+  - Agent decision: S2 to S4 are checked by comparing the only `listen` line plus the line after it (CR removed, spaces trimmed) with the expected two lines. Together with the "exactly one `address` line" count, this enforces all of S1 to S4 without arithmetic, and the new lines use only grep, sed, tr, echo and test brackets.
+  - Agent decision: the scratch verify log is saved as an excerpt (header, test counts and PASS/RESULT lines), not the whole 906-line log.
+  - Observation: T-090 is already applied on master (`93c960e`, before T-079), unlike the brief's suggested order. This task's file is BASE plus new lines, so it undoes nothing.
+  - Observation: T-096's proposed `serve.mjs` keeps the same lines 72 and 73, so it still passes the new check (checked with the Grep tool).
+- **Follow-ups:** none.
