@@ -1,0 +1,38 @@
+Copied unchanged from the tool output (Bash, Grep and Glob tools), 2026-12-20, fix round 1 of T-091. <wt> is the task worktree T-091-r2.
+
+git fetch origin
+(no output)
+
+git worktree add <wt> -b task/T-091-frozen-refresh origin/master
+HEAD is now at a682013 Merge pull request #133 from FeynStudio/checks/T-096-apply
+
+git -C <wt> rev-parse --short HEAD
+a682013
+
+BASE = a682013
+
+git -C <wt> diff --stat 01e7bb4 -- scripts/home-paths.mjs tests/home-paths.test.js
+(no output: both files unchanged since round 1 BASE 01e7bb4)
+
+Grep tool, pattern "node scripts/home-paths.mjs \|\| FAIL=1", file <wt>/scripts/guards.sh
+57:node scripts/home-paths.mjs || FAIL=1
+
+Grep tool, pattern "KNOWN_WORKSPACE_FILES", file <wt>/agent-team/evidence/T-091/proposed/tests/home-paths.test.js
+8:import { checkTree, findHomePaths, findWorkspacePaths, inWorkspaceScope, KNOWN_WORKSPACE_FILES, report } from '../scripts/home-paths.mjs';
+266:  const listed = KNOWN_WORKSPACE_FILES[0];
+277:  assert.deepEqual([...new Set(KNOWN_WORKSPACE_FILES)].sort(), KNOWN_WORKSPACE_FILES);
+278:  for (const file of KNOWN_WORKSPACE_FILES) {
+
+Grep tool, pattern "\b78\b|\b81\b|length, \d|KNOWN", same file
+8:import { checkTree, findHomePaths, findWorkspacePaths, inWorkspaceScope, KNOWN_WORKSPACE_FILES, report } from '../scripts/home-paths.mjs';
+198:  assert.equal(found.length, 0, [...]);   (line shortened here; it is the real-repo test assertion, expecting 0 findings, not a list length)
+266:  const listed = KNOWN_WORKSPACE_FILES[0];
+277:  assert.deepEqual([...new Set(KNOWN_WORKSPACE_FILES)].sort(), KNOWN_WORKSPACE_FILES);
+278:  for (const file of KNOWN_WORKSPACE_FILES) {
+
+Result: no pinned length, count or copy of KNOWN_WORKSPACE_FILES in the proposed test (uses: import line 8, first entry line 266, sorted and no duplicates line 277, exists-and-holds-a-hit loop line 278). The proposed test stays unchanged.
+
+Glob tool, pattern "agent-team/evidence/{T-089/self-check.txt,T-097/feature-map-line.txt,T-097/precheck.txt}", path <wt>
+<wt>\agent-team\evidence\T-089\self-check.txt
+<wt>\agent-team\evidence\T-097\feature-map-line.txt
+<wt>\agent-team\evidence\T-097\precheck.txt

@@ -1,4 +1,4 @@
-Steps for the human (route A), after both reviews approve and the task branch task/T-091-workspace-paths is merged. Run them in product-a, on a branch of your own cut from master:
+Steps for the human (route A), after both reviews approve and the task branch task/T-091-frozen-refresh is merged. Run them in product-a, on a branch of your own cut from master:
 
 cp agent-team/evidence/T-091/proposed/scripts/home-paths.mjs scripts/home-paths.mjs
 cp agent-team/evidence/T-091/proposed/tests/home-paths.test.js tests/home-paths.test.js
@@ -11,7 +11,7 @@ Expected:
 - git diff --stat lists exactly scripts/home-paths.mjs (119 added, 4 removed) and tests/home-paths.test.js (104 added, 4 removed).
 - node scripts/home-paths.mjs prints nothing and exits 0; ./scripts/guards.sh prints nothing and exits 0; verify.sh prints RESULT: PASS.
 
-Day-one check: if node scripts/home-paths.mjs lists a workspace path in a .txt file under agent-team/evidence/, do not commit. Either the file is evidence merged after this task's BASE 01e7bb4 (ask the main session to reopen T-091 so KNOWN_WORKSPACE_FILES is refreshed on the new master), or it is an untracked file in your checkout (replace the path with a placeholder such as <wt>, or move the file out of the repo folder). On 2026-12-18 the main checkout's untracked folder agent-team/evidence/T-079-applied/ held no .txt file (Glob tool), so it gives no finding.
+Day-one check: if node scripts/home-paths.mjs lists a workspace path in a .txt file under agent-team/evidence/, do not commit. Either the file is evidence merged after this task's BASE a682013 (ask the main session to reopen T-091 so KNOWN_WORKSPACE_FILES is refreshed on the new master), or it is an untracked file in your checkout (replace the path with a placeholder such as <wt>, or move the file out of the repo folder). On 2026-12-20 the main checkout's untracked folders agent-team/evidence/*-applied/ (T-060, T-072, T-074, T-075, T-077, T-078, T-079, T-090, T-091, T-097 and T-098) held no .txt file (Glob tool), so they give no finding.
 
 Risk: from then on every new evidence .txt file, whatever its task number, fails guards if it holds an absolute workspace path. Owners must write <wt>, <scratch> or <workspace> in evidence .txt files. Briefs already READY before this rule will meet it as a guard failure and fix it with a placeholder.
 
