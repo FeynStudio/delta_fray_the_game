@@ -2,7 +2,7 @@
 
 - Status: BLOCKED
 - What changed: agent-team/evidence/T-092/handoff.md only (this file). No proposed verify.sh, no scratch worktree, no verify.sh run, no code change.
-- Evidence: BASE c118d9b (origin/master after `git fetch origin` on 2026-12-20, full c118d9b3733d26d39fe425e4f6b81f26bdf79b42). Latest code commit, as `git -C <wt> log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"` prints it: c118d9b (a master commit; this branch changes only agent-team/). Before: not run, by the brief's Depends-on rule. After: not run.
+- Evidence: BASE c118d9b (origin/master after `git fetch origin` on 2026-12-20, full c118d9b3733d26d39fe425e4f6b81f26bdf79b42). Latest code commit, as `git -C <wt> log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"` prints it: 33b59e1 (a master commit; this branch changes only agent-team/). Before: not run, by the brief's Depends-on rule. After: not run.
 - Dependency check (the brief's "Depends on" line: "If T-080's change is not in BASE's scripts/verify.sh, do not start"):
   - Files read: <wt>/scripts/verify.sh (whole, 81 lines), agent-team/tasks/T-080.md in the bookkeeping worktree (Status DONE; its change adds a `--test)` case arm, `TEST=; TESTN=0` and a 14-line block after the unit-test check, 16 added lines).
   - <wt>/scripts/verify.sh on BASE: the option loop (lines 6-12) holds only `--feature`, `--label` and `*) shift;;`. A Grep for `--test\)|TESTN` finds 0 matches. The file has 81 lines, the same as before T-080.
