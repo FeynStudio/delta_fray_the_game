@@ -24,7 +24,6 @@
 - **Not verified:**
   - Exit 0 for commands that printed nothing is read from the Bash tool not reporting a non-zero exit code. Every exit 1 was reported explicitly.
   - CI was not run on the new guard.
-  - Every evidence line other than the shebang, so you can paste them in without breaking the no-comments rule.
 - **Agent decisions** (the main session should copy these into the brief):
   - Agent decision: Done-when 5a says to write the proposed file over the scratch `guards.sh` with the Write tool. That tool dropped the single space on BASE lines 14 and 31, which the diff showed. So I put BASE back with `git -C <scratch> checkout -- scripts/guards.sh` and inserted the 8 lines with Edit, the same method used to make the proposed file. After that the diff printed nothing.
   - Agent decision: S2 to S4 are checked by comparing the only `listen` line plus the line after it (CR removed, spaces trimmed) with the expected two lines. Together with the "exactly one `address` line" count, this enforces all of S1 to S4 without arithmetic, and the new lines use only grep, sed, tr, echo and test brackets.
