@@ -1,0 +1,26 @@
+Copied from Grep tool output in <wt>; the absolute prefix of each hit path is written as <wt>.
+
+1. Grep of every *.mjs under agent-team/evidence/T-096/ (own.probe.mjs, scratch/base-noassign.mjs, scratch/proposed-noassign.mjs, proposed/scripts/serve.mjs), pattern: child_process|//|/\*|console\.|rmSync|unlinkSync
+<wt>/agent-team/evidence/T-096/proposed/scripts/serve.mjs:48:      const raw = new URL(req.url, 'http://localhost').pathname;
+<wt>/agent-team/evidence/T-096/proposed/scripts/serve.mjs:75:        url: `http://${host}:${own}`,
+<wt>/agent-team/evidence/T-096/proposed/scripts/serve.mjs:87:  process.stdout.write(`Serving ${root} at http://localhost:${port}/index.html (Ctrl+C to stop)\n`);
+<wt>/agent-team/evidence/T-096/scratch/base-noassign.mjs:48:      const raw = new URL(req.url, 'http://localhost').pathname;
+<wt>/agent-team/evidence/T-096/scratch/base-noassign.mjs:74:        url: `http://${host}:${own}`,
+<wt>/agent-team/evidence/T-096/scratch/base-noassign.mjs:86:  process.stdout.write(`Serving ${root} at http://localhost:${port}/index.html (Ctrl+C to stop)\n`);
+<wt>/agent-team/evidence/T-096/scratch/proposed-noassign.mjs:48:      const raw = new URL(req.url, 'http://localhost').pathname;
+<wt>/agent-team/evidence/T-096/scratch/proposed-noassign.mjs:74:        url: `http://${host}:${own}`,
+<wt>/agent-team/evidence/T-096/scratch/proposed-noassign.mjs:86:  process.stdout.write(`Serving ${root} at http://localhost:${port}/index.html (Ctrl+C to stop)\n`);
+
+Reading: no child_process, no console., no rmSync, no unlinkSync in any of them. The only // hits are the http:// inside string and template literals copied byte for byte from BASE scripts/serve.mjs (lines 48, 75, 87 there); none is a comment. own.probe.mjs has no hit at all. The guards comment checker (scripts/no-comments.mjs, run by guards.sh, which covers agent-team/evidence) passes on the branch (see the after run), which confirms no comment.
+
+2. Grep of every file under agent-team/evidence/T-096/ for: Users, AppData, Temp, the drive-letter projects folder (with a forward slash), a drive letter followed by a backslash, and the workspace folder name (the pattern text itself is not saved here so this file does not hit itself)
+<wt>/agent-team/evidence/T-096/before/before-config.log:586:✔ findHomePaths flags home for /Users/ at the line start (0.1884ms)
+<wt>/agent-team/evidence/T-096/before/before-config.log:587:✔ findHomePaths flags home for /Users/ after a space (0.4116ms)
+<wt>/agent-team/evidence/T-096/before/before-config.log:588:✔ findHomePaths flags home for /Users/ after a quote (0.1664ms)
+<wt>/agent-team/evidence/T-096/before/before-config.log:605:✔ findHomePaths does not flag Users or home with nothing after the separator (0.0706ms)
+<wt>/agent-team/evidence/T-096/before/before-config.log:606:✔ findHomePaths does not flag \Users\ with no drive letter (0.1ms)
+<wt>/agent-team/evidence/T-096/before/before-config.log:609:✔ findHomePaths does not flag the word Users alone (0.1305ms)
+
+Reading: every hit is a test name from tests/home-paths.test.js inside verify.sh's own log (saved unchanged by verify.sh); none is a path, a user name or a temp dir. No file holds AppData, Temp, the projects folder path, a backslash drive path or the workspace folder name; worktree paths are written as <wt>, <scratch> and <workspace>. No process id is saved. Ports: the probe prints the literal "<real port>", not a number.
+
+The same Grep is re-run on the final tree before the last commit; the result is recorded in scope-check.txt.

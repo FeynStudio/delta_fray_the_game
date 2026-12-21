@@ -1,0 +1,31 @@
+Copied from tool output in <wt> on BASE 01e7bb4.
+
+git -C <wt> diff --no-index scripts/serve.mjs agent-team/evidence/T-096/scratch/base-noassign.mjs
+diff --git a/scripts/serve.mjs b/agent-team/evidence/T-096/scratch/base-noassign.mjs
+index c1160d5..5e88190 100644
+--- a/scripts/serve.mjs
++++ b/agent-team/evidence/T-096/scratch/base-noassign.mjs
+@@ -70,7 +70,6 @@ export function startServer(root, port = 0, host = '127.0.0.1') {
+   return ready.then(() => new Promise((ok, fail) => {
+     server.once('error', fail);
+     server.listen(port, host, () => {
+-      own = server.address().port;
+       ok({
+         url: `http://${host}:${own}`,
+         close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }),
+
+git -C <wt> diff --no-index agent-team/evidence/T-096/proposed/scripts/serve.mjs agent-team/evidence/T-096/scratch/proposed-noassign.mjs
+diff --git a/agent-team/evidence/T-096/proposed/scripts/serve.mjs b/agent-team/evidence/T-096/scratch/proposed-noassign.mjs
+index 263f569..8db88a8 100644
+--- a/agent-team/evidence/T-096/proposed/scripts/serve.mjs
++++ b/agent-team/evidence/T-096/scratch/proposed-noassign.mjs
+@@ -70,7 +70,6 @@ export function startServer(root, port = 0, host = '127.0.0.1') {
+   return ready.then(() => new Promise((ok, fail) => {
+     server.once('error', fail);
+     server.listen(port, host, () => {
+-      own = server.address().port;
+       ok({
+         url: `http://${host}:${own}`,
+         close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }),
+
+Each diff shows only the removed assignment line `own = server.address().port;`.
