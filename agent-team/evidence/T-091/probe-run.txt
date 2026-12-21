@@ -1,0 +1,32 @@
+Copied from the tool output on 2026-12-18 (Done-when 5g), unchanged. <scratch> is the detached scratch worktree holding the proposed checker. The probe reports file names relative to its temp fixture root only.
+
+node --test <scratch>/agent-team/evidence/T-091/probes.probe.mjs
+✔ P1 encoded separators (14.3029ms)
+ℹ P1 root file named with %2F for each slash: not reported
+ℹ P1 folder evidence%5CT-999 holding a.txt: not reported
+ℹ P1 file address with %3A for the colon, in an in-scope file: reported file-url in agent-team/evidence/T-999/a.txt:1
+ℹ P1 drive path written C%3A%5Cx, in an in-scope file: not reported
+✔ P2 case variants (12.9398ms)
+ℹ platform: win32 (case-insensitive folders, so each variant is probed alone)
+ℹ P2 AGENT-TEAM/EVIDENCE/T-999/A.TXT: reported file-url in AGENT-TEAM/EVIDENCE/T-999/A.TXT:1
+ℹ P2 first listed path with its file name upper-cased: reported file-url in agent-team/evidence/T-016/NEGATIVE-CONTROL.TXT:1
+ℹ P2 extension .TXT: reported file-url in agent-team/evidence/T-999/a.TXT:1
+ℹ P2 trailing dot .txt. written: not reported
+ℹ P2 trailing space .txt  written: not reported
+✔ P3 long names and 8.3 short names (3.1798ms)
+ℹ P3 long-named root folder and file: reported file-url in agent-team/evidence/T-999/longfilenameforprobe.txt:1
+ℹ P3 8.3 short form of the fixture root: present
+ℹ P3 fixture root given by its 8.3 short form: reported file-url in agent-team/evidence/T-999/longfilenameforprobe.txt:1
+✔ P4 NTFS stream names (7.1514ms)
+ℹ P4 stream a.txt:s.txt written and stream b.md:s.txt written, main streams clean: not reported
+ℹ P4 path c.txt::$DATA written: reported file-url in agent-team/evidence/T-999/c.txt:1
+✔ P5 links (5.861ms)
+ℹ P5 folder junction made, file symlink made: not reported
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.552
