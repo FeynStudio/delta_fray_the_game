@@ -1,0 +1,22 @@
+Copied from verify.sh output and its log (agent-team/evidence/T-097/before/before-config.log).
+
+Before, on BASE 01e7bb4 (Done-when 2):
+$ cd <wt> && ./scripts/verify.sh T-097 --feature config --label before
+commit: 01e7bb4  branch: task/T-097-child-process-evidence  2026-12-20T03:12:26Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test counts from the log:
+ℹ tests 651
+ℹ suites 1
+ℹ pass 650
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0

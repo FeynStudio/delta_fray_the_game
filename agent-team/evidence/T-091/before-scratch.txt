@@ -1,0 +1,301 @@
+Copied from the tool output (git commands, guards.sh, verify.sh and the Read tool) on 2026-12-18. <wt> is the task worktree, <scratch> the detached scratch worktree. No line below holds a literal workspace path: the planted lines are described in words.
+
+=== Done-when 3a: the gap on BASE ===
+git worktree add --detach <scratch> 01e7bb4
+Preparing worktree (detached HEAD 01e7bb4)
+HEAD is now at 01e7bb4 Merge branch 'master' of https://github.com/FeynStudio/delta_fray_the_game
+(the "Updating files: NN%" progress lines are left out)
+
+Write tool: <scratch>/agent-team/evidence/T-999/planted.txt with two lines:
+  line 1: the letters f, i, l, e, a colon, three forward slashes, C, a colon, a forward slash, then x/y.js:1   (a file address to a drive-letter path with no Users folder)
+  line 2: the word see, a space, C, a colon, a forward slash, then Projects/demo/notes.js   (a drive-letter path, forward-slash form)
+
+cd <scratch> && ./scripts/guards.sh
+(no output; exit code 0)
+
+Result: on BASE the planted file with a file address and a drive-letter path passes guards. That is the gap.
+
+=== Done-when 3b: the proposed checker with KNOWN_WORKSPACE_FILES empty ===
+Write tool: <scratch>/scripts/home-paths.mjs = the proposed checker with `export const KNOWN_WORKSPACE_FILES = [` followed directly by `];`
+Write tool: <scratch>/agent-team/evidence/T-999/planted.txt overwritten with an empty file (no rm).
+
+git -C <scratch> status --short
+ M scripts/home-paths.mjs
+?? agent-team/evidence/T-999/
+
+(agent-team/evidence/T-999/ holds only planted.txt, now empty.)
+
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+The Bash tool showed the head and the tail of the output and cut the middle ("[8774 characters truncated]"), so the same guards.sh output was taken in full from the guards step of a verify.sh run on the same unchanged scratch tree:
+
+cd <scratch> && ./scripts/verify.sh T-091-scratch --feature config --label listbuild
+commit: 01e7bb4  branch:   2026-12-19T03:03:57Z
+dirty: yes
+FAIL guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+
+(FAIL unit tests is the real-repo test of BASE's tests/home-paths.test.js, which calls the new checkTree; see scratch-logs.txt.) The guards output in <scratch>/agent-team/evidence/T-091-scratch/listbuild/listbuild-config.log, lines 3 to 257, Read tool, copied unchanged (the visible head and tail of the direct guards.sh run above are the same lines):
+
+GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+agent-team/evidence/T-016/negative-control.txt:62: file-url workspace path
+agent-team/evidence/T-018/negative-1-repeats-md.txt:75: file-url workspace path
+agent-team/evidence/T-018/negative-2-src-config.txt:75: file-url workspace path
+agent-team/evidence/T-023/negative-1-src-config.txt:24: file-url workspace path
+agent-team/evidence/T-023/negative-2-scripts-sh.txt:26: file-url workspace path
+agent-team/evidence/T-023/negative-3-index-html.txt:27: file-url workspace path
+agent-team/evidence/T-026/before-gap-scratch.txt:24: drive-path workspace path
+agent-team/evidence/T-026/negative-syntax-check-test.txt:37: drive-path workspace path
+agent-team/evidence/T-026/negative-syntax-check-test.txt:48: file-url workspace path
+agent-team/evidence/T-026/negative-syntax-check-test.txt:82: drive-path workspace path
+agent-team/evidence/T-026/scope-check.txt:56: drive-path workspace path
+agent-team/evidence/T-026/scope-check.txt:58: drive-path workspace path
+agent-team/evidence/T-026/scope-check.txt:60: drive-path workspace path
+agent-team/evidence/T-028/negative-1-no-startup-log.txt:88: file-url workspace path
+agent-team/evidence/T-028/negative-2-info-not-put-back.txt:66: file-url workspace path
+agent-team/evidence/T-028/scope-check.txt:45: drive-path workspace path
+agent-team/evidence/T-030/before-gaps.txt:136: file-url workspace path
+agent-team/evidence/T-030/before-gaps.txt:155: file-url workspace path
+agent-team/evidence/T-030/before-gaps.txt:176: file-url workspace path
+agent-team/evidence/T-030/before-gaps.txt:197: file-url workspace path
+agent-team/evidence/T-030/final-check.txt:53: drive-path workspace path
+agent-team/evidence/T-030/negative-timeout.txt:2: drive-path workspace path
+agent-team/evidence/T-030/scope-check.txt:125: drive-path workspace path
+agent-team/evidence/T-038/before-gaps.txt:21: drive-path workspace path
+agent-team/evidence/T-038/before-gaps.txt:22: drive-path workspace path
+agent-team/evidence/T-038/before-gaps.txt:23: drive-path workspace path
+agent-team/evidence/T-038/before-gaps.txt:24: drive-path workspace path
+agent-team/evidence/T-053/scratch-changes.txt:1: drive-path workspace path
+agent-team/evidence/T-053/screenshot-hashes.txt:2: drive-path workspace path
+agent-team/evidence/T-054/screenshot-hashes.txt:1: drive-path workspace path
+agent-team/evidence/T-055/before-code.txt:8: drive-path workspace path
+agent-team/evidence/T-055/code-diff.txt:11: drive-path workspace path
+agent-team/evidence/T-057/before.txt:4: drive-path workspace path
+agent-team/evidence/T-057/guards.txt:1: drive-path workspace path
+agent-team/evidence/T-057/scope.txt:1: drive-path workspace path
+agent-team/evidence/T-057/scratch-changes.txt:2: drive-path workspace path
+agent-team/evidence/T-057/scratch-changes.txt:3: drive-path workspace path
+agent-team/evidence/T-057/scratch-changes.txt:4: drive-path workspace path
+agent-team/evidence/T-057/scratch-changes.txt:55: drive-path workspace path
+agent-team/evidence/T-057/template-diff.txt:1: drive-path workspace path
+agent-team/evidence/T-058/after-rerun.txt:1: drive-path workspace path
+agent-team/evidence/T-058/after-rerun.txt:4: drive-path workspace path
+agent-team/evidence/T-058/after-rerun.txt:11: drive-path workspace path
+agent-team/evidence/T-058/after-rerun.txt:38: drive-path workspace path
+agent-team/evidence/T-058/before-check-ignore.txt:4: drive-path workspace path
+agent-team/evidence/T-058/before-check-ignore.txt:5: drive-path workspace path
+agent-team/evidence/T-058/before-check-ignore.txt:8: drive-path workspace path
+agent-team/evidence/T-058/before-check-ignore.txt:12: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:6: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:12: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:27: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:31: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:35: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:36: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:37: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:38: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:39: drive-path workspace path
+agent-team/evidence/T-058/live-remove.txt:40: drive-path workspace path
+agent-team/evidence/T-058/negative-undo.txt:6: drive-path workspace path
+agent-team/evidence/T-058/negative-undo.txt:26: drive-path workspace path
+agent-team/evidence/T-058/negative-undo.txt:30: drive-path workspace path
+agent-team/evidence/T-058/scope.txt:6: drive-path workspace path
+agent-team/evidence/T-058/scope.txt:14: drive-path workspace path
+agent-team/evidence/T-058/scope.txt:25: drive-path workspace path
+agent-team/evidence/T-058/scope.txt:32: drive-path workspace path
+agent-team/evidence/T-060/negative-controls.txt:47: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:97: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:99: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:100: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:117: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:119: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:120: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:137: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:139: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:140: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:157: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:159: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:160: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:165: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:166: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:183: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:185: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:186: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:203: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:205: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:206: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:223: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:225: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:226: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:243: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:245: file-url workspace path
+agent-team/evidence/T-060/negative-controls.txt:246: file-url workspace path
+agent-team/evidence/T-060/scope-check.txt:29: drive-path workspace path
+agent-team/evidence/T-063/fix1-featuremap-diff.txt:11: drive-path workspace path
+agent-team/evidence/T-065/probe-parallel-prompt.txt:4: drive-path workspace path
+agent-team/evidence/T-065/probe-parallel-prompt.txt:5: drive-path workspace path
+agent-team/evidence/T-065/probe-parallel-prompt.txt:8: drive-path workspace path
+agent-team/evidence/T-065/probe-parallel-prompt.txt:9: drive-path workspace path
+agent-team/evidence/T-065/probe-parallel-prompt.txt:10: drive-path workspace path
+agent-team/evidence/T-065/probe-prompt.txt:4: drive-path workspace path
+agent-team/evidence/T-065/probe-prompt.txt:5: drive-path workspace path
+agent-team/evidence/T-065/probe-prompt.txt:8: drive-path workspace path
+agent-team/evidence/T-065/probe-prompt.txt:9: drive-path workspace path
+agent-team/evidence/T-065/probe-prompt.txt:10: drive-path workspace path
+agent-team/evidence/T-067/after-attr.txt:4: drive-path workspace path
+agent-team/evidence/T-067/after-attr.txt:9: drive-path workspace path
+agent-team/evidence/T-067/after-attr.txt:14: drive-path workspace path
+agent-team/evidence/T-067/after-attr.txt:24: drive-path workspace path
+agent-team/evidence/T-067/after-attr.txt:28: drive-path workspace path
+agent-team/evidence/T-067/before-attr.txt:2: drive-path workspace path
+agent-team/evidence/T-067/before-attr.txt:4: drive-path workspace path
+agent-team/evidence/T-067/before-attr.txt:17: drive-path workspace path
+agent-team/evidence/T-067/before-attr.txt:22: drive-path workspace path
+agent-team/evidence/T-067/negative-undo.txt:5: drive-path workspace path
+agent-team/evidence/T-067/negative-undo.txt:22: drive-path workspace path
+agent-team/evidence/T-067/negative-undo.txt:26: drive-path workspace path
+agent-team/evidence/T-067/scope.txt:1: drive-path workspace path
+agent-team/evidence/T-069/precheck.txt:4: drive-path workspace path
+agent-team/evidence/T-069/precheck.txt:22: drive-path workspace path
+agent-team/evidence/T-069/scope-check.txt:3: drive-path workspace path
+agent-team/evidence/T-069/scope-check.txt:7: drive-path workspace path
+agent-team/evidence/T-069/scope-check.txt:10: drive-path workspace path
+agent-team/evidence/T-069/scope-check.txt:14: drive-path workspace path
+agent-team/evidence/T-069/scope-check.txt:23: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:3: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:11: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:73: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:82: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:135: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:142: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:194: drive-path workspace path
+agent-team/evidence/T-069/scratch-changes.txt:203: drive-path workspace path
+agent-team/evidence/T-069/screenshot-hashes.txt:1: drive-path workspace path
+agent-team/evidence/T-069/smoke-diff.txt:1: drive-path workspace path
+agent-team/evidence/T-069/smoke-diff.txt:18: drive-path workspace path
+agent-team/evidence/T-071/featuremap-diff.txt:13: drive-path workspace path
+agent-team/evidence/T-072/scope-check.txt:1: drive-path workspace path
+agent-team/evidence/T-072/scope-check.txt:27: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:2: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:3: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:16: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:121: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:130: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:145: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:146: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:147: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:148: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:149: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:150: drive-path workspace path
+agent-team/evidence/T-072/scratch-runs.txt:151: drive-path workspace path
+agent-team/evidence/T-072/self-check.txt:1: drive-path workspace path
+agent-team/evidence/T-073/negative-controls.txt:83: file-url workspace path
+agent-team/evidence/T-073/negative-controls.txt:178: file-url workspace path
+agent-team/evidence/T-073/negative-controls.txt:273: file-url workspace path
+agent-team/evidence/T-077/negative-fix1.txt:26: drive-path workspace path
+agent-team/evidence/T-077/negative-fix1.txt:29: drive-path workspace path
+agent-team/evidence/T-077/negative-fix1.txt:31: drive-path workspace path
+agent-team/evidence/T-077/negative-fix1.txt:42: drive-path workspace path
+agent-team/evidence/T-077/negative-fix1.txt:43: drive-path workspace path
+agent-team/evidence/T-077/negative-fix1.txt:89: drive-path workspace path
+agent-team/evidence/T-077/negative-fix1.txt:92: drive-path workspace path
+agent-team/evidence/T-077/negative-fix1.txt:93: drive-path workspace path
+agent-team/evidence/T-077/negative-fix2.txt:18: drive-path workspace path
+agent-team/evidence/T-077/negative-fix2.txt:24: drive-path workspace path
+agent-team/evidence/T-077/negative-fix2.txt:25: drive-path workspace path
+agent-team/evidence/T-077/negative-fix2.txt:53: drive-path workspace path
+agent-team/evidence/T-077/negative.txt:15: drive-path workspace path
+agent-team/evidence/T-077/negative.txt:52: file-url workspace path
+agent-team/evidence/T-077/negative.txt:100: file-url workspace path
+agent-team/evidence/T-077/negative.txt:154: file-url workspace path
+agent-team/evidence/T-078/scope-check.txt:22: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:1: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:4: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:8: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:126: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:129: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:130: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:131: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:132: drive-path workspace path
+agent-team/evidence/T-078/scratch-runs.txt:133: drive-path workspace path
+agent-team/evidence/T-079/after-probe.txt:3: drive-path workspace path
+agent-team/evidence/T-079/before-probe.txt:3: drive-path workspace path
+agent-team/evidence/T-079/precheck.txt:1: drive-path workspace path
+agent-team/evidence/T-079/precheck.txt:3: drive-path workspace path
+agent-team/evidence/T-079/precheck.txt:8: drive-path workspace path
+agent-team/evidence/T-079/precheck.txt:52: drive-path workspace path
+agent-team/evidence/T-079/precheck.txt:68: drive-path workspace path
+agent-team/evidence/T-079/scope-check.txt:3: drive-path workspace path
+agent-team/evidence/T-079/scope-check.txt:26: drive-path workspace path
+agent-team/evidence/T-079/scope-check.txt:29: drive-path workspace path
+agent-team/evidence/T-079/scratch-logs.txt:1: drive-path workspace path
+agent-team/evidence/T-079/scratch-logs.txt:45: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:1: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:4: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:11: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:14: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:39: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:41: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:87: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:91: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:100: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:154: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:156: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:171: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:190: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:193: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:194: drive-path workspace path
+agent-team/evidence/T-079/scratch-runs.txt:195: drive-path workspace path
+agent-team/evidence/T-079/test-run.txt:1: drive-path workspace path
+agent-team/evidence/T-079/test-run.txt:3: drive-path workspace path
+agent-team/evidence/T-080/probes.txt:14: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:2: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:3: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:62: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:133: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:134: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:135: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:136: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:137: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:138: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:139: drive-path workspace path
+agent-team/evidence/T-080/scratch-runs.txt:140: drive-path workspace path
+agent-team/evidence/T-081/featuremap-diff.txt:14: drive-path workspace path
+agent-team/evidence/T-081/scope.txt:111: drive-path workspace path
+agent-team/evidence/T-082/featuremap-diff.txt:13: drive-path workspace path
+agent-team/evidence/T-083/before.txt:14: drive-path workspace path
+agent-team/evidence/T-083/feature-map-line.txt:1: drive-path workspace path
+agent-team/evidence/T-083/negative.txt:283: file-url workspace path
+agent-team/evidence/T-083/negative.txt:284: file-url workspace path
+agent-team/evidence/T-083/negative.txt:566: file-url workspace path
+agent-team/evidence/T-083/negative.txt:567: file-url workspace path
+agent-team/evidence/T-083/negative.txt:845: file-url workspace path
+agent-team/evidence/T-083/negative.txt:846: file-url workspace path
+agent-team/evidence/T-083/negative.txt:1130: file-url workspace path
+agent-team/evidence/T-083/negative.txt:1131: file-url workspace path
+agent-team/evidence/T-083/negative.txt:1412: file-url workspace path
+agent-team/evidence/T-083/negative.txt:1566: file-url workspace path
+agent-team/evidence/T-083/negative.txt:1613: file-url workspace path
+agent-team/evidence/T-083/test-run.txt:249: drive-path workspace path
+agent-team/evidence/T-085/before.txt:28: drive-path workspace path
+agent-team/evidence/T-085/before.txt:30: drive-path workspace path
+agent-team/evidence/T-085/feature-map-line.txt:1: drive-path workspace path
+agent-team/evidence/T-085/negative-controls.txt:91: file-url workspace path
+agent-team/evidence/T-085/negative-controls.txt:143: file-url workspace path
+agent-team/evidence/T-085/negative-controls.txt:178: file-url workspace path
+agent-team/evidence/T-085/negative-controls.txt:226: file-url workspace path
+agent-team/evidence/T-085/negative-controls.txt:238: file-url workspace path
+agent-team/evidence/T-085/negative-controls.txt:273: file-url workspace path
+agent-team/evidence/T-085/probes.txt:4: drive-path workspace path
+agent-team/evidence/T-085/probes.txt:9: drive-path workspace path
+agent-team/evidence/T-085/scratch-changes.txt:9: drive-path workspace path
+agent-team/evidence/T-085/scratch-changes.txt:19: drive-path workspace path
+agent-team/evidence/T-085/scratch-runs.txt:5: drive-path workspace path
+FAIL guards
+
+Result: 253 finding lines in 78 distinct files, every one a .txt file under agent-team/evidence/ (T-016 to T-085); no other guard reported anything; no hit outside agent-team/evidence/. 78 is not more than 80, so the task continues. Those 78 paths, sorted, are KNOWN_WORKSPACE_FILES in the proposed checker. The file-by-file comparison with precheck.txt is in report.txt.

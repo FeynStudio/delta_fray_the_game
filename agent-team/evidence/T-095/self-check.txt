@@ -1,0 +1,9 @@
+Self-check of saved output, Grep tool over agent-team/evidence/T-095/ in <wt> after the final runs (results copied from the tool output).
+
+1. Pattern `Users|AppData|Temp|galaxy-smoke-[\/]`, count mode: 6 occurrences in each of the 11 verify.sh logs (before, before-nc1, before-nc3, after-nc1 to after-nc5, after, after-input, after-turns), 66 in total, none in any .txt or .md file. In content mode (run earlier on the same logs) every one is the word "Users" inside a unit-test title printed by node --test, for example "findHomePaths flags home for /Users/ at the line start" and "findHomePaths does not flag the word Users alone"; none is a path. No AppData, no Temp, and no galaxy-smoke- followed by a path separator anywhere.
+
+2. Pattern `C:[\/]|file:///[A-Za-z]:|pid|PID`, content mode: 3 hits, all in before-nc1/before-nc1-render.log lines 904, 909 and 910 (the Node stack trace of the unguarded close throw on BASE, holding the absolute worktree path). That log and before-nc3/before-nc3-render.log are left untracked and are not committed (Done-when 3); before-negative.txt copies their lines with the path written as <wt>. No process id in any file.
+
+3. The fixed stderr lines are saved unchanged in the committed logs: `smoke: browser close failed (ESCRATCH)` (after-nc1 line 904), `smoke: server close failed (ESCRATCH)` (after-nc2 line 904), and the verify.sh PASS, FAIL and RESULT lines in every log.
+
+4. `cd <wt> && ./scripts/guards.sh` exited 0 on caf6269, and every verify.sh run printed PASS guards (the home-path guard runs inside it over the committed tree).

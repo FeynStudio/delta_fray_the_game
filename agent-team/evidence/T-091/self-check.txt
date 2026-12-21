@@ -1,0 +1,14 @@
+Copied from the Grep tool output on 2026-12-18 (Done-when 7). <wt> is the task worktree. Run over <wt>/agent-team/evidence/T-091/ after scope-check.txt was written and before self-check.txt and handoff.md existed; handoff.md was checked the same way after it was written (result at the end).
+
+1. Workspace patterns of Coordinator choices, over the .txt files (glob *.[tT][xX][tT]), the scope of the new rule:
+pattern (?i)(file:[\\/]{2,}(?:[a-z]:|[a-z0-9_])|(?:^|[^A-Za-z0-9_])[A-Za-z]:[\\/]+[A-Za-z0-9_])
+No matches found
+
+2. The same two patterns over every file of the folder (no glob): the only matches are in agent-team/evidence/T-091/proposed/tests/home-paths.test.js, lines 15, 21-25, 40, 41, 43, 44 and 46-50. All are BASE lines of tests/home-paths.test.js, unchanged (the FLAGGED and CLEAN home-path fixtures, which join the account name from NAME). They are in a .js file, outside the new rule's scope, and the brief requires the existing tests to stay unchanged. Before the fix below, proposed-check.txt lines 4 and 5 quoted two of these BASE lines; they were rewritten in words, because they would have been workspace hits in a .txt file.
+
+3. Home-path patterns, temp-dir words and the account name, over every file of the folder. The pattern was the three home-path patterns of BASE scripts/home-paths.mjs (windows, drive-mount, home), plus the words AppData, \Temp\, /tmp/ and pid, plus this machine's account name (searched for, not written here, so this file does not hold it).
+Matches: agent-team/evidence/T-091/proposed/tests/home-paths.test.js lines 40 and 43 only, both on the word AppData. They are BASE CLEAN fixtures (the rows 'the placeholder <user>' and 'the placeholder %USERNAME%'), where AppData follows a placeholder; no account name, no temp path. The lines are not quoted here because each starts with a drive letter and a colon. No home-directory path, temp-dir path, user name or process id is in any evidence file of this task. (A first version of this file quoted the pattern and the two lines; a recheck with the Grep tool found that the quoted text named the account and held two drive-path hits, so it was rewritten in words before commit.)
+
+4. The current home-path guard (BASE scripts/home-paths.mjs) passes on the task branch: cd <wt> && ./scripts/guards.sh printed nothing (exit 0) at 1809a63, and the after verify.sh run printed PASS guards and PASS unit tests.
+
+5. handoff.md, after it was written, same patterns as 1 and 3 (Grep tool, path agent-team/evidence/T-091/handoff.md): No matches found (both).

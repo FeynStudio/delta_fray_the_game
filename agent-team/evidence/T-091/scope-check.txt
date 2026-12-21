@@ -1,0 +1,28 @@
+Copied from the tool output on 2026-12-18 (Done-when 8), run on the task branch at 1809a63, just before the last commits (which add only this file, self-check.txt, handoff.md and the after/ verify log under agent-team/evidence/T-091/). <wt> is the task worktree; BASE = 01e7bb4.
+
+git -C <wt> diff --stat 01e7bb4
+ agent-team/evidence/T-091/apply-steps.txt          |  18 +
+ agent-team/evidence/T-091/before-scratch.txt       | 301 +++++++
+ agent-team/evidence/T-091/before/before-config.log | 906 +++++++++++++++++++++
+ agent-team/evidence/T-091/before/config.json       |  11 +
+ agent-team/evidence/T-091/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-091/precheck.txt             | 121 +++
+ agent-team/evidence/T-091/probe-run.txt            |  32 +
+ agent-team/evidence/T-091/probes.probe.mjs         |  98 +++
+ agent-team/evidence/T-091/proposed-check.txt       |  56 ++
+ .../evidence/T-091/proposed/scripts/home-paths.mjs | 187 +++++
+ .../T-091/proposed/tests/home-paths.test.js        | 299 +++++++
+ agent-team/evidence/T-091/report.txt               |  65 ++
+ agent-team/evidence/T-091/scratch-logs.txt         | 130 +++
+ agent-team/evidence/T-091/scratch-runs.txt         | 290 +++++++
+ 14 files changed, 2517 insertions(+)
+Every file is under agent-team/evidence/T-091/.
+
+git -C <wt> diff --stat 01e7bb4 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md agent-team/tasks/
+(no output)
+
+Size, lines added over BASE:
+- proposed checker over BASE scripts/home-paths.mjs: 119 (git -C <scratch> diff --numstat in Done-when 5a: 119 added, 4 removed)
+- proposed test over BASE tests/home-paths.test.js: 104 (same numstat: 104 added, 4 removed)
+- probe agent-team/evidence/T-091/probes.probe.mjs: 98 (new file, from the diff --stat above)
+Total 119 + 104 + 98 = 321, not more than 360.

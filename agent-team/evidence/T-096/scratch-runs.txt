@@ -1,0 +1,64 @@
+Copied from tool output. Each output is pasted unchanged except that absolute paths are written as <wt>, <scratch> and <workspace> (the folder that holds product-a and .worktrees), and the progress lines of "Updating files" are cut to their last line.
+
+git worktree add --detach <scratch> 01e7bb4
+Preparing worktree (detached HEAD 01e7bb4)
+Updating files: 100% (4053/4053), done.
+HEAD is now at 01e7bb4 Merge branch 'master' of https://github.com/FeynStudio/delta_fray_the_game
+
+Write tool: agent-team/evidence/T-096/proposed/scripts/serve.mjs content written over <scratch>/scripts/serve.mjs (only there).
+
+git -C <scratch> diff --no-index scripts/serve.mjs <wt>/agent-team/evidence/T-096/proposed/scripts/serve.mjs
+(no output)
+
+cd <scratch> && ./scripts/verify.sh T-096-scratch --feature config --label applied
+commit: 01e7bb4  branch:   2026-12-20T03:04:14Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+"dirty: yes" is expected here: the scratch worktree holds the proposed scripts/serve.mjs uncommitted, which is the point of the run. The branch field is empty because the scratch worktree is detached.
+
+Unit-test counts from <scratch>/agent-team/evidence/T-096-scratch/applied/applied-config.log (Grep):
+ℹ tests 651
+ℹ suites 1
+ℹ pass 650
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+Same as the before run (report.txt): 651 tests, 650 pass, 1 skipped, 0 fail.
+
+tests/serve.test.js lines from the same log (Grep), run against the proposed file:
+✔ a: encoded separators %5C and %2F get 404 (266.0441ms)
+✔ b: case variants of secrets, dotfiles, index.html and src get 404 (101.0453ms)
+✔ c: 8.3 short names and any ~ get 404 (92.6955ms)
+✔ d: NTFS stream names and colons get 404 (87.3021ms)
+✔ e: trailing dots and spaces get 404 (149.3855ms)
+✔ f: folder links inside the root to secrets/ or outside the root get 404 (147.6074ms)
+✔ f: a file symlink src/env.js to .env gets 404 (87.5409ms)
+✔ g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets (93.3795ms)
+✔ h: dotfiles, secrets/, files outside the allow-list, control characters and device names get 404, a bad escape 400 (187.0186ms)
+✔ i: / and /index.html and JavaScript under src/ are served with their type (250.6789ms)
+✔ a server started on a folder link to the root serves the same files and refuses every kind (284.0884ms)
+✔ startServer rejects when the root cannot be resolved (2.09ms)
+
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+
+git worktree remove --force <scratch>
+(no output)
+
+git worktree list
+<workspace>/product-a                        01e7bb4 [master]
+<workspace>/.worktrees/product-a/bookkeeping 371e9b0 [bookkeeping/2026-12-18-3]
+<workspace>/.worktrees/product-a/T-091       f212da1 [task/T-091-workspace-paths]
+<workspace>/.worktrees/product-a/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<workspace>/.worktrees/product-a/T-095       65b0c2b [task/T-095-smoke-close-guard]
+<workspace>/.worktrees/product-a/T-096       b072acf [task/T-096-serve-own-start]
+
+The scratch worktree T-096-scratch is no longer listed.

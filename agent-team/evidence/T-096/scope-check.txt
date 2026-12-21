@@ -1,0 +1,29 @@
+Copied from tool output in <wt>, just before the last commit (HEAD 72c7851; the last commit adds only after/, scope-check.txt and handoff.md, all under agent-team/evidence/T-096/).
+
+git -C <wt> diff --stat 01e7bb4
+ agent-team/evidence/T-096/apply-steps.txt          |  25 +
+ agent-team/evidence/T-096/before/before-config.log | 906 +++++++++++++++++++++
+ agent-team/evidence/T-096/before/config.json       |  11 +
+ agent-team/evidence/T-096/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-096/own.probe.mjs            |  62 ++
+ agent-team/evidence/T-096/precheck.txt             |  20 +
+ agent-team/evidence/T-096/probe.txt                |  33 +
+ agent-team/evidence/T-096/proposed.diff            |  25 +
+ .../evidence/T-096/proposed/scripts/serve.mjs      |  88 ++
+ agent-team/evidence/T-096/report.txt               |  23 +
+ agent-team/evidence/T-096/scratch-runs.txt         |  64 ++
+ agent-team/evidence/T-096/scratch.diff             |  31 +
+ .../evidence/T-096/scratch/base-noassign.mjs       |  87 ++
+ .../evidence/T-096/scratch/proposed-noassign.mjs   |  87 ++
+ agent-team/evidence/T-096/self-check.txt           |  26 +
+ 15 files changed, 1491 insertions(+)
+
+git -C <wt> diff --stat 01e7bb4 -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ AGENTS.md package.json agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+(no output)
+
+git -C <wt> status --short
+?? agent-team/evidence/T-096/after/
+
+Reading: only files under agent-team/evidence/T-096/ differ from BASE. agent-team/tasks/T-096.md is not changed on this branch (see the Agent decision in handoff.md). Nothing under scripts/, tests/, src/, sim/, index.html, .claude/, .github/, AGENTS.md, package.json, FEATURE_MAP.md or BACKLOG.md changed. The ~400-line limit concerns code; the only code-shaped files are evidence (probe 62 lines, three serve copies), and 906 of the lines are verify.sh's own before log.
+
+Final path Grep on the tree (same search as self-check.txt item 2): the only hits are the six tests/home-paths.test.js test names in before/before-config.log and after/after-config.log (verify.sh logs, saved unchanged) and self-check.txt quoting the before-log ones. No absolute path, user name, temp dir or process id is saved.

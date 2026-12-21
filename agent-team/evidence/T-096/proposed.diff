@@ -1,0 +1,25 @@
+Copied from tool output in <wt> on BASE 01e7bb4.
+
+git -C <wt> diff --no-index scripts/serve.mjs agent-team/evidence/T-096/proposed/scripts/serve.mjs
+diff --git a/scripts/serve.mjs b/agent-team/evidence/T-096/proposed/scripts/serve.mjs
+index c1160d5..263f569 100644
+--- a/scripts/serve.mjs
++++ b/agent-team/evidence/T-096/proposed/scripts/serve.mjs
+@@ -36,7 +36,7 @@ async function realFile(base, path) {
+
+ export function startServer(root, port = 0, host = '127.0.0.1') {
+   const ready = realpath(resolve(root));
+-  let own;
++  let own = 'UNSET';
+   const server = createServer({ requireHostHeader: false }, async (req, res) => {
+     const sent = String(req.headers.host ?? '').toLowerCase();
+     if (sent !== `127.0.0.1:${own}` && sent !== `localhost:${own}`) {
+
+git -C <wt> diff --no-index --numstat scripts/serve.mjs agent-team/evidence/T-096/proposed/scripts/serve.mjs
+1	1	{scripts => agent-team/evidence/T-096/proposed/scripts}/serve.mjs
+
+Grep of agent-team/evidence/T-096/proposed/scripts/serve.mjs for \baddress\b|\blisten\b
+72:    server.listen(port, host, () => {
+73:      own = server.address().port;
+
+Same as BASE scripts/serve.mjs (precheck.txt): `listen` only on line 72, `address` only on line 73. Exactly one changed line, line 39: `let own;` becomes `let own = 'UNSET';`.
