@@ -82,4 +82,5 @@ for sm_fn in scoreShot stateShot phaseShot; do
   grep -qF 'withPage(browser,' <<< "$sm_body" && ! grep -q 'open' <<< "$sm_body" || smoke_fail "$sm_fn in scripts/smoke.mjs must open its page through withPage only"
 done
 node scripts/semgrepignore-check.mjs || FAIL=1
+node scripts/hidden-code.mjs || FAIL=1
 exit $FAIL
