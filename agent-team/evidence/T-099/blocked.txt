@@ -1,0 +1,19 @@
+Why T-099 stopped (Stop rule: "The Write tool cannot write a lone CR into a planted file: stop BLOCKED"), copied from tool output, 2026-12-20.
+
+Target: <scratch>/agent-team/evidence/T-099-probe/a.mjs. After each write, the Grep tool was run on that file with multiline on.
+
+1. Content with a raw CR typed between `export const probe = 1;` and `export const hidden = 2;`.
+   Grep `\r`, count: No matches found
+2. Content with the two characters backslash and r (`1;\rexport`).
+   Grep `\r[^\n]`, count: No matches found
+   Grep `\\r`, content: 1:export const probe = 1;\rexport const hidden = 2;   (written as the literal text, not a CR)
+3. Content with the escape `\u000d`.
+   Grep `u000d|\r`, content: 1:export const probe = 1;\u000dexport const hidden = 2;   (literal text)
+4. Content with a raw CR again, on its own between the two lines.
+   Grep `\r`, count: No matches found
+5. Edit tool, new_string with `\u000D` in place of the line break.
+   Grep `\r`, count: No matches found
+6. Control: content `export const probe = ' ';`.
+   Grep `\x{2028}`, count: a.mjs:1, Found 1 total occurrence across 1 file   (the escape gives a raw U+2028, as in T-079)
+
+So the Write and Edit tools here write U+2028 from an escape but never a lone CR (it is dropped or kept as literal text). index.html was not overwritten, since it would need the same lone CR.

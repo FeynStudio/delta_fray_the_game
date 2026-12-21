@@ -1,0 +1,17 @@
+Preconditions (Done-when 1), copied from tool output (git, Grep and Glob) in <wt>, 2026-12-20 night shift.
+
+BASE: c118d9b (origin/master after `git fetch origin`; `git worktree add <wt> -b task/T-099-hidden-code-evidence origin/master` printed "HEAD is now at c118d9b Merge pull request #129 from FeynStudio/task/T-098-no-comments-of")
+
+1. scripts/hidden-code.mjs exists on BASE (Read tool, 75 lines; exports findHidden, checkTree, report; TOPS = ['scripts', 'tests', 'src', 'sim'])
+2. tests/hidden-code.test.js exists on BASE (Read tool, 95 lines, 6 tests)
+3. Grep pattern `hidden-code` in scripts/guards.sh:
+85:node scripts/hidden-code.mjs || FAIL=1
+4. Grep pattern `checkTree walks|of this repo have no hidden code` in tests/hidden-code.test.js:
+54:test('checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else', () => {
+92:test('scripts/, tests/, src/ and sim/ of this repo have no hidden code', () => {
+   Both names are as the brief's Context gives them.
+5. Grep pattern `hidden-code` in .claude/settings.json:
+63:      "Edit(./scripts/hidden-code.mjs)", "Edit(./tests/hidden-code.test.js)"
+   So .claude/settings.json holds `Edit(./scripts/hidden-code.mjs)` (and the test file) on its deny list; the owner edits neither file in <wt>.
+
+T-079 is applied on BASE (FEATURE_MAP line 102: "added by the human from agent-team/evidence/T-079/apply-steps.txt as edff92a (route A)"). Not blocked.

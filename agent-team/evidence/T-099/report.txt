@@ -1,0 +1,25 @@
+Before run (Done-when 2), copied from tool output in <wt> on BASE c118d9b.
+
+$ cd <wt> && ./scripts/verify.sh T-099 --feature config --label before
+commit: c118d9b  branch: task/T-099-hidden-code-evidence  2026-12-21T03:18:20Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test counts, Grep of before/before-config.log (the log verify.sh wrote):
+894:ℹ tests 651
+895:ℹ suites 1
+896:ℹ pass 650
+897:ℹ fail 0
+898:ℹ cancelled 0
+899:ℹ skipped 1
+900:ℹ todo 0
+
+The hidden-code tests on BASE, same log:
+553:✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (34.2322ms)
+556:✔ scripts/, tests/, src/ and sim/ of this repo have no hidden code (43.6019ms)

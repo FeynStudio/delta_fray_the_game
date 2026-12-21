@@ -1,0 +1,15 @@
+Inventory (Done-when 3, second half), copied from tool output in <scratch> (detached at BASE c118d9b), 2026-12-20.
+The proposed walk with an empty FROZEN_EVIDENCE was written over <scratch>/scripts/hidden-code.mjs. The planted <scratch>/agent-team/evidence/T-099-probe/a.mjs held a raw U+2028 at this point, not a lone CR (the Write tool could not write a lone CR; see blocked.txt), and index.html was the BASE file.
+
+$ cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [hidden-code]: Use LF or CRLF line ends only (no lone CR, U+2028 or U+2029) and no HTML comment markers in .js, .mjs or .cjs files
+agent-team/evidence/T-071/repro.probe.mjs:48: html-open
+agent-team/evidence/T-071/repro.probe.mjs:48: html-close
+agent-team/evidence/T-099-probe/a.mjs:1: u2028
+
+Inventory without the planted file's line (2 entries, 1 file), now FROZEN_EVIDENCE in proposed/scripts/hidden-code.mjs:
+agent-team/evidence/T-071/repro.probe.mjs:48: html-open
+agent-team/evidence/T-071/repro.probe.mjs:48: html-close
+
+index.html on BASE: no hit (no index.html line above).
