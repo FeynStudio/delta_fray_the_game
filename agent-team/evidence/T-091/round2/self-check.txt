@@ -1,0 +1,25 @@
+Copied unchanged from the tool output (Grep tool), 2026-12-20, fix round 1 of T-091 Done-when F6. Path searched: <wt>/agent-team/evidence/T-091 with glob {round2/**,r2-before/**,apply-steps.txt,feature-map-line.txt} (this round's evidence folder, the r2-before verify.sh folder, and the two refreshed round 1 text files). Run before report.txt, handoff.md, scope-check.txt and the r2-after and r2-final logs were written; the final guards.sh and verify.sh runs on the task branch (r2-after, r2-final) cover those with the current checker's home-path rules, and the F5b clean run covered the F4 commit with the proposed rule.
+
+Workspace pattern file-url, Grep pattern (?i)file:[\\/]{2,}(?:[A-Za-z]:|[A-Za-z0-9_])
+No matches found
+
+Workspace pattern drive-path, Grep pattern (?:^|[^A-Za-z0-9_])[A-Za-z]:[\\/]+[A-Za-z0-9_]
+No matches found
+
+Home-path patterns windows, drive-mount and home, Grep pattern (?i)[A-Za-z]:[\\/]+users[\\/]+[A-Za-z0-9_]|(?i)/[A-Za-z]/users/[A-Za-z0-9_]|(?:^|[^A-Za-z0-9_.-])/(?:Users|home)/[A-Za-z0-9_]
+No matches found
+
+User name, temp-dir and process id words, Grep pattern (?i)<account name>|AppData|\\Temp\\|/tmp/|scratchpad|pid[ =:]  (the account name is written here as <account name>; the real search used the OS account name)
+No matches found
+
+Control that the glob selects files: Grep pattern a682013, same path and glob, output count
+apply-steps.txt:1
+feature-map-line.txt:1
+r2-before/r2-before-config.log:1
+round2/before-scratch.txt:6
+round2/precheck.txt:3
+round2/proposed-check.txt:2
+round2/scratch-reproduce-config.log:2
+(paths shortened to the part after <wt>/agent-team/evidence/T-091/; Found 16 total occurrences across 7 files)
+
+Result: no machine path, user name or process id in this round's evidence.
