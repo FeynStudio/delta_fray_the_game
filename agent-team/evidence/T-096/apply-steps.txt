@@ -1,0 +1,25 @@
+Left for the human
+
+Nothing is live until you copy the file in. Agents do not edit scripts/serve.mjs (it is Edit-denied in .claude/settings.json and in the CI step "Block changes to the checks").
+
+After both reviews (normal and security) approve and the task branch task/T-096-serve-own-start is merged, on a branch of your own cut from master, in product-a:
+
+git fetch origin
+git switch -c T-096-apply origin/master
+cp agent-team/evidence/T-096/proposed/scripts/serve.mjs scripts/serve.mjs
+git diff --stat
+./scripts/verify.sh T-096-applied --feature all
+./scripts/guards.sh
+
+Checks:
+- `git diff --stat` must list exactly scripts/serve.mjs with 1 line changed (1 insertion, 1 deletion: `let own;` becomes `let own = 'UNSET';`).
+- verify.sh must print RESULT: PASS and guards.sh must exit 0.
+
+Then:
+git add scripts/serve.mjs
+git commit -m "T-096: serve.mjs starts own at 'UNSET' so the Host check refuses every request until the port is stored"
+git push -u origin T-096-apply
+
+Open the pull request with the checks-change label and merge it with a merge commit when CI passes.
+
+If T-089 (the serve-address guard) lands first: this change touches neither the `address` line (73) nor the `listen` line (72) and adds neither word, so its pinned lines still match.

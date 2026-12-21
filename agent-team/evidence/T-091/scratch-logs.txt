@@ -1,0 +1,130 @@
+Copy (excerpt) of the four verify.sh logs written inside the scratch worktree <scratch>, read with the Read tool on 2026-12-18 before the scratch worktree was removed. Each excerpt keeps the lines exactly as they appear in the log, with their log line numbers, except that the absolute scratch path in stack lines is written as <scratch>. Lines left out are marked "[lines a-b not copied]"; they are the per-test lines of the other test files, Node stack frames, or lists already copied elsewhere (said each time).
+
+=== agent-team/evidence/T-091-scratch/listbuild/listbuild-config.log (Done-when 3b; 1437 lines) ===
+1	commit: 01e7bb4  branch:   2026-12-19T03:03:57Z
+2	dirty: yes
+[lines 3-256 not copied here: the guards output, copied in full in before-scratch.txt]
+257	FAIL guards
+258	PASS lint
+[lines 259-1147 not copied]
+1148	ℹ tests 651
+1149	ℹ suites 1
+1150	ℹ pass 649
+1151	ℹ fail 1
+1152	ℹ cancelled 0
+1153	ℹ skipped 1
+1154	ℹ todo 0
+1155	ℹ duration_ms 17101.498
+1156
+1157	✖ failing tests:
+1158
+1159	test at tests\home-paths.test.js:196:1
+1160	✖ no file in this repo holds a home-directory path (2906.4059ms)
+1161	  AssertionError [ERR_ASSERTION]: Replace the home-directory path with a placeholder such as <OS temp dir> or <user>; never commit an account name
+[lines 1162-1414 not copied: the same 253 file:line pairs as the guards output in before-scratch.txt, each followed by its kind without the word "workspace path"]
+1415
+1416	  253 !== 0
+1417
+1418	      at TestContext.<anonymous> (file:///<scratch>/tests/home-paths.test.js:198:10)
+[lines 1419-1431 not copied: Node stack frames and the assertion fields]
+1432	FAIL unit tests
+1433	PASS config: no magic numbers
+1434	PASS config: override honored
+1435	PASS config output
+1436	RESULT: FAIL
+(This run had the proposed checker with an empty list and BASE's old test file, so the old real-repo test failed on the 253 findings.)
+
+=== agent-team/evidence/T-091-scratch/clean/clean-config.log (Done-when 5b; 938 lines) ===
+1	commit: 01e7bb4  branch:   2026-12-19T03:10:42Z
+2	dirty: yes
+3	PASS guards
+4	PASS lint
+[lines 5-924 not copied]
+925	ℹ tests 682
+926	ℹ suites 1
+927	ℹ pass 681
+928	ℹ fail 0
+929	ℹ cancelled 0
+930	ℹ skipped 1
+931	ℹ todo 0
+932	ℹ duration_ms 16795.3391
+933	PASS unit tests
+934	PASS config: no magic numbers
+935	PASS config: override honored
+936	PASS config output
+937	RESULT: PASS
+
+=== agent-team/evidence/T-091-scratch/planted/planted-config.log (Done-when 5c; 966 lines) ===
+1	commit: 01e7bb4  branch:   2026-12-19T03:11:18Z
+2	dirty: yes
+3	GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+4	agent-team/evidence/T-999/planted.txt:1: file-url workspace path
+5	agent-team/evidence/T-999/planted.txt:2: drive-path workspace path
+6	FAIL guards
+[lines 7-624 not copied]
+625	✖ no file in this repo holds a home-directory path (1474.9685ms)
+[lines 626-927 not copied]
+928	ℹ tests 682
+929	ℹ suites 1
+930	ℹ pass 680
+931	ℹ fail 1
+932	ℹ cancelled 0
+933	ℹ skipped 1
+934	ℹ todo 0
+935	ℹ duration_ms 17501.0419
+936
+937	✖ failing tests:
+938
+939	test at tests\home-paths.test.js:196:1
+940	✖ no file in this repo holds a home-directory path (1474.9685ms)
+941	  AssertionError [ERR_ASSERTION]: Replace the home-directory path, or the workspace path in an agent-team/evidence/ .txt file, with a placeholder such as <OS temp dir>, <user> or <wt>; never commit an account name or a machine path
+942	  agent-team/evidence/T-999/planted.txt:1: file-url
+943	  agent-team/evidence/T-999/planted.txt:2: drive-path
+944
+945	  2 !== 0
+946
+947	      at TestContext.<anonymous> (file:///<scratch>/tests/home-paths.test.js:198:10)
+[lines 948-960 not copied: Node stack frames and the assertion fields]
+961	FAIL unit tests
+962	PASS config: no magic numbers
+963	PASS config: override honored
+964	PASS config output
+965	RESULT: FAIL
+(Lint passed: the lint step is node --check on src/, tests/ and scripts/ only.)
+
+=== agent-team/evidence/T-091-scratch/scope-negative/scope-negative-config.log (Done-when 5e; 1088 lines) ===
+1	commit: 01e7bb4  branch:   2026-12-19T03:12:24Z
+2	dirty: yes
+3	PASS guards
+4	PASS lint
+[lines 5-646 not copied]
+647	✖ inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case (1.8112ms)
+648	✖ checkTree reports workspace paths only in .txt files under agent-team/evidence/ (71.4607ms)
+649	✖ checkTree does not report a listed file and reports a case variant of it (24.6214ms)
+650	✖ checkTree gives the home kind once for a line with both a home and a workspace path (21.8891ms)
+651	✖ every listed file exists in this repo and still holds a workspace path (0.4742ms)
+652	✔ report prints the workspace message and one line per workspace finding (0.4149ms)
+653	✖ run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit (239.9445ms)
+[lines 654-924 not copied]
+925	ℹ tests 682
+926	ℹ suites 1
+927	ℹ pass 675
+928	ℹ fail 6
+929	ℹ cancelled 0
+930	ℹ skipped 1
+931	ℹ todo 0
+932	ℹ duration_ms 17251.0461
+933
+934	✖ failing tests:
+935
+936	test at tests\home-paths.test.js:251:1
+937	✖ inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case (1.8112ms)
+938	  AssertionError [ERR_ASSERTION]: agent-team/evidence/T-999/a.txt
+[lines 939-1082 not copied: the assertion diffs and Node stack frames of the six failing tests]
+1083	FAIL unit tests
+1084	PASS config: no magic numbers
+1085	PASS config: override honored
+1086	PASS config output
+1087	RESULT: FAIL
+
+The config.json files these runs wrote next to their logs were not copied (config output passed in every run).

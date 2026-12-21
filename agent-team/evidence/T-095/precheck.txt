@@ -1,0 +1,63 @@
+Copied from tool output (git worktree add, Grep tool and Read tool on scripts/smoke.mjs in <wt> at BASE), 2026-12-18 night shift.
+
+BASE: 01e7bb4 (origin/master after `git fetch origin`; `git worktree add ... -b task/T-095-smoke-close-guard origin/master` printed "HEAD is now at 01e7bb4 Merge branch 'master' of https://github.com/FeynStudio/delta_fray_the_game").
+
+Dependencies: T-061 Status: DONE and T-076 Status: DONE (brief Status lines in the bookkeeping worktree); both changes are on BASE:
+
+Grep `not removed \(|browser: \$\{plain|finally \{|await browser\?\.close|await server\?\.close` on scripts/smoke.mjs at BASE:
+578:  } finally {
+702:  process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
+708:} finally {
+709:  await browser?.close();
+710:  await server?.close();
+715:    process.stderr.write(`smoke: browser profile folder ${basename(profile)} not removed (${e.code})\n`);
+
+- T-061 removal line: line 715, inside the catch (line 713) of the try (line 711) in the top-level finally (line 708).
+- T-076 browser line (agent-team/evidence/T-076/feature-map-line.txt: "its first stdout line is `browser: <file name> <product>`"): line 702.
+
+fixedShot at BASE (lines 546-563):
+546	async function fixedShot(p, shots, suffix, wrong = () => null) {
+547	  const file = `${basename(out).replace(/\.json$/, '')}${suffix}.png`;
+548	  await p.eval(freezeLoopProbe);
+549	  const alpha = await p.eval(fixedClockProbe, FIXED_CLOCK_MS);
+550	  const before = await p.eval(drawnStateProbe);
+551	  const png = await p.screenshot();
+552	  const after = await p.eval(stateProbe);
+553	  const problems = [['before', before], ['after', after]].map(([when, s]) => {
+554	    const problem = wrong(s);
+555	    return problem && `${problem} ${when} the capture`;
+556	  });
+557	  problems.push(...await p.eval(blankCaptureProbe, png.toString('base64')).catch((e) => { throw new Error(`${file}: ${e.message}`); }));
+558	  if (JSON.stringify(before) !== JSON.stringify(after)) problems.push('the state changed during the capture');
+559	  if (before.clock !== FIXED_CLOCK_MS) problems.push(`wanted clock ${FIXED_CLOCK_MS}, got ${before.clock}`);
+560	  if (!(alpha >= MIN_PROTECTION_ALPHA)) problems.push(`protection alpha ${alpha} at clock ${FIXED_CLOCK_MS}, wanted at least ${MIN_PROTECTION_ALPHA}`);
+561	  if (problems.some(Boolean)) throw new Error(`${file}: ${problems.filter(Boolean).join('; ')}`);
+562	  shots.push({ suffix, png });
+563	}
+
+scoreShot at BASE (lines 586-596):
+586	async function scoreShot(browser, url, shots, suffix, size, scores) {
+587	  const problems = await withPage(browser, url, size, async (p) => {
+588	    await p.eval(freezeLoopProbe);
+589	    await p.eval(scoreSetupProbe, scores);
+590	    await p.eval(steadyProbe, GAUGE.power);
+591	    await fixedShot(p, shots, suffix, (s) => (JSON.stringify(s.scores) === JSON.stringify(scores) ? null
+592	      : `wanted scores ${JSON.stringify(scores)}, got ${JSON.stringify(s.scores)}`));
+593	    return p.eval(scorePixelsProbe, scores);
+594	  });
+595	  if (problems.length) throw new Error(`${basename(out).replace(/\.json$/, '')}${suffix}.png: ${problems.join('; ')}`);
+596	}
+
+Top-level finally at BASE (lines 708-717):
+708	} finally {
+709	  await browser?.close();
+710	  await server?.close();
+711	  try {
+712	    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+713	  } catch (e) {
+714	    code = 1;
+715	    process.stderr.write(`smoke: browser profile folder ${basename(profile)} not removed (${e.code})\n`);
+716	  }
+717	}
+
+Smoke-shape guard on BASE (scripts/guards.sh lines 69-83) also requires exactly one `.close().catch(` in scripts/smoke.mjs (the one in withPage), so the close guard cannot use the `await browser?.close().catch(...)` form; it uses try/catch.
