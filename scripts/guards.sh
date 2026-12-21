@@ -83,4 +83,12 @@ for sm_fn in scoreShot stateShot phaseShot; do
 done
 node scripts/semgrepignore-check.mjs || FAIL=1
 node scripts/hidden-code.mjs || FAIL=1
+sa=scripts/serve.mjs
+sa_want=$'server.listen(port, host, () => {\nown = server.address().port;'
+sa_got=$(grep -w -A1 'listen' "$sa" 2>/dev/null | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+if [ "$(grep -cw 'address' "$sa" 2>/dev/null)" != 1 ] || [ "$(grep -cw 'listen' "$sa" 2>/dev/null)" != 1 ] || [ "$sa_got" != "$sa_want" ]; then
+  echo "GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)"
+  grep -nwE 'address|listen' "$sa" 2>/dev/null | tr -d '\r'
+  FAIL=1
+fi
 exit $FAIL
