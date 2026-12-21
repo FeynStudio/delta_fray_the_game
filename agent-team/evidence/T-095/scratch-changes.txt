@@ -1,0 +1,43 @@
+Scratch edits to scripts/smoke.mjs, never committed; each was undone with `git -C <wt> checkout -- scripts/smoke.mjs` before the next. Hunks from `git -C <wt> diff -- scripts/smoke.mjs` (NC1 and NC2 copied from that output; NC3, NC4 and NC5 are the one added line shown in the same form). Line numbers are those of the file the edit was made on.
+
+NC1 (labels before-nc1 on BASE 01e7bb4, after-nc1 on caf6269; same hunk, line 155 in both):
+@@ -152,6 +152,7 @@ async function launchBrowser(exe, profile) {
+       }
+       if (existsSync(lockfile)) process.stderr.write('browser still holds its profile after 10s\n');
+       await Promise.race([exited, new Promise((r) => setTimeout(r, 5000))]);
++      throw Object.assign(new Error('scratch close failure'), { code: 'ESCRATCH' });
+     },
+   };
+ }
+
+NC2 (label after-nc2 on caf6269 only):
+@@ -698,6 +698,7 @@ try {
+   const exe = findBrowser();
+   if (!exe) throw new Error('No Chrome or Edge found; set CHROME_PATH to a Chromium-based browser');
+   server = await startServer(ROOT, 0);
++  const realClose = server.close; server = { ...server, close: async () => { await realClose(); throw Object.assign(new Error('scratch server failure'), { code: 'ESCRATCH' }); } };
+   browser = await launchBrowser(exe, profile);
+   const plain = (s) => String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
+   process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
+
+NC3 (labels before-nc3 on BASE, after-nc3 on caf6269):
+@@ -243,6 +243,7 @@ async function steadyProbe(power) {
+ }
+
+ async function fixedClockProbe(clock) {
++  throw new Error('scratch probe failure');
+   const { protectionAlpha } = await import('/src/render.js');
+   const g = window.__game;
+   g.setState({ ...g.getState(), clock });
+
+NC4 (label after-nc4 on caf6269):
+ function stateProbe() {
++  throw new Error('scratch probe failure');
+   return window.__game.getState();
+ }
+
+NC5 (label after-nc5 on caf6269):
+ async function scorePixelsProbe(scores) {
++  throw new Error('scratch probe failure');
+   const cfg = (await import('/src/config.js')).default;
+   const { COLORS } = await import('/src/render.js');
