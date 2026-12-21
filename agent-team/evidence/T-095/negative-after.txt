@@ -1,0 +1,45 @@
+Negative controls on the committed change caf6269, each with its own label and scratch edit (hunks in scratch-changes.txt), undone before the next. Lines copied unchanged from the committed logs after-nc1 to after-nc5 (Read and Grep tools); leftover lines in leftover-counts.txt.
+
+a. NC1, after-nc1/after-nc1-render.log lines 902-907:
+PASS unit tests
+browser: chrome.exe Chrome/158.0.8127.108
+smoke: browser close failed (ESCRATCH)
+FAIL render browser runs
+PASS render browser output
+RESULT: FAIL
+`smoke: browser close failed (ESCRATCH)` appears once; no stack trace line follows it. Glob after-nc1/*: render-smoke.json and the four screenshots exist; render-smoke.json holds the ten passing checks (PASS render browser output: it equals expected/render-smoke.json). "FAIL render browser runs" is smoke.mjs exiting 1 from code = 1. Leftover line after the run: 1 folder, the same as before the run (this run's profile was removed; see leftover-counts.txt for why the count is 1).
+
+b. NC2, after-nc2/after-nc2-render.log lines 902-907:
+PASS unit tests
+browser: chrome.exe Chrome/158.0.8127.108
+smoke: server close failed (ESCRATCH)
+FAIL render browser runs
+PASS render browser output
+RESULT: FAIL
+Once, no stack trace; Glob after-nc2/*.json: render-smoke.json exists with the ten passing checks. Leftover line unchanged.
+
+c. NC3, after-nc3/after-nc3-render.log lines 903-907:
+browser: chrome.exe Chrome/158.0.8127.108
+smoke render: render-smoke.png: page error: Error: scratch probe failure
+    at fixedClockProbe (<anonymous>:2:9)
+    at <anonymous>:7:3
+FAIL render browser runs
+RESULT: FAIL (line 925)
+
+d. NC4, after-nc4/after-nc4-render.log lines 903-907:
+browser: chrome.exe Chrome/158.0.8127.108
+smoke render: render-smoke.png: page error: Error: scratch probe failure
+    at stateProbe (<anonymous>:2:9)
+    at <anonymous>:4:3
+FAIL render browser runs
+RESULT: FAIL (line 925)
+
+e. NC5, after-nc5/after-nc5-render.log lines 903-907:
+browser: chrome.exe Chrome/158.0.8127.108
+smoke render: render-smoke-negative-score.png: page error: Error: scratch probe failure
+    at scorePixelsProbe (<anonymous>:2:9)
+    at <anonymous>:77:3
+FAIL render browser runs
+RESULT: FAIL (line 925)
+
+The two `at ... (<anonymous>...)` lines in c to e are the page's own stack inside e.message (the page error text from Runtime.evaluate, unchanged since BASE, also in before-nc3); they hold no path.

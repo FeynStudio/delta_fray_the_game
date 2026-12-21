@@ -1,0 +1,121 @@
+Copied from the tool output (git commands and the Grep tool) on 2026-12-18, worktree <wt>, branch task/T-091-workspace-paths cut from origin/master after git fetch origin. Absolute worktree paths in the output are written as <wt>; the Grep tool prints paths with backslashes, written here with forward slashes relative to <wt>/agent-team/evidence/.
+
+git -C <wt> rev-parse --short HEAD
+01e7bb4
+
+BASE = 01e7bb4
+
+Grep tool, path <wt>/scripts/guards.sh (Read tool, 85 lines):
+57: node scripts/home-paths.mjs || FAIL=1
+85: exit $FAIL   (the last line)
+The brief named line 51 and line 60; on BASE they are lines 57 and 85 (lines were added by T-072, T-075, T-078 and T-090 after the brief was written). The content is the same, so the precondition holds.
+
+Grep tool, pattern 'tests/home-paths.test.js execFileSync', path <wt>/tests/child-process.test.js:
+190:    'tests/home-paths.test.js execFileSync', 'tests/review-exclude.test.js spawnSync', 'tests/syntax-check.test.js execFileSync',
+(The brief named line 160; on BASE it is line 190.)
+
+git -C <wt> log --oneline -3 -- scripts/home-paths.mjs tests/home-paths.test.js
+ca46cb2 T-041: add the home-path checker and its tests, with before evidence
+
+Grep tool, path <wt>/agent-team/evidence, glob *.[tT][xX][tT] (.txt in any case), output_mode count.
+
+pattern (file-url): (?i)file:[\\/]{2,}(?:[a-z]:|[a-z0-9_])
+T-016/negative-control.txt:1
+T-018/negative-1-repeats-md.txt:1
+T-018/negative-2-src-config.txt:1
+T-023/negative-1-src-config.txt:1
+T-023/negative-2-scripts-sh.txt:1
+T-023/negative-3-index-html.txt:1
+T-026/negative-syntax-check-test.txt:1
+T-028/negative-1-no-startup-log.txt:1
+T-028/negative-2-info-not-put-back.txt:1
+T-030/before-gaps.txt:4
+T-060/negative-controls.txt:27
+T-073/negative-controls.txt:3
+T-077/negative.txt:3
+T-083/negative.txt:11
+T-085/negative-controls.txt:6
+Found 63 total occurrences across 15 files.
+
+pattern (drive-path): (?:^|[^A-Za-z0-9_])[A-Za-z]:[\\/]+[A-Za-z0-9_]
+T-016/negative-control.txt:1
+T-018/negative-1-repeats-md.txt:1
+T-018/negative-2-src-config.txt:1
+T-023/negative-1-src-config.txt:1
+T-023/negative-2-scripts-sh.txt:1
+T-023/negative-3-index-html.txt:1
+T-026/before-gap-scratch.txt:1
+T-026/negative-syntax-check-test.txt:3
+T-026/scope-check.txt:3
+T-028/negative-1-no-startup-log.txt:1
+T-028/negative-2-info-not-put-back.txt:1
+T-028/scope-check.txt:1
+T-030/before-gaps.txt:4
+T-030/final-check.txt:1
+T-030/negative-timeout.txt:1
+T-030/scope-check.txt:1
+T-038/before-gaps.txt:4
+T-053/scratch-changes.txt:1
+T-053/screenshot-hashes.txt:1
+T-054/screenshot-hashes.txt:1
+T-055/before-code.txt:1
+T-055/code-diff.txt:1
+T-057/before.txt:1
+T-057/guards.txt:1
+T-057/scope.txt:1
+T-057/scratch-changes.txt:4
+T-057/template-diff.txt:1
+T-058/after-rerun.txt:4
+T-058/before-check-ignore.txt:4
+T-058/live-remove.txt:10
+T-058/negative-undo.txt:3
+T-058/scope.txt:4
+T-060/negative-controls.txt:27
+T-060/scope-check.txt:1
+T-063/fix1-featuremap-diff.txt:1
+T-065/probe-parallel-prompt.txt:5
+T-065/probe-prompt.txt:5
+T-067/after-attr.txt:5
+T-067/before-attr.txt:4
+T-067/negative-undo.txt:3
+T-067/scope.txt:1
+T-069/precheck.txt:2
+T-069/scope-check.txt:5
+T-069/scratch-changes.txt:8
+T-069/screenshot-hashes.txt:1
+T-069/smoke-diff.txt:2
+T-071/featuremap-diff.txt:1
+T-072/scope-check.txt:2
+T-072/scratch-runs.txt:12
+T-072/self-check.txt:1
+T-073/negative-controls.txt:3
+T-077/negative-fix1.txt:8
+T-077/negative-fix2.txt:4
+T-077/negative.txt:4
+T-078/scope-check.txt:1
+T-078/scratch-runs.txt:9
+T-079/after-probe.txt:1
+T-079/before-probe.txt:1
+T-079/precheck.txt:5
+T-079/scope-check.txt:3
+T-079/scratch-logs.txt:2
+T-079/scratch-runs.txt:16
+T-079/test-run.txt:2
+T-080/probes.txt:1
+T-080/scratch-runs.txt:11
+T-081/featuremap-diff.txt:1
+T-081/scope.txt:1
+T-082/featuremap-diff.txt:1
+T-083/before.txt:1
+T-083/feature-map-line.txt:1
+T-083/negative.txt:11
+T-083/test-run.txt:1
+T-085/before.txt:2
+T-085/feature-map-line.txt:1
+T-085/negative-controls.txt:6
+T-085/probes.txt:2
+T-085/scratch-changes.txt:2
+T-085/scratch-runs.txt:1
+Found 253 total occurrences across 78 files.
+
+Summary: every file of the file-url list is also in the drive-path list, so the union is 78 files (T-016 to T-085). The Grep tool's count mode counts matching lines. The coordinator expected 53 files and 155 matches on 2026-12-11; the difference is evidence merged after that date (T-079 to T-085 and others). 78 is under the stop limit of 80.

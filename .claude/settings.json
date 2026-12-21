@@ -59,7 +59,8 @@
       "Bash(git -C *../*)", "Edit(./tests/brief-approval.test.js)", "Edit(./.claude/hooks/**)",
       "Edit(./.semgrepignore)", "Edit(./scripts/semgrepignore-check.mjs)", "Edit(./tests/semgrepignore-check.test.js)",
       "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)",
-      "Edit(./scripts/evidence-deletes.mjs)", "Edit(./tests/evidence-deletes.test.js)"
+      "Edit(./scripts/evidence-deletes.mjs)", "Edit(./tests/evidence-deletes.test.js)",
+      "Edit(./scripts/hidden-code.mjs)", "Edit(./tests/hidden-code.test.js)"
     ]
   }
 }
