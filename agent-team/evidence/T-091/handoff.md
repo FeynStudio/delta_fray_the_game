@@ -1,0 +1,49 @@
+# T-091 handoff (owner, 2026-12-18 night shift)
+
+- Status: DONE
+- What changed (all under agent-team/evidence/T-091/; no file outside it):
+  - proposed/scripts/home-paths.mjs: full replacement for scripts/home-paths.mjs (route A, the human copies it in). Adds findWorkspacePaths (kinds file-url and drive-path), inWorkspaceScope (.txt under agent-team/evidence/, any case), KNOWN_WORKSPACE_FILES (78 frozen files), WORKSPACE_MESSAGE, and a widened report. findHomePaths, PATTERNS, MESSAGE and the walk are unchanged. 119 lines added, 4 removed.
+  - proposed/tests/home-paths.test.js: full replacement for tests/home-paths.test.js. Every BASE test is unchanged. Changed BASE lines: the imports (lines 3, 5 and 8) and the real-repo assertion message (line 198). Adds 31 tests with the brief's names. Still exactly one execFileSync call, in runCopy. 104 lines added, 4 removed.
+  - probes.probe.mjs: P1 to P5 probe, 98 lines, comment-free.
+  - precheck.txt, before/, before-scratch.txt, proposed-check.txt, scratch-runs.txt, scratch-logs.txt, probe-run.txt, report.txt, feature-map-line.txt, apply-steps.txt, scope-check.txt, self-check.txt, after/, final/ and this file.
+- Evidence: BASE 01e7bb4 (origin/master at cut). Latest code commit: 01e7bb4 (BASE itself). No commit on the branch touches a path outside agent-team/. The branch commits (c809a91, 1809a63, a86610e and the handoff commit) touch agent-team/evidence/T-091/ only.
+  - Before, on 01e7bb4: verify --feature config gave dirty: no, RESULT: PASS, tests 651, pass 650, fail 0, skipped 1 (before/before-config.log). In the scratch worktree, guards.sh exited 0 with a planted file address and drive path in an evidence .txt file. That is the gap (before-scratch.txt).
+  - Frozen list: the proposed checker with an empty list reported 253 lines in 78 .txt files under agent-team/evidence/ (T-016 to T-085). This matches the Grep tool file by file and count by count (precheck.txt, report.txt). 78 is under the limit of 80. No hit was outside agent-team/evidence/.
+  - Scratch proof (scratch-runs.txt, scratch-logs.txt):
+    - Clean: node --test gave 76/76. guards.sh was silent. verify clean gave RESULT: PASS with tests 682 (651 + 31).
+    - Planted: guards.sh exited 1 and printed exactly WORKSPACE_MESSAGE plus planted.txt:1 file-url and planted.txt:2 drive-path. verify planted gave FAIL guards, FAIL unit tests and RESULT: FAIL. The same lines in .log and .md files gave no finding.
+    - A new hit in a listed file passes.
+    - Scope negative control: 6 tests fail, including both required names.
+    - Exactness negative control: 'every listed file exists in this repo and still holds a workspace path' fails.
+  - After, on 1809a63: verify --feature config gave dirty: no, RESULT: PASS, tests 651, pass 650, skipped 1 (after/after-config.log). guards.sh exited 0.
+  - Rerun on a86610e: verify gave dirty: no, RESULT: PASS (final/final-config.log). guards.sh exited 0. The handoff commit after it adds only this file and that log.
+- Owner choices:
+  - firstKind takes the pattern list as a second argument, defaulting to PATTERNS, so findWorkspacePaths reuses it. findHomePaths is byte-for-byte unchanged.
+  - Workspace findings are merged per file through a small hitsInFile helper. The output order is file, then line.
+  - The real-repo test message was widened to mention workspace paths, as the brief allows.
+- Deviations (details in report.txt):
+  - The guards.sh and child-process.test.js line numbers differ from the brief: 57/85/190 instead of 51/60/160. The content is the same.
+  - The Bash tool cut the middle of two long outputs, so two extra scratch verify.sh runs were used to capture the full lists (labels listbuild and scope-negative).
+  - planted.txt was emptied again after 5c so that 5e and 5f could pass.
+  - 5d case-variant copy: not possible on this OS, because the upper-case name opens the same file.
+  - Done-when 7: the clean scratch run did not hold this task's evidence. The self-check Grep covers it instead.
+  - proposed-check.txt describes two BASE test lines in words rather than quoting them, because quoted they would be workspace hits in a .txt file.
+- Known limits (also in feature-map-line.txt):
+  - Only .txt files under agent-team/evidence/ are checked for workspace paths. Not checked: .log, .md, .json and .mjs files there (verify.sh logs hold Node stack traces with file addresses, see BACKLOG line 202), and every file outside agent-team/evidence/.
+  - New hits added to one of the 78 listed files pass.
+  - The Git Bash /c/... form, UNC paths, relative paths and paths split over lines are not checked.
+  - URL-encoded paths: a drive path written with %3A and %5C is not reported (P1). A file address with %3A is reported.
+  - A root file whose name encodes its folders with %2F, and a folder named evidence%5C..., are out of scope (P1).
+  - File names ending in "." or " " after .txt are out of scope (P2).
+  - NTFS alternate data streams are not read (P4).
+  - File symlinks and folder junctions are not followed, so the target path stored in a committed link is not checked (P5).
+  - Probes ran on Windows only.
+- Not verified:
+  - The new rule is not live until the human copies both proposed files in (apply-steps.txt). Until then guards.sh on master runs BASE's checker.
+  - The run with the files in place in the main checkout (node scripts/home-paths.mjs, guards.sh, verify.sh T-091-applied --feature all) was not done by the owner. Only the scratch run with --feature config was done.
+  - Evidence .txt files merged after BASE 01e7bb4 with absolute paths would fail on day one. The day-one check in apply-steps.txt covers this.
+  - Linux and macOS were not run.
+- Follow-ups:
+  - Once BACKLOG line 202 (repo-relative stack-trace paths in verify.sh) is applied, widen the workspace-path scope to .log and .md files under agent-team/evidence/ with their own frozen list (the coordinator's recommendation in the brief).
+  - Consider checking the target text of committed symlinks under agent-team/evidence/ (P5).
+  - Consider decoding %3A, %5C and %2F before matching, or flagging encoded names in evidence (P1).
