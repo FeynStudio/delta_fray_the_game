@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { checkTree, report } from '../scripts/child-process.mjs';
+import { FROZEN_EVIDENCE, checkTree, report } from '../scripts/child-process.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = 'scripts/child-process.mjs';
@@ -30,7 +30,7 @@ function withTree(files, run) {
   }
 }
 
-const lines = (root) => checkTree(root).findings.map((f) => `${f.file}:${f.line}: ${f.rule}`);
+const lines = (root, frozen) => checkTree(root, frozen).findings.map((f) => `${f.file}:${f.line}: ${f.rule}`);
 const found = (files) => withTree(files, lines);
 
 const CLEAN = [
@@ -106,12 +106,17 @@ test('checkTree flags every name in the system tool list given by bare name', ()
   assert.deepEqual(found(files), tools.map((tool) => `tests/${tool}.js:2: system`).sort());
 });
 
-test('checkTree walks scripts/ and tests/ at any depth for .js, .mjs and .cjs in any case, and nothing else', () => {
+test('checkTree walks scripts/, tests/ and agent-team/evidence/ at any depth for .js, .mjs and .cjs in any case, and nothing else', () => {
   const body = BAD['tests/a.js'];
   assert.deepEqual(found({
     'scripts/a/b/c.mjs': body, 'tests/x.cjs': body, 'tests/Y.MJS': body,
     'tests/node_modules/p/x.js': body, 'src/x.js': body, 'sim/x.js': body, 'agent-team/evidence/x.js': body,
-  }), ['scripts/a/b/c.mjs:2: ' + SH, 'tests/Y.MJS:2: ' + SH, 'tests/x.cjs:2: ' + SH]);
+    'agent-team/evidence/T-900/a.mjs': body, 'agent-team/x.mjs': body, 'agent-team/evidence/T-900/a.txt': body,
+    'agent-team/evidence/node_modules/p/x.js': body,
+  }), [
+    'agent-team/evidence/T-900/a.mjs:2: ' + SH, 'agent-team/evidence/x.js:2: ' + SH,
+    'scripts/a/b/c.mjs:2: ' + SH, 'tests/Y.MJS:2: ' + SH, 'tests/x.cjs:2: ' + SH,
+  ]);
 });
 
 test('checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type', () => {
@@ -136,6 +141,23 @@ test('checkTree reports a junction under tests/ as a link and does not follow it
       assert.deepEqual(lines(root), ['tests/linked:0: link']);
     });
   });
+});
+
+test('checkTree reports a link under agent-team/evidence/ and does not follow it', () => {
+  withTree(BAD, (outside) => {
+    withTree({ 'agent-team/evidence/T-900/ok.js': 'const a = 1;\n' }, (root) => {
+      symlinkSync(join(outside, 'tests'), join(root, 'agent-team', 'evidence', 'linked'), 'junction');
+      assert.deepEqual(lines(root), ['agent-team/evidence/linked:0: link']);
+    });
+  });
+});
+
+test('checkTree drops only the exact frozen evidence findings', () => {
+  const file = 'agent-team/evidence/T-900/a.mjs';
+  const frozen = [file + ':2: ' + SH, 'tests/a.js:2: ' + SH];
+  assert.deepEqual(withTree({ [file]: BAD['tests/a.js'] }, (root) => lines(root, frozen)), []);
+  assert.deepEqual(withTree({ [file]: '\n' + BAD['tests/a.js'] }, (root) => lines(root, frozen)), [file + ':3: ' + SH]);
+  assert.deepEqual(withTree(BAD, (root) => lines(root, frozen)), ['tests/a.js:2: ' + SH]);
 });
 
 test('checkTree reports a file symlink under tests/ as a link and does not follow it', (t) => {
@@ -179,14 +201,27 @@ test('run directly, the checker is silent with exit 0 on a clean tree and prints
   });
 });
 
+const inCode = (f) => f.file.startsWith('scripts/') || f.file.startsWith('tests/');
+
 test('every child_process call in scripts/ and tests/ of this repo follows the rules', () => {
   const { calls, findings } = checkTree(ROOT);
-  const listed = findings.map((f) => `${f.file}:${f.line}: ${f.rule}`);
+  const listed = findings.filter(inCode).map((f) => `${f.file}:${f.line}: ${f.rule}`);
   assert.equal(listed.length, 0, [MESSAGE, ...listed].join('\n'));
-  assert.notEqual(calls.length, 0, 'the checker found no child_process call at all');
-  assert.deepEqual(calls.map((c) => `${c.file} ${c.name}`), [
+  assert.notEqual(calls.filter(inCode).length, 0, 'the checker found no child_process call at all');
+  assert.deepEqual(calls.filter(inCode).map((c) => `${c.file} ${c.name}`), [
     'scripts/count-leftovers.mjs execFileSync', 'scripts/handoff-check.mjs execFileSync', 'scripts/smoke.mjs spawn', 'tests/child-process.test.js execFileSync',
     'tests/conflict-markers.test.js execFileSync', 'tests/count-leftovers.test.js execFileSync','tests/handoff-check.test.js execFile',
     'tests/home-paths.test.js execFileSync', 'tests/review-exclude.test.js spawnSync', 'tests/syntax-check.test.js execFileSync',
   ]);
+});
+
+test('agent-team/evidence/ of this repo has no child-process finding outside the frozen list', () => {
+  const listed = lines(ROOT).filter((entry) => entry.startsWith('agent-team/evidence/'));
+  assert.deepEqual(listed, [], [MESSAGE, ...listed].join('\n'));
+});
+
+test('every frozen evidence finding is still found', () => {
+  const all = lines(ROOT, []);
+  assert.notEqual(FROZEN_EVIDENCE.length, 0);
+  assert.deepEqual(FROZEN_EVIDENCE.filter((entry) => !all.includes(entry)), []);
 });

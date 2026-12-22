@@ -15,6 +15,8 @@ const HTML_CLOSE = '--' + '>';
 const WORD = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$';
 const BLANK = ' \t\r\n\f\v';
 const REGEX_AFTER_WORD = ['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await'];
+const MARKERS = ['`', '\'', '"', BLOCK_OPEN, LINE_OPEN];
+const AMBIGUOUS = 'ambiguous / after of: rename the variable or add brackets';
 const KINDS = { '.js': 'js', '.mjs': 'js', '.sh': 'sh', '.html': 'html' };
 const CODE_DIRS = [
   { dir: 'src', exts: ['.js', '.mjs'] },
@@ -42,6 +44,11 @@ const afterDot = (text, at) => {
   let j = at - 1;
   while (j >= 0 && BLANK.includes(text[j])) j -= 1;
   return text[j] === '.' && text[j - 1] !== '.';
+};
+const prevEnd = (text, at) => {
+  let j = at - 1;
+  while (j >= 0 && BLANK.includes(text[j])) j -= 1;
+  return j + 1;
 };
 
 function skipQuoted(text, start) {
@@ -75,6 +82,7 @@ function findJs(text) {
   const found = [];
   const stack = [];
   let regexNext = true;
+  let ofEnd = -1;
   let i = 0;
   const report = (start, end) => found.push({ line: lineOf(text, start), text: firstLine(text.slice(start, end)) });
   const template = (from) => {
@@ -105,8 +113,11 @@ function findJs(text) {
       report(i, end);
       i = end;
     } else if (ch === SLASH) {
-      i = regexNext ? skipRegex(text, i) : i + 1;
-      regexNext = !regexNext;
+      const end = regexNext ? skipRegex(text, i) : i + 1;
+      const ambiguous = regexNext && ofEnd === prevEnd(text, i) && MARKERS.some((m) => text.slice(i, lineEnd(text, i)).includes(m));
+      if (ambiguous) found.push({ line: lineOf(text, i), text: AMBIGUOUS });
+      i = ambiguous ? i + 1 : end;
+      regexNext = ambiguous || !regexNext;
     } else if (ch === '\'' || ch === '"') {
       i = skipQuoted(text, i);
       regexNext = false;
@@ -115,6 +126,7 @@ function findJs(text) {
       let end = i;
       while (isWord(text[end])) end += 1;
       regexNext = !afterDot(text, i) && REGEX_AFTER_WORD.includes(text.slice(i, end));
+      if (regexNext && text.slice(i, end) === 'of') ofEnd = end;
       i = end;
     } else if (ch === '{') {
       stack.push('brace');

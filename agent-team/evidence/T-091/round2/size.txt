@@ -1,0 +1,7 @@
+Copied unchanged from the tool output (Bash tool), 2026-12-20, fix round 1 of T-091 Done-when F5a and F8. <after> is the scratch worktree T-091-r2-after at 987ea20 with both refreshed proposed files written over the real paths.
+
+git -C <after> diff --numstat
+122	4	scripts/home-paths.mjs
+104	4	tests/home-paths.test.js
+
+Size total (Done-when F8): checker 122 added + test 104 added + probe 98 lines (agent-team/evidence/T-091/probes.probe.mjs, unchanged since round 1) = 324, which is 360 or fewer.
