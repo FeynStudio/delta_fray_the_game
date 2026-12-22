@@ -1,0 +1,24 @@
+Copied unchanged from the tool output (Bash and Grep tools), 2026-12-20, fix round 1 of T-091 Done-when F4. <wt> is the task worktree T-091-r2; BASE a682013.
+
+git -C <wt> diff a682013 -- agent-team/evidence/T-091/proposed/
+diff --git a/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs b/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+index f147cbd..66668d0 100644
+--- a/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
++++ b/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+@@ -102,6 +102,9 @@ export const KNOWN_WORKSPACE_FILES = [
+   'agent-team/evidence/T-085/probes.txt',
+   'agent-team/evidence/T-085/scratch-changes.txt',
+   'agent-team/evidence/T-085/scratch-runs.txt',
++  'agent-team/evidence/T-089/self-check.txt',
++  'agent-team/evidence/T-097/feature-map-line.txt',
++  'agent-team/evidence/T-097/precheck.txt',
+ ];
+
+ function firstKind(line, patterns = PATTERNS) {
+
+Result: only three added list lines; nothing removed; the proposed test is unchanged (F1 found no pin).
+
+Grep tool, pattern "//|/\*", file <wt>/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+No matches found
+
+Sort order (JavaScript default string order, by reading the list): the last old entry 'agent-team/evidence/T-085/scratch-runs.txt' sorts before 'agent-team/evidence/T-089/self-check.txt' (T-085 before T-089), which sorts before 'agent-team/evidence/T-097/feature-map-line.txt' (T-089 before T-097), which sorts before 'agent-team/evidence/T-097/precheck.txt' (f before p). No entry appears twice. The list now holds 81 entries (78 + 3). The test 'every listed file exists in this repo and still holds a workspace path' checks sorted and no duplicates at run time; its result is in scratch-runs.txt (F5b).

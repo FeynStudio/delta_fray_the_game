@@ -1,0 +1,101 @@
+Copied unchanged from the tool output (Bash, Read and Write tools), 2026-12-20, fix round 1 of T-091 Done-when F3. <before> is the detached scratch worktree T-091-r2-before at BASE a682013. The round 1 proposed files (as merged at 57de204, unchanged on BASE) were written with Read and Write over <before>/scripts/home-paths.mjs and <before>/tests/home-paths.test.js.
+
+F3a
+git worktree add --detach <before> a682013
+Preparing worktree (detached HEAD a682013)
+HEAD is now at a682013 Merge pull request #133 from FeynStudio/checks/T-096-apply
+
+git -C <before> diff --numstat
+119	4	scripts/home-paths.mjs
+104	4	tests/home-paths.test.js
+
+Extra check (not required by the brief), that the Write copies equal the proposed files:
+git -C <before> diff --no-index --stat scripts/home-paths.mjs agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+(no output)
+git -C <before> diff --no-index --stat tests/home-paths.test.js agent-team/evidence/T-091/proposed/tests/home-paths.test.js
+(no output)
+
+F3b
+cd <before> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+agent-team/evidence/T-089/self-check.txt:20: drive-path workspace path
+agent-team/evidence/T-097/feature-map-line.txt:1: drive-path workspace path
+agent-team/evidence/T-097/precheck.txt:25: drive-path workspace path
+
+Result: exactly WORKSPACE_MESSAGE and the three lines named in the brief; no other guard reported anything. No hit outside agent-team/evidence/.
+
+F3c
+node --test <before>/tests/home-paths.test.js
+(75 passing test lines omitted here; every one is a check mark; the full per-test list of the same file is in scratch-reproduce-config.log lines 585-660)
+✖ no file in this repo holds a home-directory path (549.2044ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1008.4722
+
+✖ failing tests:
+
+test at ..\T-091-r2-before\tests\home-paths.test.js:196:1
+✖ no file in this repo holds a home-directory path (549.2044ms)
+  AssertionError [ERR_ASSERTION]: Replace the home-directory path, or the workspace path in an agent-team/evidence/ .txt file, with a placeholder such as <OS temp dir>, <user> or <wt>; never commit an account name or a machine path
+  agent-team/evidence/T-089/self-check.txt:20: drive-path
+  agent-team/evidence/T-097/feature-map-line.txt:1: drive-path
+  agent-team/evidence/T-097/precheck.txt:25: drive-path
+
+  3 !== 0
+
+      at TestContext.<anonymous> (file:///<before>/tests/home-paths.test.js:198:10)
+  (stack frames inside node:internal omitted)
+    actual: 3,
+    expected: 0,
+
+Result: exactly one failing test, "no file in this repo holds a home-directory path" (actual 3, expected 0). The test 'every listed file exists in this repo and still holds a workspace path' passed, so every one of the 78 old entries still exists and still holds a hit on BASE.
+
+cd <before> && ./scripts/verify.sh T-091-scratch --feature config --label r2-reproduce
+commit: a682013  branch:   2026-12-21T04:37:08Z
+dirty: yes
+FAIL guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+
+Grep tool, pattern "✖|ℹ (tests|pass|fail|skipped)", over <before>/agent-team/evidence/T-091-scratch/r2-reproduce/r2-reproduce-config.log
+628:✖ no file in this repo holds a home-directory path (1292.6513ms)
+931:ℹ tests 682
+933:ℹ pass 676
+934:ℹ fail 1
+936:ℹ skipped 5
+940:✖ failing tests:
+943:✖ no file in this repo holds a home-directory path (1292.6513ms)
+
+Result: the log's only failing test is "no file in this repo holds a home-directory path". dirty: yes is expected in a scratch worktree holding the two overwritten files.
+
+F3d
+The log was copied with Read and Write into round2/scratch-reproduce-config.log (first line says it is a copy and from where; the one absolute path, in a stack frame, replaced by <before>).
+
+git -C <before> status --short
+ M scripts/home-paths.mjs
+ M tests/home-paths.test.js
+?? agent-team/evidence/T-091-scratch/
+
+git worktree remove --force <before>
+(no output)
+
+git worktree list
+<workspace>/product-a                        dad867e [checks/T-098-apply]
+<workspace>/.worktrees/product-a/bookkeeping eeb3395 [bookkeeping/2026-12-20-2]
+<workspace>/.worktrees/product-a/T-089       a97950f [task/T-089-serve-address-guard]
+<wt>    a682013 [task/T-091-frozen-refresh]
+<workspace>/.worktrees/product-a/T-092       18eecc0 [task/T-092-dirty-template]
+<workspace>/.worktrees/product-a/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<workspace>/.worktrees/product-a/T-099       d4605cf [task/T-099-hidden-code-evidence]
+
+Result: T-091-r2-before is no longer listed.
