@@ -24,4 +24,24 @@ skipped 1
 
 Proposed file: agent-team/evidence/T-103/proposed/scripts/guards.sh, 5 lines added after BASE line 83 (`done`), 0 deleted; see proposed.diff.
 Scratch proof: scratch-runs.txt. Copy of the scratch verify log: scratch-clean-config-copy.txt.
-After run: see after/after-config.log (written by verify.sh) and the line added below once it has run.
+After run, on commit 1ee8b5b (the evidence commit; no code file changed since BASE) in <wt>:
+cd <wt> && ./scripts/verify.sh T-103 --feature config --label after
+commit: 1ee8b5b  branch: task/T-103-smoke-flag-guard  2026-12-22T03:34:10Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Full log: agent-team/evidence/T-103/after/after-config.log (written by verify.sh).
+Unit-test counts (lines 905-911): tests 662, pass 661, fail 0, skipped 1 (same as before; the skip is the handoff check test, line 554, "handoff not filled in", because the owner does not edit the brief's Handoff).
+
+cd <wt> && ./scripts/guards.sh
+(no output, exit 0)
+
+Latest code commit, from git -C <wt> log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"
+c9b9881
+(a master commit; this branch adds no code file)
