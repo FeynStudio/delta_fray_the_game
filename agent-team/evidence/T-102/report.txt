@@ -1,0 +1,27 @@
+T-102 report. Numbers are read from the saved outputs named on each line.
+
+Done-when 2, before (BASE 5e88336, nothing changed; before/before-config.log):
+dirty: no, RESULT: PASS. Unit tests: tests 662, pass 661, fail 0, skipped 1 (the skipped test is the handoff check, "# handoff not filled in").
+
+Done-when 4d, clean scratch run (both proposed files in place; scratch-clean/clean-config.log):
+PASS guards, PASS unit tests, RESULT: PASS. Unit tests: tests 668, pass 667, fail 0, skipped 1 = 662 + 6.
+tests/child-process.test.js alone: BASE 67 tests; proposed test on BASE checker 73 tests, 68 pass, 5 fail (exactly the five new FLAGGED rows); both files in place 73 tests, 73 pass (scratch-runs.txt).
+
+Done-when 4a and 4e, T-066 probes, "bad call gets through" before (BASE checker, probe-before.txt) and after (proposed checker, probe-after.txt):
+
+Probe                         | before | after
+P1 getter                     | YES    | no   (findings ["tests/p1.mjs:3: options"])
+P2 regex holding )            | YES    | YES
+P3 regex holding {            | YES    | YES
+P4 regex holding //           | YES    | YES
+P5 after of                   | YES    | YES
+P6 after await                | YES    | YES
+P7 after yield                | YES    | YES
+P8 after 0.                   | YES    | YES
+P9 html comment               | YES    | YES
+P10 call                      | YES    | YES
+P10 conditional               | YES    | YES
+P10 Object.assign             | YES    | YES
+
+Every control line (P1 control to P10 Object.assign control, and the P3 variant) shows "no" with the same findings before and after.
+P1 is closed; P2 to P10 are unchanged.

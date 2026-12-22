@@ -1,0 +1,34 @@
+Copied from the tool output (Grep tool runs on 2026-12-21, over agent-team/evidence/T-102/ in <wt> after the after-run of verify.sh, before handoff.md, scope-check.txt and this file were written; the absolute folder in front of each match is written as agent-team/evidence/T-102/).
+
+Grep, pattern C:/Projects|C:\\\\Projects|C:\\Projects, case-insensitive:
+No matches found
+
+Grep, pattern AIAgent|Temp\\|AppData|/tmp/|pid, case-insensitive (user name, temp dir, process id):
+No matches found
+
+Grep, pattern file:///|Users:
+agent-team/evidence/T-102/after/after-config.log:586:✔ findHomePaths flags windows in a file:/// address (1.5938ms)
+agent-team/evidence/T-102/after/after-config.log:590:✔ findHomePaths flags home for /Users/ at the line start (0.1721ms)
+agent-team/evidence/T-102/after/after-config.log:591:✔ findHomePaths flags home for /Users/ after a space (0.406ms)
+agent-team/evidence/T-102/after/after-config.log:592:✔ findHomePaths flags home for /Users/ after a quote (0.4219ms)
+agent-team/evidence/T-102/after/after-config.log:609:✔ findHomePaths does not flag Users or home with nothing after the separator (0.596ms)
+agent-team/evidence/T-102/after/after-config.log:610:✔ findHomePaths does not flag \Users\ with no drive letter (0.1267ms)
+agent-team/evidence/T-102/after/after-config.log:613:✔ findHomePaths does not flag the word Users alone (0.1153ms)
+agent-team/evidence/T-102/before/before-config.log:586:✔ findHomePaths flags windows in a file:/// address (1.907ms)
+agent-team/evidence/T-102/before/before-config.log:590:✔ findHomePaths flags home for /Users/ at the line start (0.7811ms)
+agent-team/evidence/T-102/before/before-config.log:591:✔ findHomePaths flags home for /Users/ after a space (0.3284ms)
+agent-team/evidence/T-102/before/before-config.log:592:✔ findHomePaths flags home for /Users/ after a quote (0.2405ms)
+agent-team/evidence/T-102/before/before-config.log:609:✔ findHomePaths does not flag Users or home with nothing after the separator (0.0835ms)
+agent-team/evidence/T-102/before/before-config.log:610:✔ findHomePaths does not flag \Users\ with no drive letter (2.3091ms)
+agent-team/evidence/T-102/before/before-config.log:613:✔ findHomePaths does not flag the word Users alone (0.1436ms)
+agent-team/evidence/T-102/scratch-clean/clean-config.log:593:✔ findHomePaths flags windows in a file:/// address (0.2369ms)
+agent-team/evidence/T-102/scratch-clean/clean-config.log:597:✔ findHomePaths flags home for /Users/ at the line start (0.2068ms)
+agent-team/evidence/T-102/scratch-clean/clean-config.log:598:✔ findHomePaths flags home for /Users/ after a space (0.6417ms)
+agent-team/evidence/T-102/scratch-clean/clean-config.log:599:✔ findHomePaths flags home for /Users/ after a quote (0.4647ms)
+agent-team/evidence/T-102/scratch-clean/clean-config.log:616:✔ findHomePaths does not flag Users or home with nothing after the separator (0.0687ms)
+agent-team/evidence/T-102/scratch-clean/clean-config.log:617:✔ findHomePaths does not flag \Users\ with no drive letter (0.3861ms)
+agent-team/evidence/T-102/scratch-clean/clean-config.log:620:✔ findHomePaths does not flag the word Users alone (0.0905ms)
+agent-team/evidence/T-102/scratch-runs.txt:1:Copied from the tool output (Bash tool runs on 2026-12-21). <wt> is the task worktree, <scratch> the detached scratch worktree, <main> the product's main checkout and <worktrees> the folder holding the product's worktrees. Absolute paths in the output (stack-trace file:/// addresses and worktree list lines) are replaced by these names; nothing else is changed.
+
+Reading of the matches: every file:/// and Users match is fixed program text (the names of the home-paths unit tests in tests/home-paths.test.js, saved unchanged in the three verify.sh logs as Done-when 6 asks for fixed text) or the header line of scratch-runs.txt that names what was replaced. None is a machine path, a user name or a process id. So: no machine path, user name or process id in any evidence file of this task.
+Grep, pattern C:/Projects|C:\\Projects|file:///|Users|AIAgent over handoff.md and scope-check.txt, run before the last commit: no machine path; the only matches are in handoff.md line 22, which quotes the words Users and file:/// and the test name 'findHomePaths flags home for /Users/ at the line start' to explain this check.
