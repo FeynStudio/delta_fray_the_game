@@ -1,0 +1,10 @@
+Copied from tool output: verify.sh runs for T-100 (feature config).
+
+before (label before, on BASE 5e88336):
+  log: agent-team/evidence/T-100/before/before-config.log
+  header: commit: 5e88336  branch: task/T-100-gate-rerun
+  dirty: no
+  PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output
+  RESULT: PASS
+  unit tests: tests 662, suites 1, pass 661, fail 0, cancelled 0, skipped 1, todo 0
+  the one skip: "the Handoff of the brief for the current task branch names the latest code commit in this repo" # handoff not filled in
