@@ -3,10 +3,12 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 TASK=${1:-adhoc}; shift || true
 FEATURE=all; LABEL=run
+TEST=; TESTN=0
 while [ $# -gt 0 ]; do
   case $1 in
     --feature) FEATURE=${2:-}; shift 2 || shift;;
     --label) LABEL=${2:-}; shift 2 || shift;;
+    --test) TEST=${2:-}; TESTN=$((TESTN+1)); shift 2 || shift;;
     *) shift;;
   esac
 done
@@ -45,6 +47,20 @@ smoke () {
 check "guards" ./scripts/guards.sh
 check "lint" bash -c 'shopt -s nullglob; files=(src/*.js tests/*.js scripts/*.mjs); [ ${#files[@]} -gt 0 ] || exit 1; for f in "${files[@]}"; do node --check "$f" || exit 1; done'
 check "unit tests" bash -c 'shopt -s nullglob; files=(tests/*.test.js); [ ${#files[@]} -gt 0 ] || exit 1; node --test "${files[@]}"'
+if [ "$TESTN" -gt 0 ]; then
+  C='[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-][ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-]*'
+  RT="^tests/${C}\.test\.js$"; RE="^(${C}/)*${C}\.test\.js$"; RP="^${C}$"; PRE="agent-team/evidence/$TASK/"; OK=no
+  [ "$TESTN" = 1 ] && [[ $TEST =~ $RT ]] && OK=yes
+  [ "$TESTN" = 1 ] && [[ $TASK =~ $RP ]] && [ "${TEST:0:${#PRE}}" = "$PRE" ] && [[ ${TEST:${#PRE}} =~ $RE ]] && OK=yes
+  [ "$OK" = yes ] && [ ! -f "$TEST" ] && OK=no
+  [ "$OK" = yes ] && [ -L "$TEST" ] && OK=no
+  if [ "$OK" = yes ]; then
+    NLOG="$OUT/$LABEL-test-$(basename "$TEST" .test.js).log"
+    head -n 2 "$LOG" >"$NLOG"; echo "command: node --test $TEST" >>"$NLOG"
+    if node --test "$TEST" >>"$NLOG" 2>&1; then echo "PASS named test $TEST" | tee -a "$LOG"
+    else echo "FAIL named test $TEST" | tee -a "$LOG"; FAIL=1; fi
+  else echo "FAIL named test (path not allowed)" | tee -a "$LOG"; FAIL=1; fi
+fi
  
 if want render; then
   smoke render
