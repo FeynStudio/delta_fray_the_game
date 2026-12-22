@@ -1,0 +1,12 @@
+Copy of <scratch>/agent-team/evidence/T-102-scratch/clean/config.json, written by verify.sh T-102-scratch --feature config --label clean in the scratch worktree on 2026-12-21 (Read and Write tools; this first line added, so the file is no longer plain JSON; the rest is unchanged).
+{
+  "a 200-unit move is allowed when maxMove is 200": {
+    "ships.0.x": 400,
+    "ships.0.y": 480
+  },
+  "a 200-unit move resolves when maxMove is 200": {
+    "ships.0.alive": true,
+    "ships.0.x": 400,
+    "ships.1.alive": true
+  }
+}
