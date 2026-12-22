@@ -1,0 +1,64 @@
+Copied from the tool output (Bash and Grep tool runs on 2026-12-21, BASE 5e88336). <wt> stands for the task worktree.
+
+$ git -C <wt> diff --no-index --numstat scripts/child-process.mjs agent-team/evidence/T-102/proposed/scripts/child-process.mjs
+1	1	{scripts => agent-team/evidence/T-102/proposed/scripts}/child-process.mjs
+
+$ git -C <wt> diff --no-index --numstat tests/child-process.test.js agent-team/evidence/T-102/proposed/tests/child-process.test.js
+6	0	{tests => agent-team/evidence/T-102/proposed/tests}/child-process.test.js
+
+Total changed lines: 1 + 1 + 6 + 0 = 8 (limit 40).
+
+$ git -C <wt> diff --no-index scripts/child-process.mjs agent-team/evidence/T-102/proposed/scripts/child-process.mjs
+diff --git a/scripts/child-process.mjs b/agent-team/evidence/T-102/proposed/scripts/child-process.mjs
+index d348af8..369b6d6 100644
+--- a/scripts/child-process.mjs
++++ b/agent-team/evidence/T-102/proposed/scripts/child-process.mjs
+@@ -219,7 +219,7 @@ function checkText(file, text) {
+     if (keyed('__proto__')) add(token.line, 'options');
+     const open = [];
+     inside.forEach((t, k) => {
+-      const computed = is(t, 'punct', '[') && (is(inside[k - 1], 'punct', '{') || is(inside[k - 1], 'punct', ','));
++      const computed = is(t, 'punct', '[') && (is(inside[k - 1], 'punct', '{') || is(inside[k - 1], 'punct', ',') || is(inside[k - 1], 'punct', '*') || (['get', 'set', 'async'].some((n) => is(inside[k - 1], 'name', n)) && !isDot(inside[k - 2])));
+       if ((is(t, 'punct', '...') || computed) && open[open.length - 1] === '{') add(token.line, 'options');
+       if (isOpener(t)) open.push(t.value);
+       else if (t.type === 'punct' && CLOSERS.includes(t.value)) open.pop();
+
+$ git -C <wt> diff --no-index tests/child-process.test.js agent-team/evidence/T-102/proposed/tests/child-process.test.js
+diff --git a/tests/child-process.test.js b/agent-team/evidence/T-102/proposed/tests/child-process.test.js
+index 3386297..0dabb39 100644
+--- a/tests/child-process.test.js
++++ b/agent-team/evidence/T-102/proposed/tests/child-process.test.js
+@@ -45,6 +45,7 @@ const CLEAN = [
+   ['the smoke exception once in scripts/smoke.mjs', one("const proc = spawn(exe, [\n  '--headless',\n], { stdio: ['ignore', 'ignore', 'pipe'] });\nconst o = { spawn: 1 };\n", 'spawn', 'scripts/smoke.mjs')],
+   ['the full System32 path of tasklist', one("execFileSync('C:\\\\Windows\\\\System32\\\\tasklist.exe', []);\n", 'execFileSync')],
+   ['the full System32 path in upper case', one("execFileSync('C:\\\\WINDOWS\\\\SYSTEM32\\\\TASKLIST.EXE', []);\n", 'execFileSync')],
++  ['options keys named get, set and async', one("execFile('git', [], { get: 1, set: 2, async: 3 });\n")],
+ ];
+
+ const FLAGGED = [
+@@ -63,6 +64,11 @@ const FLAGGED = [
+   ['bare ' + EX + '( with an import', one(EX + "('ls');\n"), ['tests/a.js:2: ' + EX]],
+   ['bare ' + EX + 'Sync( without an import', { 'tests/a.js': EX + "Sync('ls');\n" }, ['tests/a.js:1: ' + EX]],
+   ['a computed options key', one("execFile('git', [], { ['sh' + 'ell']: true });\n"), ['tests/a.js:2: options']],
++  ['a getter with a computed options key', one("execFile('git', [], { get ['sh' + 'ell']() { return true; } });\n"), ['tests/a.js:2: options']],
++  ['a setter with a computed options key', one("execFile('git', [], { set ['sh' + 'ell'](v) {} });\n"), ['tests/a.js:2: options']],
++  ['an async method with a computed options key', one("execFile('git', [], { async ['sh' + 'ell']() {} });\n"), ['tests/a.js:2: options']],
++  ['a generator method with a computed options key', one("execFile('git', [], { *['sh' + 'ell']() {} });\n"), ['tests/a.js:2: options']],
++  ['an async generator method with a computed options key', one("execFile('git', [], { async *['sh' + 'ell']() {} });\n"), ['tests/a.js:2: options']],
+   ['a __proto__ options key', one("spawn('git', [], { __proto__: opts });\n", 'spawn'), ['tests/a.js:2: options']],
+   ['a third argument that only starts like a function', one("execFile('git', [], function () {} && opts);\n"), ['tests/a.js:2: options']],
+   ['a variable named async as third argument', one("execFile('git', [], async);\n"), ['tests/a.js:2: options']],
+
+Grep tool, pattern //|/\* over agent-team/evidence/T-102/proposed (content mode):
+No matches found
+
+Grep tool, pattern execFileSync\(|execFile\(|spawn\(|spawnSync\(|child_process (count mode):
+- agent-team/evidence/T-102/proposed (both files): proposed/tests/child-process.test.js:47; proposed/scripts/child-process.mjs: no match
+- BASE scripts/child-process.mjs: No matches found
+- BASE tests/child-process.test.js: 41
+The 6 extra matches in the proposed test are the six new table rows, whose call text sits inside string literals (test input written to a temp tree), as in the BASE rows; they are not calls. The checker's own pinned-list test lists one real call in tests/child-process.test.js (execFileSync in runCopy), unchanged (Done-when 4d shows that test passing).
+
+Names: the diff above adds only lines; no BASE line is removed or changed in the test, so every BASE test name and table row name is still present exactly once. The six new row names are each distinct from every BASE name:
+'options keys named get, set and async' (CLEAN table, test name "checkTree passes ..."; the brief calls this table PASSES),
+'a getter with a computed options key', 'a setter with a computed options key', 'an async method with a computed options key',
+'a generator method with a computed options key', 'an async generator method with a computed options key' (FLAGGED table, test name "checkTree flags ...").
