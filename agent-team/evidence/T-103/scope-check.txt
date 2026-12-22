@@ -1,0 +1,27 @@
+T-103 scope check, run just before the last commit (all evidence files staged), night shift 2026-12-21. Output pasted unchanged.
+
+git -C <wt> diff --stat 5e88336
+ agent-team/evidence/T-103/after/after-config.log   | 917 +++++++++++++++++++++
+ agent-team/evidence/T-103/after/config.json        |  11 +
+ agent-team/evidence/T-103/apply-steps.txt          |  18 +
+ agent-team/evidence/T-103/before/before-config.log | 917 +++++++++++++++++++++
+ agent-team/evidence/T-103/before/config.json       |  11 +
+ agent-team/evidence/T-103/feature-map-line.txt     |   3 +
+ agent-team/evidence/T-103/handoff.txt              |  25 +
+ agent-team/evidence/T-103/precheck.txt             |  58 ++
+ agent-team/evidence/T-103/proposed.diff            |  20 +
+ .../evidence/T-103/proposed/scripts/guards.sh      |  99 +++
+ agent-team/evidence/T-103/report.txt               |  47 ++
+ agent-team/evidence/T-103/scope-check.txt          |   1 +
+ .../evidence/T-103/scratch-clean-config-copy.txt   |  18 +
+ agent-team/evidence/T-103/scratch-runs.txt         | 220 +++++
+ agent-team/evidence/T-103/self-check.txt           |  30 +
+ 15 files changed, 2395 insertions(+)
+(scope-check.txt shows 1 line because it held a placeholder when the stat ran; this file then replaced it. The two lines starting with "..." are git's shortened form of agent-team/evidence/T-103/proposed/scripts/guards.sh and agent-team/evidence/T-103/scratch-clean-config-copy.txt.)
+
+Result: only files under agent-team/evidence/T-103/; agent-team/tasks/T-103.md is not changed (the owner did not edit the brief).
+
+git -C <wt> diff --stat 5e88336 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md
+(no output, exit 0)
+
+Path grep of the files written after self-check.txt step 3 (Grep tool, pattern C:/Projects|C:\\Projects|Users|AppData|Temp|tmp, on handoff.txt, report.txt, after/*, self-check.txt, apply-steps.txt, feature-map-line.txt): hits only in after/after-config.log lines 413, 590, 591, 592, 609, 610, 613 (the same fixed unit-test names as in the before log) and in self-check.txt lines 19-26 (the quoted search pattern and the quoted before-log test names). No absolute machine path, home-directory path or temp-dir path.
