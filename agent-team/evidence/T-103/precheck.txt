@@ -1,0 +1,58 @@
+Copied from tool output (git and the Grep tool) on 2026-12-21, night shift; absolute worktree paths replaced by <wt>, nothing else changed.
+
+BASE: 5e88336 (origin/master after git fetch origin), branch task/T-103-smoke-flag-guard
+
+git -C <wt> rev-parse --short HEAD
+5e88336
+
+git -C <wt> log --oneline -5
+5e88336 Merge pull request #134 from FeynStudio/bookkeeping/2026-12-20-2
+6165aee Merge branch 'master' into bookkeeping/2026-12-20-2
+d46482d Merge pull request #137 from FeynStudio/task/T-091-frozen-refresh
+d34f805 Merge branch 'master' into task/T-091-frozen-refresh
+8cef9f7 triage: T-126 T-127 T-128 T-129 T-130
+
+Grep tool, file <wt>/scripts/guards.sh, pattern: GUARD FAIL \[serve-address\]|node scripts/evidence-deletes\.mjs \|\| FAIL=1|^exit \$FAIL|smoke_fail
+59:node scripts/evidence-deletes.mjs || FAIL=1
+70:smoke_fail () { echo "GUARD FAIL [smoke-shape]: $1"; FAIL=1; }
+71:[ "$(grep -o 'p\.screenshot()' "$sm" | wc -l)" = 1 ] || smoke_fail "scripts/smoke.mjs must call p.screenshot() exactly once"
+72:[ "$(grep -c 'nosemgrep' "$sm")" = 1 ] || smoke_fail "scripts/smoke.mjs must hold exactly one nosemgrep line"
+73:[ "$(grep -E '^import ' "$sm" | tr -d '\r' | sha256sum | cut -c1-64)" = "df989a638c055a6a8bbd922ea1c0e95ff7a8d607b49fa84169a56c322cef3e23" ] || smoke_fail "scripts/smoke.mjs top-level imports changed"
+74:grep -E 'import\(' "$sm" | grep -vqE "import\('/src/[a-z]+\.js'\)" && smoke_fail "every in-page import() in scripts/smoke.mjs must use a fixed '/src/...' path"
+75:sed '2d' "$sm" | grep -qE 'child_process|exec|taskkill|tasklist|/IM' && smoke_fail "scripts/smoke.mjs may name child_process only in its line-2 import; no exec, taskkill, tasklist or /IM"
+76:[ "$(grep -c 'page close failed after an earlier error' "$sm")" = 1 ] || smoke_fail "scripts/smoke.mjs must hold exactly one 'page close failed after an earlier error'"
+77:[ "$(grep -oF '.close().catch(' "$sm" | wc -l)" = 1 ] || smoke_fail "scripts/smoke.mjs must hold exactly one .close().catch("
+79:grep -qF 'finally {' <<< "$sm_wp" && grep -qF '.close().catch(' <<< "$sm_wp" && grep -qF 'page close failed after an earlier error' <<< "$sm_wp" || smoke_fail "withPage in scripts/smoke.mjs must close its page in a finally block"
+82:  grep -qF 'withPage(browser,' <<< "$sm_body" && ! grep -q 'open' <<< "$sm_body" || smoke_fail "$sm_fn in scripts/smoke.mjs must open its page through withPage only"
+90:  echo "GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)"
+94:exit $FAIL
+
+Findings on BASE scripts/guards.sh (94 lines):
+- T-089 serve-address message present: line 90.
+- T-090 line present: line 59 `node scripts/evidence-deletes.mjs || FAIL=1`.
+- Ends with `exit $FAIL`: line 94 (last line).
+- Last BASE line that calls smoke_fail: line 82, inside the `for sm_fn in scoreShot stateShot phaseShot; do` loop (lines 80-83) that closes with `done` on line 83.
+
+Grep tool, file <wt>/scripts/smoke.mjs, pattern: ^async function launchBrowser\(|remote-debugging-port
+59:async function launchBrowser(exe, profile) {
+61:    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+
+Grep tool, file <wt>/scripts/smoke.mjs, case-insensitive, pattern: no-sandbox|disable-web-security|remote-allow-origins|allow-file-access-from-files
+No matches found
+
+Findings on BASE scripts/smoke.mjs:
+- `async function launchBrowser(` at the start of line 59.
+- Exactly one `remote-debugging-port` text, line 61, `'--remote-debugging-port=0'`, inside launchBrowser (its body runs from line 59 to the first line starting with `}`, line 157).
+- None of the four banned flag names, case-insensitive.
+
+Grep tool, folder <wt>/agent-team/tasks, glob {T-061,T-068,T-069,T-076,T-078,T-079,T-089,T-090}.md, pattern: ^Status:
+<wt>/agent-team/tasks/T-061.md:2:Status: DONE
+<wt>/agent-team/tasks/T-068.md:2:Status: DONE
+<wt>/agent-team/tasks/T-069.md:2:Status: DONE
+<wt>/agent-team/tasks/T-076.md:2:Status: DONE
+<wt>/agent-team/tasks/T-078.md:2:Status: DONE
+<wt>/agent-team/tasks/T-079.md:2:Status: DONE
+<wt>/agent-team/tasks/T-089.md:2:Status: DONE
+<wt>/agent-team/tasks/T-090.md:2:Status: DONE
+
+Result: every precondition of Done-when 1 holds on BASE; no ## Decisions predecessor override applies.

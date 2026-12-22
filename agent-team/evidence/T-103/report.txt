@@ -1,0 +1,27 @@
+T-103 report (night shift 2026-12-21)
+
+BASE: 5e88336
+
+Before run, on BASE in <wt>:
+cd <wt> && ./scripts/verify.sh T-103 --feature config --label before
+commit: 5e88336  branch: task/T-103-smoke-flag-guard  2026-12-22T03:27:24Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Full log: agent-team/evidence/T-103/before/before-config.log (written by verify.sh).
+Unit-test counts from that log (lines 905-911):
+tests 662
+pass 661
+fail 0
+skipped 1
+(the one skip is the handoff check test, "handoff not filled in", as on master)
+
+Proposed file: agent-team/evidence/T-103/proposed/scripts/guards.sh, 5 lines added after BASE line 83 (`done`), 0 deleted; see proposed.diff.
+Scratch proof: scratch-runs.txt. Copy of the scratch verify log: scratch-clean-config-copy.txt.
+After run: see after/after-config.log (written by verify.sh) and the line added below once it has run.

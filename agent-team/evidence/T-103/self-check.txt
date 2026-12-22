@@ -1,0 +1,30 @@
+T-103 self-check, night shift 2026-12-21. Grep tool output pasted unchanged except that absolute worktree paths are written as <wt>.
+
+1. Grep tool, file <wt>/agent-team/evidence/T-103/proposed/scripts/guards.sh, pattern: ^\s*#
+1:#!/usr/bin/env bash
+
+Grep tool, same file, pattern: #
+1:#!/usr/bin/env bash
+
+Result: the only line holding # at all is the shebang on line 1.
+
+2. Commands in the five new lines (proposed lines 84-88, see proposed.diff), read by eye:
+- line 84: grep -niE, tr -d '\r' (inside $( ) assigned to sm_fl)
+- line 85: if/then/fi with test bracket [ -n ], the existing smoke_fail helper, echo
+- line 86: grep -oiE, tr -d '\r' (assigned to sm_dp)
+- line 87: sed -n, grep -oF, wc -l (assigned to sm_lb)
+- line 88: if/then/fi with test brackets [ != ] joined by ||, the existing smoke_fail helper, grep -niE, tr -d '\r'
+No other command: no node, no new file, no cut or sha256sum, no redirection other than 2>/dev/null on grep and sed. smoke_fail is the helper the brief names (BASE line 70); if/then/fi are shell keywords.
+
+3. Grep tool, folder <wt>/agent-team/evidence/T-103, pattern: C:/Projects|C:\\Projects|Users|AppData|Temp|tmp   (case-sensitive), run after every evidence file except this one and scope-check.txt was written
+<wt>/agent-team/evidence/T-103/before/before-config.log:413:✔ c. a temp name from each of the four tmpdir forms passes; other roots, a reassignment or an own tmpdir fail (1.8273ms)
+<wt>/agent-team/evidence/T-103/before/before-config.log:590:✔ findHomePaths flags home for /Users/ at the line start (0.2572ms)
+<wt>/agent-team/evidence/T-103/before/before-config.log:591:✔ findHomePaths flags home for /Users/ after a space (0.4908ms)
+<wt>/agent-team/evidence/T-103/before/before-config.log:592:✔ findHomePaths flags home for /Users/ after a quote (0.1901ms)
+<wt>/agent-team/evidence/T-103/before/before-config.log:609:✔ findHomePaths does not flag Users or home with nothing after the separator (0.0657ms)
+<wt>/agent-team/evidence/T-103/before/before-config.log:610:✔ findHomePaths does not flag \Users\ with no drive letter (0.0958ms)
+<wt>/agent-team/evidence/T-103/before/before-config.log:613:✔ findHomePaths does not flag the word Users alone (0.1152ms)
+
+The same Grep run case-insensitive also lists before-config.log lines 261, 263, 264, 285, 418, 585, 688, 711, 734, 883, 887, 888, 890, 891, 892 and 896 (test names holding "template", "temp-dir" or "lower-case users"), scratch-runs.txt line 30 ("attempt") and scratch-runs.txt line 213 ("dirty-template" in a branch name).
+
+Why each hit is allowed: every hit in before-config.log is the fixed name of a unit test, printed by node --test inside verify.sh's own log, and is not a path, a user name or a temp folder. The scratch-runs.txt hits are the words "attempt" and the branch name task/T-092-dirty-template. No hit is an absolute machine path, home-directory path or temp-dir path. Files written after this grep (self-check.txt, scope-check.txt, handoff.txt, and the after log) were checked again with the same pattern before the last commit; see scope-check.txt.
