@@ -1,0 +1,24 @@
+T-091 fix round 1 (2026-12-20) report. <wt> is the task worktree T-091-r2 on task/T-091-frozen-refresh; <before> and <after> are the two scratch worktrees, both removed.
+
+BASE: a682013 (origin/master after git fetch origin; Merge pull request #133 from FeynStudio/checks/T-096-apply).
+
+F1 precheck (precheck.txt): scripts/home-paths.mjs and tests/home-paths.test.js are unchanged since 01e7bb4 (diff --stat empty). guards.sh line 57 runs the checker. The proposed test uses KNOWN_WORKSPACE_FILES at lines 8, 266, 277 and 278 only; no pinned length, count or copy, so the proposed test stays unchanged. The three files named under Why exist on BASE.
+
+F2 before (r2-before/r2-before-config.log, on a682013): dirty: no, PASS guards, PASS lint, PASS unit tests, PASS config (3 checks), RESULT: PASS. Unit-test counts: tests 651, pass 646, fail 0, skipped 5. Note: round 1 saw pass 650 / skipped 1 on 01e7bb4; on a682013 the total of 651 is the same and 5 are skipped. The five skip reasons in the log (lines 323, 551, 838, 839, 851): four file-symlink tests skip with EPERM (this OS user may not create file symlinks), and the handoff test skips with "brief T-091 is DONE" (the brief on master is DONE). I did not check which of these were already present on 01e7bb4.
+
+F3 reproduce with the round 1 proposed files on BASE (before-scratch.txt, scratch-reproduce-config.log): numstat 119/4 and 104/4 as expected. guards.sh exit 1 with WORKSPACE_MESSAGE and exactly the three lines T-089/self-check.txt:20, T-097/feature-map-line.txt:1 and T-097/precheck.txt:25, all drive-path; no other guard reported. node --test: 75 of 76, the one failure "no file in this repo holds a home-directory path" (actual 3, expected 0). verify.sh r2-reproduce: FAIL guards, FAIL unit tests, RESULT: FAIL; tests 682, pass 676, fail 1, skipped 5, the only failing test is that one. The exists-and-holds-a-hit test passed, so all 78 old entries still exist and still hold a hit on BASE. No hit outside agent-team/evidence/ (the rule only looks there; no other guard reported anything). The file set equals the brief's exact set, so no stop.
+
+F4 refresh (proposed-check.txt, commit 987ea20): three list lines added after the last T-085 entry, in sorted order; nothing else changed in the proposed checker; proposed test unchanged. apply-steps.txt: line 1 names task/T-091-frozen-refresh; the expected numbers say 122 added / 4 removed for home-paths.mjs (104/4 for the test unchanged), from F5a, committed in a later commit; the day-one check names BASE a682013; the untracked-folder sentence re-checked with the Glob tool on 2026-12-20 over the main checkout's agent-team/evidence/*-applied/ folders (T-060, T-072, T-074, T-075, T-077, T-078, T-079, T-090, T-091, T-097, T-098): no .txt file in any of them (a second Glob for *.txt, *.TXT and *.Txt there found none). feature-map-line.txt: only the BASE sentence part changed, to "on BASE a682013 (81 files, T-016 to T-097; 78 frozen on 01e7bb4 and 3 added in fix round 1)".
+
+F5 after (scratch-runs.txt, scratch-clean-config.log, size.txt): in <after> at 987ea20, both diff --no-index printed nothing; numstat 122/4 and 104/4. guards.sh silent, exit 0. node --test 76 of 76. verify.sh r2-clean: PASS guards, PASS unit tests, RESULT: PASS; tests 682 = 651 + 31, pass 677, skipped 5. Negative control: a new unfrozen evidence .txt with one forward-slash drive path gave guards.sh exit 1 with exactly WORKSPACE_MESSAGE and planted.txt:1 drive-path; node --test failed exactly "no file in this repo holds a home-directory path" (actual 1).
+
+F6 self-check (self-check.txt): no workspace, home, user-name, temp-dir or process-id match in round2/, r2-before/, apply-steps.txt or feature-map-line.txt.
+
+F8 size: 122 + 104 + 98 (probe, unchanged) = 324, 360 or fewer.
+
+Deviations and notes:
+- The brief writes the worktree commands as ../.worktrees/product-a/<name> from the product folder; the main session's instructions asked for the full path form (git worktree add or remove followed by the full worktree path, no -C and no cd). That form was used; it runs from the bookkeeping worktree of the same repository.
+- The F4 commit message has a second line (the Co-Authored-By attribution required by the session); it holds no quote, # or the word merge.
+- before-scratch.txt and scratch-runs.txt omit the 75 or 76 passing test lines of the direct node --test runs and the stack frames inside node:internal; the full verify.sh logs (scratch-reproduce-config.log, scratch-clean-config.log) carry the full per-test lists of the same test file.
+- dirty: yes in both scratch verify.sh runs is expected: the scratch worktrees hold the two overwritten files.
+- Probe P1 to P5 were not rerun (out of scope this round; probes.probe.mjs unchanged).

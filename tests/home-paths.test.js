@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { checkTree, findHomePaths, report } from '../scripts/home-paths.mjs';
+import { checkTree, findHomePaths, findWorkspacePaths, inWorkspaceScope, KNOWN_WORKSPACE_FILES, report } from '../scripts/home-paths.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = 'scripts/home-paths.mjs';
@@ -195,5 +195,105 @@ test('run directly, the checker is silent with exit 0 on a clean tree and prints
 
 test('no file in this repo holds a home-directory path', () => {
   const found = checkTree(ROOT).map((hit) => `${hit.file}:${hit.line}: ${hit.kind}`);
-  assert.equal(found.length, 0, ['Replace the home-directory path with a placeholder such as <OS temp dir> or <user>; never commit an account name', ...found].join('\n'));
+  assert.equal(found.length, 0, ['Replace the home-directory path, or the workspace path in an agent-team/evidence/ .txt file, with a placeholder such as <OS temp dir>, <user> or <wt>; never commit an account name or a machine path', ...found].join('\n'));
+});
+
+const WS_MESSAGE = 'GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files';
+const COLON = ':';
+const FILE = 'file' + COLON;
+const DRIVE = 'C' + COLON;
+const URL_HIT = FILE + '///' + DRIVE + '/x/y.js' + COLON + '1';
+const DRIVE_HIT = DRIVE + '/Projects/demo/notes.js';
+const EVID = 'agent-team/evidence/T-999/';
+
+const WS_FLAGGED = [
+  ['a file address with a drive letter', 'see ' + URL_HIT, 'file-url'],
+  ['an upper-case file address with a host', 'FILE' + COLON + '//localhost/x', 'file-url'],
+  ['a file address with a POSIX path', FILE + '///srv/x', 'file-url'],
+  ['a drive path with forward slashes', DRIVE_HIT, 'drive-path'],
+  ['a lower-case drive path with a backslash', 'c' + COLON + '\\x', 'drive-path'],
+  ['a drive path with doubled backslashes inside JSON text', '{ "p": "D' + COLON + '\\\\\\\\x" }', 'drive-path'],
+  ['a drive path after the long-path prefix', '\\\\?\\' + DRIVE + '\\x', 'drive-path'],
+  ['a drive path after a space', 'open ' + DRIVE_HIT, 'drive-path'],
+  ['a drive path after a quote', '"' + DRIVE_HIT + '"', 'drive-path'],
+  ['a drive path after (', 'cd(' + DRIVE_HIT + ')', 'drive-path'],
+  ['two hits on one line as one entry with the kind of the first', URL_HIT + ' and ' + DRIVE_HIT, 'file-url'],
+  ['the kind of the first hit when a later one is a file address', DRIVE_HIT + ' and ' + URL_HIT, 'drive-path'],
+];
+
+const WS_CLEAN = [
+  ['the placeholder <wt>', '<wt>/agent-team/x and <wt>\\x'],
+  ['the placeholder <workspace>', '<workspace>/x'],
+  ['the placeholder <drive>', '<drive>' + COLON + '\\x'],
+  ['a drive letter before <wt>', DRIVE + '\\<wt>\\x'],
+  ['a file address to <wt>', FILE + '///<wt>/x'],
+  ['a drive letter at the end of a line', [DRIVE + '/', DRIVE + '\\', DRIVE + '/\r', ''].join('\n')],
+  ['a web address', 'https' + COLON + '//example.com/a'],
+  ['a local web address with a port', 'http' + COLON + '//127.0.0.1' + COLON + '5173/x'],
+  ['a node: specifier', 'node' + COLON + 'test'],
+  ['a letter, a colon and a letter', 'a' + COLON + 'b'],
+  ['two letters before the colon', 'ab' + COLON + '/x'],
+  ['an empty text', ''],
+];
+
+for (const [name, line, kind] of WS_FLAGGED) {
+  test(`findWorkspacePaths flags ${name}`, () => {
+    assert.deepEqual(findWorkspacePaths('first\n\n' + line + '\nlast\n'), [{ line: 3, kind }]);
+  });
+}
+
+for (const [name, text] of WS_CLEAN) {
+  test(`findWorkspacePaths does not flag ${name}`, () => {
+    assert.deepEqual(findWorkspacePaths(text), []);
+  });
+}
+
+test('inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case', () => {
+  for (const file of [EVID + 'a.txt', EVID + 'sub/b.TXT', 'Agent-Team/Evidence/T-999/c.Txt']) assert.equal(inWorkspaceScope(file), true, file);
+  for (const file of [EVID + 'a.log', EVID + 'a.md', EVID + 'a.txt.bak', 'agent-team/tasks/x.txt', 'docs/x.txt', 'x.txt']) assert.equal(inWorkspaceScope(file), false, file);
+});
+
+test('checkTree reports workspace paths only in .txt files under agent-team/evidence/', () => {
+  const hit = 'ok\n' + DRIVE_HIT + '\n';
+  assert.deepEqual(hitsIn({
+    [EVID + 'a.txt']: hit, [EVID + 'sub/b.TXT']: URL_HIT + '\n', [EVID + 'a.log']: hit, [EVID + 'a.md']: hit, [EVID + 'a.txt.bak']: hit,
+    'agent-team/tasks/x.txt': hit, 'docs/x.txt': hit, 'x.txt': hit,
+  }), [EVID + 'a.txt:2: drive-path', EVID + 'sub/b.TXT:1: file-url']);
+  assert.deepEqual(hitsIn({ 'Agent-Team/Evidence/T-999/c.Txt': hit }), ['Agent-Team/Evidence/T-999/c.Txt:2: drive-path']);
+});
+
+test('checkTree does not report a listed file and reports a case variant of it', () => {
+  const listed = KNOWN_WORKSPACE_FILES[0];
+  const upper = dirname(listed) + '/' + basename(listed).toUpperCase();
+  assert.deepEqual(hitsIn({ [listed]: URL_HIT + '\n' }), []);
+  assert.deepEqual(hitsIn({ [upper]: URL_HIT + '\n' }), [upper + ':1: file-url']);
+});
+
+test('checkTree gives the home kind once for a line with both a home and a workspace path', () => {
+  assert.deepEqual(hitsIn({ [EVID + 'a.txt']: DRIVE_HIT + ' ' + WIN + '\n' + DRIVE_HIT + '\n' }), [EVID + 'a.txt:1: windows', EVID + 'a.txt:2: drive-path']);
+});
+
+test('every listed file exists in this repo and still holds a workspace path', () => {
+  assert.deepEqual([...new Set(KNOWN_WORKSPACE_FILES)].sort(), KNOWN_WORKSPACE_FILES);
+  for (const file of KNOWN_WORKSPACE_FILES) {
+    assert.equal(inWorkspaceScope(file), true, file);
+    assert.equal(existsSync(join(ROOT, file)) && readdirSync(join(ROOT, dirname(file))).includes(basename(file)), true, file);
+    assert.notDeepEqual(findWorkspacePaths(readFileSync(join(ROOT, file), 'utf8')), [], file);
+  }
+});
+
+test('report prints the workspace message and one line per workspace finding', () => {
+  const ws = [{ file: 'a.txt', line: 2, kind: 'drive-path' }, { file: 'b.txt', line: 1, kind: 'file-url' }];
+  const wsLines = ['a.txt:2: drive-path workspace path', 'b.txt:1: file-url workspace path'];
+  assert.deepEqual(report(ws), { lines: [WS_MESSAGE, ...wsLines], code: 1 });
+  const both = report([{ file: 'a.txt', line: 1, kind: 'windows' }, ...ws]);
+  assert.deepEqual(both, { lines: [MESSAGE, WS_MESSAGE, 'a.txt:1: windows home-directory path', ...wsLines], code: 1 });
+});
+
+test('run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit', () => {
+  withTree({ [SCRIPT]: readFileSync(join(ROOT, SCRIPT)), [EVID + 'a.md']: DRIVE_HIT + '\n' }, (root) => {
+    assert.deepEqual(runCopy(root), { code: 0, out: '' });
+    writeFileSync(join(root, EVID + 'a.txt'), 'one\n' + URL_HIT + '\n');
+    assert.deepEqual(runCopy(root), { code: 1, out: WS_MESSAGE + '\n' + EVID + 'a.txt:2: file-url workspace path\n' });
+  });
 });

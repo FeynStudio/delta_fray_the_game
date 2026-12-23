@@ -1,0 +1,113 @@
+Copied unchanged from the tool output (Bash, Read and Write tools), 2026-12-20, fix round 1 of T-091 Done-when F5. <after> is the detached scratch worktree T-091-r2-after at 987ea20 (the F4 commit on task/T-091-frozen-refresh, which holds the refreshed list and this round's evidence committed so far). The refreshed proposed files were written with Read and Write over <after>/scripts/home-paths.mjs and <after>/tests/home-paths.test.js.
+
+F5a
+git worktree add --detach <after> 987ea20
+Preparing worktree (detached HEAD 987ea20)
+HEAD is now at 987ea20 T-091 fix round 1: add T-089 and T-097 evidence files to KNOWN_WORKSPACE_FILES, refresh apply steps and FEATURE_MAP text, before evidence
+
+git -C <after> diff --no-index scripts/home-paths.mjs agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+(no output)
+
+git -C <after> diff --no-index tests/home-paths.test.js agent-team/evidence/T-091/proposed/tests/home-paths.test.js
+(no output)
+
+git -C <after> diff --numstat
+122	4	scripts/home-paths.mjs
+104	4	tests/home-paths.test.js
+
+Result: exactly the two files; these numbers are now the expected git diff --stat numbers in apply-steps.txt (home-paths.mjs 122 added, 4 removed; home-paths.test.js 104 added, 4 removed). Round 1 was 119/4 and 104/4; the 3 extra added lines are the 3 new list entries.
+
+F5b
+cd <after> && ./scripts/guards.sh
+(no output, exit 0)
+
+node --test <after>/tests/home-paths.test.js
+(76 test lines, every one a check mark, including 'no file in this repo holds a home-directory path' and 'every listed file exists in this repo and still holds a workspace path'; the same per-test list is in scratch-clean-config.log lines 581-656)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1021.3142
+
+cd <after> && ./scripts/verify.sh T-091-scratch --feature config --label r2-clean
+commit: 987ea20  branch:   2026-12-21T04:43:23Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Grep tool, pattern "✖|ℹ (tests|pass|fail|skipped) ", over <after>/agent-team/evidence/T-091-scratch/r2-clean/r2-clean-config.log
+927:ℹ tests 682
+929:ℹ pass 677
+930:ℹ fail 0
+932:ℹ skipped 5
+
+Result: 682 unit tests = 651 (F2, r2-before on BASE) + 31 (the tests the proposed file adds). The tree checked holds this round's committed evidence (round2/precheck.txt, before-scratch.txt, proposed-check.txt, the r2-before log and the refreshed apply-steps.txt and feature-map-line.txt), so the new rule found no workspace path in them. dirty: yes is expected in a scratch worktree holding the two overwritten files.
+
+F5c
+Planted with the Write tool: <after>/agent-team/evidence/T-999/planted.txt holding one line made of the letters D, colon, slash, x, slash, y.js (a forward-slash drive path whose folders are not Users; written here in words so this file holds no hit).
+
+cd <after> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+agent-team/evidence/T-999/planted.txt:1: drive-path workspace path
+
+Result: exactly WORKSPACE_MESSAGE and the one planted line, nothing else.
+
+node --test <after>/tests/home-paths.test.js
+(75 passing test lines omitted; every one is a check mark)
+✖ no file in this repo holds a home-directory path (545.0496ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1011.3191
+
+✖ failing tests:
+
+test at ..\T-091-r2-after\tests\home-paths.test.js:196:1
+✖ no file in this repo holds a home-directory path (545.0496ms)
+  AssertionError [ERR_ASSERTION]: Replace the home-directory path, or the workspace path in an agent-team/evidence/ .txt file, with a placeholder such as <OS temp dir>, <user> or <wt>; never commit an account name or a machine path
+  agent-team/evidence/T-999/planted.txt:1: drive-path
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///<after>/tests/home-paths.test.js:198:10)
+  (stack frames inside node:internal omitted)
+    actual: 1,
+    expected: 0,
+
+Result: exactly one failing test, "no file in this repo holds a home-directory path"; a new unfrozen evidence .txt is still flagged after the refresh.
+
+F5d
+The r2-clean log was copied with Read and Write into round2/scratch-clean-config.log before planted.txt was written (first line says it is a copy and from where; it held no absolute path, so nothing was replaced).
+
+git -C <after> status --short
+ M scripts/home-paths.mjs
+ M tests/home-paths.test.js
+?? agent-team/evidence/T-091-scratch/
+?? agent-team/evidence/T-999/
+
+git worktree remove --force <after>
+(no output)
+
+git worktree list
+<workspace>/product-a                        29bd080 [checks/T-098-apply]
+<workspace>/.worktrees/product-a/bookkeeping eeb3395 [bookkeeping/2026-12-20-2]
+<workspace>/.worktrees/product-a/T-089       a97950f [task/T-089-serve-address-guard]
+<wt>    987ea20 [task/T-091-frozen-refresh]
+<workspace>/.worktrees/product-a/T-092       18eecc0 [task/T-092-dirty-template]
+<workspace>/.worktrees/product-a/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<workspace>/.worktrees/product-a/T-099       d4605cf [task/T-099-hidden-code-evidence]
+
+Result: T-091-r2-after is no longer listed. T-091-r2-before was removed earlier (before-scratch.txt).

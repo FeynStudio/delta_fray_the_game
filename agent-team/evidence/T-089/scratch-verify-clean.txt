@@ -1,0 +1,14 @@
+Copy (excerpt) of <scratch>/agent-team/evidence/T-089-scratch/clean/clean-config.log, from the run `cd <scratch> && ./scripts/verify.sh T-089-scratch --feature config --label clean` with the proposed guards.sh in place; copied with Read and Write before <scratch> was removed. Lines 5 to 893 (the per-test lines of the unit-test run) are left out; the lines below are unchanged, with their line numbers in the log.
+1:commit: c118d9b  branch:   2026-12-21T03:04:06Z
+2:dirty: yes
+3:PASS guards
+4:PASS lint
+894:ℹ tests 651
+896:ℹ pass 650
+897:ℹ fail 0
+899:ℹ skipped 1
+902:PASS unit tests
+903:PASS config: no magic numbers
+904:PASS config: override honored
+905:PASS config output
+906:RESULT: PASS

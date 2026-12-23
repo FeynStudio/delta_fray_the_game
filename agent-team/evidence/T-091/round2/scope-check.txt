@@ -1,0 +1,35 @@
+Copied unchanged from the tool output (Bash tool), 2026-12-20, fix round 1 of T-091 Done-when F8. <wt> is the task worktree T-091-r2. Taken just before the last commit, with that commit's other files (round2/handoff.md and r2-final/) already staged; --cached was added to the brief's commands so the staged new files are listed. This file itself is the only file of the last commit not in the list.
+
+git -C <wt> diff --stat --cached a682013
+ agent-team/evidence/T-091/apply-steps.txt          |   6 +-
+ agent-team/evidence/T-091/feature-map-line.txt     |   2 +-
+ .../evidence/T-091/proposed/scripts/home-paths.mjs |   3 +
+ agent-team/evidence/T-091/r2-after/config.json     |  11 +
+ .../evidence/T-091/r2-after/r2-after-config.log    | 908 +++++++++++++++++++
+ agent-team/evidence/T-091/r2-before/config.json    |  11 +
+ .../evidence/T-091/r2-before/r2-before-config.log  | 908 +++++++++++++++++++
+ agent-team/evidence/T-091/r2-final/config.json     |  11 +
+ .../evidence/T-091/r2-final/r2-final-config.log    | 908 +++++++++++++++++++
+ .../evidence/T-091/round2/before-scratch.txt       | 101 +++
+ agent-team/evidence/T-091/round2/handoff.md        |  42 +
+ agent-team/evidence/T-091/round2/precheck.txt      |  38 +
+ .../evidence/T-091/round2/proposed-check.txt       |  24 +
+ agent-team/evidence/T-091/round2/report.txt        |  24 +
+ .../evidence/T-091/round2/scratch-clean-config.log | 940 ++++++++++++++++++++
+ .../T-091/round2/scratch-reproduce-config.log      | 970 +++++++++++++++++++++
+ agent-team/evidence/T-091/round2/scratch-runs.txt  | 113 +++
+ agent-team/evidence/T-091/round2/self-check.txt    |  25 +
+ agent-team/evidence/T-091/round2/size.txt          |   7 +
+ 19 files changed, 5048 insertions(+), 4 deletions(-)
+
+Result: only proposed/scripts/home-paths.mjs, apply-steps.txt, feature-map-line.txt and new files under round2/, r2-before/, r2-after/ and r2-final/ (the config.json files there are written by verify.sh). The proposed test is not listed (unchanged).
+
+git -C <wt> diff --stat --cached a682013 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md agent-team/tasks/
+(no output)
+
+git -C <wt> diff --numstat a682013 -- agent-team/evidence/T-091/proposed/
+3	0	agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+
+Result: 3 added lines, 0 removed.
+
+Size (from size.txt, F5a numstat in <after>): 122 + 104 + 98 (probe) = 324, which is 360 or fewer.

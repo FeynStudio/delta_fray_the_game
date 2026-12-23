@@ -1,0 +1,46 @@
+# T-091 fix round 1 handoff (owner, 2026-12-20)
+
+- Status: DONE
+- What changed (all under agent-team/evidence/T-091/; nothing outside it):
+  - proposed/scripts/home-paths.mjs: KNOWN_WORKSPACE_FILES gets 3 entries, sorted after the last T-085 entry. The entries are agent-team/evidence/T-089/self-check.txt, agent-team/evidence/T-097/feature-map-line.txt and agent-team/evidence/T-097/precheck.txt. The list now has 81 entries. Nothing else changed: 3 lines added, 0 removed.
+  - proposed/tests/home-paths.test.js: unchanged. F1 found no pinned length, count or copy of the list.
+  - apply-steps.txt: line 1 now names task/T-091-frozen-refresh. The expected home-paths.mjs numbers are now 122 added, 4 removed (the test stays at 104/4). The day-one check names BASE a682013. The untracked-folder sentence was re-checked on 2026-12-20: none of the 11 *-applied folders in the main checkout holds a .txt file.
+  - feature-map-line.txt: only the BASE part changed, to "on BASE a682013 (81 files, T-016 to T-097; 78 frozen on 01e7bb4 and 3 added in fix round 1)".
+  - round2/: precheck.txt, before-scratch.txt, scratch-reproduce-config.log, proposed-check.txt, scratch-runs.txt, scratch-clean-config.log, size.txt, self-check.txt, report.txt, scope-check.txt and this file. verify.sh wrote r2-before/, r2-after/ and r2-final/.
+- Evidence: BASE a682013 (origin/master at the cut). Latest code commit: a682013, which is BASE itself. The branch changes only agent-team/, and both `git -C <wt> log --first-parent --oneline -1 -- . ":(exclude)agent-team"` and `git -C <wt> log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"` print a682013.
+  - Before, on a682013: verify --feature config gave dirty: no and RESULT: PASS, with tests 651, pass 646, fail 0, skipped 5 (r2-before/r2-before-config.log).
+  - Reproduced in <before> at a682013, with the round 1 proposed files copied in (before-scratch.txt, scratch-reproduce-config.log):
+    - numstat was 119/4 and 104/4.
+    - guards.sh exited 1. It printed WORKSPACE_MESSAGE and exactly the three drive-path lines: T-089/self-check.txt:20, T-097/feature-map-line.txt:1 and T-097/precheck.txt:25. No other guard reported anything.
+    - node --test passed 75 of 76. The only failure was "no file in this repo holds a home-directory path" (actual 3, expected 0).
+    - verify r2-reproduce gave FAIL guards, FAIL unit tests and RESULT: FAIL, with the same single failing test.
+    - All 78 old entries still exist and still hold a hit.
+  - Refresh committed at 987ea20 (proposed-check.txt): the diff is the three added list lines only.
+  - After, in <after> at 987ea20, with the refreshed files copied in (scratch-runs.txt, scratch-clean-config.log, size.txt):
+    - Both diff --no-index commands printed nothing. numstat was 122/4 and 104/4.
+    - guards.sh printed nothing and exited 0.
+    - node --test passed 76 of 76.
+    - verify r2-clean gave PASS guards, PASS unit tests and RESULT: PASS, with tests 682 (651 + 31).
+    - Negative control: a new unfrozen evidence .txt holding one forward-slash drive path was still flagged. guards.sh exited 1 and printed exactly WORKSPACE_MESSAGE plus planted.txt:1 drive-path. node --test failed only the real-repo test.
+  - Task branch:
+    - r2-after ran on a97e0a8: dirty: no, RESULT: PASS, tests 651, pass 646, skipped 5 (r2-after/r2-after-config.log). guards.sh exited 0.
+    - r2-final ran on 700493c, the commit that adds the r2-after log: dirty: no, RESULT: PASS (r2-final/r2-final-config.log). guards.sh exited 0.
+    - Commit 77708c5 added only this handoff, scope-check.txt and the r2-final log.
+    - Review round 1 fix: commit b6b7baf changes this handoff and self-check.txt only. On b6b7baf, `verify.sh T-091-r2-fix1 --feature config` gave dirty: no, PASS guards, PASS unit tests and RESULT: PASS (log at agent-team/evidence/T-091-r2-fix1/run/run-config.log, folder named by the coordinator). guards.sh exited 0.
+    - The commit after b6b7baf adds only that log and this line, so no run is on it.
+  - Size: 122 + 104 + 98 (probe, unchanged) = 324, which is 360 or less (size.txt).
+- Not verified:
+  - The new rule is still not live. It only takes effect when the human copies both proposed files in (apply-steps.txt). Until then guards.sh on master runs the old checker.
+  - I did not do the run in the human's main checkout (node scripts/home-paths.mjs, guards.sh, verify.sh T-091-applied --feature all with the files in place). Only the scratch runs with --feature config were done.
+  - Evidence .txt files with absolute paths that merge after a682013 will fail the day-one check again.
+  - Linux and macOS were not run. The probes were not rerun this round; they are out of scope and unchanged.
+- Agent decision: the worktree add and remove commands used the full worktree path (`git worktree add <workspace>/.worktrees/product-a/<name> ...`), as the main session instructed, instead of the brief's relative `../.worktrees/...` form. The effect is the same, and both forms match the same allow rule.
+- Agent decision: before-scratch.txt and scratch-runs.txt leave out the passing per-test lines of the direct node --test runs and the node:internal stack frames. The committed verify.sh log copies hold the full per-test list for the same test file.
+- Agent decision: each commit message has a second line with the Co-Authored-By attribution the session requires. The message holds no quote, no # and not the word merge.
+- Agent decision: scope-check.txt uses `git diff --stat --cached <BASE>` instead of the brief's `git diff --stat <BASE>`. With `--cached`, the files already staged for the last commit (handoff.md and r2-final/) are listed too. Only scope-check.txt itself is missing from the list.
+- Agent decision (review round 1 fix): the full worktree path and the drive-letter fragment in this file are replaced by `<workspace>` and `<drive>`. self-check.txt was rerun over every file in round2/, this one included.
+- Agent decision: feature-map-line.txt names the source of the list ("78 frozen on 01e7bb4 and 3 added in fix round 1"), which the brief marks as optional.
+- Human decision carried: Decided by human in session, 2026-12-20: "yes"
+- Follow-ups:
+  - None new. The round 1 follow-ups and the review round 1 Known-limits note still stand: a drive path whose first folder starts with `.`, `-` or `~` is not reported, and the coordinator adds this at the close.
+  - Risk to note: READY briefs that merge an evidence .txt holding an absolute path before the human applies this round will need another refresh. T-111 Done-when 8 allows a `<drive>:/Projects` hit.

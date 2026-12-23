@@ -1,0 +1,27 @@
+Copied from the tool output (Bash and Grep tool runs on 2026-12-21). <wt> stands for the task worktree.
+
+$ git -C <wt> rev-parse --short HEAD
+5e88336
+
+BASE = 5e88336 (origin/master after git fetch origin; "Merge pull request #134 from FeynStudio/bookkeeping/2026-12-20-2").
+
+Grep tool, pattern '\.ts'|'system'|const computed, file scripts/child-process.mjs (content mode):
+32:const TYPES = ['', '.', '.ts', '.mts', '.cts'];
+214:      if (SYSTEM.includes(tool) && value.toLowerCase() !== 'c:\\windows\\system32\\' + tool + '.exe') add(token.line, 'system');
+222:      const computed = is(t, 'punct', '[') && (is(inside[k - 1], 'punct', '{') || is(inside[k - 1], 'punct', ','));
+
+Grep tool, pattern 'a computed options key'|every child_process call in scripts/ and tests/, file tests/child-process.test.js (content mode):
+65:  ['a computed options key', one("execFile('git', [], { ['sh' + 'ell']: true });\n"), ['tests/a.js:2: options']],
+206:test('every child_process call in scripts/ and tests/ of this repo follows the rules', () => {
+
+Grep tool, pattern Edit\(\./(scripts/child-process\.mjs|tests/child-process\.test\.js)\), file .claude/settings.json (content mode):
+42:      "Edit(./scripts/child-process.mjs)", "Edit(./tests/child-process.test.js)",
+
+$ git -C <wt> log --oneline -3 -- scripts/child-process.mjs tests/child-process.test.js
+d52caf1 Applying T-097
+75bba84 Applying T-085
+f7251b0 Commiting T-073
+
+Predecessors: BASE holds T-073's '.ts' (line 32) and T-085's 'system' rule (line 214), so the T-085 predecessor named in Depends on is applied. T-097 (the evidence walk with the frozen list, FROZEN_EVIDENCE lines 7-30 and the EVIDENCE walk in checkTree) is also applied on BASE (commit d52caf1), so BASE holds both predecessors and this task's files are cut on top of T-097, as the brief's File overlaps line asks for the second of T-097 and T-102.
+The brief's line numbers (computed rule at 189, the FLAGGED row near 63, the pinned-list test 152-161) were read at db66ebe before T-073, T-085 and T-097 were applied; on BASE they are 222, 65 and 206-216.
+T-104's evidence file-type rule: scripts/guards.sh on BASE has no such rule (read in full); the run of guards with the proposed files committed is in the after verify log.

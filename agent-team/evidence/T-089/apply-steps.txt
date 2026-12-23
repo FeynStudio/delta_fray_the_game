@@ -1,0 +1,14 @@
+Left for the human (agents do not edit scripts/guards.sh).
+
+After both reviews (normal and security) approve and the task branch task/T-089-serve-address-guard is merged, on a branch of your own cut from master (master must hold T-079's guards.sh, commit edff92a "Applying T-079", which it does at BASE c118d9b), in product-a:
+
+cp agent-team/evidence/T-089/proposed/scripts/guards.sh scripts/guards.sh
+git diff --stat
+./scripts/verify.sh T-089-applied --feature all
+./scripts/guards.sh
+
+- `git diff --stat` must list exactly scripts/guards.sh (8 insertions, 0 deletions).
+- Both runs must pass.
+- If scripts/guards.sh on master has changed since BASE c118d9b, do not copy: the proposed file is BASE's file plus 8 lines, and copying it would undo the newer lines. Ask for the brief to be rebuilt on the new master instead.
+- Commit as yourself, open the pull request with the checks-change label, and merge with a merge commit when CI passes.
+- If T-096's proposed scripts/serve.mjs is applied later, it still passes this check: its lines 72 and 73 are the same two lines and the only ones holding `listen` and `address` (checked with the Grep tool on agent-team/evidence/T-096/proposed/scripts/serve.mjs).

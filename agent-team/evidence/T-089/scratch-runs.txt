@@ -1,0 +1,148 @@
+Copied from tool output, 2026-12-20 night shift. Each command is on the line above its output. The Bash tool prints "Exit code N" only when a command exits non-zero; "(no output, exit 0)" marks a command that printed nothing and exited 0.
+<scratch> is a detached worktree made from BASE c118d9b; nothing in it was committed and it was removed at the end.
+
+== Done-when 4: the gap, BASE guards.sh ==
+command: git worktree add --detach ../.worktrees/product-a/T-089-scratch c118d9b
+Preparing worktree (detached HEAD c118d9b)
+HEAD is now at c118d9b Merge pull request #129 from FeynStudio/task/T-098-no-comments-of
+
+Probe N1 applied with Edit in <scratch>/scripts/serve.mjs: line 42 `127.0.0.1:${own}` replaced by `127.0.0.1:${server.address().port}`.
+command: cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+Result: the (42c) regression passes the BASE guards today.
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+== Done-when 5a: proposed file written over the scratch guards.sh ==
+First try: the Write tool wrote the full proposed text over <scratch>/scripts/guards.sh. The compare then showed the Write tool had dropped the single space on BASE lines 14 and 31:
+command: git -C <scratch> diff --no-index scripts/guards.sh <wt>/agent-team/evidence/T-089/proposed/scripts/guards.sh
+diff --git a/scripts/guards.sh b/<wt>/agent-team/evidence/T-089/proposed/scripts/guards.sh
+index d27cb1a..f690dfb 100644
+--- a/scripts/guards.sh
++++ b/<wt>/agent-team/evidence/T-089/proposed/scripts/guards.sh
+@@ -11,7 +11,7 @@ guard () {
+ need () {
+   if [ ! -e "$2" ]; then echo "GUARD FAIL [$1]: $3"; FAIL=1; fi
+ }
+-
++
+ guard "no-hack-markers" 'TODO|FIXME|HACK|XXX' \
+   src "Fix it now or log it in agent-team/BACKLOG.md"
+ guard "no-debug-prints" 'console\.(log|warn|error|info|debug)\(|debugger' \
+@@ -28,7 +28,7 @@ guard "no-frameworks" "from ['\"](react|vue|phaser|pixi|three|lodash|babylon|kab
+   src "Plain JavaScript only, no frameworks or game engines"
+ guard "no-cdn-engines" "<script[^>]*src=['\"][^'\"]*(react|vue|phaser|pixi|three|lodash|babylon|kaboom)" \
+   index.html "Plain JavaScript only, no frameworks or game engines"
+-
++
+ need "rules-exists" src/rules.js "src/rules.js must exist and hold all game rules"
+ guard "rules-no-dom" '(^|[^[:alnum:]_$])(document|window|canvas|getContext|addEventListener)([^[:alnum:]_$]|$)' \
+   src/rules.js "rules.js stays pure; move DOM and canvas code to render.js or input.js"
+Fix (same method as the proposed file itself): BASE bytes put back, then only the 8 new lines inserted above `exit $FAIL` with Edit.
+command: git -C <scratch> checkout -- scripts/guards.sh
+(no output, exit 0)
+Edit: the 8 lines of proposed.diff inserted above `exit $FAIL` in <scratch>/scripts/guards.sh.
+command: git -C <scratch> diff --no-index scripts/guards.sh <wt>/agent-team/evidence/T-089/proposed/scripts/guards.sh
+(no output, exit 0)
+Result: the scratch guards.sh is byte for byte the proposed file.
+
+== Done-when 5b: clean serve.mjs ==
+command: cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+command: cd <scratch> && ./scripts/verify.sh T-089-scratch --feature config --label clean
+commit: c118d9b  branch:   2026-12-21T03:04:06Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+(dirty: yes and the empty branch are expected: <scratch> is detached and holds the uncommitted proposed guards.sh. Log excerpt in scratch-verify-clean.txt.)
+
+== Done-when 5c: probes N1 to N6, proposed guards.sh ==
+N1: Edit, line 42 `127.0.0.1:${own}` replaced by `127.0.0.1:${server.address().port}`.
+command: cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)
+42:    if (sent !== `127.0.0.1:${server.address().port}` && sent !== `localhost:${own}`) {
+72:    server.listen(port, host, () => {
+73:      own = server.address().port;
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+N2: Edit, a second `own = server.address().port;` line added directly after the existing one.
+command: cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)
+72:    server.listen(port, host, () => {
+73:      own = server.address().port;
+74:      own = server.address().port;
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+N3: Edit, the line `own = server.address().port;` moved to directly before `server.listen(port, host, () => {`.
+command: cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)
+72:      own = server.address().port;
+73:    server.listen(port, host, () => {
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+N4: Edit, `const where = server.address.bind(server);` added directly after `let own;`.
+command: cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)
+40:  const where = server.address.bind(server);
+73:    server.listen(port, host, () => {
+74:      own = server.address().port;
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+N5: Edit, line 72 changed to `server.listen(port, host, async () => {`.
+command: cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)
+72:    server.listen(port, host, async () => {
+73:      own = server.address().port;
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+N6: Write, <scratch>/scripts/serve.mjs written as an empty file.
+command: cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+Result: each of N1 to N6 exits 1 with the serve-address header exactly once, the grep lines (none for the empty file), and no other guard header.
+
+== Done-when 5d: negative control, BASE guards.sh back ==
+command: git -C <scratch> checkout -- scripts/guards.sh
+(no output, exit 0)
+N1 applied again with Edit (same change as above).
+command: cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+Result: without the new lines N1 passes, so the new lines are what catch it.
+command: git -C <scratch> checkout -- scripts/serve.mjs
+(no output, exit 0)
+
+== Done-when 5e: scratch removed ==
+command: git worktree remove --force ../.worktrees/product-a/T-089-scratch
+(no output, exit 0)
+command: git worktree list
+<product folder>                             c118d9b [master]
+<worktrees>/bookkeeping      11d622e [bookkeeping/2026-12-20]
+<worktrees>/T-089            c118d9b [task/T-089-serve-address-guard]
+<worktrees>/T-091            f212da1 [task/T-091-workspace-paths]
+<worktrees>/T-094            312a583 [task/T-094-reviewer-apply-rule]
+<worktrees>/T-095            65b0c2b [task/T-095-smoke-close-guard]
+<worktrees>/T-096            9bff403 [task/T-096-serve-own-start]
+<worktrees>/T-097            80f553c [task/T-097-child-process-evidence]
+<worktrees>/T-098            2a93216 [task/T-098-no-comments-of]
+<worktrees>/T-098-review2    2a93216 (detached HEAD)
+<worktrees>/T-098-secreview2 2a93216 (detached HEAD)
+(Absolute paths replaced: <product folder> is the product-a main checkout, <worktrees> is the product-a worktrees folder; <wt> is <worktrees>/T-089.)
+Result: T-089-scratch is no longer listed.

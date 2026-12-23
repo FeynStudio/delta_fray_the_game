@@ -1,0 +1,25 @@
+Self-check (Done-when 6), copied from Grep tool output, 2026-12-20 night shift. Paths written relative to <wt>.
+
+1. No comment in the proposed file
+Grep pattern `#`, file agent-team/evidence/T-089/proposed/scripts/guards.sh:
+1:#!/usr/bin/env bash
+Result: the only `#` in the file is the shebang on line 1.
+
+2. Commands in the new lines (86 to 93)
+Grep pattern `\bsa\b|\bsa_`, same file:
+86:sa=scripts/serve.mjs
+87:sa_want=$'server.listen(port, host, () => {\nown = server.address().port;'
+88:sa_got=$(grep -w -A1 'listen' "$sa" 2>/dev/null | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+89:if [ "$(grep -cw 'address' "$sa" 2>/dev/null)" != 1 ] || [ "$(grep -cw 'listen' "$sa" 2>/dev/null)" != 1 ] || [ "$sa_got" != "$sa_want" ]; then
+91:  grep -nwE 'address|listen' "$sa" 2>/dev/null | tr -d '\r'
+Lines 90 (echo of the GUARD FAIL message), 92 (FAIL=1) and 93 (fi) hold no other command.
+Grep pattern `\b(node|git|printf|cut|sha256sum|awk|cat|bash|sh|eval|source|curl|rm|cp|mv)\b`, same file: hits only on lines 1, 45, 56 to 61, 67, 73, 84 and 85, all BASE lines; none in 86 to 93.
+Result: the new lines use only grep, sed, tr, echo and test brackets (wc is not needed), plus variable assignments, if/fi and `||`.
+
+3. Paths and names in saved evidence
+Grep pattern `C:/Projects|C:\\Projects|Users|AppData|Temp|tmp`, directory agent-team/evidence/T-089/ (run before this file and the after run were written):
+before/before-config.log:409: test name "c. a temp name from each of the four tmpdir forms passes; other roots, a reassignment or an own tmpdir fail"
+before/before-config.log:586, 587, 588: test names "findHomePaths flags home for /Users/ at the line start", "... after a space", "... after a quote"
+before/before-config.log:605, 606, 609: test names "findHomePaths does not flag Users or home with nothing after the separator", "... does not flag \Users\ with no drive letter", "... does not flag the word Users alone"
+Why allowed: each hit is the fixed name of a unit test in tests/ written by verify.sh into its own log, not a path on this machine; no user name, home path or temp path follows. No other file under agent-team/evidence/T-089/ has a hit; the absolute worktree paths are written as <wt> and <scratch>, and the worktree list in scratch-runs.txt uses <product folder> and <worktrees>.
+The same check is repeated on the after log in the handoff (verify.sh writes the same test names there).

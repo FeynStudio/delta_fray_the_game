@@ -1,0 +1,25 @@
+Copied from the tool output (Bash tool, 2026-12-21, in <wt> at commit 32ffb60, just before the last commit). BASE is 5e88336.
+
+$ git -C <wt> diff --stat 5e88336
+ agent-team/evidence/T-102/apply-steps.txt          |  26 +
+ agent-team/evidence/T-102/before/before-config.log | 917 ++++++++++++++++++++
+ agent-team/evidence/T-102/before/config.json       |  11 +
+ agent-team/evidence/T-102/feature-map-line.txt     |  17 +
+ agent-team/evidence/T-102/precheck.txt             |  27 +
+ agent-team/evidence/T-102/probe-after.txt          |  46 +
+ agent-team/evidence/T-102/probe-before.txt         |  46 +
+ agent-team/evidence/T-102/proposed.diff            |  64 ++
+ .../T-102/proposed/scripts/child-process.mjs       | 277 ++++++
+ .../T-102/proposed/tests/child-process.test.js     | 233 ++++++
+ agent-team/evidence/T-102/report.txt               |  27 +
+ .../evidence/T-102/scratch-clean/clean-config.log  | 924 +++++++++++++++++++++
+ .../evidence/T-102/scratch-clean/config.json       |  12 +
+ agent-team/evidence/T-102/scratch-runs.txt         | 227 +++++
+ 14 files changed, 2854 insertions(+)
+
+(the four lines starting with ... are git's shortened names of agent-team/evidence/T-102/proposed/scripts/child-process.mjs, agent-team/evidence/T-102/proposed/tests/child-process.test.js, agent-team/evidence/T-102/scratch-clean/clean-config.log and agent-team/evidence/T-102/scratch-clean/config.json)
+
+$ git -C <wt> diff --stat 5e88336 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md agent-team/tasks/
+(no output)
+
+The last commit adds only agent-team/evidence/T-102/after/ (the after verify.sh log and config.json), self-check.txt, scope-check.txt and handoff.md, all under agent-team/evidence/T-102/.
