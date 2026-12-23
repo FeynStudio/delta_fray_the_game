@@ -1,0 +1,25 @@
+Copied unchanged from the tool output (Bash and Grep tools), 2026-12-23, fix round 2 of T-091, Done-when F4. <wt> is the task worktree T-091-r3; BASE is 8741166. Taken before the F4 commit, on the working tree.
+
+git -C <wt> diff 8741166 -- agent-team/evidence/T-091/proposed/
+diff --git a/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs b/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+index 66668d0..89a7481 100644
+--- a/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
++++ b/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+@@ -105,6 +105,10 @@ export const KNOWN_WORKSPACE_FILES = [
+   'agent-team/evidence/T-089/self-check.txt',
+   'agent-team/evidence/T-097/feature-map-line.txt',
+   'agent-team/evidence/T-097/precheck.txt',
++  'agent-team/evidence/T-102/precheck.txt',
++  'agent-team/evidence/T-102/self-check.txt',
++  'agent-team/evidence/T-103/scope-check.txt',
++  'agent-team/evidence/T-103/self-check.txt',
+ ];
+
+ function firstKind(line, patterns = PATTERNS) {
+
+Result: only four added list lines, the four files the human approved, in the same quote and indent style, after the last entry agent-team/evidence/T-097/precheck.txt. The proposed test is unchanged (not in the diff). KNOWN_WORKSPACE_FILES now runs from line 27 to line 111: 85 entries.
+
+Grep tool, pattern "//|/\*", file <wt>/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+No matches found
+
+Sort order (JavaScript default string order, the order the test at proposed/tests/home-paths.test.js line 277 checks): 'agent-team/evidence/T-097/precheck.txt' < 'agent-team/evidence/T-102/precheck.txt' (T-09 before T-10) < 'agent-team/evidence/T-102/self-check.txt' (p before s) < 'agent-team/evidence/T-103/scope-check.txt' (T-102 before T-103) < 'agent-team/evidence/T-103/self-check.txt' (sc before se). No entry is repeated. The F5b run of that test in <after> confirms it.
