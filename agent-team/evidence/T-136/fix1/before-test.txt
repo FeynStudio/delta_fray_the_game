@@ -1,0 +1,47 @@
+Copied from tool output (excerpt), 2026-12-23: node --test <wt>/tests/bash-guard.test.js --test-name-pattern=exact-form with the Y01 to Y09 rows added to 'exact-form' and scripts/bash-guard-lib.mjs as at round-1 code commit 629468f (no .git check). Exit code 1. Worktree path replaced by <wt>.
+Excerpt: the row lines of t077-table, bypass, controls and hook-input, and X01 to X90, were identical to agent-team/evidence/T-136/test-run.txt and are left out here; everything else is as printed.
+
+✔ t077-table (8.8829ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.8448ms)
+✔ controls (0.4654ms)
+✔ hook-input (0.4394ms)
+✖ exact-form (3.8742ms)
+ℹ Y01 pass -
+ℹ Y02 pass -
+ℹ Y03 pass -
+ℹ Y04 pass -
+ℹ Y05 pass -
+ℹ Y06 pass -
+ℹ Y07 pass -
+ℹ Y08 pass -
+ℹ Y09 pass -
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.7884
+
+✖ failing tests:
+
+test at <wt>\tests\bash-guard.test.js:171:1
+✖ exact-form (3.8742ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'Y01',
+  +   'Y02',
+  +   'Y03',
+  +   'Y04',
+  +   'Y07',
+  +   'Y08',
+  +   'Y09'
+  + ]
+  - []
+
+Reading: on the round-1 code, G12 and G13 defer on text alone, so a folder with no .git (Y01, Y02, Y09 = T-9999, the review's example), a .git folder (Y03, Y04) and an fs error (Y07, Y08) all pass. This reproduces security review round 1, Issue 1.

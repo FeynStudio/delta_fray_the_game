@@ -170,6 +170,15 @@ test('hook-input', (t) => {
 
 test('exact-form', (t) => {
   const W = 'C:/Projects/my_ai_agent_company/product-a';
+  const FILE = { isFile: () => true };
+  const DIR = { isFile: () => false };
+  const known = new Set(['T-1', 'T-094-r1', 'T-089-review-1', 'bookkeeping', 'T-106', 'T-068'].map((name) => `${P}/${name}/.git`));
+  const worktrees = (file) => (known.has(file) ? FILE : undefined);
+  const missing = () => undefined;
+  const folder = (file) => (file === `${P}/T-1/.git` ? DIR : undefined);
+  const broken = () => {
+    throw new Error('EPERM');
+  };
   const rows = [
     ['X01', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`],
     ['X02', 'deny', `git -C ${P}/T-1\${IFS}--work-tree=$PWD apply agent-team/evidence/x.diff`],
@@ -260,11 +269,20 @@ test('exact-form', (t) => {
     ['X87', 'deny', `git -C ${P}/T-106-review-1 merge refs/remotes/origin/master`],
     ['X88', 'deny', `git -C ${P}/T- merge refs/remotes/origin/master`],
     ['X89', 'deny', `git -C ${P}/T-106 merge\trefs/remotes/origin/master`],
-    ['X90', 'deny', `git -C ${P}/T-106 merge refs/remotes/origin/master\n`]
+    ['X90', 'deny', `git -C ${P}/T-106 merge refs/remotes/origin/master\n`],
+    ['Y01', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, missing],
+    ['Y02', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, missing],
+    ['Y03', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, folder],
+    ['Y04', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, folder],
+    ['Y05', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, worktrees],
+    ['Y06', 'pass', `git -C ${P}/T-1 merge refs/remotes/origin/master`, worktrees],
+    ['Y07', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, broken],
+    ['Y08', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, broken],
+    ['Y09', 'deny', `git -C ${P}/T-9999 merge refs/remotes/origin/master`, worktrees]
   ];
   const failed = [];
-  for (const [id, expected, command] of rows) {
-    const reason = decide(command, MAIN);
+  for (const [id, expected, command, stat = worktrees] of rows) {
+    const reason = decide(command, MAIN, stat);
     const result = reason === null ? 'pass' : 'deny';
     t.diagnostic(id + ' ' + result + ' ' + (reason === null ? '-' : reason));
     if (result !== expected) failed.push(id);
