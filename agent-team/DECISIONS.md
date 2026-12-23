@@ -505,3 +505,13 @@ Merged by the human, 2026-12-22: task/T-103-smoke-flag-guard (PR #140) at 993274
 Context: T-103: the human merged task/T-103-smoke-flag-guard (pull request #140, merge 9932747) with review round 1 at CHANGES NEEDED on the refused negative-control rerun only; the merge is recorded here and is not read as an answer to the Open question above. Status set from BLOCKED to DONE by the main session. Not live yet: scripts/guards.sh on master are unchanged by the merge, so the human's route A copy-in (agent-team/evidence/T-103/apply-steps.txt) is still to do; the BACKLOG item stays open until then.
 Decided by human in session, 2026-12-23: "T-091 fix round 2 is approved, set it READY."
 Context: build go-ahead for T-091 Fix round 2 (Status set from DRAFT to READY). Approves adding exactly agent-team/evidence/T-102/precheck.txt, agent-team/evidence/T-102/self-check.txt, agent-team/evidence/T-103/scope-check.txt and agent-team/evidence/T-103/self-check.txt to KNOWN_WORKSPACE_FILES (85 entries). Cut BASE from origin/master at or after 17c15bc. Not a merge or push approval.
+Decided by human in session, 2026-12-23: "take recommendations for both T-133 and T-134. set T-131 to T-135 to ready status."
+Context: T-131: build go-ahead (Status set from DRAFT to READY). No option chosen on build order, so the coordinator recommendation stands: T-091, T-129, T-128, T-131. Not a merge or push approval.
+Decided by human in session, 2026-12-23: "take recommendations for both T-133 and T-134. set T-131 to T-135 to ready status."
+Context: T-132: build go-ahead (Status set from DRAFT to READY). It still waits for T-091 to close and T-127 to merge (Depends on). Not a merge or push approval.
+Decided by human in session, 2026-12-23: "take recommendations for both T-133 and T-134. set T-131 to T-135 to ready status."
+Context: T-133: answer to Q1: option A, the new unit test tests/handoff-decision-lines.test.js, as the brief is written (the coordinator recommendation). Build go-ahead (Status set from DRAFT to READY). Not a merge or push approval.
+Decided by human in session, 2026-12-23: "take recommendations for both T-133 and T-134. set T-131 to T-135 to ready status."
+Context: T-134: answer to the question under "For the human (before READY)": option A, add .mts and .cts only, as the brief is written (the coordinator recommendation). Build go-ahead (Status set from DRAFT to READY). It still starts only after T-099 is applied on master (Depends on). Not a merge or push approval.
+Decided by human in session, 2026-12-23: "take recommendations for both T-133 and T-134. set T-131 to T-135 to ready status."
+Context: T-135: build go-ahead (Status set from DRAFT to READY). It still waits for T-114 to merge (Depends on). Not a merge or push approval.
