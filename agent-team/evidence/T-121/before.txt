@@ -1,0 +1,18 @@
+Copied from tool output (main session acting as owner, 2026-12-23).
+
+BASE: 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d (origin/master after git fetch origin)
+
+cd <wt> && ./scripts/verify.sh T-121 --feature config --label before
+commit: 4a0d7f1  branch: task/T-121-hook-facts
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Log: agent-team/evidence/T-121/before/before-config.log
+Unit tests: tests 693, pass 688, fail 0 (N = 693)
+
+Read tool on agent-team/evidence/T-083/hook-facts.txt: 21 lines as the Read tool numbers them (20 CRLF-terminated lines, line 21 empty after the last line break). Lines 5 to 16 (K1, K2, K3, H1 to H9) each end "not checked (page not read)." The file matches the brief's ## Context.
