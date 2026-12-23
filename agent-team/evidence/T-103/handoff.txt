@@ -1,0 +1,25 @@
+T-103 owner handoff (night shift 2026-12-21). The owner did not edit the brief; the main session copies this into the brief's ## Handoff.
+
+- Status: DONE
+- What changed:
+  - agent-team/evidence/T-103/proposed/scripts/guards.sh: BASE scripts/guards.sh (made with checkout-index) plus 5 added lines after BASE line 83 (`done` of the scoreShot/stateShot/phaseShot loop): F1, weakening-flag check, and F2, debugging-port check, both through smoke_fail; 0 lines deleted
+  - agent-team/evidence/T-103/proposed.diff: diff and --numstat (5 added, 0 deleted) against BASE scripts/guards.sh
+  - agent-team/evidence/T-103/precheck.txt: Done-when 1 preconditions on BASE
+  - agent-team/evidence/T-103/report.txt: before/after verify results and unit-test counts
+  - agent-team/evidence/T-103/scratch-runs.txt: gap (N1, N5 pass on BASE guards), proposed file in scratch, clean run, N1-N10, negative control, scratch removal
+  - agent-team/evidence/T-103/scratch-clean-config-copy.txt: shortened copy of the scratch verify log
+  - agent-team/evidence/T-103/self-check.txt, scope-check.txt: Done-when 6 and 8
+  - agent-team/evidence/T-103/feature-map-line.txt: new FEATURE_MAP section 9 line
+  - agent-team/evidence/T-103/apply-steps.txt: the human's copy-in steps
+  - agent-team/evidence/T-103/before/, after/: verify.sh logs
+- Evidence: BASE 5e88336 (origin/master after git fetch origin). Latest code commit c9b9881 (a master commit, from `git log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"`; this branch adds no code file). Before (5e88336): verify.sh T-103 --feature config: dirty: no, RESULT: PASS, tests 662 / pass 661 / fail 0 / skipped 1; BASE guards.sh passes probes N1 (--no-sandbox) and N5 (port 9222), which is the gap. After (scratch at 5e88336 with the proposed file): guards.sh silent with exit 0 on the clean file, verify.sh T-103-scratch PASS guards and RESULT: PASS; N1-N4, N8, N9 each exit 1 with only the F1 message plus the matching line; N5-N7 each exit 1 with only the F2 message (plus the matching line where one exists); N10 (empty file) exits 1 with the F2 message and the nine older smoke-shape messages; negative control (BASE guards back, N1) exits 0. Task branch after (1ee8b5b, evidence only): verify.sh T-103 --feature config: dirty: no, RESULT: PASS, same counts 662/661/0/1; guards.sh exit 0. Paths: agent-team/evidence/T-103/.
+- Not verified: nothing is live until the human copies the proposed file in (apply-steps.txt). The owner did not run the real scripts/guards.sh with the change in place anywhere except the detached scratch worktree, which is now removed. CI with the new lines was not run. The final evidence-only commit (report, handoff, scope-check, after log) was made after the after run, so verify.sh did not run on that exact commit; it changes no code. The Bash tool prints an exit code only when it is not 0, so "exit 0" in the evidence means the tool printed no exit code.
+- Follow-ups: none new; the Known limits in feature-map-line.txt stay out of scope as the brief says.
+
+Agent decisions:
+- Agent decision (2026-12-21, T-103 owner): the last BASE line that calls smoke_fail (line 82) sits inside the scoreShot/stateShot/phaseShot for loop, so the new lines go directly after that loop's `done` (line 83), not inside the loop; most reversible, keeps every BASE line byte for byte and runs each check once.
+- Agent decision (2026-12-21, T-103 owner): F2 reads remote-debugging-port case-insensitive (grep -oiE, and grep -niE for the printed lines) instead of case-sensitive as written in Coordinator choices, so --REMOTE-DEBUGGING-PORT=9222 is caught the same way F1 catches --NO-SANDBOX; no probe result changes, and dropping the i restores the brief's exact form.
+- Agent decision (2026-12-21, T-103 owner): the Write tool turned the two single-space lines of guards.sh into empty lines and dropped the final line feed when writing the proposed file over the scratch guards.sh (the diff is in scratch-runs.txt), so the scratch file was put back with `git -C <scratch> checkout -- scripts/guards.sh` and the same five lines were inserted with Edit; the diff against the proposed file then printed nothing.
+- Agent decision (2026-12-21, T-103 owner): the scratch verify log is copied shortened (status lines and test counts only, line numbers kept) in scratch-clean-config-copy.txt; git's "Updating files" progress lines are left out of the worktree add output in scratch-runs.txt; absolute paths in saved output are written as <wt>, <scratch>, <worktrees> and <checkout>. Everything else is pasted unchanged.
+- Agent decision (2026-12-21, T-103 owner): the owner did not write into the brief's Handoff (the owner's standing rule is never to edit a brief); this handoff is committed as agent-team/evidence/T-103/handoff.txt for the main session to copy in. The handoff-check unit test therefore stays skipped, as before.
+- Agent decision (2026-12-21, T-103 owner): commit messages carry the session's required Co-Authored-By line after the one-line subject; no message contains the word the brief bans.

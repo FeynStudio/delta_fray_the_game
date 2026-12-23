@@ -1,0 +1,227 @@
+Copied from the tool output (Bash tool runs on 2026-12-21). <wt> is the task worktree, <scratch> the detached scratch worktree, <main> the product's main checkout and <worktrees> the folder holding the product's worktrees. Absolute paths in the output (stack-trace file:/// addresses and worktree list lines) are replaced by these names; nothing else is changed.
+
+==== Setup ====
+$ git worktree add --detach <scratch> 5e88336
+Preparing worktree (detached HEAD 5e88336)
+Updating files: 100% (4243/4243), done.
+HEAD is now at 5e88336 Merge pull request #134 from FeynStudio/bookkeeping/2026-12-20-2
+(the progress counter lines before 100% are left out)
+
+The proposed files were committed on the task branch first, in 79ffbbb (T-102: proposed child-process checker and test files, precheck and before evidence), before any scratch run below.
+
+==== 4a. Reproduce first, BASE checker ====
+$ node --test <scratch>/agent-team/evidence/T-066/probes.test.js
+Full output in probe-before.txt. The P1 line:
+ℹ P1 getter: findings []; bad call gets through: YES
+
+==== 4b. Proposed test against the BASE checker (negative control) ====
+Only the proposed test was written over <scratch>/tests/child-process.test.js with the Write tool.
+$ git -C <scratch> diff --no-index tests/child-process.test.js <wt>/agent-team/evidence/T-102/proposed/tests/child-process.test.js
+(no output)
+$ node --test <scratch>/tests/child-process.test.js
+(exit code 1)
+✔ checkTree passes a 'git' command (8.7266ms)
+✔ checkTree passes a "git" command (3.4891ms)
+✔ checkTree passes process.execPath as the command (1.9693ms)
+✔ checkTree passes an options literal without the option (2.4861ms)
+✔ checkTree passes a call spread over several lines (1.463ms)
+✔ checkTree passes an arguments array with spreads (1.7114ms)
+✔ checkTree passes a callback as fourth argument (1.7559ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (1.5813ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (1.7586ms)
+✔ checkTree passes the full System32 path of tasklist (1.9116ms)
+✔ checkTree passes the full System32 path in upper case (1.4921ms)
+✔ checkTree passes options keys named get, set and async (1.5109ms)
+✔ checkTree flags shell: true (1.7ms)
+✔ checkTree flags shell: false (1.3654ms)
+✔ checkTree flags 'shell': true (1.3115ms)
+✔ checkTree flags { shell } (1.4185ms)
+✔ checkTree flags { ...opts } (1.3362ms)
+✔ checkTree flags options passed as a variable (1.3964ms)
+✔ checkTree flags a variable as the command (1.2771ms)
+✔ checkTree flags a member as the command (1.4554ms)
+✔ checkTree flags a call as the command (1.754ms)
+✔ checkTree flags a template literal as the command (1.9634ms)
+✔ checkTree flags bare exec( without an import (1.7129ms)
+✔ checkTree flags bare execSync( with an import (1.9653ms)
+✔ checkTree flags bare exec( with an import (1.3573ms)
+✔ checkTree flags bare execSync( without an import (1.4234ms)
+✔ checkTree flags a computed options key (1.3095ms)
+✖ checkTree flags a getter with a computed options key (2.4934ms)
+✖ checkTree flags a setter with a computed options key (1.6246ms)
+✖ checkTree flags an async method with a computed options key (1.4792ms)
+✖ checkTree flags a generator method with a computed options key (1.321ms)
+✖ checkTree flags an async generator method with a computed options key (1.3309ms)
+✔ checkTree flags a __proto__ options key (1.2278ms)
+✔ checkTree flags a third argument that only starts like a function (1.2409ms)
+✔ checkTree flags a variable named async as third argument (1.3798ms)
+✔ checkTree flags an octal escape in the specifier (1.2273ms)
+✔ checkTree flags a regular expression after ) holding a backtick (1.432ms)
+✔ checkTree flags an octal escape in the options key (1.3012ms)
+✔ checkTree flags importing exec (2.4931ms)
+✔ checkTree flags importing execSync (1.2414ms)
+✔ checkTree flags importing fork (1.3082ms)
+✔ checkTree flags a namespace import (1.6958ms)
+✔ checkTree flags a default import (1.9032ms)
+✔ checkTree flags an as rename (1.1002ms)
+✔ checkTree flags the specifier 'child_process' (1.3628ms)
+✔ checkTree flags require('node:child_process') (1.2767ms)
+✔ checkTree flags import('node:child_process') (1.3052ms)
+✔ checkTree flags promisify(execFile) (1.2204ms)
+✔ checkTree flags const run = spawn (1.2078ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (1.3364ms)
+✔ checkTree flags spawn(exe, in another file (1.102ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (2.4717ms)
+✔ checkTree flags a bare tasklist (1.3166ms)
+✔ checkTree flags a bare TaskKill.EXE (2.051ms)
+✔ checkTree flags a forward-slash System32 path (1.3993ms)
+✔ checkTree flags a SysWOW64 path (1.328ms)
+✔ checkTree flags a relative .\where.exe (1.325ms)
+✔ checkTree flags an escaped task\x6cist (1.5179ms)
+✔ checkTree flags a %SystemRoot% path (2.8112ms)
+✔ checkTree flags every name in the system tool list given by bare name (19.5585ms)
+✔ checkTree walks scripts/, tests/ and agent-team/evidence/ at any depth for .js, .mjs and .cjs in any case, and nothing else (9.495ms)
+✔ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (3.9146ms)
+✔ checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/ (5.7705ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (2.9181ms)
+✔ checkTree reports a link under agent-team/evidence/ and does not follow it (3.1445ms)
+✔ checkTree drops only the exact frozen evidence findings (5.6743ms)
+✔ checkTree reports a file symlink under tests/ as a link and does not follow it (2.7064ms)
+✔ report gives no lines and code 0 for no finding (0.1851ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.0796ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (168.3175ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (255.312ms)
+✔ agent-team/evidence/ of this repo has no child-process finding outside the frozen list (157.6362ms)
+✔ every frozen evidence finding is still found (163.7086ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 68
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1049.5542
+
+✖ failing tests:
+
+test at ..\T-102-scratch\tests\child-process.test.js:106:3
+✖ checkTree flags a getter with a computed options key (2.4934ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'tests/a.js:2: options'
+  - ]
+
+      at TestContext.<anonymous> (<scratch>/tests/child-process.test.js:106:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'tests/a.js:2: options' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\T-102-scratch\tests\child-process.test.js:106:3
+✖ checkTree flags a setter with a computed options key (1.6246ms)
+  (same AssertionError as above: actual [], expected [ 'tests/a.js:2: options' ]; same stack)
+
+test at ..\T-102-scratch\tests\child-process.test.js:106:3
+✖ checkTree flags an async method with a computed options key (1.4792ms)
+  (same AssertionError as above: actual [], expected [ 'tests/a.js:2: options' ]; same stack)
+
+test at ..\T-102-scratch\tests\child-process.test.js:106:3
+✖ checkTree flags a generator method with a computed options key (1.321ms)
+  (same AssertionError as above: actual [], expected [ 'tests/a.js:2: options' ]; same stack)
+
+test at ..\T-102-scratch\tests\child-process.test.js:106:3
+✖ checkTree flags an async generator method with a computed options key (1.3309ms)
+  (same AssertionError as above: actual [], expected [ 'tests/a.js:2: options' ]; same stack)
+
+Result 4b: exactly the five new FLAGGED tests fail; the other 68 pass, the new PASSES (CLEAN) row 'options keys named get, set and async' among them. BASE's file holds 67 tests (73 - 6).
+
+==== 4c. Both proposed files in place ====
+The proposed checker was written over <scratch>/scripts/child-process.mjs with the Write tool.
+$ git -C <scratch> diff --no-index scripts/child-process.mjs <wt>/agent-team/evidence/T-102/proposed/scripts/child-process.mjs
+(no output)
+$ git -C <scratch> diff --no-index tests/child-process.test.js <wt>/agent-team/evidence/T-102/proposed/tests/child-process.test.js
+(no output)
+$ git -C <scratch> diff --numstat
+1	1	scripts/child-process.mjs
+6	0	tests/child-process.test.js
+
+==== 4d. Clean run ====
+$ node --test <scratch>/tests/child-process.test.js
+(every test line is ✔; the 73 names are those of 4b)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1064.5266
+Lines of the new rows from that run:
+✔ checkTree passes options keys named get, set and async (1.2921ms)
+✔ checkTree flags a getter with a computed options key (1.3407ms)
+✔ checkTree flags a setter with a computed options key (1.3431ms)
+✔ checkTree flags an async method with a computed options key (1.5009ms)
+✔ checkTree flags a generator method with a computed options key (1.2512ms)
+✔ checkTree flags an async generator method with a computed options key (1.2687ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (230.2762ms)
+✔ agent-team/evidence/ of this repo has no child-process finding outside the frozen list (167.1331ms)
+✔ every frozen evidence finding is still found (233.6787ms)
+Count: BASE 67 + 6 = 73, all pass.
+
+$ cd <scratch> && ./scripts/guards.sh
+(no output, exit code 0)
+
+$ cd <scratch> && ./scripts/verify.sh T-102-scratch --feature config --label clean
+commit: 5e88336  branch:   2026-12-22T03:12:48Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test counts from its log (copied to scratch-clean/clean-config.log): tests 668, pass 667, fail 0, skipped 1 = Done-when 2's 662 / 661 / 0 / 1 plus 6.
+dirty: yes and an empty branch name are expected here: <scratch> is a detached worktree holding the two written-over files.
+The widened rule gives no finding on any real file in scripts/, tests/ or agent-team/evidence/ (the pinned-list test, the evidence test and guards all pass), so the Stop rule for a false finding does not apply.
+
+==== 4e. Bypass closed ====
+$ node --test <scratch>/agent-team/evidence/T-066/probes.test.js
+Full output in probe-after.txt. The P1 line:
+ℹ P1 getter: findings ["tests/p1.mjs:3: options"]; bad call gets through: no
+P2 to P10: same "bad call gets through" values as in 4a (side by side in report.txt).
+
+==== 4f. Cleanup ====
+Logs copied with Read and Write before the removal, each with a first line naming it a copy and its source:
+<scratch>/agent-team/evidence/T-102-scratch/clean/clean-config.log -> agent-team/evidence/T-102/scratch-clean/clean-config.log
+<scratch>/agent-team/evidence/T-102-scratch/clean/config.json -> agent-team/evidence/T-102/scratch-clean/config.json
+Neither original held an absolute path. Check of each copy against its original:
+$ git -C <scratch> diff --no-index --numstat agent-team/evidence/T-102-scratch/clean/clean-config.log <wt>/agent-team/evidence/T-102/scratch-clean/clean-config.log
+1	0	{agent-team/evidence/T-102-scratch/clean => <wt>/agent-team/evidence/T-102/scratch-clean}/clean-config.log
+$ git -C <scratch> diff --no-index --numstat agent-team/evidence/T-102-scratch/clean/config.json <wt>/agent-team/evidence/T-102/scratch-clean/config.json
+1	0	{agent-team/evidence/T-102-scratch/clean => <wt>/agent-team/evidence/T-102/scratch-clean}/config.json
+(one added line each, the copy header; the line-ending warnings git printed are left out)
+
+$ git worktree remove --force <scratch>
+(no output)
+$ git worktree list
+<main>                 5e88336 [master]
+<worktrees>/bookkeeping 7d23299 [bookkeeping/2026-12-21]
+<worktrees>/T-092       18eecc0 [task/T-092-dirty-template]
+<worktrees>/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<worktrees>/T-099       d4605cf [task/T-099-hidden-code-evidence]
+<worktrees>/T-100       0f13019 [task/T-100-gate-rerun]
+<wt>                    79ffbbb [task/T-102-child-process-accessor-key]
+The scratch worktree is no longer listed.

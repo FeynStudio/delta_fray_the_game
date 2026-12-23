@@ -36,7 +36,7 @@ async function realFile(base, path) {
 
 export function startServer(root, port = 0, host = '127.0.0.1') {
   const ready = realpath(resolve(root));
-  let own;
+  let own = 'UNSET';
   const server = createServer({ requireHostHeader: false }, async (req, res) => {
     const sent = String(req.headers.host ?? '').toLowerCase();
     if (sent !== `127.0.0.1:${own}` && sent !== `localhost:${own}`) {

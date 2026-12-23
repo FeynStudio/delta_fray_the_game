@@ -3,6 +3,31 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const DIRS = ['scripts', 'tests'];
+const EVIDENCE = 'agent-team/evidence';
+export const FROZEN_EVIDENCE = [
+  'agent-team/evidence/T-010/capture-blink.mjs:15: import',
+  'agent-team/evidence/T-010/capture-blink.mjs:240: exec',
+  'agent-team/evidence/T-011/capture-title.mjs:12: import',
+  'agent-team/evidence/T-011/capture-title.mjs:188: exec',
+  'agent-team/evidence/T-011/capture-title.mjs:189: exec',
+  'agent-team/evidence/T-012/capture-r1.mjs:29: command',
+  'agent-team/evidence/T-015/capture.mjs:1: import',
+  'agent-team/evidence/T-015/capture.mjs:220: exec',
+  'agent-team/evidence/T-015/capture.mjs:221: exec',
+  'agent-team/evidence/T-033/gaps.mjs:58: options',
+  'agent-team/evidence/T-033/gaps.mjs:91: options',
+  'agent-team/evidence/T-033/gaps.mjs:133: options',
+  'agent-team/evidence/T-034/graph.mjs:66: options',
+  'agent-team/evidence/T-035/git-test-vars.mjs:72: options',
+  'agent-team/evidence/T-035/graph.mjs:64: options',
+  'agent-team/evidence/T-036/proof.mjs:44: command',
+  'agent-team/evidence/T-038/proof.mjs:69: command',
+  'agent-team/evidence/T-039/proof.mjs:47: command',
+  'agent-team/evidence/T-039/proof.mjs:47: options',
+  'agent-team/evidence/T-040/count-leftovers.mjs:10: system',
+  'agent-team/evidence/T-041/proof.mjs:66: command',
+  'agent-team/evidence/T-049/probes.test.js:97: options',
+];
 const EXTS = ['.js', '.mjs', '.cjs'];
 const TYPES = ['', '.', '.ts', '.mts', '.cts'];
 const SKIP_DIR = 'node_modules';
@@ -26,6 +51,7 @@ const isWord = (ch) => ch !== undefined && (/[A-Za-z0-9_$#\\]/.test(ch) || ch.ch
 const is = (token, type, value) => token !== undefined && token.type === type && token.value === value;
 const isDot = (token) => is(token, 'punct', '.') || is(token, 'punct', '?.');
 const isOpener = (token) => token.type === 'punct' && OPENERS.includes(token.value);
+const place = (f) => `${f.file}:${f.line}: ${f.rule}`;
 const byPlace = (a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line || (a.rule ?? '').localeCompare(b.rule ?? ''));
 
 const cook = (raw) => raw.replace(/\\(u\{([0-9a-fA-F]+)\}|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|([0-3][0-7]{0,2}|[4-7][0-7]?)|\r\n|[\s\S])/g, (all, rest, braced, four, two, octal) => {
@@ -217,15 +243,15 @@ function walk(base, rel, files, links, typed) {
   }
 }
 
-export function checkTree(root) {
+export function checkTree(root, frozen = FROZEN_EVIDENCE) {
   const base = resolve(root);
   const files = [];
   const links = [];
   const typed = [];
-  for (const dir of DIRS) {
+  for (const dir of [...DIRS, EVIDENCE]) {
     const stat = lstatSync(join(base, dir), { throwIfNoEntry: false });
     if (stat?.isSymbolicLink()) links.push(dir);
-    else if (stat?.isDirectory()) walk(base, dir, files, links, typed);
+    else if (stat?.isDirectory()) walk(base, dir, files, links, dir === EVIDENCE ? [] : typed);
   }
   const calls = [];
   const findings = [...links.map((file) => ({ file, line: 0, rule: 'link' })), ...typed.map((file) => ({ file, line: 0, rule: 'type' }))];
@@ -234,12 +260,13 @@ export function checkTree(root) {
     calls.push(...result.calls);
     findings.push(...result.findings);
   }
-  return { calls: calls.sort(byPlace), findings: findings.sort(byPlace) };
+  const kept = findings.filter((f) => !f.file.startsWith(EVIDENCE + '/') || !frozen.includes(place(f)));
+  return { calls: calls.sort(byPlace), findings: kept.sort(byPlace) };
 }
 
 export function report(findings) {
   if (findings.length === 0) return { lines: [], code: 0 };
-  return { lines: [MESSAGE, ...findings.map((f) => `${f.file}:${f.line}: ${f.rule}`)], code: 1 };
+  return { lines: [MESSAGE, ...findings.map(place)], code: 1 };
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;

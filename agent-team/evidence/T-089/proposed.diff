@@ -1,0 +1,25 @@
+command: git -C <wt> diff --no-index scripts/guards.sh agent-team/evidence/T-089/proposed/scripts/guards.sh
+diff --git a/scripts/guards.sh b/agent-team/evidence/T-089/proposed/scripts/guards.sh
+index 0a44277..f690dfb 100644
+--- a/scripts/guards.sh
++++ b/agent-team/evidence/T-089/proposed/scripts/guards.sh
+@@ -83,4 +83,12 @@ for sm_fn in scoreShot stateShot phaseShot; do
+ done
+ node scripts/semgrepignore-check.mjs || FAIL=1
+ node scripts/hidden-code.mjs || FAIL=1
++sa=scripts/serve.mjs
++sa_want=$'server.listen(port, host, () => {\nown = server.address().port;'
++sa_got=$(grep -w -A1 'listen' "$sa" 2>/dev/null | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
++if [ "$(grep -cw 'address' "$sa" 2>/dev/null)" != 1 ] || [ "$(grep -cw 'listen' "$sa" 2>/dev/null)" != 1 ] || [ "$sa_got" != "$sa_want" ]; then
++  echo "GUARD FAIL [serve-address]: scripts/serve.mjs must read server.address() once, as the first line of the server.listen callback (own = server.address().port;), so the Host check uses the port read after listen (BACKLOG 42c)"
++  grep -nwE 'address|listen' "$sa" 2>/dev/null | tr -d '\r'
++  FAIL=1
++fi
+ exit $FAIL
+\ No newline at end of file
+
+command: git -C <wt> diff --no-index --numstat scripts/guards.sh agent-team/evidence/T-089/proposed/scripts/guards.sh
+8	0	{scripts => agent-team/evidence/T-089/proposed/scripts}/guards.sh
+
+Result: 8 added lines, 0 deleted, all directly above `exit $FAIL`; every BASE line unchanged (the proposed file was made with checkout-index from BASE, then the 8 lines were inserted with Edit).
+How the lines map to S1 to S4: `grep -cw 'address'` = 1 is S1; `grep -cw 'listen'` = 1 is the count part of S3; `sa_got` is the only `listen` line and the line after it, CR removed and leading and trailing blanks trimmed, and it must equal the two lines in `sa_want`, which is the text part of S3, S4 (the address-shaped line is the next line) and, with S1, S2 (the one `address` line is that next line and holds exactly `own = server.address().port;`). A missing file gives an empty count and an empty `sa_got`, so it fails.
