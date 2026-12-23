@@ -1,0 +1,11 @@
+# T-094 fix round: evidence paths
+
+Asked for by the human in session, 2026-12-23: "run the T-094 owner round to fix the evidence paths".
+
+- Status: DONE
+- What changed:
+  - agent-team/evidence/T-094/apply-steps.txt: the four lines with a drive path (2, 4, 9, 13) now write the product-a worktrees folder as the placeholder `<worktrees>`; H1 defines the placeholder and points to agent-team/evidence/T-094/proposed.diff (the added `+` lines) for the exact literal rule strings; H3 says to write `<worktrees>` out as in H1. No step added or removed, meaning of each step unchanged.
+  - agent-team/evidence/T-094/fix-paths/: verify run after the fix, and this handoff.
+- Evidence: before (b0cacb6, `./scripts/verify.sh T-094 --label merged` RESULT: FAIL; GUARD FAIL [no-workspace-paths] and the unit test "no file in this repo holds a home-directory path" fail on agent-team/evidence/T-094/apply-steps.txt lines 2, 4, 9, 13, drive-path; agent-team/evidence/T-094/merged/merged-all.log) → after (7ce22f8, `./scripts/verify.sh T-094 --label fix-paths` dirty: no, RESULT: PASS; agent-team/evidence/T-094/fix-paths/fix-paths-all.log). Cause found by reading scripts/home-paths.mjs's rule as recorded in agent-team/FEATURE_MAP.md (Home-path guard entry, "Workspace paths (T-091)" part) and agent-team/evidence/T-094/merged/merged-all.log. The after log was checked for drive paths of the worktree; none were present, so no <wt> replacement was needed.
+- Not verified: proposed/settings.json and proposed.diff were built on an older master. Master's .claude/settings.json has since gained the deny entries "Edit(./scripts/hidden-code.mjs)" and "Edit(./tests/hidden-code.test.js)" (T-079 apply, edff92a), so `git apply --check` of proposed.diff fails and the "copy proposed/settings.json" shortcut in H1 would drop those two entries. Not re-run in this round (out of scope). The human did not run H1 to H3 with the new wording.
+- Follow-ups: rebuild agent-team/evidence/T-094/proposed.diff and proposed/settings.json against current master (include the two hidden-code deny entries) so `git apply --check` passes and the H1 shortcut is safe; apply-rule.probe.mjs, proposed/settings.json and proposed.diff still hold drive paths (not .txt, not checked by the T-091 rule, left as is).
