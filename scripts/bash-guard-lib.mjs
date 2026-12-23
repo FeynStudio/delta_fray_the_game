@@ -1,3 +1,4 @@
+import { lstatSync } from 'node:fs';
 import path from 'node:path';
 
 const WORKTREES = 'c:\\projects\\my_ai_agent_company\\.worktrees\\product-a\\';
@@ -20,8 +21,10 @@ const GIT_OPTIONS = ['--output', '--upload-pack', '--receive-pack', '--exec'];
 const GH_BLOCKED = new Set(['api', 'auth', 'gist', 'release', 'extension', 'ext', 'alias', 'repo', 'secret', 'workflow', 'label']);
 const GH_OPTIONS = ['--body-file', '--repo', '--label', '--web', '--admin', '--recover'];
 const GH_SHORT = new Set(['-F', '-R', '-l', '-w']);
-const G12 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/[A-Za-z0-9][A-Za-z0-9_-]* apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff$/;
-const G13 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/T-[0-9]+ merge refs\/remotes\/origin\/master$/;
+const G12 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/([A-Za-z0-9][A-Za-z0-9_-]*) apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff$/;
+const G13 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/(T-[0-9]+) merge refs\/remotes\/origin\/master$/;
+const WORKTREE_ROOT = 'C:/Projects/my_ai_agent_company/.worktrees/product-a/';
+const realStat = (file) => lstatSync(file, { throwIfNoEntry: false });
 
 class ParseError extends Error {}
 
@@ -284,8 +287,20 @@ function simple(words, state) {
   return named ? 'git or gh run through another program (P3 j)' : null;
 }
 
-export function decide(command, cwd) {
-  if (typeof command === 'string' && (G12.test(command) || G13.test(command))) return null;
+function exactForm(command, stat) {
+  if (typeof command !== 'string') return false;
+  const match = G12.exec(command) ?? G13.exec(command);
+  if (match === null) return false;
+  try {
+    const info = stat(WORKTREE_ROOT + match[1] + '/.git');
+    return info !== undefined && info !== null && info.isFile() === true;
+  } catch {
+    return false;
+  }
+}
+
+export function decide(command, cwd, stat = realStat) {
+  if (exactForm(command, stat)) return null;
   const parsed = parseCommand(command);
   if (parsed.error !== undefined) return parsed.error;
   const state = { cwd: typeof cwd === 'string' ? cwd : null, moved: false };
