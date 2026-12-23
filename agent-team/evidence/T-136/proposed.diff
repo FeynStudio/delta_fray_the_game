@@ -1,0 +1,24 @@
+diff --git a/.claude/settings.json b/agent-team/evidence/T-136/proposed-.claude/settings.json
+index 44a3ff8..e55bba0 100644
+--- a/.claude/settings.json
++++ b/agent-team/evidence/T-136/proposed-.claude/settings.json
+@@ -1,7 +1,8 @@
+ {
+   "hooks": {
+     "PreToolUse": [
+-      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-backslash-parent.mjs\"" } ] }
++      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-backslash-parent.mjs\"" } ] },
++      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node C:/Projects/my_ai_agent_company/product-a/scripts/bash-guard.mjs || exit 2" } ] }
+     ]
+   },
+     "permissions": {
+@@ -25,7 +26,8 @@
+       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* add *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* commit -m *)",
+       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* checkout -- *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* fetch origin)",
+       "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* checkout-index --force --prefix=agent-team/evidence/*)",
+-      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)"
++      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin task/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* push -u origin bookkeeping/*)",
++      "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* apply agent-team/evidence/*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/T-* merge refs/remotes/origin/master)"
+     ],
+     "deny": [
+       "Bash(git push * main)", "Bash(git push * master)", "Bash(git merge *)", "Bash(git reset --hard *)",
