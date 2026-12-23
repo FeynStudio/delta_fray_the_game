@@ -1,0 +1,29 @@
+Copied from tool output, 2026-12-23, in <wt> at commit 0806fcb, just before the last commit (which adds after/, scope.txt, handoff.md and the after lines of report.txt; this file cannot show that commit). BASE = 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d.
+
+git -C <wt> diff --stat <BASE>:
+ agent-team/evidence/T-136/before-test.txt          |  377 +++++++
+ agent-team/evidence/T-136/before/before-config.log |  950 ++++++++++++++++
+ agent-team/evidence/T-136/before/config.json       |   11 +
+ agent-team/evidence/T-136/feature-map-line.txt     |    1 +
+ agent-team/evidence/T-136/negative.txt             | 1162 ++++++++++++++++++++
+ agent-team/evidence/T-136/precheck.txt             |   21 +
+ .../evidence/T-136/proposed-.claude/settings.json  |   68 ++
+ agent-team/evidence/T-136/proposed.diff            |   24 +
+ agent-team/evidence/T-136/report.txt               |   13 +
+ agent-team/evidence/T-136/self-check.txt           |   21 +
+ agent-team/evidence/T-136/settings-check.test.js   |   52 +
+ agent-team/evidence/T-136/settings-check.txt       |   16 +
+ agent-team/evidence/T-136/test-run.txt             |  339 ++++++
+ scripts/bash-guard-lib.mjs                         |    3 +
+ tests/bash-guard.test.js                           |  104 ++
+ 15 files changed, 3162 insertions(+)
+Reading: only scripts/bash-guard-lib.mjs, tests/bash-guard.test.js and files under agent-team/evidence/T-136/ (agent-team/tasks/T-136.md is not changed on this branch). The after/ folder written by the after run was untracked at this point and is added in the last commit.
+
+git -C <wt> diff --numstat <BASE> -- scripts/ tests/:
+3	0	scripts/bash-guard-lib.mjs
+104	0	tests/bash-guard.test.js
+settings-check.test.js line from the stat above: 52 insertions.
+Total: 3 + 104 + 52 = 159 changed lines, under 400.
+
+git -C <wt> diff --stat <BASE> -- .claude/ .github/ scripts/bash-guard.mjs AGENTS.md package.json:
+(no output)
