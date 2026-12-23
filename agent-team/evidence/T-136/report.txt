@@ -1,0 +1,10 @@
+T-136 report (values copied from tool output).
+
+BASE: 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d
+
+Before (verify.sh T-136 --feature config --label before, log agent-team/evidence/T-136/before/before-config.log):
+header: commit: 4a0d7f1  branch: task/T-136-exact-forms
+dirty: no
+RESULT: PASS
+unit tests: tests 693, pass 688, fail 0, skipped 5
+N = 693
