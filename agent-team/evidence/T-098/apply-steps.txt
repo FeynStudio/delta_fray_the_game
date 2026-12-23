@@ -1,0 +1,16 @@
+Left for the human (route A; agents do not edit scripts/no-comments.mjs or tests/no-comments.test.js).
+
+Nothing in this task is live until the human copies the two files in. Until then guards.sh and verify.sh still use BASE's checker, which misses a comment hidden after `of / ... \`` (agent-team/evidence/T-098/scratch-runs.txt, Done-when 3).
+
+After both reviews (normal and security) approve and task/T-098-no-comments-of is merged, on a branch of your own cut from master, in product-a:
+
+  cp agent-team/evidence/T-098/proposed/scripts/no-comments.mjs scripts/no-comments.mjs
+  cp agent-team/evidence/T-098/proposed/tests/no-comments.test.js tests/no-comments.test.js
+  git diff --stat
+  ./scripts/verify.sh T-098-applied --feature all
+  ./scripts/guards.sh
+
+- `git diff --stat` must list exactly scripts/no-comments.mjs (14 insertions, 2 deletions) and tests/no-comments.test.js (38 insertions; fix round 1 numbers, see proposed.diff); both runs must pass.
+- If master's scripts/no-comments.mjs or tests/no-comments.test.js has changed since BASE 01e7bb4, do not copy: each proposed file is BASE's file plus the hunks in agent-team/evidence/T-098/proposed.diff, and copying would undo the later change; apply the hunks by hand instead or ask for rebuilt proposed files.
+- Commit as yourself, open the pull request with the checks-change label, merge with a merge commit when CI passes.
+- Then the coordinator applies agent-team/evidence/T-098/feature-map-line.txt to the "No-comments guard (T-023, T-025)" line of agent-team/FEATURE_MAP.md, as that file describes (it also says which part of T-079's no-comments-limits.txt sentence to drop).

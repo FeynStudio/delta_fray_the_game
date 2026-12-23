@@ -1,0 +1,17 @@
+T-102: text for the coordinator to apply to the FEATURE_MAP entry "Child-process guard (T-049)" (agent-team/FEATURE_MAP.md line 97 on BASE 5e88336) after the human has copied both proposed files in. The owner did not edit FEATURE_MAP.
+
+1. Remove from the Not covered list (exact text, with the "; " that joins it to the next item):
+an accessor (get or set) with a computed key, such as `{ get [K]() { return true; } }` with K holding the shell key, which hides the option name (T-049 round 2, probed in T-066 with get only; whether Node honours a shell option given by a getter was not run);
+
+2. In the `options` rule, replace
+a `...` spread or a computed key `[...]` directly inside `{ }` in the arguments,
+with
+a `...` spread or a computed key `[...]` directly inside `{ }`, also after get, set, async or `*` (so a getter, setter, async method, generator method or async generator method with a computed name, such as `{ get [K]() { return true; } }`, is a finding; get, set and async only when not after `.` or `?.`) in the arguments (T-102),
+
+3. Add to the False findings list (after "a block that starts with `[` in a callback body is read as a computed key;"):
+a variable named get, set or async followed by a bracket, such as `{ a: get [0] }`, and a multiplication by an array literal, such as `{ a: b * [c] }`, directly inside an object literal or a callback body block in the call's arguments, are `options` findings (T-102);
+
+4. Probe result to record (after the T-066 probe mentions, for example at the end of the Not covered regular-expression items or as its own sentence):
+P1 closed in T-102; P2 to P10 unchanged (agent-team/evidence/T-102/probe-before.txt and probe-after.txt: T-066's probes.test.js rerun unchanged against the proposed checker; P1 getter now gives findings ["tests/p1.mjs:3: options"]; whether Node itself honours a shell option given by a getter, setter, async or generator method was not run).
+
+Note: T-097 (evidence walk) is already applied on BASE and in this entry; this text is written on top of it.

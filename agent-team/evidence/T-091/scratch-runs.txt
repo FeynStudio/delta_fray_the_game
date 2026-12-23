@@ -1,0 +1,290 @@
+Copied from the tool output (git, node --test, guards.sh, verify.sh, the Read and Write tools) on 2026-12-18 (Done-when 5). <wt> is the task worktree, <scratch> the detached scratch worktree at BASE 01e7bb4. Absolute paths in the output are written as <wt> or <scratch>; nothing else is changed. Where a long output is shortened, the cut is marked with [...] and says what was left out. No line below holds a literal workspace path: the planted lines are described in words (see before-scratch.txt).
+
+=== 5 (reset) ===
+git -C <scratch> checkout -- scripts/home-paths.mjs
+(no output)
+Read tool, <scratch>/scripts/home-paths.mjs lines 1-3: BASE text (import lines unchanged). planted.txt was still empty from Done-when 3b.
+
+=== 5a: proposed files in place ===
+Write tool: <scratch>/scripts/home-paths.mjs = <wt>/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs (committed in c809a91 before this step)
+Write tool: <scratch>/tests/home-paths.test.js = <wt>/agent-team/evidence/T-091/proposed/tests/home-paths.test.js (committed in c809a91)
+
+git -C <scratch> diff --no-index scripts/home-paths.mjs <wt>/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+(no output)
+
+git -C <scratch> diff --no-index tests/home-paths.test.js <wt>/agent-team/evidence/T-091/proposed/tests/home-paths.test.js
+(no output)
+
+git -C <scratch> diff --numstat
+119	4	scripts/home-paths.mjs
+104	4	tests/home-paths.test.js
+
+=== 5b: clean ===
+node --test <scratch>/tests/home-paths.test.js
+✔ findHomePaths flags windows with backslashes (2.8612ms)
+✔ findHomePaths flags windows with forward slashes (0.1343ms)
+✔ findHomePaths flags windows with doubled backslashes inside JSON text (0.0858ms)
+✔ findHomePaths flags windows with lower-case users (0.1092ms)
+✔ findHomePaths flags windows in a file:/// address (0.1065ms)
+✔ findHomePaths flags windows with an 8.3 short name (0.0857ms)
+✔ findHomePaths flags drive-mount in the Git Bash form (0.0681ms)
+✔ findHomePaths flags drive-mount in the WSL form (0.053ms)
+✔ findHomePaths flags home for /Users/ at the line start (0.0773ms)
+✔ findHomePaths flags home for /Users/ after a space (0.1193ms)
+✔ findHomePaths flags home for /Users/ after a quote (0.0627ms)
+✔ findHomePaths flags home for /home/ after a space (0.0476ms)
+✔ findHomePaths flags home for /home/ after = (0.0408ms)
+✔ findHomePaths flags home for /home/ after ( (0.0445ms)
+✔ findHomePaths flags home for /home/ after a quote (0.0341ms)
+✔ findHomePaths flags two hits on one line as one entry with the kind of the first (0.0319ms)
+✔ findHomePaths flags the kind of the first hit when a later one is windows (0.0306ms)
+✔ findHomePaths does not flag the placeholder <user> (0.0577ms)
+✔ findHomePaths does not flag the placeholder <account> (0.0293ms)
+✔ findHomePaths does not flag the placeholder <name> with <drive> (0.0275ms)
+✔ findHomePaths does not flag the placeholder %USERNAME% (0.0257ms)
+✔ findHomePaths does not flag the placeholder $USER (0.0273ms)
+✔ findHomePaths does not flag the placeholder ${USER} (0.0254ms)
+✔ findHomePaths does not flag a tilde (0.1483ms)
+✔ findHomePaths does not flag a star (0.0712ms)
+✔ findHomePaths does not flag a backtick (0.0454ms)
+✔ findHomePaths does not flag the end of the line (0.0392ms)
+✔ findHomePaths does not flag Users or home with nothing after the separator (0.0544ms)
+✔ findHomePaths does not flag \Users\ with no drive letter (0.06ms)
+✔ findHomePaths does not flag example.com/home/page (0.064ms)
+✔ findHomePaths does not flag /homework/ (0.0376ms)
+✔ findHomePaths does not flag the word Users alone (0.0269ms)
+✔ findHomePaths does not flag a clean text (0.0421ms)
+✔ findHomePaths does not flag an empty text (0.0256ms)
+✔ findHomePaths gives one entry per line with a hit (0.0902ms)
+✔ checkTree reports a hit in every checked place with file, line and kind, in sorted order (13.7293ms)
+✔ checkTree returns file, line and kind only for each finding (1.8703ms)
+✔ checkTree does not open .git, node_modules, secrets folders, .env files other than .env.example, or binary files (10.393ms)
+✔ checkTree reads a file whose first zero byte comes after the first 8000 bytes (1.223ms)
+✔ checkTree does not follow a link to a folder (2.9912ms)
+✔ checkTree fails on a folder that does not exist (0.6026ms)
+✔ report gives no lines and code 0 when nothing is found (0.1146ms)
+✔ report gives the message, then one path:line: kind line per finding, and code 1 (2.2089ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a hit (133.0321ms)
+✔ no file in this repo holds a home-directory path (554.6321ms)
+✔ findWorkspacePaths flags a file address with a drive letter (0.2034ms)
+✔ findWorkspacePaths flags an upper-case file address with a host (0.0575ms)
+✔ findWorkspacePaths flags a file address with a POSIX path (0.0364ms)
+✔ findWorkspacePaths flags a drive path with forward slashes (0.032ms)
+✔ findWorkspacePaths flags a lower-case drive path with a backslash (0.0319ms)
+✔ findWorkspacePaths flags a drive path with doubled backslashes inside JSON text (0.0313ms)
+✔ findWorkspacePaths flags a drive path after the long-path prefix (0.5788ms)
+✔ findWorkspacePaths flags a drive path after a space (0.0743ms)
+✔ findWorkspacePaths flags a drive path after a quote (0.0403ms)
+✔ findWorkspacePaths flags a drive path after ( (0.0407ms)
+✔ findWorkspacePaths flags two hits on one line as one entry with the kind of the first (0.0336ms)
+✔ findWorkspacePaths flags the kind of the first hit when a later one is a file address (0.0283ms)
+✔ findWorkspacePaths does not flag the placeholder <wt> (0.0531ms)
+✔ findWorkspacePaths does not flag the placeholder <workspace> (0.0269ms)
+✔ findWorkspacePaths does not flag the placeholder <drive> (0.0257ms)
+✔ findWorkspacePaths does not flag a drive letter before <wt> (0.025ms)
+✔ findWorkspacePaths does not flag a file address to <wt> (0.0262ms)
+✔ findWorkspacePaths does not flag a drive letter at the end of a line (0.0288ms)
+✔ findWorkspacePaths does not flag a web address (0.0881ms)
+✔ findWorkspacePaths does not flag a local web address with a port (0.0467ms)
+✔ findWorkspacePaths does not flag a node: specifier (0.0477ms)
+✔ findWorkspacePaths does not flag a letter, a colon and a letter (0.0508ms)
+✔ findWorkspacePaths does not flag two letters before the colon (0.1446ms)
+✔ findWorkspacePaths does not flag an empty text (0.0707ms)
+✔ inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case (0.1298ms)
+✔ checkTree reports workspace paths only in .txt files under agent-team/evidence/ (7.9583ms)
+✔ checkTree does not report a listed file and reports a case variant of it (3.262ms)
+✔ checkTree gives the home kind once for a line with both a home and a workspace path (1.666ms)
+✔ every listed file exists in this repo and still holds a workspace path (13.7088ms)
+✔ report prints the workspace message and one line per workspace finding (0.124ms)
+✔ run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit (151.8628ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1009.9427
+
+Counts: 76 tests, 76 pass. BASE's tests/home-paths.test.js has 45 tests (17 FLAGGED + 17 CLEAN + 11 single tests); 31 are new (12 WS_FLAGGED + 12 WS_CLEAN + 7 single tests named as in the brief's Coordinator choices).
+
+cd <scratch> && ./scripts/guards.sh
+(no output; exit code 0)
+
+cd <scratch> && ./scripts/verify.sh T-091-scratch --feature config --label clean
+commit: 01e7bb4  branch:   2026-12-19T03:10:42Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit tests in the log (see scratch-logs.txt): tests 682, pass 681, fail 0, skipped 1. Done-when 2 on BASE gave tests 651; 651 + 31 new = 682. (dirty: yes is the two proposed files written over BASE files in the scratch tree, as intended.)
+
+=== 5c: planted ===
+Write tool: <scratch>/agent-team/evidence/T-999/planted.txt gets back the two lines of Done-when 3a (line 1 the file address, line 2 the forward-slash drive path).
+
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+agent-team/evidence/T-999/planted.txt:1: file-url workspace path
+agent-team/evidence/T-999/planted.txt:2: drive-path workspace path
+
+cd <scratch> && ./scripts/verify.sh T-091-scratch --feature config --label planted
+Exit code 1
+commit: 01e7bb4  branch:   2026-12-19T03:11:18Z
+dirty: yes
+FAIL guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+The one failing unit test is 'no file in this repo holds a home-directory path' (the real-repo test), naming planted.txt lines 1 and 2 (see scratch-logs.txt).
+
+Write tool: <scratch>/agent-team/evidence/T-999/planted.log and <scratch>/agent-team/evidence/T-999/planted.md, each with the same two lines.
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+agent-team/evidence/T-999/planted.txt:1: file-url workspace path
+agent-team/evidence/T-999/planted.txt:2: drive-path workspace path
+The output is the same: planted.log and planted.md give no workspace finding.
+
+Write tool: planted.txt emptied again (empty file), so the real-repo test can pass in 5d to 5f. planted.log and planted.md stay (out of scope, no finding).
+
+=== 5d: the frozen list holds ===
+Edit tool in <scratch> only: one line in the form of planted.txt line 1 appended after the last line (line 118) of agent-team/evidence/T-016/negative-control.txt, the first KNOWN_WORKSPACE_FILES entry.
+cd <scratch> && ./scripts/guards.sh
+(no output; exit code 0)
+Result: the new hit in a listed file is not reported (known limit: new hits in a listed file pass).
+
+Case variant: Read tool on <scratch>/agent-team/evidence/T-016/NEGATIVE-CONTROL.TXT from line 118 returned the same file, ending with the appended line (lines 118-119 of negative-control.txt). This volume folds case, so a second file whose name differs only in case cannot exist beside the first; writing NEGATIVE-CONTROL.TXT would overwrite negative-control.txt. Recorded as not possible on this OS. The case-variant rule itself is shown by the unit test 'checkTree does not report a listed file and reports a case variant of it' (separate fixture trees) and by probe P2.
+
+git -C <scratch> checkout -- agent-team/evidence/T-016/negative-control.txt
+(no output)
+git -C <scratch> status --short
+ M scripts/home-paths.mjs
+ M tests/home-paths.test.js
+?? agent-team/evidence/T-091-scratch/
+?? agent-team/evidence/T-999/
+
+=== 5e: negative control of the scope rule ===
+Edit tool in <scratch> only, scripts/home-paths.mjs: `return lower.startsWith(WORKSPACE_DIR) && lower.endsWith(WORKSPACE_EXT);` became `return false && lower.startsWith(WORKSPACE_DIR) && lower.endsWith(WORKSPACE_EXT);` (inWorkspaceScope always false).
+
+node --test <scratch>/tests/home-paths.test.js
+Exit code 1
+[the 69 ✔ lines for the tests before 'inWorkspaceScope ...' are left out; they match the clean run]
+✖ inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case (0.7991ms)
+[the Bash tool cut the middle of the output here ("[2899 characters truncated]"); the tail it showed follows]
+  ...checkTree does not report a listed file and reports a case variant of it (3.424ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + []
+  - [
+  -   'agent-team/evidence/T-016/NEGATIVE-CONTROL.TXT:1: file-url'
+  - ]
+  [stack lines left out]
+test at ..\.worktrees\product-a\T-091-scratch\tests\home-paths.test.js:272:1
+✖ checkTree gives the home kind once for a line with both a home and a workspace path (1.9738ms)
+  [assertion diff: the drive-path line 2 is missing]
+test at ..\.worktrees\product-a\T-091-scratch\tests\home-paths.test.js:276:1
+✖ every listed file exists in this repo and still holds a workspace path (0.1691ms)
+  AssertionError [ERR_ASSERTION]: agent-team/evidence/T-016/negative-control.txt
+  false !== true
+test at ..\.worktrees\product-a\T-091-scratch\tests\home-paths.test.js:293:1
+✖ run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit (142.3244ms)
+  [assertion diff: actual { code: 0, out: '' }]
+
+Because the middle was cut, the same tree was run once more through verify.sh to get the full list of failing names:
+cd <scratch> && ./scripts/verify.sh T-091-scratch --feature config --label scope-negative
+Exit code 1
+commit: 01e7bb4  branch:   2026-12-19T03:12:24Z
+dirty: yes
+PASS guards
+PASS lint
+FAIL unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Its log, lines 647-653 (Read tool, copied unchanged):
+✖ inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case (1.8112ms)
+✖ checkTree reports workspace paths only in .txt files under agent-team/evidence/ (71.4607ms)
+✖ checkTree does not report a listed file and reports a case variant of it (24.6214ms)
+✖ checkTree gives the home kind once for a line with both a home and a workspace path (21.8891ms)
+✖ every listed file exists in this repo and still holds a workspace path (0.4742ms)
+✔ report prints the workspace message and one line per workspace finding (0.4149ms)
+✖ run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit (239.9445ms)
+and the counts: tests 682, pass 675, fail 6, skipped 1. PASS guards here shows that with the scope rule off the 78 frozen files and every other evidence .txt file pass. Both names the brief requires ('inWorkspaceScope is true only ...' and 'checkTree reports workspace paths only ...') fail.
+
+Write tool: the proposed checker written back over <scratch>/scripts/home-paths.mjs.
+git -C <scratch> diff --no-index scripts/home-paths.mjs <wt>/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+(no output)
+node --test <scratch>/tests/home-paths.test.js
+[76 ✔ lines, the same names as the clean run]
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1029.2735
+
+=== 5f: negative control of the exactness test ===
+Edit tool in <scratch> only: `  'agent-team/evidence/T-000/none.txt',` added as the first KNOWN_WORKSPACE_FILES entry (first, so the list stays sorted and only the existence check can fail).
+
+node --test <scratch>/tests/home-paths.test.js
+Exit code 1
+[the 73 ✔ lines before the failing test are left out; they match the clean run]
+✖ every listed file exists in this repo and still holds a workspace path (0.9339ms)
+✔ report prints the workspace message and one line per workspace finding (0.1185ms)
+✔ run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit (133.4476ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 987.0795
+
+✖ failing tests:
+
+test at ..\.worktrees\product-a\T-091-scratch\tests\home-paths.test.js:276:1
+✖ every listed file exists in this repo and still holds a workspace path (0.9339ms)
+  AssertionError [ERR_ASSERTION]: agent-team/evidence/T-000/none.txt
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///<scratch>/tests/home-paths.test.js:280:12)
+      [node:internal stack lines left out]
+
+Write tool: the proposed checker written back over <scratch>/scripts/home-paths.mjs.
+git -C <scratch> diff --no-index scripts/home-paths.mjs <wt>/agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+(no output)
+node --test <scratch>/tests/home-paths.test.js
+[76 ✔ lines, the same names as the clean run]
+ℹ tests 76
+ℹ pass 76
+ℹ fail 0
+
+=== 5g: probe ===
+Write tool: <wt>/agent-team/evidence/T-091/probes.probe.mjs copied to <scratch>/agent-team/evidence/T-091/probes.probe.mjs.
+node --test <scratch>/agent-team/evidence/T-091/probes.probe.mjs
+Output in probe-run.txt; results listed in report.txt.
+
+=== 5h: removal ===
+The four verify.sh logs written inside <scratch> were copied first (excerpts with line numbers) into scratch-logs.txt, with the scratch path written as <scratch>.
+
+git worktree remove --force <scratch>
+(no output)
+
+git worktree list
+<main checkout>                                                   01e7bb4 [master]
+<workspace>/.worktrees/product-a/bookkeeping 01e7bb4 [bookkeeping/2026-12-18-3]
+<wt>       c809a91 [task/T-091-workspace-paths]
+(The absolute folder names are written as <main checkout>, <workspace> and <wt>.) The scratch worktree is no longer listed.

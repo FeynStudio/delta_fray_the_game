@@ -79,6 +79,44 @@ test('findComments returns the comment text and rejects an unknown kind', () => 
   assert.throws(() => findComments('', 'css'));
 });
 
+const TICK = String.fromCharCode(96);
+const AMBIGUOUS = 'ambiguous / after of: rename the variable or add brackets';
+const OF_TEXT = (q) => 'const of = 4, g = 2;\nconst a = of / g + ' + q + '/ x' + q + ';\n' + OPEN + ' note ' + CLOSE + '\nconst b = ' + q + q + ';\n';
+const OF_FOUND = [{ line: 2, text: AMBIGUOUS }, { line: 3, text: OPEN + ' note ' + CLOSE }];
+
+test('a slash after of whose regular-expression reading holds a backtick is reported', () => {
+  assert.deepEqual(findComments(OF_TEXT(TICK), 'js'), OF_FOUND);
+});
+
+test('a slash after of with a quote in its regular-expression reading is reported', () => {
+  for (const q of ['\'', '"']) assert.deepEqual(findComments(OF_TEXT(q), 'js'), OF_FOUND);
+});
+
+const OF_LINE = (rest) => 'const of = 4, g = 2;\nconst a = of / g ' + rest + '\n' + OPEN + ' hidden ' + CLOSE + '\nconst b = ' + TICK + TICK + ';\n';
+
+test('a slash after of followed by a block comment holding a backtick is reported', () => {
+  const found = [{ line: 2, text: AMBIGUOUS }, { line: 2, text: OPEN + ' note' }, { line: 4, text: OPEN + ' hidden ' + CLOSE }];
+  assert.deepEqual(findComments(OF_LINE(OPEN + ' note\n' + TICK + ' ' + CLOSE), 'js'), found);
+});
+
+test('a slash after of followed by a line comment and a backtick is reported', () => {
+  const found = [{ line: 2, text: AMBIGUOUS }, { line: 2, text: S2 + ' x ' + TICK }, { line: 3, text: OPEN + ' hidden ' + CLOSE }];
+  assert.deepEqual(findComments(OF_LINE(S2 + ' x ' + TICK), 'js'), found);
+});
+
+test('a slash after of with a backtick after its regular-expression reading is reported', () => {
+  const found = [{ line: 2, text: AMBIGUOUS }, { line: 3, text: OPEN + ' hidden ' + CLOSE }];
+  assert.deepEqual(findComments(OF_LINE('+ /x' + TICK + '/.source.length;'), 'js'), found);
+});
+
+test('a plain regular expression after of passes', () => {
+  assert.deepEqual(findComments('for (const m of /a+/g.exec(s)) n += 1;', 'js'), []);
+});
+
+test('of after a dot is still a property name', () => {
+  assert.deepEqual(findComments('const d = o.of / 2 + ' + TICK + '/ x' + TICK + ';', 'js'), []);
+});
+
 function inTree(files, run) {
   const root = mkdtempSync(join(tmpdir(), 'no-comments-'));
   try {

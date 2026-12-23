@@ -1,0 +1,20 @@
+## Handoff (T-096, owner, night shift 2026-12-19)
+- Status: DONE
+- What changed (all under agent-team/evidence/T-096/; nothing in scripts/, tests/, src/ or the brief):
+  - proposed/scripts/serve.mjs: complete replacement for scripts/serve.mjs; one changed line, 39: `let own;` becomes `let own = 'UNSET';`
+  - own.probe.mjs: node --test probe (62 lines, comment-free, node: imports plus three relative evidence files, no child process, no writes)
+  - scratch/base-noassign.mjs, scratch/proposed-noassign.mjs: BASE and proposed serve.mjs without `own = server.address().port;`
+  - precheck.txt, report.txt, proposed.diff, scratch.diff, probe.txt, scratch-runs.txt, self-check.txt, scope-check.txt: Done-when 1 to 6 and 8
+  - feature-map-line.txt, apply-steps.txt: Done-when 7
+  - before/, after/: verify.sh logs
+- Evidence: BASE 01e7bb4 (origin/master after git fetch origin). Latest code commit the handoff check reports: 01e7bb4 (a master commit; every branch commit touches agent-team/ only).
+  - before (01e7bb4): verify.sh T-096 --feature config --label before: dirty: no, RESULT: PASS, tests 651 / pass 650 / skipped 1 / fail 0 (report.txt, before/before-config.log)
+  - reproduce (probe on scratch copies): base-noassign serves 200 to Host 127.0.0.1:undefined and localhost:undefined (the gap); proposed-noassign gives 421 for all five Hosts; proposed gives 200 for the real port only, 421 for the other four (probe.txt)
+  - scratch worktree from 01e7bb4 with the proposed file written over scripts/serve.mjs: diff against the proposed file empty; verify.sh T-096-scratch --feature config --label applied: PASS guards, PASS unit tests, RESULT: PASS, tests 651 / pass 650 / skipped 1, all 12 tests/serve.test.js tests pass; guards.sh exit 0; scratch worktree removed and no longer listed (scratch-runs.txt)
+  - after (72c7851, branch head before the evidence-only last commit): verify.sh T-096 --feature config --label after: dirty: no, RESULT: PASS, tests 651 / pass 650 / skipped 1 / fail 0 (after/after-config.log); guards.sh exit 0
+- Nothing is live until the human copies agent-team/evidence/T-096/proposed/scripts/serve.mjs over scripts/serve.mjs (steps in apply-steps.txt).
+- Agent decision: the brief is not edited on this branch (no Status or ## Handoff change in agent-team/tasks/T-096.md); this handoff is in agent-team/evidence/T-096/handoff.md for the main session to copy into the brief, because the launch instructions say owners never edit the brief. Reversible: the main session pastes it.
+- Agent decision: in the probe, the two noassign copies cannot report their port (the assignment is removed, so the returned url ends in :undefined or :UNSET), so the probe reserves a free port with node:net (listen on 0, read it, close) and passes it to startServer; the proposed file is started with port 0 and its port read from the returned url as the brief says.
+- Agent decision: worktree add and remove were run with the full worktree path (as the launch instructions say) instead of the brief's ../.worktrees/ relative form; same allow rules (git worktree add *, git worktree remove *).
+- Not verified: the human's apply step on a real branch (verify.sh --feature all with the file in place); only --feature config was run, in the scratch worktree and the task worktree. The handoff-check unit test stays skipped ("handoff not filled in") because the brief's Handoff is still the placeholder on this branch.
+- Follow-ups: none.

@@ -1,0 +1,35 @@
+Lines copied from the raw logs before-nc1/before-nc1-render.log and before-nc3/before-nc3-render.log (BASE 01e7bb4 plus one scratch edit each, nothing committed). Those two raw logs are not committed (before-nc1 holds a Node stack trace with absolute worktree paths); only their PASS, FAIL and RESULT lines and the stack or `smoke render:` line are copied here, any absolute path written as <wt>.
+
+NC1 on BASE (label before-nc1; launchBrowser close() ends with a throw of code ESCRATCH):
+commit: 01e7bb4  branch: task/T-095-smoke-close-guard  2026-12-19T03:35:51Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+browser: chrome.exe Chrome/158.0.8127.108
+file:///<wt>/scripts/smoke.mjs:155
+Error: scratch close failure
+    at Object.close (file:///<wt>/scripts/smoke.mjs:155:27)
+    at async file:///<wt>/scripts/smoke.mjs:710:3 {
+FAIL render browser runs
+diff: agent-team/evidence/T-095/before-nc1/render-smoke.json: No such file or directory
+FAIL render browser output
+RESULT: FAIL
+
+Glob agent-team/evidence/T-095/before-nc1/* after the run: only before-nc1-render.log; no render-smoke.json and no screenshots were written.
+There is no `smoke render:` line and no `smoke: ... close failed` line: the throw escapes the finally as an unhandled rejection with a stack trace, so the rmSync, the result file and the screenshots are all skipped.
+Leftover count after this run: 1 galaxy-smoke-* folder in the OS temp dir (the profile was not removed), see leftover-counts.txt.
+
+NC3 on BASE (label before-nc3; first statement of fixedClockProbe is `throw new Error('scratch probe failure');`):
+commit: 01e7bb4  branch: task/T-095-smoke-close-guard  2026-12-19T03:36:53Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+browser: chrome.exe Chrome/158.0.8127.108
+smoke render: page error: Error: scratch probe failure
+FAIL render browser runs
+FAIL render browser output
+RESULT: FAIL
+
+The `smoke render:` line does not start with `render-smoke.png:`; it names no capture file.

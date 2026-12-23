@@ -1,0 +1,56 @@
+Copied from the Grep tool output on 2026-12-18 (Done-when 4). <wt> is the task worktree; paths are written relative to <wt>.
+
+Grep tool, pattern //|/\*  path <wt>/agent-team/evidence/T-091/proposed (both files), output_mode content:
+tests/home-paths.test.js:24:  [BASE line, unchanged: the FLAGGED row 'windows in a file:/// address', whose second string is a file address to a drive letter and a Users folder, joined with NAME; written here in words because it would be a workspace hit in this .txt file]
+tests/home-paths.test.js:47:  [BASE line, unchanged: the CLEAN row 'a star', whose string is a drive letter, a colon, two backslashes, Users, two backslashes and a star, then " and /home/*"; written here in words for the same reason]
+tests/home-paths.test.js:205:const URL_HIT = FILE + '///' + DRIVE + '/x/y.js' + COLON + '1';
+tests/home-paths.test.js:211:  ['an upper-case file address with a host', 'FILE' + COLON + '//localhost/x', 'file-url'],
+tests/home-paths.test.js:212:  ['a file address with a POSIX path', FILE + '///srv/x', 'file-url'],
+tests/home-paths.test.js:229:  ['a file address to <wt>', FILE + '///<wt>/x'],
+tests/home-paths.test.js:231:  ['a web address', 'https' + COLON + '//example.com/a'],
+tests/home-paths.test.js:232:  ['a local web address with a port', 'http' + COLON + '//127.0.0.1' + COLON + '5173/x'],
+Every match is inside a string literal (lines 24 and 47 are unchanged BASE lines); none is a comment. scripts/home-paths.mjs has no match. The no-comments guard, which reads agent-team/evidence/ .js and .mjs files, passes on the task branch (verify.sh after run, PASS guards).
+
+Grep tool, pattern execFileSync\(|spawn|execFile\(|exec\(|execSync  same path:
+tests/home-paths.test.js:180:    return { code: 0, out: execFileSync(process.execPath, [resolve(root, SCRIPT)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }) };
+Exactly one execFileSync call, inside runCopy (lines 178-184, as on BASE); no spawn; the checker has none.
+
+Grep tool, pattern ^(test\(|  test\()  on BASE <wt>/tests/home-paths.test.js:
+60:  test(`findHomePaths flags ${name}`, () => {
+66:  test(`findHomePaths does not flag ${name}`, () => {
+71:test('findHomePaths gives one entry per line with a hit', () => {
+93:test('checkTree reports a hit in every checked place with file, line and kind, in sorted order', () => {
+116:test('checkTree returns file, line and kind only for each finding', () => {
+127:test('checkTree does not open .git, node_modules, secrets folders, .env files other than .env.example, or binary files', () => {
+145:test('checkTree reads a file whose first zero byte comes after the first 8000 bytes', () => {
+149:test('checkTree does not follow a link to a folder', () => {
+159:test('checkTree fails on a folder that does not exist', () => {
+163:test('report gives no lines and code 0 when nothing is found', () => {
+167:test('report gives the message, then one path:line: kind line per finding, and code 1', () => {
+186:test('run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a hit', () => {
+196:test('no file in this repo holds a home-directory path', () => {
+
+Same pattern on the proposed test:
+60:  test(`findHomePaths flags ${name}`, () => {
+66:  test(`findHomePaths does not flag ${name}`, () => {
+71:test('findHomePaths gives one entry per line with a hit', () => {
+93:test('checkTree reports a hit in every checked place with file, line and kind, in sorted order', () => {
+116:test('checkTree returns file, line and kind only for each finding', () => {
+127:test('checkTree does not open .git, node_modules, secrets folders, .env files other than .env.example, or binary files', () => {
+145:test('checkTree reads a file whose first zero byte comes after the first 8000 bytes', () => {
+149:test('checkTree does not follow a link to a folder', () => {
+159:test('checkTree fails on a folder that does not exist', () => {
+163:test('report gives no lines and code 0 when nothing is found', () => {
+167:test('report gives the message, then one path:line: kind line per finding, and code 1', () => {
+186:test('run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a hit', () => {
+196:test('no file in this repo holds a home-directory path', () => {
+240:  test(`findWorkspacePaths flags ${name}`, () => {
+246:  test(`findWorkspacePaths does not flag ${name}`, () => {
+251:test('inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case', () => {
+256:test('checkTree reports workspace paths only in .txt files under agent-team/evidence/', () => {
+265:test('checkTree does not report a listed file and reports a case variant of it', () => {
+272:test('checkTree gives the home kind once for a line with both a home and a workspace path', () => {
+276:test('every listed file exists in this repo and still holds a workspace path', () => {
+285:test('report prints the workspace message and one line per workspace finding', () => {
+293:test('run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit', () => {
+Every BASE test (lines 1-199 of the proposed file are BASE's lines 1-199) is present once at the same line; the FLAGGED and CLEAN tables are unchanged, so every generated name is too. Changed BASE lines: 3 and 5 (imports, adding existsSync, readdirSync and basename), 8 (the import list) and 198 (the real-repo assertion message, widened to mention workspace paths, as the brief allows). The new tests start after line 199.

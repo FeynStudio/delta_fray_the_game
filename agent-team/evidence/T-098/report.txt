@@ -1,0 +1,22 @@
+Copied from tool output.
+
+Before, on BASE 01e7bb4
+cd <wt> && ./scripts/verify.sh T-098 --feature config --label before
+commit: 01e7bb4  branch: task/T-098-no-comments-of  2026-12-20T03:28:29Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Unit-test counts, from before/before-config.log lines 894-900
+ℹ tests 651
+ℹ suites 1
+ℹ pass 650
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0

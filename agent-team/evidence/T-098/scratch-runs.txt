@@ -1,0 +1,226 @@
+Copied from tool output. Scratch worktree <scratch>, detached at BASE 01e7bb4, made with
+git worktree add --detach <scratch> 01e7bb4
+Each command is on the line above its output. "(no output)" means the tool printed nothing; the Bash tool reports a non-zero exit code when there is one, so no output and no exit code line means exit 0.
+
+== Done-when 3: reproduce on BASE files ==
+Planted file <scratch>/scripts/of-probe.mjs written with the Write tool, content (4 lines):
+const of = 4, g = 2;
+const a = of / g + `/ x`;
+/* hidden note */
+const b = ``;
+
+cd <scratch> && ./scripts/guards.sh
+(no output; exit 0)
+Result: the BASE checker misses the block comment on line 3 (it reads `/ g + \`/` as a regular expression, then the closing backtick opens a template that runs to line 4). Reproduced.
+
+== Done-when 5a: proposed files written over the real ones ==
+(proposed/scripts/no-comments.mjs and proposed/tests/no-comments.test.js committed first in f9bb84b on task/T-098-no-comments-of; the same hunks applied in <scratch> with the Edit tool)
+
+git -C <scratch> diff --no-index scripts/no-comments.mjs <wt>/agent-team/evidence/T-098/proposed/scripts/no-comments.mjs
+(no output)
+
+git -C <scratch> diff --no-index tests/no-comments.test.js <wt>/agent-team/evidence/T-098/proposed/tests/no-comments.test.js
+(no output)
+
+== Done-when 5b: clean run ==
+Planted file overwritten with the Write tool to the one line:
+export const ofProbe = 1;
+
+cd <scratch> && ./scripts/verify.sh T-098-scratch --feature config --label clean
+commit: 01e7bb4  branch:   2026-12-20T03:31:59Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+(dirty: yes is expected here: the scratch worktree holds the two written-over files and the planted file, none committed; branch is empty because the scratch worktree is detached)
+
+Grep tool on <scratch>/agent-team/evidence/T-098-scratch/clean/clean-config.log, pattern "after of|of after a dot|^ℹ (tests|pass|fail|skipped) |no code file in this repo"
+746:✔ a slash after of whose regular-expression reading holds a backtick is reported (0.1703ms)
+747:✔ a slash after of with a quote in its regular-expression reading is reported (0.19ms)
+748:✔ a plain regular expression after of passes (0.1148ms)
+749:✔ of after a dot is still a property name (0.0868ms)
+756:✔ no code file in this repo holds a comment (398.4386ms)
+898:ℹ tests 655
+900:ℹ pass 654
+901:ℹ fail 0
+903:ℹ skipped 1
+(655 = BASE's 651 + the 4 new tests; PASS guards and "no code file in this repo holds a comment" show the proposed checker reports nothing anywhere in the repo)
+
+== Done-when 5c: planted N5 text back ==
+Planted file written back with the Write tool to the same 4 lines as in Done-when 3.
+
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-comments]: Remove the comment; put the reason in the brief, the handoff or FEATURE_MAP
+scripts/of-probe.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe.mjs:3: /* hidden note */
+
+== Done-when 5d: negative control ==
+git -C <scratch> checkout -- scripts/no-comments.mjs
+(no output)
+
+cd <scratch> && ./scripts/guards.sh
+(no output; exit 0)
+
+git -C <scratch> status --short
+ M tests/no-comments.test.js
+?? agent-team/evidence/T-098-scratch/
+?? scripts/of-probe.mjs
+(BASE checker back, planted file kept: the guard passes again, so the new rule is what catches the line)
+
+== Done-when 5e: scratch removed ==
+git worktree remove --force <scratch>
+(no output)
+
+git worktree list
+<main checkout>                                     01e7bb4 [master]
+<worktrees>/product-a/bookkeeping fe15ccc [bookkeeping/2026-12-18-3]
+<worktrees>/product-a/T-091       f212da1 [task/T-091-workspace-paths]
+<worktrees>/product-a/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<worktrees>/product-a/T-095       65b0c2b [task/T-095-smoke-close-guard]
+<worktrees>/product-a/T-096       9bff403 [task/T-096-serve-own-start]
+<worktrees>/product-a/T-097       80f553c [task/T-097-child-process-evidence]
+<wt>       f9bb84b [task/T-098-no-comments-of]
+(<scratch> no longer listed; absolute path prefixes replaced with <main checkout>, <worktrees> and <wt>)
+
+==================== Fix round 1 (2026-12-19) ====================
+Scratch worktree made again, detached at BASE:
+git worktree add --detach <scratch> 01e7bb4
+
+== F1. Reproduce the review's shapes on BASE ==
+Three probe files written with the Write tool in <scratch>/scripts/ (plus of-probe.mjs, the N5 text, written later):
+of-probe-a.mjs (review shape 1, `/*` comment over the next line, with a backtick inside it):
+const of = 4, g = 2;
+const a = of / g /* note
+` */
+/* hidden a */
+const b = ``;
+of-probe-b.mjs (review shape 2, `//` comment followed by a backtick):
+const of = 4, g = 2;
+const a = of / g // x `
+/* hidden b */
+const b = ``;
+of-probe-c.mjs (owner's extra shape: the backtick sits after the regex reading's closing `/`, in a real regex of the division reading):
+const of = 4, g = 2;
+const a = of / g + /x`/.source.length;
+/* hidden c */
+const b = ``;
+
+cd <scratch> && ./scripts/guards.sh
+(no output; exit 0)
+Result: BASE misses every comment in all three files.
+
+== F2. Reproduce against the round-0 proposed checker ==
+The round-0 hunks (proposed/scripts/no-comments.mjs as committed in 23f1afa) applied to <scratch>/scripts/no-comments.mjs with the Edit tool.
+
+git -C <scratch> diff --no-index scripts/no-comments.mjs <wt>/agent-team/evidence/T-098/proposed/scripts/no-comments.mjs
+(no output; at that moment <wt> still held the round-0 file)
+
+cd <scratch> && ./scripts/guards.sh
+(no output; exit 0)
+Result: the round-0 rule misses all three shapes too (the regex reading `/ g /` or `/ g + /x` holds no quote), as both reviews said.
+
+== F3. Fix-1 proposed files written over the real ones ==
+(fix-1 proposed files committed first in b40ee56; the same two checker edits and the test additions applied in <scratch> with the Edit tool)
+
+git -C <scratch> diff --no-index scripts/no-comments.mjs <wt>/agent-team/evidence/T-098/proposed/scripts/no-comments.mjs
+(no output)
+
+git -C <scratch> diff --no-index tests/no-comments.test.js <wt>/agent-team/evidence/T-098/proposed/tests/no-comments.test.js
+(no output)
+
+== F4. Planted run with the fix-1 checker (the three probes plus of-probe.mjs with the N5 text) ==
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-comments]: Remove the comment; put the reason in the brief, the handoff or FEATURE_MAP
+scripts/of-probe-a.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe-a.mjs:2: /* note
+scripts/of-probe-a.mjs:4: /* hidden a */
+scripts/of-probe-b.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe-b.mjs:2: // x `
+scripts/of-probe-b.mjs:3: /* hidden b */
+scripts/of-probe-c.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe-c.mjs:3: /* hidden c */
+scripts/of-probe.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe.mjs:3: /* hidden note */
+
+== F5. Clean run ==
+All four probe files overwritten with the Write tool to one line each: `export const ofProbe = 1;`, `export const ofProbeA = 1;`, `export const ofProbeB = 1;`, `export const ofProbeC = 1;`.
+
+cd <scratch> && ./scripts/verify.sh T-098-scratch --feature config --label clean-fix1
+commit: 01e7bb4  branch:   2026-12-20T03:42:46Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+(dirty: yes and the empty branch are expected in the detached scratch worktree)
+
+Grep tool on <scratch>/agent-team/evidence/T-098-scratch/clean-fix1/clean-fix1-config.log, pattern "after of|of after a dot|^ℹ (tests|pass|fail|skipped) |no code file in this repo"
+746:✔ a slash after of whose regular-expression reading holds a backtick is reported (0.1933ms)
+747:✔ a slash after of with a quote in its regular-expression reading is reported (0.2317ms)
+748:✔ a slash after of followed by a block comment holding a backtick is reported (0.2022ms)
+749:✔ a slash after of followed by a line comment and a backtick is reported (0.177ms)
+750:✔ a slash after of with a backtick after its regular-expression reading is reported (0.213ms)
+751:✔ a plain regular expression after of passes (0.1308ms)
+752:✔ of after a dot is still a property name (0.1048ms)
+759:✔ no code file in this repo holds a comment (333.3275ms)
+901:ℹ tests 658
+903:ℹ pass 657
+904:ℹ fail 0
+906:ℹ skipped 1
+(658 = BASE's 651 + 7 new tests; the fix-1 checker reports nothing anywhere in the repo)
+
+== F6. Planted again, then negative control ==
+The four probe files written back with the Write tool to the texts in F1 and the N5 text.
+
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-comments]: Remove the comment; put the reason in the brief, the handoff or FEATURE_MAP
+scripts/of-probe-a.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe-a.mjs:2: /* note
+scripts/of-probe-a.mjs:4: /* hidden a */
+scripts/of-probe-b.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe-b.mjs:2: // x `
+scripts/of-probe-b.mjs:3: /* hidden b */
+scripts/of-probe-c.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe-c.mjs:3: /* hidden c */
+scripts/of-probe.mjs:2: ambiguous / after of: rename the variable or add brackets
+scripts/of-probe.mjs:3: /* hidden note */
+
+git -C <scratch> checkout -- scripts/no-comments.mjs
+(no output)
+
+cd <scratch> && ./scripts/guards.sh
+(no output; exit 0)
+
+git -C <scratch> status --short
+ M tests/no-comments.test.js
+?? agent-team/evidence/T-098-scratch/
+?? scripts/of-probe-a.mjs
+?? scripts/of-probe-b.mjs
+?? scripts/of-probe-c.mjs
+?? scripts/of-probe.mjs
+(BASE checker back, probe files kept: the guard passes again, so the fix-1 rule is what catches them)
+
+== F7. Scratch removed ==
+git worktree remove --force <scratch>
+(no output)
+
+git worktree list
+<main checkout>                                     01e7bb4 [master]
+<worktrees>/product-a/bookkeeping fe15ccc [bookkeeping/2026-12-18-3]
+<worktrees>/product-a/T-091       f212da1 [task/T-091-workspace-paths]
+<worktrees>/product-a/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<worktrees>/product-a/T-095       65b0c2b [task/T-095-smoke-close-guard]
+<worktrees>/product-a/T-096       9bff403 [task/T-096-serve-own-start]
+<worktrees>/product-a/T-097       80f553c [task/T-097-child-process-evidence]
+<wt>       b40ee56 [task/T-098-no-comments-of]
+(<scratch> no longer listed)

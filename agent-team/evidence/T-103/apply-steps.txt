@@ -1,0 +1,18 @@
+T-103 apply steps for the human (from the brief's "Left for the human"; agents do not edit scripts/guards.sh)
+
+Nothing is live until these steps are done. The proposed file was cut from BASE 5e88336.
+
+1. Wait until both reviews (normal and security) approve and the task branch task/T-103-smoke-flag-guard is merged.
+2. In product-a, on a branch of your own cut from master. Before copying, check that scripts/guards.sh on master has not changed since BASE 5e88336 (T-089's file and T-090's line are already in it at BASE):
+   git fetch origin
+   git switch -c <your-branch-name> origin/master
+   git diff 5e88336 -- scripts/guards.sh
+   The last command must print nothing. If it prints anything, do not copy; the proposed file would undo that change (ask for a rebuild of T-103 on the new BASE).
+3. Copy and check:
+   cp agent-team/evidence/T-103/proposed/scripts/guards.sh scripts/guards.sh
+   git diff --stat
+   ./scripts/verify.sh T-103-applied --feature all
+   ./scripts/guards.sh
+   `git diff --stat` must list exactly scripts/guards.sh (5 insertions); both runs must pass.
+4. Commit as yourself, open the pull request with the checks-change label, merge with a merge commit when CI passes.
+5. Then T-104 can be built on top.

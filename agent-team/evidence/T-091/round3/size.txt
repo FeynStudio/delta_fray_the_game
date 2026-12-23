@@ -1,0 +1,8 @@
+Copied from the tool output (Bash tool), 2026-12-23, fix round 2 of T-091, Done-when F5a and F8. <after> is the scratch worktree T-091-r3-after at 53a7059.
+
+git -C <after> diff --numstat
+126	4	scripts/home-paths.mjs
+104	4	tests/home-paths.test.js
+
+Size total for F8: 126 (proposed checker over BASE's scripts/home-paths.mjs) + 104 (proposed test over BASE's tests/home-paths.test.js) + 98 (agent-team/evidence/T-091/probes.probe.mjs, unchanged since round 1) = 328 added lines, which is 360 or fewer.
+The task branch itself adds 4 lines to agent-team/evidence/T-091/proposed/scripts/home-paths.mjs and removes none (see scope-check.txt).

@@ -1,0 +1,20 @@
+Copied from tool output (git rev-parse and the Grep tool) on BASE in <wt>.
+
+git -C <wt> rev-parse --short HEAD
+01e7bb4
+
+BASE: 01e7bb4 (origin/master after git fetch origin, 2026-12-19)
+
+Grep scripts/serve.mjs, pattern: let own;|127\.0\.0\.1:\$\{own\}|server\.listen\(port, host, \(\) => \{|own = server\.address\(\)\.port;|\baddress\b|\blisten\b
+39:  let own;
+42:    if (sent !== `127.0.0.1:${own}` && sent !== `localhost:${own}`) {
+72:    server.listen(port, host, () => {
+73:      own = server.address().port;
+
+Grep scripts/serve.mjs, pattern: let own (count)
+1 occurrence
+
+Grep .claude/settings.json, pattern: serve\.mjs
+43:      "Edit(./scripts/serve.mjs)", "Edit(./tests/serve.test.js)",
+
+Result: `let own;` once (line 39); Host check with `127.0.0.1:${own}` and `localhost:${own}` (line 42); `own = server.address().port;` (line 73) directly after `server.listen(port, host, () => {` (line 72); the only line with the whole word `address` is 73 and the only line with the whole word `listen` is 72; .claude/settings.json holds `Edit(./scripts/serve.mjs)`. All match the brief.
