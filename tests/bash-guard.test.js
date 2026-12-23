@@ -170,12 +170,18 @@ test('hook-input', (t) => {
 
 test('exact-form', (t) => {
   const W = 'C:/Projects/my_ai_agent_company/product-a';
-  const FILE = { isFile: () => true };
-  const DIR = { isFile: () => false };
-  const known = new Set(['T-1', 'T-094-r1', 'T-089-review-1', 'bookkeeping', 'T-106', 'T-068'].map((name) => `${P}/${name}/.git`));
-  const worktrees = (file) => (known.has(file) ? FILE : undefined);
+  const FILE = { isFile: () => true, size: 80 };
+  const DIR = { isFile: () => false, size: 0 };
+  const BIG = { isFile: () => true, size: 600 };
+  const T1 = `${P}/T-1/.git`;
+  const T1_TEXT = `gitdir: ${W}/.git/worktrees/T-1`;
+  const anyFile = () => FILE;
+  const echo = (file) => `gitdir: ${W}/.git/worktrees/` + file.slice(P.length + 1, -5) + '\n';
+  const onlyT1 = (file) => (file === T1 ? FILE : undefined);
   const missing = () => undefined;
-  const folder = (file) => (file === `${P}/T-1/.git` ? DIR : undefined);
+  const folder = (file) => (file === T1 ? DIR : undefined);
+  const big = (file) => (file === T1 ? BIG : undefined);
+  const text = (value) => () => value;
   const broken = () => {
     throw new Error('EPERM');
   };
@@ -274,15 +280,26 @@ test('exact-form', (t) => {
     ['Y02', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, missing],
     ['Y03', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, folder],
     ['Y04', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, folder],
-    ['Y05', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, worktrees],
-    ['Y06', 'pass', `git -C ${P}/T-1 merge refs/remotes/origin/master`, worktrees],
+    ['Y05', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1],
+    ['Y06', 'pass', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1],
     ['Y07', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, broken],
     ['Y08', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, broken],
-    ['Y09', 'deny', `git -C ${P}/T-9999 merge refs/remotes/origin/master`, worktrees]
+    ['Y09', 'deny', `git -C ${P}/T-9999 merge refs/remotes/origin/master`, onlyT1],
+    ['Y10', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text('gitdir: C:/Projects/my_ai_agent_company/.git\n')],
+    ['Y11', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(`gitdir: ${W}/.git\n`)],
+    ['Y12', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text(`gitdir: ${W}/.git/worktrees/T-2\n`)],
+    ['Y13', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(T1_TEXT + ' extra\n')],
+    ['Y14', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text('')],
+    ['Y15', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text(T1_TEXT + '\n')],
+    ['Y16', 'pass', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(T1_TEXT + '\r\n')],
+    ['Y17', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text(T1_TEXT.toUpperCase() + '\n')],
+    ['Y18', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, big, text(T1_TEXT + '\n')],
+    ['Y19', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, broken],
+    ['Y20', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(T1_TEXT + '\n\n')]
   ];
   const failed = [];
-  for (const [id, expected, command, stat = worktrees] of rows) {
-    const reason = decide(command, MAIN, stat);
+  for (const [id, expected, command, stat = anyFile, read = echo] of rows) {
+    const reason = decide(command, MAIN, stat, read);
     const result = reason === null ? 'pass' : 'deny';
     t.diagnostic(id + ' ' + result + ' ' + (reason === null ? '-' : reason));
     if (result !== expected) failed.push(id);
