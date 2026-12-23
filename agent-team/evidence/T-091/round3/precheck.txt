@@ -1,0 +1,68 @@
+Copied unchanged from the tool output (Bash, Grep and Glob tools), 2026-12-23, fix round 2 of T-091, Done-when F1. <wt> is the task worktree T-091-r3.
+
+git fetch origin
+(no output)
+
+git worktree add <wt> -b task/T-091-frozen-refresh-2 origin/master
+Preparing worktree (new branch 'task/T-091-frozen-refresh-2')
+branch 'task/T-091-frozen-refresh-2' set up to track 'origin/master'.
+HEAD is now at 8741166 Merge pull request #142 from FeynStudio/bookkeeping/2026-12-22
+
+git -C <wt> rev-parse --short HEAD
+8741166
+
+BASE = 8741166
+
+git -C <wt> log --oneline --first-parent -6
+8741166 Merge pull request #142 from FeynStudio/bookkeeping/2026-12-22
+17c15bc Merge pull request #141 from FeynStudio/checks/T-080-apply
+9932747 Merge pull request #140 from FeynStudio/task/T-103-smoke-flag-guard
+4055b32 Merge pull request #139 from FeynStudio/task/T-102-child-process-accessor-key
+a3e8f7a Merge pull request #138 from FeynStudio/bookkeeping/2026-12-21
+5e88336 Merge pull request #134 from FeynStudio/bookkeeping/2026-12-20-2
+
+Result: BASE 8741166 is after 17c15bc on the first-parent line, as the go-ahead asks.
+
+git -C <wt> diff --stat 01e7bb4 -- scripts/home-paths.mjs tests/home-paths.test.js
+(no output: both files unchanged since round 1 BASE 01e7bb4)
+
+git -C <wt> log --oneline -3 -- scripts/home-paths.mjs tests/home-paths.test.js
+ca46cb2 T-041: add the home-path checker and its tests, with before evidence
+
+Grep tool, pattern "home-paths\.mjs|exit \$FAIL", file <wt>/scripts/guards.sh
+57:node scripts/home-paths.mjs || FAIL=1
+94:exit $FAIL
+
+Grep tool, pattern "KNOWN_WORKSPACE_FILES", path <wt>/agent-team/evidence/T-091/proposed
+proposed/scripts/home-paths.mjs:26:export const KNOWN_WORKSPACE_FILES = [
+proposed/scripts/home-paths.mjs:157:  if (!inWorkspaceScope(file) || KNOWN_WORKSPACE_FILES.includes(file)) return hits;
+proposed/tests/home-paths.test.js:8:import { checkTree, findHomePaths, findWorkspacePaths, inWorkspaceScope, KNOWN_WORKSPACE_FILES, report } from '../scripts/home-paths.mjs';
+proposed/tests/home-paths.test.js:266:  const listed = KNOWN_WORKSPACE_FILES[0];
+proposed/tests/home-paths.test.js:277:  assert.deepEqual([...new Set(KNOWN_WORKSPACE_FILES)].sort(), KNOWN_WORKSPACE_FILES);
+proposed/tests/home-paths.test.js:278:  for (const file of KNOWN_WORKSPACE_FILES) {
+(paths shortened to the part after <wt>/agent-team/evidence/T-091/)
+
+Result: no pinned length, count or copy of KNOWN_WORKSPACE_FILES in the proposed test (uses: import line 8, first entry line 266, sorted and no duplicates line 277, exists-and-holds-a-hit loop line 278). The proposed test stays unchanged.
+
+Glob tool, pattern "agent-team/evidence/T-10[23]/*.txt", path <wt>
+agent-team/evidence/T-102/apply-steps.txt
+agent-team/evidence/T-102/feature-map-line.txt
+agent-team/evidence/T-102/precheck.txt
+agent-team/evidence/T-102/probe-after.txt
+agent-team/evidence/T-102/probe-before.txt
+agent-team/evidence/T-102/report.txt
+agent-team/evidence/T-102/scope-check.txt
+agent-team/evidence/T-102/scratch-runs.txt
+agent-team/evidence/T-102/self-check.txt
+agent-team/evidence/T-103/apply-steps.txt
+agent-team/evidence/T-103/feature-map-line.txt
+agent-team/evidence/T-103/handoff.txt
+agent-team/evidence/T-103/precheck.txt
+agent-team/evidence/T-103/report.txt
+agent-team/evidence/T-103/scope-check.txt
+agent-team/evidence/T-103/scratch-clean-config-copy.txt
+agent-team/evidence/T-103/scratch-runs.txt
+agent-team/evidence/T-103/self-check.txt
+(paths shortened to the part after <wt>/; the tool printed them with <wt> and backslashes)
+
+Result: the four files named under Goal of this round exist on BASE: agent-team/evidence/T-102/precheck.txt, agent-team/evidence/T-102/self-check.txt, agent-team/evidence/T-103/scope-check.txt and agent-team/evidence/T-103/self-check.txt.

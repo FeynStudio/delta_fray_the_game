@@ -1,0 +1,35 @@
+Copied unchanged from the tool output (Bash tool), 2026-12-23, T-091 fix round 2, Done-when F8. <wt> is the task worktree T-091-r3; BASE 8741166. Taken just before the last commit, with the files of that commit (handoff.md, self-check.txt, r3-final/) staged; only this file is missing from the list (Agent decision in handoff.md).
+
+git -C <wt> diff --stat --cached 8741166
+ agent-team/evidence/T-091/apply-steps.txt          |   6 +-
+ agent-team/evidence/T-091/feature-map-line.txt     |   2 +-
+ .../evidence/T-091/proposed/scripts/home-paths.mjs |   4 +
+ agent-team/evidence/T-091/r3-after/config.json     |  11 +
+ .../evidence/T-091/r3-after/r3-after-config.log    | 943 ++++++++++++++++++++
+ agent-team/evidence/T-091/r3-before/config.json    |  11 +
+ .../evidence/T-091/r3-before/r3-before-config.log  | 943 ++++++++++++++++++++
+ agent-team/evidence/T-091/r3-final/config.json     |  11 +
+ .../evidence/T-091/r3-final/r3-final-config.log    | 943 ++++++++++++++++++++
+ .../evidence/T-091/round3/before-scratch.txt       | 109 +++
+ agent-team/evidence/T-091/round3/handoff.md        |  53 ++
+ agent-team/evidence/T-091/round3/precheck.txt      |  68 ++
+ .../evidence/T-091/round3/proposed-check.txt       |  25 +
+ agent-team/evidence/T-091/round3/report.txt        |  27 +
+ .../evidence/T-091/round3/scratch-clean-config.log | 951 ++++++++++++++++++++
+ .../T-091/round3/scratch-reproduce-config.log      | 985 +++++++++++++++++++++
+ agent-team/evidence/T-091/round3/scratch-runs.txt  | 120 +++
+ agent-team/evidence/T-091/round3/self-check.txt    |  34 +
+ agent-team/evidence/T-091/round3/size.txt          |   8 +
+ 19 files changed, 5250 insertions(+), 4 deletions(-)
+
+Result: only proposed/scripts/home-paths.mjs, apply-steps.txt, feature-map-line.txt, and new files under round3/, r3-before/, r3-after/ and r3-final/. The proposed test is not listed (F1 found no pin). The many added lines are verify.sh logs and their copies, not code.
+
+git -C <wt> diff --stat 8741166 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md agent-team/tasks/
+(no output; run at d820d7e with nothing staged; the staged files are all under agent-team/evidence/T-091/)
+
+git -C <wt> diff --numstat 8741166 -- agent-team/evidence/T-091/proposed/
+4	0	agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+
+Result: 4 added lines and 0 removed, as the brief expects.
+
+Size (size.txt): F5a numstat 126 + 104 plus the 98-line probe = 328, which is 360 or fewer.

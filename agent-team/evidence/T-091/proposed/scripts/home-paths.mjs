@@ -105,6 +105,10 @@ export const KNOWN_WORKSPACE_FILES = [
   'agent-team/evidence/T-089/self-check.txt',
   'agent-team/evidence/T-097/feature-map-line.txt',
   'agent-team/evidence/T-097/precheck.txt',
+  'agent-team/evidence/T-102/precheck.txt',
+  'agent-team/evidence/T-102/self-check.txt',
+  'agent-team/evidence/T-103/scope-check.txt',
+  'agent-team/evidence/T-103/self-check.txt',
 ];
 
 function firstKind(line, patterns = PATTERNS) {

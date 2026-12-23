@@ -1,0 +1,120 @@
+Copied unchanged from the tool output (Bash, Read and Write tools), 2026-12-23, fix round 2 of T-091 Done-when F5. <after> is the detached scratch worktree T-091-r3-after at 53a7059, the F4 commit on the task branch. The refreshed proposed files were written with Read and Write over <after>/scripts/home-paths.mjs and <after>/tests/home-paths.test.js.
+
+F5a
+git worktree add --detach <after> 53a7059
+Preparing worktree (detached HEAD 53a7059)
+HEAD is now at 53a7059 T-091 fix round 2: add the four T-102 and T-103 evidence files to KNOWN_WORKSPACE_FILES, with precheck and reproduce evidence
+
+git -C <after> diff --no-index scripts/home-paths.mjs agent-team/evidence/T-091/proposed/scripts/home-paths.mjs
+(no output)
+
+git -C <after> diff --no-index tests/home-paths.test.js agent-team/evidence/T-091/proposed/tests/home-paths.test.js
+(no output)
+
+git -C <after> diff --numstat
+126	4	scripts/home-paths.mjs
+104	4	tests/home-paths.test.js
+
+Result: the two copies equal the proposed files; exactly those two files change; 126/4 and 104/4 are the numbers written into apply-steps.txt line 11 (fix round 1 had 122/4; the four new list lines make 126).
+
+F5b
+cd <after> && ./scripts/guards.sh
+(no output, exit code 0)
+
+node --test <after>/tests/home-paths.test.js
+(76 passing test lines omitted here; every one is a check mark, no cross; the full per-test list of the same file is in scratch-clean-config.log lines 585-660)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 827.6493
+
+cd <after> && ./scripts/verify.sh T-091-scratch --feature config --label r3-clean
+commit: 53a7059  branch:   2026-12-23T15:54:53Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+
+Grep tool, pattern "✖|ℹ (tests|pass|fail|skipped)|﹣", over <after>/agent-team/evidence/T-091-scratch/r3-clean/r3-clean-config.log
+325:﹣ checkTree reports a file symlink under tests/ as a link and does not follow it (6.0185ms) # this OS user may not make a file symlink: EPERM
+555:﹣ the Handoff of the brief for the current task branch names the latest code commit in this repo (35.7209ms) # no task: not on a task branch
+880:﹣ h. a file link named .semgrepignore gives copy and is not followed (9.4987ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+881:﹣ h. a file link at the root is missing, not read (5.7563ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+893:﹣ f: a file symlink src/env.js to .env gets 404 (28.4252ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+938:ℹ tests 693
+940:ℹ pass 688
+941:ℹ fail 0
+943:ℹ skipped 5
+
+Result: tests 693 = 662 (F2, r3-before) + 31 (the tests the proposed file adds); no failing test. The real-repo test "no file in this repo holds a home-directory path" passed over the whole tree at 53a7059, which holds this round's committed evidence (round3/precheck.txt, before-scratch.txt, proposed-check.txt, scratch-reproduce-config.log, r3-before/) and the refreshed apply-steps.txt and feature-map-line.txt. dirty: yes is expected (the two overwritten files and the verify.sh output folder).
+
+F5c
+Write tool: <after>/agent-team/evidence/T-999/planted.txt holding one line: the letters D, colon, slash, x, slash, y.js (a forward-slash drive path whose folders are not Users), then a line feed.
+
+cd <after> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+agent-team/evidence/T-999/planted.txt:1: drive-path workspace path
+
+Result: exactly WORKSPACE_MESSAGE and the one planted line, nothing else.
+
+node --test <after>/tests/home-paths.test.js
+(75 passing test lines omitted here; every one is a check mark)
+✖ no file in this repo holds a home-directory path (457.5517ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 840.0759
+
+✖ failing tests:
+
+test at ..\T-091-r3-after\tests\home-paths.test.js:196:1
+✖ no file in this repo holds a home-directory path (457.5517ms)
+  AssertionError [ERR_ASSERTION]: Replace the home-directory path, or the workspace path in an agent-team/evidence/ .txt file, with a placeholder such as <OS temp dir>, <user> or <wt>; never commit an account name or a machine path
+  agent-team/evidence/T-999/planted.txt:1: drive-path
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///<after>/tests/home-paths.test.js:198:10)
+  (stack frames inside node:internal omitted)
+    actual: 1,
+    expected: 0,
+
+Result: exactly one failing test, "no file in this repo holds a home-directory path" (actual 1, expected 0). A new unfrozen evidence .txt is still flagged after the refresh.
+
+F5d
+The r3-clean log was copied with Read and Write into round3/scratch-clean-config.log (first line says it is a copy and from where; the log held no absolute path, so nothing was replaced).
+
+git -C <after> status --short
+ M scripts/home-paths.mjs
+ M tests/home-paths.test.js
+?? agent-team/evidence/T-091-scratch/
+?? agent-team/evidence/T-999/
+
+git worktree remove --force <after>
+(no output)
+
+git worktree list
+<workspace>/product-a                        17c15bc [checks/T-091-apply]
+<workspace>/.worktrees/product-a/bookkeeping 8741166 [bookkeeping/2026-12-23]
+<wt>    53a7059 [task/T-091-frozen-refresh-2]
+<workspace>/.worktrees/product-a/T-092       18eecc0 [task/T-092-dirty-template]
+<workspace>/.worktrees/product-a/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<workspace>/.worktrees/product-a/T-099       d4605cf [task/T-099-hidden-code-evidence]
+<workspace>/.worktrees/product-a/T-100       0f13019 [task/T-100-gate-rerun]
+<workspace>/.worktrees/product-a/T-102       e7b5044 [task/T-102-child-process-accessor-key]
+<workspace>/.worktrees/product-a/T-103       6483bf7 [task/T-103-smoke-flag-guard]
+
+Result: T-091-r3-after is no longer listed. Nothing from <before> or <after> was committed.
