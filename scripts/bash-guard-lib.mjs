@@ -1,4 +1,4 @@
-import { lstatSync } from 'node:fs';
+import { lstatSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const WORKTREES = 'c:\\projects\\my_ai_agent_company\\.worktrees\\product-a\\';
@@ -24,7 +24,10 @@ const GH_SHORT = new Set(['-F', '-R', '-l', '-w']);
 const G12 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/([A-Za-z0-9][A-Za-z0-9_-]*) apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff$/;
 const G13 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/(T-[0-9]+) merge refs\/remotes\/origin\/master$/;
 const WORKTREE_ROOT = 'C:/Projects/my_ai_agent_company/.worktrees/product-a/';
+const GITDIR = 'gitdir: c:/projects/my_ai_agent_company/product-a/.git/worktrees/';
+const MAX_GIT_FILE = 512;
 const realStat = (file) => lstatSync(file, { throwIfNoEntry: false });
+const realRead = (file) => readFileSync(file, 'utf8');
 
 class ParseError extends Error {}
 
@@ -287,20 +290,24 @@ function simple(words, state) {
   return named ? 'git or gh run through another program (P3 j)' : null;
 }
 
-function exactForm(command, stat) {
+function exactForm(command, stat, read) {
   if (typeof command !== 'string') return false;
   const match = G12.exec(command) ?? G13.exec(command);
   if (match === null) return false;
+  const file = WORKTREE_ROOT + match[1] + '/.git';
   try {
-    const info = stat(WORKTREE_ROOT + match[1] + '/.git');
-    return info !== undefined && info !== null && info.isFile() === true;
+    const info = stat(file);
+    if (info === undefined || info === null || info.isFile() !== true || !(info.size <= MAX_GIT_FILE)) return false;
+    const text = read(file);
+    if (typeof text !== 'string' || text.length > MAX_GIT_FILE) return false;
+    return text.replace(/\r?\n$/, '').toLowerCase() === GITDIR + match[1].toLowerCase();
   } catch {
     return false;
   }
 }
 
-export function decide(command, cwd, stat = realStat) {
-  if (exactForm(command, stat)) return null;
+export function decide(command, cwd, stat = realStat, read = realRead) {
+  if (exactForm(command, stat, read)) return null;
   const parsed = parseCommand(command);
   if (parsed.error !== undefined) return parsed.error;
   const state = { cwd: typeof cwd === 'string' ? cwd : null, moved: false };
