@@ -1,3 +1,4 @@
+Correction (fix round 2): --test-name-pattern=exact-form below came after the file path, so node handed it to the test file and all five tests ran (the output lists them all); see fix1/negative.txt.
 Copied from tool output (excerpt), 2026-12-23: node --test <wt>/tests/bash-guard.test.js --test-name-pattern=exact-form with the Y01 to Y09 rows added to 'exact-form' and scripts/bash-guard-lib.mjs as at round-1 code commit 629468f (no .git check). Exit code 1. Worktree path replaced by <wt>.
 Excerpt: the row lines of t077-table, bypass, controls and hook-input, and X01 to X90, were identical to agent-team/evidence/T-136/test-run.txt and are left out here; everything else is as printed.
 
