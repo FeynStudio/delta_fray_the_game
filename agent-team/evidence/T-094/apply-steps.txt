@@ -3,12 +3,12 @@
   ```
   "Bash(git -C <worktrees>/* apply agent-team/evidence/*)"
   ```
-  At the end of "deny" (after `"Bash(gh secret*)"`, which gets a comma) add:
+  At the end of "deny" (after `"Edit(./tests/hidden-code.test.js)"`, which gets a comma) add:
   ```
   "Bash(git -C * * apply agent-team/*)", "Bash(git -C * apply agent-team/* *)", "Bash(git -C *..* apply agent-team/*)",
   "Bash(git -C * apply agent-team/*..*)", "Bash(git -C * apply agent-team/*$*)", "Bash(git -C <worktrees>/*/* apply agent-team/*)"
   ```
-  Or copy agent-team/evidence/T-094/proposed/settings.json over .claude/settings.json if master's file still equals the probe's BASE (`git diff --stat` must then list only .claude/settings.json).
+  Or copy agent-team/evidence/T-094/proposed/settings.json over .claude/settings.json if master's file still equals the one these files were built on, master 4a0d7f1 (.claude/settings.json blob 44a3ff8, last changed in edff92a) (`git diff --stat` must then list only .claude/settings.json).
 - H2. `./scripts/verify.sh T-094-applied --feature config` must print RESULT: PASS (tests/merge-eligibility.test.js reads this file). Commit as yourself, open the pull request with the checks-change label, merge with a merge commit. Restart agent sessions so they load the new rules.
 - H3. Live check (optional, about two minutes): in a new session, ask for `git -C <worktrees>/bookkeeping apply agent-team/evidence/none.diff` (with <worktrees> written out as in H1): it must run without a prompt (git then reports that the file does not exist; nothing changes). Then ask for the same with ` --unsafe-paths` added: it must be refused.
 - Undo: remove the seven entries through a pull request.

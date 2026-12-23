@@ -1,13 +1,7 @@
-Copied from tool output, 2026-12-18, on the T-094 branch (BASE 01e7bb4).
-
-git -C <wt> diff --no-index --numstat .claude/settings.json agent-team/evidence/T-094/proposed/settings.json
-7	4	{.claude => agent-team/evidence/T-094/proposed}/settings.json
-
-git -C <wt> diff --no-index .claude/settings.json agent-team/evidence/T-094/proposed/settings.json
-diff --git a/.claude/settings.json b/agent-team/evidence/T-094/proposed/settings.json
-index 353fe9e..a869dcb 100644
+diff --git a/.claude/settings.json b/.claude/settings.json
+index 44a3ff8..03adaad 100644
 --- a/.claude/settings.json
-+++ b/agent-team/evidence/T-094/proposed/settings.json
++++ b/.claude/settings.json
 @@ -25,7 +25,8 @@
        "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* add *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* commit -m *)",
        "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* checkout -- *)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/* fetch origin)",
@@ -18,34 +12,15 @@ index 353fe9e..a869dcb 100644
      ],
      "deny": [
        "Bash(git push * main)", "Bash(git push * master)", "Bash(git merge *)", "Bash(git reset --hard *)",
-@@ -33,14 +34,14 @@
-       "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)",
-       "Edit(./scripts/guards.sh)", "Edit(./scripts/verify.sh)", "Edit(./.github/**)",
-       "Edit(./agent-team/evals/cases/**)", "Edit(./agent-team/evals/*-rubric.md)",
--      "Edit(./.claude/settings.json)", "Edit(./agent-team/design/DESIGN.md)", [one trailing space]
-+      "Edit(./.claude/settings.json)", "Edit(./agent-team/design/DESIGN.md)",
-       "Edit(./agent-team/design/balance-targets.json)", "Edit(./agent-team/ROADMAP.md)",
-       "Edit(./scripts/no-comments.mjs)", "Edit(./tests/no-comments.test.js)",
-       "Edit(./scripts/handoff-check.mjs)", "Edit(./tests/handoff-check.test.js)",
-       "Edit(./scripts/conflict-markers.mjs)", "Edit(./tests/conflict-markers.test.js)",
-       "Edit(./tests/syntax-check.test.js)", "Edit(./scripts/home-paths.mjs)", "Edit(./tests/home-paths.test.js)",
-       "Edit(./scripts/child-process.mjs)", "Edit(./tests/child-process.test.js)",
--      "Edit(./scripts/serve.mjs)", "Edit(./tests/serve.test.js)", [one trailing space]
-+      "Edit(./scripts/serve.mjs)", "Edit(./tests/serve.test.js)",
-       "Bash(git -C * push * master)", "Bash(git -C * push * main)", "Bash(git -C * reset --hard *)",
-       "Bash(git -C * pull)", "Bash(git -C * pull -*)", "Bash(git -C * pull origin*)",
-       "Bash(git -C * rebase)", "Bash(git -C * rebase -*)", "Bash(git -C * rebase origin*)", "Bash(git -C * rebase master*)", "Bash(git -C * rebase main*)",
-@@ -59,7 +60,9 @@
-       "Bash(git -C *../*)", "Edit(./tests/brief-approval.test.js)", "Edit(./.claude/hooks/**)",
+@@ -60,7 +61,9 @@
        "Edit(./.semgrepignore)", "Edit(./scripts/semgrepignore-check.mjs)", "Edit(./tests/semgrepignore-check.test.js)",
        "Bash(gh label*)", "Bash(gh repo*)", "Bash(gh workflow*)", "Bash(gh secret*)",
--      "Edit(./scripts/evidence-deletes.mjs)", "Edit(./tests/evidence-deletes.test.js)"
-+      "Edit(./scripts/evidence-deletes.mjs)", "Edit(./tests/evidence-deletes.test.js)",
+       "Edit(./scripts/evidence-deletes.mjs)", "Edit(./tests/evidence-deletes.test.js)",
+-      "Edit(./scripts/hidden-code.mjs)", "Edit(./tests/hidden-code.test.js)"
++      "Edit(./scripts/hidden-code.mjs)", "Edit(./tests/hidden-code.test.js)",
 +      "Bash(git -C * * apply agent-team/*)", "Bash(git -C * apply agent-team/* *)", "Bash(git -C *..* apply agent-team/*)",
 +      "Bash(git -C * apply agent-team/*..*)", "Bash(git -C * apply agent-team/*$*)", "Bash(git -C C:/Projects/my_ai_agent_company/.worktrees/product-a/*/* apply agent-team/*)"
      ]
    }
  }
 \ No newline at end of file
-
-Note: the two "-" lines marked [one trailing space] end in one space in git's output; the marker replaces that space here because the Write tool strips trailing spaces. That same stripping is why the proposed file lost the two trailing spaces: the Write and Edit tools both remove a trailing space at a line end (three Edit attempts answered "No changes to make: old_string and new_string are exactly the same."). Not as the brief requires: the diff should show only the two array-end lines and the added entry lines; it also shows the two trailing-space lines.

@@ -1,0 +1,36 @@
+Copied from tool output, 2026-12-23, branch task/T-094-reviewer-apply-rule. The worktree path is written as <wt>. .claude/settings.json in the worktree equals origin/master 4a0d7f1 (git diff --stat origin/master HEAD -- .claude/settings.json printed nothing; last change edff92a "Applying T-079").
+
+## Before (HEAD dbbc6d3, old proposed.diff)
+git -C <wt> apply --check agent-team/evidence/T-094/proposed.diff
+exit code 1
+error: patch failed: .claude/settings.json:33
+error: .claude/settings.json: patch does not apply
+
+## After (new proposed/settings.json and proposed.diff, not yet committed when run)
+git -C <wt> apply --check agent-team/evidence/T-094/proposed.diff
+exit code 0, no output
+
+git -C <wt> apply --check -v agent-team/evidence/T-094/proposed.diff
+Checking patch .claude/settings.json...
+
+git -C <wt> diff --no-index --stat .claude/settings.json agent-team/evidence/T-094/proposed/settings.json
+ {.claude => agent-team/evidence/T-094/proposed}/settings.json | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+git -C <wt> diff --no-index --numstat .claude/settings.json agent-team/evidence/T-094/proposed/settings.json
+5	2	{.claude => agent-team/evidence/T-094/proposed}/settings.json
+
+git -C <wt> hash-object .claude/settings.json agent-team/evidence/T-094/proposed/settings.json
+44a3ff8f760df95ad6d1af18ada6fc97c3e6df84
+03adaadf0c9c0fcf648f957c7e609f0dd378d83f
+
+## Master's file plus the diff equals proposed/settings.json, byte for byte
+A copy of master's .claude/settings.json was placed at <scratch>/applytest/.claude/settings.json, in a throwaway git repo whose .gitattributes holds "* -text" (the first try without it wrote CRLF line endings, because the global core.autocrlf setting applies outside the product repo; that copy was discarded and recopied).
+git -C <scratch>/applytest apply -v <wt>/agent-team/evidence/T-094/proposed.diff
+Checking patch .claude/settings.json...
+Applied patch .claude/settings.json cleanly.
+cmp <scratch>/applytest/.claude/settings.json <wt>/agent-team/evidence/T-094/proposed/settings.json
+exit code 0, no output (identical)
+
+## The only differences from master
+The full diff (agent-team/evidence/T-094/proposed.diff) has two hunks, at the end of "allow" and at the end of "deny". The removed lines are the two old last lines, which come back unchanged plus a comma; the added lines are the 1 allow entry and the 6 deny entries, with the same strings as the old proposal. Both files use LF line endings, have no final newline, and keep the trailing space after "Edit(./agent-team/design/DESIGN.md)", and "Edit(./tests/serve.test.js)", (the probe's layout test below checks every other line and passes).

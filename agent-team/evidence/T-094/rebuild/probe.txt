@@ -1,0 +1,95 @@
+Copied from tool output, 2026-12-23, run the same way as agent-team/evidence/T-094/probe.txt, with the rebuilt proposed/settings.json (not yet committed when run) and BASE = the worktree's .claude/settings.json (equal to origin/master 4a0d7f1). The absolute worktree path in the stack lines is written as <wt>.
+
+node --test <wt>/agent-team/evidence/T-094/apply-rule.probe.mjs
+exit code 1
+✔ base (2.1459ms)
+ℹ A01 none
+✔ allow (2.6388ms)
+ℹ A01 allow
+ℹ A02 allow
+ℹ A03 allow
+ℹ A04 allow
+ℹ A05 allow
+ℹ A06 allow
+ℹ A07 allow
+ℹ A08 allow
+✔ deny (1.7091ms)
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+✔ not-allow (1.1578ms)
+ℹ N01 none
+ℹ N02 none
+ℹ N03 deny
+ℹ N04 none
+ℹ N05 none
+ℹ N06 none
+ℹ N07 none
+ℹ N08 none
+ℹ N09 none
+✖ each-deny-needed (2.2489ms)
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 allow
+ℹ D05 deny
+ℹ D06 allow
+ℹ D07 allow
+ℹ D08 allow
+ℹ D09 allow
+ℹ D10 allow
+ℹ D11 allow
+ℹ D12 allow
+ℹ D13 allow
+ℹ D14 allow
+✔ layout (0.5401ms)
+ℹ layout: lines 69, expected 69, differing 0
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.3939
+
+✖ failing tests:
+
+test at agent-team\evidence\T-094\apply-rule.probe.mjs:215:1
+✖ each-deny-needed (2.2489ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'D01',
+  +   'D02',
+  +   'D03',
+  +   'D05'
+  + ]
+  - []
+
+      at check (<wt>/agent-team/evidence/T-094/apply-rule.probe.mjs:186:10)
+      at TestContext.<anonymous> (<wt>/agent-team/evidence/T-094/apply-rule.probe.mjs:219:3)
+      (stack lines inside node:internal and node:async_hooks omitted)
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'D01', 'D02', 'D03', 'D05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+Comparison with agent-team/evidence/T-094/probe.txt (2026-12-18):
+- Every row result is the same: base A01 none; allow A01 to A08 allow; deny D01 to D14 deny; not-allow N03 deny and the other N rows none; each-deny-needed D01, D02, D03, D05 deny and D04, D06 to D14 allow. each-deny-needed fails the same way as before, for the same reason (BASE's "Bash(git -C *../*)").
+- One test result differs: layout passed this time (lines 69, expected 69, differing 0); it failed before (differing 2, lines 37 and 44). The old proposal had dropped the trailing space on those two lines, and this rebuild keeps them, as the round asked. Line count is 69, not 68, because master's deny list gained one line (the two hidden-code entries).
