@@ -20,6 +20,8 @@ const GIT_OPTIONS = ['--output', '--upload-pack', '--receive-pack', '--exec'];
 const GH_BLOCKED = new Set(['api', 'auth', 'gist', 'release', 'extension', 'ext', 'alias', 'repo', 'secret', 'workflow', 'label']);
 const GH_OPTIONS = ['--body-file', '--repo', '--label', '--web', '--admin', '--recover'];
 const GH_SHORT = new Set(['-F', '-R', '-l', '-w']);
+const G12 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/[A-Za-z0-9][A-Za-z0-9_-]* apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff$/;
+const G13 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/T-[0-9]+ merge refs\/remotes\/origin\/master$/;
 
 class ParseError extends Error {}
 
@@ -283,6 +285,7 @@ function simple(words, state) {
 }
 
 export function decide(command, cwd) {
+  if (typeof command === 'string' && (G12.test(command) || G13.test(command))) return null;
   const parsed = parseCommand(command);
   if (parsed.error !== undefined) return parsed.error;
   const state = { cwd: typeof cwd === 'string' ? cwd : null, moved: false };
