@@ -1,0 +1,220 @@
+T-103 scratch runs, night shift 2026-12-21. Each command is on the line above its output, output pasted unchanged except that absolute worktree paths are written as <wt>, <scratch> and <worktrees> (folder holding all worktrees) and <checkout> (product main checkout). The Bash tool prints "Exit code 1" before the output of a command that exits 1; a command that exits 0 with no output is shown as "(no output, exit 0)".
+
+== Done-when 4: gap shown first, BASE guards.sh ==
+
+git worktree add --detach <scratch> 5e88336
+Preparing worktree (detached HEAD 5e88336)
+HEAD is now at 5e88336 Merge pull request #134 from FeynStudio/bookkeeping/2026-12-20-2
+(git's "Updating files: NN% (n/4243)" progress lines are left out here)
+
+Probe N1 applied with Edit in <scratch>/scripts/smoke.mjs; line 61 became:
+    '--no-sandbox', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+Probe N5 applied; line 61 became:
+    '--headless=new', '--remote-debugging-port=9222', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+Result: BASE guards.sh passes both N1 and N5; this is the gap.
+
+== Done-when 5a: proposed file in scratch ==
+
+First attempt: the proposed file was written over <scratch>/scripts/guards.sh with the Write tool. The check showed the Write tool had turned the two lines that hold a single space (lines 14 and 31) into empty lines and dropped the final line feed:
+git -C <scratch> diff --no-index scripts/guards.sh <wt>/agent-team/evidence/T-103/proposed/scripts/guards.sh
+diff --git a/scripts/guards.sh b/<wt>/agent-team/evidence/T-103/proposed/scripts/guards.sh
+index e2a638c..cc8aefb 100644
+--- a/scripts/guards.sh
++++ b/<wt>/agent-team/evidence/T-103/proposed/scripts/guards.sh
+@@ -11,7 +11,7 @@ guard () {
+ need () {
+   if [ ! -e "$2" ]; then echo "GUARD FAIL [$1]: $3"; FAIL=1; fi
+ }
+-
++
+ guard "no-hack-markers" 'TODO|FIXME|HACK|XXX' \
+   src "Fix it now or log it in agent-team/BACKLOG.md"
+ guard "no-debug-prints" 'console\.(log|warn|error|info|debug)\(|debugger' \
+@@ -28,7 +28,7 @@ guard "no-frameworks" "from ['\"](react|vue|phaser|pixi|three|lodash|babylon|kab
+   src "Plain JavaScript only, no frameworks or game engines"
+ guard "no-cdn-engines" "<script[^>]*src=['\"][^'\"]*(react|vue|phaser|pixi|three|lodash|babylon|kaboom)" \
+   index.html "Plain JavaScript only, no frameworks or game engines"
+-
++
+ need "rules-exists" src/rules.js "src/rules.js must exist and hold all game rules"
+ guard "rules-no-dom" '(^|[^[:alnum:]_$])(document|window|canvas|getContext|addEventListener)([^[:alnum:]_$]|$)' \
+   src/rules.js "rules.js stays pure; move DOM and canvas code to render.js or input.js"
+@@ -96,4 +96,4 @@ if [ "$(grep -cw 'address' "$sa" 2>/dev/null)" != 1 ] || [ "$(grep -cw 'listen'
+   grep -nwE 'address|listen' "$sa" 2>/dev/null | tr -d '\r'
+   FAIL=1
+ fi
+-exit $FAIL
++exit $FAIL
+\ No newline at end of file
+
+So the scratch file was put back and made the same way as the proposed file:
+git -C <scratch> checkout -- scripts/guards.sh
+(no output, exit 0)
+Then the same five lines were inserted with Edit after line 83 (`done`) of <scratch>/scripts/guards.sh.
+
+git -C <scratch> diff --no-index scripts/guards.sh <wt>/agent-team/evidence/T-103/proposed/scripts/guards.sh
+(no output, exit 0)
+
+== Done-when 5b: clean smoke.mjs ==
+
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+
+cd <scratch> && ./scripts/verify.sh T-103-scratch --feature config --label clean
+commit: 5e88336  branch:   2026-12-22T03:29:40Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+("dirty: yes" is expected: scripts/guards.sh is changed in the scratch worktree; the branch is empty because the scratch worktree is detached. Log copy: scratch-clean-config-copy.txt.)
+
+== Done-when 5c: probes N1 to N9 with the proposed file ==
+
+N1: line 61 became
+    '--no-sandbox', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must not name a sandbox- or security-weakening browser flag (no-sandbox, disable-web-security, remote-allow-origins, allow-file-access-from-files)
+61:    '--no-sandbox', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N2: line 61 became
+    '--disable-web-security', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must not name a sandbox- or security-weakening browser flag (no-sandbox, disable-web-security, remote-allow-origins, allow-file-access-from-files)
+61:    '--disable-web-security', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N3: line 61 became
+    '--remote-allow-origins=*', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must not name a sandbox- or security-weakening browser flag (no-sandbox, disable-web-security, remote-allow-origins, allow-file-access-from-files)
+61:    '--remote-allow-origins=*', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N4: line 61 became
+    '--allow-file-access-from-files', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must not name a sandbox- or security-weakening browser flag (no-sandbox, disable-web-security, remote-allow-origins, allow-file-access-from-files)
+61:    '--allow-file-access-from-files', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N5: line 61 became
+    '--headless=new', '--remote-debugging-port=9222', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must pass '--remote-debugging-port=0' exactly once, inside launchBrowser, and no other remote-debugging port
+61:    '--headless=new', '--remote-debugging-port=9222', `--user-data-dir=${profile}`,
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N6: line 61 became (the Edit tool dropped the trailing blank of the inserted text, so no blank sits before the backtick; the probe is still a second port flag)
+    '--headless=new', '--remote-debugging-port=0', '--remote-debugging-port=9222',`--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must pass '--remote-debugging-port=0' exactly once, inside launchBrowser, and no other remote-debugging port
+61:    '--headless=new', '--remote-debugging-port=0', '--remote-debugging-port=9222',`--user-data-dir=${profile}`,
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N7: line 61 became
+    '--headless=new', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must pass '--remote-debugging-port=0' exactly once, inside launchBrowser, and no other remote-debugging port
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N8: line 61 became
+    '--NO-SANDBOX', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must not name a sandbox- or security-weakening browser flag (no-sandbox, disable-web-security, remote-allow-origins, allow-file-access-from-files)
+61:    '--NO-SANDBOX', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+N9: new line 8, directly after the last import line (line 7):
+const extra = ['--disable-web-security'];
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must not name a sandbox- or security-weakening browser flag (no-sandbox, disable-web-security, remote-allow-origins, allow-file-access-from-files)
+8:const extra = ['--disable-web-security'];
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+Result: N1 to N9 each exit 1 and print their named message exactly once with the grep lines, and no other GUARD FAIL line.
+
+== Done-when 5d: N10, empty smoke.mjs (fail closed) ==
+
+<scratch>/scripts/smoke.mjs written as an empty file with the Write tool.
+cd <scratch> && ./scripts/guards.sh
+Exit code 1
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must call p.screenshot() exactly once
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must hold exactly one nosemgrep line
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs top-level imports changed
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must hold exactly one 'page close failed after an earlier error'
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must hold exactly one .close().catch(
+GUARD FAIL [smoke-shape]: withPage in scripts/smoke.mjs must close its page in a finally block
+GUARD FAIL [smoke-shape]: scoreShot in scripts/smoke.mjs must open its page through withPage only
+GUARD FAIL [smoke-shape]: stateShot in scripts/smoke.mjs must open its page through withPage only
+GUARD FAIL [smoke-shape]: phaseShot in scripts/smoke.mjs must open its page through withPage only
+GUARD FAIL [smoke-shape]: scripts/smoke.mjs must pass '--remote-debugging-port=0' exactly once, inside launchBrowser, and no other remote-debugging port
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+
+The other GUARD FAIL lines, by text (all older smoke-shape checks): "must call p.screenshot() exactly once", "must hold exactly one nosemgrep line", "top-level imports changed", "must hold exactly one 'page close failed after an earlier error'", "must hold exactly one .close().catch(", "withPage ... must close its page in a finally block", and "scoreShot / stateShot / phaseShot ... must open its page through withPage only". The F2 message is printed (last line). The F1 message is not printed: an empty file names no banned flag.
+
+== Done-when 5e: negative control ==
+
+git -C <scratch> checkout -- scripts/guards.sh
+(no output, exit 0)
+Probe N1 applied again; line 61 became
+    '--no-sandbox', '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+cd <scratch> && ./scripts/guards.sh
+(no output, exit 0)
+git -C <scratch> checkout -- scripts/smoke.mjs
+(no output, exit 0)
+git -C <scratch> status --short
+?? agent-team/evidence/T-103-scratch/
+(only the scratch verify log folder is left; guards.sh and smoke.mjs are back at BASE)
+
+== Done-when 5f: scratch worktree removed ==
+
+git worktree remove --force <scratch>
+(no output, exit 0)
+
+git worktree list
+<checkout>                        5e88336 [master]
+<worktrees>/bookkeeping 107720b [bookkeeping/2026-12-21]
+<worktrees>/T-092       18eecc0 [task/T-092-dirty-template]
+<worktrees>/T-094       312a583 [task/T-094-reviewer-apply-rule]
+<worktrees>/T-099       d4605cf [task/T-099-hidden-code-evidence]
+<worktrees>/T-100       0f13019 [task/T-100-gate-rerun]
+<worktrees>/T-102       e7b5044 [task/T-102-child-process-accessor-key]
+<worktrees>/T-103       5e88336 [task/T-103-smoke-flag-guard]
+
+<scratch> (<worktrees>/T-103-scratch) is no longer listed.

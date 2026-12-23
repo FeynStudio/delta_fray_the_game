@@ -1,0 +1,34 @@
+Copied from the tool output (Grep tool), 2026-12-23, T-091 fix round 2, Done-when F6. Run after handoff.md was written; scope-check.txt is written after this search and holds only git diff --stat output (file names and counts).
+Path searched: <wt>/agent-team/evidence/T-091, with glob {round3/**,r3-before/**,r3-after/**,r3-final/**,apply-steps.txt,feature-map-line.txt}.
+Matched lines are shortened here: the absolute path inside them is written as <wt>, and file names as the part after <wt>/agent-team/evidence/T-091/.
+
+Workspace pattern file-url, Grep pattern (?i)file:[\\/]{2,}(?:[A-Za-z]:|[A-Za-z0-9_])
+r3-after/r3-after-config.log:924:      at TestContext.<anonymous> (file:///<wt>/tests/handoff-check.test.js:595:10)
+r3-before/r3-before-config.log:924:      at TestContext.<anonymous> (file:///<wt>/tests/handoff-check.test.js:595:10)
+r3-final/r3-final-config.log:924:      at TestContext.<anonymous> (file:///<wt>/tests/handoff-check.test.js:595:10)
+
+Workspace pattern drive-path, Grep pattern (?:^|[^A-Za-z0-9_])[A-Za-z]:[\\/]+[A-Za-z0-9_]
+The same three lines, and no other.
+
+Home-path patterns (windows, drive-mount and home), Grep pattern (?i)[A-Za-z]:[\\/]+users[\\/]+[A-Za-z0-9_]|(?i)/[A-Za-z]/users/[A-Za-z0-9_]|(?:^|[^A-Za-z0-9_.-])/(?:Users|home)/[A-Za-z0-9_]
+No matches found
+
+User name, temp-dir, process id and workspace words, Grep pattern (?i)<account name>|AppData|\\Temp\\|/tmp/|scratch<pad>|pid[ =:]|<workspace folder name>|[A-Za-z]:/Projects
+The account name, the workspace folder name and the session temp-folder word are written here as placeholders; the real search used the real words.
+The same three lines, and no other.
+
+Control check that the glob selects files: Grep pattern 8741166, same path and glob, output count
+apply-steps.txt:1
+feature-map-line.txt:1
+r3-before/r3-before-config.log:1
+round3/before-scratch.txt:7
+round3/handoff.md:6
+round3/precheck.txt:5
+round3/proposed-check.txt:2
+round3/report.txt:3
+round3/scratch-reproduce-config.log:2
+round3/scratch-runs.txt:1
+Found 29 total occurrences across 10 files.
+The r3-after and r3-final logs do not contain the BASE hash, so they are not in this count. The searches above still covered them (they matched there).
+
+Result: no machine path, user name or process id in any evidence file of this round that the owner wrote: round3/ (handoff.md, report.txt and every copied log included), apply-steps.txt and feature-map-line.txt. The only matches are one stack-frame line in each of the three verify.sh logs of the task branch. verify.sh writes those logs itself, and the frame comes from the failing handoff check (see report.txt F2). They are left unchanged, are .log files outside the workspace rule's .txt scope, hold no user name, and are disclosed as an Agent decision in handoff.md.

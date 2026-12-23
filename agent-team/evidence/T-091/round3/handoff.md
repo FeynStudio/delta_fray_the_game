@@ -1,0 +1,53 @@
+# T-091 fix round 2 handoff (owner, 2026-12-23)
+
+- Status: PARTIAL. Every F item is done and the proposed files behave as the brief says in both scratch worktrees. The one open point: verify.sh on the task branch prints RESULT: FAIL (F2 and F9 want PASS). The only failing test is the brief handoff check. It fails because of the brief's state on master, not because of this change: the brief is READY, and its ## Handoff names 01e7bb4, while the latest code commit is 17c15bc. The same failure is on BASE. Details are under Evidence and in the Agent decision below.
+- What changed (all under agent-team/evidence/T-091/; nothing outside it):
+  - proposed/scripts/home-paths.mjs: KNOWN_WORKSPACE_FILES gets 4 entries, sorted after agent-team/evidence/T-097/precheck.txt. They are agent-team/evidence/T-102/precheck.txt, agent-team/evidence/T-102/self-check.txt, agent-team/evidence/T-103/scope-check.txt and agent-team/evidence/T-103/self-check.txt. The list now has 85 entries. Nothing else changed: 4 lines added, 0 removed.
+  - proposed/tests/home-paths.test.js: unchanged. F1 found no pinned length, count or copy of the list.
+  - apply-steps.txt: line 1 names task/T-091-frozen-refresh-2. The expected home-paths.mjs numbers are now 126 added, 4 removed (the test stays at 104/4). The day-one check names BASE 8741166. The folder sentence was re-checked on 2026-12-23: none of the 12 *-applied folders in the main checkout holds a .txt file. T-080 is new in that list since fix round 1.
+  - feature-map-line.txt: only the BASE part changed, to "on BASE 8741166 (85 files, T-016 to T-103; 78 frozen on 01e7bb4, 3 added in fix round 1 and 4 added in fix round 2)".
+  - round3/: precheck.txt, before-scratch.txt, scratch-reproduce-config.log, proposed-check.txt, scratch-runs.txt, scratch-clean-config.log, size.txt, report.txt, scope-check.txt, self-check.txt and this file. verify.sh wrote r3-before/, r3-after/ and r3-final/.
+- Evidence: BASE 8741166 (origin/master at the cut, after 17c15bc). Latest code commit: 17c15bc, a master commit. The branch changes only agent-team/. `git -C <wt> log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"` prints 17c15bc.
+  - Before, on 8741166 (r3-before/r3-before-config.log):
+    - dirty: no, PASS guards, PASS lint, FAIL unit tests, PASS config, RESULT: FAIL.
+    - tests 662, pass 657, fail 1, skipped 4.
+    - The one failure is the handoff check: "Handoff does not name 17c15bc; latest code commit is 17c15bc".
+  - Reproduced in <before> at 8741166, with the fix round 1 proposed files from d46482d copied in (before-scratch.txt, scratch-reproduce-config.log):
+    - numstat was 122/4 and 104/4.
+    - guards.sh exited 1. It printed WORKSPACE_MESSAGE and exactly the five drive-path lines: T-102/precheck.txt:10, T-102/self-check.txt:3, T-102/self-check.txt:34, T-103/scope-check.txt:27 and T-103/self-check.txt:19. No other guard reported anything.
+    - node --test passed 75 of 76. The only failure was "no file in this repo holds a home-directory path" (actual 5, expected 0).
+    - verify r3-reproduce gave FAIL guards, FAIL unit tests and RESULT: FAIL, with tests 693 and the same single failing test.
+    - All 81 old entries still exist and still hold a hit.
+  - Refresh committed at 53a7059 (proposed-check.txt): the diff is the four added list lines only.
+  - After, in <after> at 53a7059, with the refreshed files copied in (scratch-runs.txt, scratch-clean-config.log, size.txt):
+    - Both diff --no-index commands printed nothing. numstat was 126/4 and 104/4.
+    - guards.sh printed nothing and exited 0.
+    - node --test passed 76 of 76.
+    - verify r3-clean gave PASS guards, PASS unit tests and RESULT: PASS, with tests 693 (662 + 31), pass 688, fail 0, skipped 5. At detached HEAD the handoff check is skipped.
+    - Negative control: a new unfrozen evidence .txt holding one forward-slash drive path was still flagged. guards.sh exited 1 and printed exactly WORKSPACE_MESSAGE plus planted.txt:1 drive-path. node --test failed only the real-repo test (actual 1).
+    - Both scratch worktrees were removed. `git worktree list` no longer shows them.
+  - Task branch:
+    - r3-after ran on 0484ce7: dirty: no, PASS guards, PASS lint, FAIL unit tests (the same handoff check only), RESULT: FAIL, with tests 662, pass 657, fail 1, skipped 4 (r3-after/r3-after-config.log). guards.sh exited 0.
+    - r3-final ran on d820d7e, the commit that adds the r3-after log. The result was the same: one failure, the handoff check, and RESULT: FAIL (r3-final/r3-final-config.log). guards.sh exited 0.
+    - The commit after d820d7e adds only this handoff, scope-check.txt, self-check.txt and the r3-final log, so no run is on it.
+  - Size: 126 + 104 + 98 (probe, unchanged) = 328, which is 360 or less (size.txt).
+- Not verified:
+  - verify.sh RESULT: PASS on the task branch. The handoff check fails on BASE and on every branch commit, for the reason in the Agent decision below. Every other step and test passed, including guards and the home-path test.
+  - The new rule is still not live. It only takes effect when the human copies both proposed files in (apply-steps.txt). Until then guards.sh on master runs the old checker.
+  - I did not do the run in the human's main checkout (node scripts/home-paths.mjs, guards.sh, verify.sh T-091-applied --feature all with the files in place). Only the scratch runs with --feature config were done.
+  - Evidence .txt files with absolute paths that merge after 8741166 will fail the day-one check again.
+  - I did not check which *-applied folders in the main checkout are tracked by git.
+  - Linux and macOS were not run. The probes were not rerun this round; they are out of scope and unchanged.
+- Agent decision: verify.sh fails on BASE in the handoff check "the Handoff of the brief for the current task branch names the latest code commit in this repo". The brief is no longer DONE on master (PR #142 set it READY), and its ## Handoff names 01e7bb4, not 17c15bc. I read scripts/handoff-check.mjs lines 98-120, tests/handoff-check.test.js lines 589-596 and agent-team/tasks/T-091.md lines 2 and 191-200. This branch may not edit the brief, and it cannot change the latest code commit, because it touches only agent-team/. So I continued and did not stop, as the most reversible choice: everything else is green, and the failure is the same on BASE and on the branch. The check passes once the brief's ## Handoff names 17c15bc. This handoff names it, so copying this handoff into the brief's ## Handoff clears it. I ran verify.sh on the task branch three times (r3-before, r3-after and r3-final) with this same single failure, and then stopped running it, as the Stop rule asks.
+- Agent decision: the three task-branch verify.sh logs (r3-before, r3-after and r3-final, each at line 924) hold one absolute workspace file address. It is in the Node stack frame of the failing handoff check. verify.sh writes these logs itself, so I left them unchanged. Editing them would alter recorded tool output. They are .log files, so the workspace rule does not check them (Known limit: BACKLOG line 202, stack traces in verify.sh logs). The path has no user name in it. The round3/ copies of the scratch logs use <before> instead.
+- Agent decision: the worktree add and remove commands used the full worktree path, as the main session instructed, instead of the brief's relative `../.worktrees/...` form. The effect is the same.
+- Agent decision: before-scratch.txt and scratch-runs.txt leave out the passing per-test lines of the direct node --test runs and the node:internal stack frames. The committed verify.sh log copies hold the full per-test list for the same test file.
+- Agent decision: each commit message has a second line with the Co-Authored-By attribution the session requires. The message holds no quote, no # and not the word merge.
+- Agent decision: scope-check.txt uses `git diff --stat --cached <BASE>`, so the files staged for the last commit (this file, self-check.txt and r3-final/) are listed. Only scope-check.txt itself is missing from the list.
+- Agent decision: the apply-steps.txt folder sentence no longer says "untracked", because T-080-applied may now be tracked after PR #141. I did not check this.
+- Agent decision: feature-map-line.txt names the source of the list ("78 frozen on 01e7bb4, 3 added in fix round 1 and 4 added in fix round 2"), as fix round 1 did.
+- Human decision carried: Decided by human in session, 2026-12-23: "T-091 fix round 2 is approved, set it READY."
+- Follow-ups:
+  - The handoff check makes verify.sh fail on any task branch whose brief has been reopened from DONE, until the main session rewrites ## Handoff with the current latest code commit. Consider having fix-round briefs start with an empty ## Handoff placeholder for the new round, or have the main session update ## Handoff when it reopens a brief.
+  - The round 1 follow-ups and the review round 1 Known-limits note still stand: a drive path whose first folder starts with `.`, `-` or `~` is not reported. The coordinator adds this at the close.
+  - Risk to note: any READY brief that merges an evidence .txt holding an absolute path before the human applies this round will need another refresh. The list is now 85 entries.

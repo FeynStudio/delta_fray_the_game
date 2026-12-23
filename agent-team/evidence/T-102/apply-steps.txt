@@ -1,0 +1,26 @@
+T-102 apply steps for the human (route A; agents do not edit scripts/child-process.mjs or tests/child-process.test.js).
+
+Do this only after both reviews (normal and security) approve and the task branch task/T-102-child-process-accessor-key is merged.
+
+1. Check that master has not moved on the two files since this task's BASE 5e88336:
+   git log --oneline -3 -- scripts/child-process.mjs tests/child-process.test.js
+   The newest line must still be: d52caf1 Applying T-097
+   If a newer commit touches either file, do not copy; ask the main session to reopen T-102 on the new master.
+
+2. On a branch of your own cut from master, in product-a:
+   cp agent-team/evidence/T-102/proposed/scripts/child-process.mjs scripts/child-process.mjs
+   cp agent-team/evidence/T-102/proposed/tests/child-process.test.js tests/child-process.test.js
+   git diff --stat
+   node scripts/child-process.mjs
+   ./scripts/guards.sh
+   ./scripts/verify.sh T-102-applied --feature all
+
+3. Expected:
+   - git diff --stat lists exactly scripts/child-process.mjs (1 line changed) and tests/child-process.test.js (6 lines added).
+   - node scripts/child-process.mjs prints nothing and exits 0.
+   - ./scripts/guards.sh prints nothing and exits 0.
+   - ./scripts/verify.sh T-102-applied --feature all ends with RESULT: PASS (the scratch run with --feature config gave 668 unit tests, 667 pass, 1 skipped; --feature all was not run by the owner).
+
+4. Commit as yourself, open the pull request with the checks-change label, merge when CI passes.
+
+5. Then the coordinator applies agent-team/evidence/T-102/feature-map-line.txt to the FEATURE_MAP entry "Child-process guard (T-049)" and the main session closes BACKLOG line 174.
