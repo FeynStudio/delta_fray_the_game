@@ -1,0 +1,92 @@
+T-133 frozen list (C3): every file C1 checks that holds a flagged line (C2) on BASE 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831.
+
+How it was found (Grep tool, in the T-133 worktree on BASE, 2026-12-24):
+- Search 1, evidence handoffs: Grep, path agent-team/evidence, output files_with_matches, pattern
+  (?i)^(?:[ \t>*+#_-]|[0-9]+[.)])*owner (choice|decision)
+  34 files matched. Kept only files directly inside agent-team/evidence/T-NNN/ whose name, lower-cased, ends with handoff.md or handoff.txt (C1 a): 29 files. Dropped as not checked by C1: agent-team/evidence/T-060/scratch-cleanup.txt, agent-team/evidence/T-072/scratch-runs.txt, agent-team/evidence/T-080/proposed.diff, agent-team/evidence/T-080/scratch-runs.txt, agent-team/evidence/T-086/precheck.txt.
+- Search 2, briefs (all lines): Grep, path agent-team/tasks, output count, the same pattern: 135 lines in 51 briefs.
+- Search 3, briefs (## Handoff section only, C1 b): Grep, path agent-team/tasks, multiline, output files_with_matches, pattern
+  (?m)^## Handoff\r?\n(?:(?:[^#\n][^\n]*|#[^#\n][^\n]*|##[^ \n][^\n]*|##?)?\n)*?(?:[ \t>*+_-]|#|[0-9]+[.)])*(?i:owner (?:choice|decision))
+  (from a line that is exactly ## Handoff, over lines that do not start with "## ", to a flagged line): 49 briefs. The two briefs of search 2 with flagged lines only outside ## Handoff are agent-team/tasks/T-077.md and agent-team/tasks/T-136.md.
+- Cross-check: the committed test computes the same set with its own functions; 'no new owner choice lines in this repo' (no flagged file outside this list) and 'every frozen file still holds a flagged line' (every entry flagged) both pass on BASE content, so the list equals what the test finds (agent-team/evidence/T-133/test-run.txt).
+
+Count: 78 files (29 evidence handoff files, 49 briefs).
+
+agent-team/evidence/T-047/handoff.md
+agent-team/evidence/T-051/handoff.md
+agent-team/evidence/T-052/handoff.md
+agent-team/evidence/T-053/handoff.md
+agent-team/evidence/T-054/handoff.md
+agent-team/evidence/T-056/handoff.md
+agent-team/evidence/T-057/handoff.md
+agent-team/evidence/T-060/handoff.md
+agent-team/evidence/T-063/fix1-handoff.md
+agent-team/evidence/T-063/handoff.md
+agent-team/evidence/T-064/handoff.md
+agent-team/evidence/T-066/handoff.md
+agent-team/evidence/T-069/handoff.md
+agent-team/evidence/T-070/handoff.md
+agent-team/evidence/T-071/handoff.md
+agent-team/evidence/T-072/handoff.md
+agent-team/evidence/T-073/handoff.md
+agent-team/evidence/T-075/handoff.md
+agent-team/evidence/T-077/handoff.md
+agent-team/evidence/T-079/handoff.md
+agent-team/evidence/T-080/handoff.md
+agent-team/evidence/T-081/handoff.md
+agent-team/evidence/T-083/handoff.md
+agent-team/evidence/T-086/handoff.md
+agent-team/evidence/T-088/handoff.md
+agent-team/evidence/T-091/handoff.md
+agent-team/evidence/T-101/handoff.md
+agent-team/evidence/T-107/handoff.md
+agent-team/evidence/T-136/handoff.md
+agent-team/tasks/T-001.md
+agent-team/tasks/T-002.md
+agent-team/tasks/T-003.md
+agent-team/tasks/T-004.md
+agent-team/tasks/T-005.md
+agent-team/tasks/T-007.md
+agent-team/tasks/T-012.md
+agent-team/tasks/T-016.md
+agent-team/tasks/T-017.md
+agent-team/tasks/T-018.md
+agent-team/tasks/T-022.md
+agent-team/tasks/T-023.md
+agent-team/tasks/T-026.md
+agent-team/tasks/T-027.md
+agent-team/tasks/T-028.md
+agent-team/tasks/T-030.md
+agent-team/tasks/T-037.md
+agent-team/tasks/T-038.md
+agent-team/tasks/T-039.md
+agent-team/tasks/T-040.md
+agent-team/tasks/T-041.md
+agent-team/tasks/T-042.md
+agent-team/tasks/T-046.md
+agent-team/tasks/T-047.md
+agent-team/tasks/T-051.md
+agent-team/tasks/T-052.md
+agent-team/tasks/T-053.md
+agent-team/tasks/T-054.md
+agent-team/tasks/T-056.md
+agent-team/tasks/T-057.md
+agent-team/tasks/T-060.md
+agent-team/tasks/T-063.md
+agent-team/tasks/T-064.md
+agent-team/tasks/T-066.md
+agent-team/tasks/T-069.md
+agent-team/tasks/T-070.md
+agent-team/tasks/T-071.md
+agent-team/tasks/T-072.md
+agent-team/tasks/T-073.md
+agent-team/tasks/T-075.md
+agent-team/tasks/T-076.md
+agent-team/tasks/T-079.md
+agent-team/tasks/T-080.md
+agent-team/tasks/T-081.md
+agent-team/tasks/T-083.md
+agent-team/tasks/T-088.md
+agent-team/tasks/T-091.md
+agent-team/tasks/T-101.md
+agent-team/tasks/T-107.md
