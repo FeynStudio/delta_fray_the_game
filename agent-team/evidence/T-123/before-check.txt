@@ -1,0 +1,14 @@
+T-123 before check, on BASE 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831 (origin/master after git fetch origin, 2026-12-24), Grep tool
+
+1. agent-team/AUTO_MERGE_CHECKLIST.md, the bullet text quoted in the brief's ## Context (content mode)
+   result: one match, line 55
+   55:- agent-team/FEATURE_MAP.md line 101 (T-082 known limits) still says that branches not named task/T-###-... stay in paths mode in the HB4 gate. That is no longer true after the HB4 fix. It needs a small agent-team/ edit by an agent, not by you.
+
+2. agent-team/FEATURE_MAP.md, "stay in paths mode" (count mode)
+   result: no match (0 occurrences)
+
+3. agent-team/FEATURE_MAP.md, "in the HB4 gate as amended on 2026-12-06" (count mode)
+   result: one match (1 occurrence)
+
+verify.sh T-123 --feature config --label before: dirty: no, RESULT: PASS (before/before-config.log)
+All three results as the brief expects; no stop.

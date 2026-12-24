@@ -1,0 +1,1 @@
+A failed smoke run reports a Node error that carries a string code as `<name> (<code>)` (for example `Error (ENOENT)`) on the `smoke <feature>:` line and in the result file's `error` value, and every other error, including the script's own errors, with its message (T-114).

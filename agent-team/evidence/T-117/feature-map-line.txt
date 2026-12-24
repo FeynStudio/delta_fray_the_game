@@ -1,0 +1,1 @@
+R6 (T-117) sits directly after R3: the before outputs (the --label before folder and any other file the before run wrote) are committed before the after run, which gets its own label, because no allow rule covers mv, so an evidence file is never renamed or moved; test e pins R6 once in that section directly after R3 and exactly once in the whole template.
