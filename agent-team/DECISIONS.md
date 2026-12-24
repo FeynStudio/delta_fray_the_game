@@ -548,3 +548,7 @@ Merged by the human, 2026-12-24: bookkeeping/2026-12-23-3 (PR #151) at 2ff5cbb
 Merged by the human, 2026-12-24: task/T-111-serve-flake-check (PR #152) at f092c37
 Decided by human in session, 2026-12-24: "merged #151 and #152"
 Context: T-111 closed as DONE (Conclusion A, covered by T-056 and T-060); its BACKLOG line moved to BACKLOG_ARCHIVE.md. Not a merge or push approval.
+Merged by the human, 2026-12-24: bookkeeping/2026-12-23-3 (PR #153) at 6149755
+Applied by the human, 2026-12-24: T-136 HX1 with T-083 HK1 on master at 2280df5 (checks/T-136-apply, PR #154, merge 31e6aa5)
+Decided by human in session, 2026-12-24: "pulled and execute close out. show me also whats needed for T-100"
+Context: close-out of the bash-guard hook switch-on: the bash-guard hook entry (with "onFailure": "block" and "timeout": 30), the two exact-form allow entries, the three Edit denies for the bash-guard files and the CI "Block changes to the checks" pattern; the human reports live-test rows 1 to 10 passed; the main session saw the hook block its own `git -C` on the main checkout (G2) after the human pulled master to 31e6aa5. T-136 set to DONE; T-083 gets the applied line; FEATURE_MAP gets the T-083 and T-136 entries with current Known limits; nine BACKLOG lines (the live gap, the merge and apply exceptions, the `..` -C path gap, the four HK1 text items) moved to BACKLOG_ARCHIVE.md. The BACKLOG line on commit messages holding "merge" stays open (the text deny rules still match quoted messages). Not a merge or push approval.
