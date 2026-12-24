@@ -1,0 +1,11 @@
+Copied from tool output: node scripts/count-leftovers.mjs (baseline) and node scripts/count-leftovers.mjs 15 after each verify.sh run, run from the product's main checkout.
+baseline: counted 2026-12-24T07:18:54.809Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after before: counted 2026-12-24T07:19:46.400Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after before-nc1: counted 2026-12-24T07:20:34.204Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after after-nc1: counted 2026-12-24T07:22:04.608Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after after-nc1p: counted 2026-12-24T07:22:48.275Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after after-nc2: counted 2026-12-24T07:23:31.255Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after after: counted 2026-12-24T07:24:30.639Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after after-input: counted 2026-12-24T07:25:12.755Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after after-turns: counted 2026-12-24T07:25:54.419Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+Every line after a run equals the baseline in its counts (0 folders, 11 chrome.exe, 0 msedge.exe); the 11 chrome.exe processes were already running before the first run.

@@ -1,0 +1,37 @@
+Copied from tool output (verify.sh console lines and Grep of each run folder). All three runs on code commit befffd3 with one scratch edit each (scratch-changes.txt), undone after each run with git -C <wt> checkout -- scripts/smoke.mjs.
+
+a. NC1, label after-nc1 (commit: befffd3, 2026-12-24T07:21:26Z, dirty: yes)
+PASS guards / PASS lint / PASS unit tests
+log line 1058: smoke render: Error (ENOENT)
+FAIL render browser runs
+log line 1074: +  "error": "Error (ENOENT)"
+FAIL render browser output
+RESULT: FAIL
+after-nc1/render-smoke.json line 2:   "error": "Error (ENOENT)"
+Grep for scratch-missing-file in after-nc1/: no match. `smoke render: Error (ENOENT)` occurs once.
+
+b. NC1p, label after-nc1p (commit: befffd3, 2026-12-24T07:22:09Z, dirty: yes)
+PASS guards / PASS lint / PASS unit tests
+log line 1058: smoke render: Error (ENOENT)
+FAIL render browser runs
+log line 1074: +  "error": "Error (ENOENT)"
+FAIL render browser output
+RESULT: FAIL
+after-nc1p/render-smoke.json line 2:   "error": "Error (ENOENT)"
+Grep of the whole after-nc1p/ folder for galaxy-smoke-|AppData|Users|Temp: 7 hits, all unit-test names, no path:
+517: countFolders: exact-case galaxy-smoke- entries, files too, give 3; ...
+703, 704, 705: findHomePaths flags home for /Users/ ...
+722, 723, 726: findHomePaths does not flag Users ... / \Users\ ... / the word Users alone
+No galaxy-smoke- followed by a path separator, no AppData, no Temp: the profile path did not reach the log or the result file.
+
+c. NC2, label after-nc2 (commit: befffd3, 2026-12-24T07:22:52Z, dirty: yes)
+PASS guards / PASS lint / PASS unit tests
+log line 1058: smoke render: scratch smoke failure
+FAIL render browser runs
+log line 1074: +  "error": "scratch smoke failure"
+FAIL render browser output
+RESULT: FAIL
+after-nc2/render-smoke.json line 2:   "error": "scratch smoke failure"
+`smoke render: scratch smoke failure` occurs once: an error without a string code is still printed with its message.
+
+Leftover line after each run equals the baseline (leftover-counts.txt).
