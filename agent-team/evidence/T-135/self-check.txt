@@ -1,0 +1,10 @@
+Self-check of saved output (Done-when 6), with the Grep tool over agent-team/evidence/T-135/ on 2026-12-24, after the after, after-input and after-turns runs.
+Left out: the before-nc1 folder (not committed; its log holds a Node stack trace whose two lines name the absolute worktree path as a file URL; before-negative.txt holds only its safe lines).
+
+Pattern searched: Users, AppData, Temp, the file URL prefix (file, colon, three slashes), Projects/my_ai, and galaxy-smoke- followed by a slash or backslash.
+
+Result over the committed logs (before, after-nc1, after-nc2, after-nc3, after-nc4, after, after-input, after-turns): 7 hits per log, all at the same log lines 708, 712, 713, 714, 731, 732 and 735, and all of them are names of passing unit tests from tests/home-paths.test.js (for example `findHomePaths does not flag the word Users alone`), printed the same on every machine. None is a path.
+Result over the committed .txt and .diff files: no hit apart from this file's own description of the pattern above.
+No line holds a home-directory path, an absolute workspace path, a user name, a temp-dir path (the profile folder's full path) or a process id: the only stderr lines the smoke runs added are the fixed lines `smoke: server close failed (unknown)` (after-nc1, after-nc2), `smoke: browser close failed (unknown)` (after-nc3) and `smoke: server close failed (ESCRATCH)` (after-nc4), saved unchanged with the verify.sh PASS, FAIL and RESULT lines.
+A Grep for `TypeError` and for lines starting with four spaces then `at ` finds hits only in the uncommitted before-nc1 log.
+./scripts/guards.sh (which includes the no-home-paths and no-workspace-paths guard over the whole worktree) exited 0 after the last run.

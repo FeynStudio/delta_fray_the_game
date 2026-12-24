@@ -1,0 +1,12 @@
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 5a2007d..1cb6945 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -152,6 +152,7 @@ async function launchBrowser(exe, profile) {
+       }
+       if (existsSync(lockfile)) process.stderr.write('browser still holds its profile after 10s\n');
+       await Promise.race([exited, new Promise((r) => setTimeout(r, 5000))]);
++      throw null;
+     },
+   };
+ }

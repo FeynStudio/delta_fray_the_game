@@ -1,0 +1,13 @@
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index bbb0b72..5a2007d 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -713,7 +713,7 @@ try {
+       await part?.close();
+     } catch (e) {
+       code = 1;
+-      process.stderr.write(`smoke: ${name} close failed (${e.code ?? e.name})\n`);
++      process.stderr.write(`smoke: ${name} close failed (${e?.code ?? e?.name ?? 'unknown'})\n`);
+     }
+   }
+   try {

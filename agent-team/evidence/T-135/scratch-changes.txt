@@ -1,0 +1,40 @@
+Scratch hunks of the negative controls, each copied from `git -C <wt> diff -- scripts/smoke.mjs` while the edit was in place (before the undo with `git -C <wt> checkout -- scripts/smoke.mjs`). None was committed. The same hunks are saved as applyable files: before-nc1.diff (on BASE code), nc1.diff, nc2.diff, nc3.diff, nc4.diff (on the fix commit e020061).
+
+### before-nc1 (NC1 on BASE 1a39040 code, label before-nc1)
+@@ -698,6 +698,7 @@ try {
+   server = await startServer(ROOT, 0);
++  const realClose = server.close; server = { ...server, close: async () => { await realClose(); throw null; } };
+   browser = await launchBrowser(exe, profile);
+
+### NC1 (server close rejects with null after the real close, label after-nc1)
+@@ -698,6 +698,7 @@ try {
+   server = await startServer(ROOT, 0);
++  const realClose = server.close; server = { ...server, close: async () => { await realClose(); throw null; } };
+   browser = await launchBrowser(exe, profile);
+
+### NC2 (server close rejects with undefined, label after-nc2)
+@@ -698,6 +698,7 @@ try {
+   server = await startServer(ROOT, 0);
++  const realClose = server.close; server = { ...server, close: async () => { await realClose(); throw undefined; } };
+   browser = await launchBrowser(exe, profile);
+
+### NC3 (browser close rejects with null after its existing statements, label after-nc3)
+@@ -152,6 +152,7 @@ async function launchBrowser(exe, profile) {
+       if (existsSync(lockfile)) process.stderr.write('browser still holds its profile after 10s\n');
+       await Promise.race([exited, new Promise((r) => setTimeout(r, 5000))]);
++      throw null;
+     },
+   };
+
+### NC4 (server close rejects with an Error that has code ESCRATCH, label after-nc4)
+@@ -698,6 +698,7 @@ try {
+   server = await startServer(ROOT, 0);
++  const realClose = server.close; server = { ...server, close: async () => { await realClose(); throw Object.assign(new Error('scratch server failure'), { code: 'ESCRATCH' }); } };
+   browser = await launchBrowser(exe, profile);
+
+### Results (copied from the verify.sh output and the Grep and Glob tools over each label folder)
+- after-nc1: log line `smoke: server close failed (unknown)` once; no `TypeError`; no line starting with four spaces then `at `; render-smoke.json and the four screenshots written; FAIL render browser runs, PASS render browser output, RESULT: FAIL.
+- after-nc2: `smoke: server close failed (unknown)` once; no `TypeError`; render-smoke.json written; RESULT: FAIL.
+- after-nc3: `smoke: browser close failed (unknown)` once; no `TypeError`; no `smoke: server close failed` line; render-smoke.json written; RESULT: FAIL.
+- after-nc4: `smoke: server close failed (ESCRATCH)` once; render-smoke.json written; RESULT: FAIL.
+Every run printed `dirty: yes`, expected while the scratch edit was in place. Leftover lines after each run equal the comparison baseline (leftover-counts.txt).

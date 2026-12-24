@@ -1,0 +1,33 @@
+Each counted line is copied unchanged from `node scripts/count-leftovers.mjs` output. The command was run from the bookkeeping worktree, the Bash tool's start folder (see the Agent decision in handoff.md); the counts are machine-wide (OS temp dir and the Windows process list), so the folder it runs from does not change them.
+
+baseline (no wait, before the first verify.sh run):
+counted 2026-12-24T15:31:11.707Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+
+after before (15 s), equal to the baseline:
+counted 2026-12-24T15:31:58.126Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+
+after before-nc1 (15 s), baseline folder count plus exactly 1, chrome.exe and msedge.exe equal to the baseline (C6 baseline move). This line is the COMPARISON BASELINE for every later run:
+counted 2026-12-24T15:32:54.673Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc1 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:34:19.985Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc2 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:35:10.642Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc3 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:36:03.306Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc4 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:36:54.321Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after (render, 15 s), equal to the comparison baseline:
+counted 2026-12-24T15:38:08.082Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-input (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:38:50.287Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-turns (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:39:32.739Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+The one extra galaxy-smoke-* folder is the stray profile left by the before-nc1 reproduce run (the bug skipped its removal). It is the human's to delete; agents run no rm.

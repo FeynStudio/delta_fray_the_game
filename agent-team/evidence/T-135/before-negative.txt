@@ -1,0 +1,22 @@
+Copied from agent-team/evidence/T-135/before-nc1/before-nc1-render.log (not committed: it holds a Node stack trace with absolute worktree paths); only its commit, dirty:, PASS, FAIL, diff: and RESULT lines and the TypeError line; the two stack-trace lines that name the absolute worktree path (the file URL to scripts/smoke.mjs line 717, column 62) are left out.
+Run: cd <wt> && ./scripts/verify.sh T-135 --feature render --label before-nc1, on commit 636cc41 (BASE 1a39040 code plus committed before evidence) with the NC1 scratch edit of before-nc1.diff applied to scripts/smoke.mjs.
+
+commit: 636cc41  branch: task/T-135-smoke-close-null  2026-12-24T15:32:13Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+TypeError: Cannot read properties of null (reading 'code')
+FAIL render browser runs
+diff: agent-team/evidence/T-135/before-nc1/render-smoke.json: No such file or directory
+FAIL render browser output
+RESULT: FAIL
+
+Checks (Grep and Glob tools on the raw log and folder):
+- `FAIL render browser runs` present.
+- `TypeError` and `reading 'code'` present (log line 1073).
+- No `smoke: server close failed` line in the log.
+- Glob for agent-team/evidence/T-135/before-nc1/render-smoke.json finds nothing; the folder holds only before-nc1-render.log (no result file, no screenshots).
+- dirty: yes is expected: the scratch edit to scripts/smoke.mjs was in place.
+- Leftover line after the run shows one more galaxy-smoke-* folder (see leftover-counts.txt).
+Undone with git -C <wt> checkout -- scripts/smoke.mjs.
