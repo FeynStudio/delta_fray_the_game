@@ -1,0 +1,33 @@
+T-092 Done-when 5, path-filter probes (working rule (9)), for the security reviewer
+
+The added line:
+[ "$DIRTY" = no ] && grep -qE '^.. agent-team/tasks/_TEMPLATE\.md$' <<< "$STATUS" && DIRTY=yes
+
+What it reads: $STATUS is the output of `git status --porcelain --no-renames --untracked-files=normal`, which verify.sh runs itself (BASE line 22). It is git's own list of paths, relative to the repo root, with forward slashes, in the case git stores, two status letters and a space in front. No name a user types reaches the filter. The pattern is anchored at both ends, the dot is escaped, and the match is case-sensitive. It only ever turns `dirty: no` into `dirty: yes`, and the dirty line never changes a PASS or FAIL line, RESULT or the exit code. So a false match shows `dirty: yes` and a missed match shows `dirty: no`; neither changes a result.
+
+Platform: Windows only (Windows 11, Git Bash). Node version: not recorded (the before log does not print it).
+
+Runs: each probe that can be made with Write was made as a new untracked file in <scratch>, after step f and before step g, with its own label. The run lines are in scratch-runs.txt under "Done-when 5 probe run 1" and "Done-when 5 probe run 2".
+
+1. Encoded separators (%2F, %5C): applies in principle, probed.
+   Files: agent-team/tasks%2F_TEMPLATE.md and agent-team/tasks%5C_TEMPLATE.md (files directly in agent-team/, the encoded text is part of the file name). Label probe-encoded.
+   git printed them as `?? agent-team/tasks%2F_TEMPLATE.md` and `?? agent-team/tasks%5C_TEMPLATE.md`. Neither matches `agent-team/tasks/_TEMPLATE\.md$`, and both start with `agent-team/`, so BASE line 23 ignores them too. Result: dirty: no, RESULT: PASS.
+   Why it is safe: git does not decode percent signs, and the file system treats them as plain characters, so such a name is never the template.
+
+2. Case variants (for example agent-team/tasks/_template.md): applies in principle, not written, as the brief says.
+   Why: on Windows (case-insensitive file system) writing a case variant of the template's name writes over the tracked file itself. git then reports the tracked file under its index name, `agent-team/tasks/_TEMPLATE.md` (git sets core.ignorecase to true when it clones onto a case-insensitive file system; the setting was not read in this task, since git config is not a listed command), so the edit is counted. A case variant of a directory name is treated the same way. On a case-sensitive system a case variant is a different file, which the unit tests do not read, so not counting it is correct there too.
+
+3. 8.3 short names: applies in principle on NTFS, probed with a name that is not the template's short name.
+   File: agent-team/tasks/_TEMPL~9.MD. Label probe-shortname.
+   git printed `?? agent-team/tasks/_TEMPL~9.MD`. It does not match, and it is under agent-team/. Result: dirty: no, RESULT: PASS.
+   Not written: the template's own short name (likely _TEMPL~1.MD), since on a volume with 8.3 names that name opens the tracked file and writing it is the same as editing the template. Why it is safe: git lists the long names it reads from the directory and its index, never short names, so an edit made through a short name shows as `agent-team/tasks/_TEMPLATE.md` and counts.
+
+4. NTFS stream names (::$DATA, :name): applies in principle on NTFS, not probed.
+   Why: `_TEMPLATE.md::$DATA` is the template's own main data stream, so writing it is a plain edit of the tracked file, which git reports under the normal name and counts. A named alternate stream (`_TEMPLATE.md:x`) is not content git tracks or lists, so it can never appear in $STATUS; it is also not what the unit tests read. Writing either would touch the tracked template outside the planned probes, so neither was written.
+
+5. Links (symbolic links, junctions, hard links): not probed. No command allowed by the brief makes a link (mklink and ln are not listed).
+   Why the risk is low: git lists a symbolic link by its own path, not its target, and does not follow links inside the work tree. A link elsewhere that points at the template is a different path and does not count, and an edit made through it changes the template, which git then reports as `agent-team/tasks/_TEMPLATE.md`.
+
+6. Near-miss names (from step f, listed here for completeness): agent-team/tasks/_TEMPLATE.md.bak (anchor at the end) and agent-team/tasks/_TEMPLATExmd (escaped dot). Both gave dirty: no.
+
+Known limit, not a probe: other agent-team/ files that the unit tests read (precheck.txt) still do not count; that is the human's option (a) of 2026-12-24 and is written in feature-map-line.txt.
