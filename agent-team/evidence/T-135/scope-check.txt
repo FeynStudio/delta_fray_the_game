@@ -1,0 +1,21 @@
+Copied from `git -C <wt> diff --stat 1a39040` output on 2026-12-24 at commit ebfb30d, just before the last commit (which adds only this file and handoff.md under agent-team/evidence/T-135/). The stat lists 62 files: 1 file outside agent-team/ and 61 under agent-team/evidence/T-135/.
+
+Outside agent-team/evidence/T-135/:
+ scripts/smoke.mjs                                  |    2 +-
+
+Under agent-team/evidence/T-135/ (folders and files, as listed by the stat):
+ before/ (before-render.log, render-smoke.json, 4 screenshots)
+ after-nc1/, after-nc2/, after-nc3/, after-nc4/ (each: the run log, render-smoke.json, 4 screenshots)
+ after/ (after-render.log, render-smoke.json, 4 screenshots)
+ after-input/ (after-input-input.log, input-smoke.json, 4 screenshots)
+ after-turns/ (after-turns-turns.log, turns.json, turns-smoke.json, 4 screenshots)
+ before-nc1.diff, nc1.diff, nc2.diff, nc3.diff, nc4.diff
+ before-negative.txt, feature-map-line.txt, leftover-counts.txt, precheck.txt, scratch-changes.txt, self-check.txt, smoke-diff.txt
+
+Summary line: 62 files changed, 8889 insertions(+), 1 deletion(-)
+
+`git -C <wt> diff --stat 1a39040 -- scripts/`:
+ scripts/smoke.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+The before-nc1 folder is not among the listed files (it stays untracked in <wt>). agent-team/tasks/T-135.md is not changed on this branch: the main session copies the handoff into the brief on the bookkeeping branch.
