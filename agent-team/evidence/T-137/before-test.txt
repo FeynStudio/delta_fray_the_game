@@ -1,0 +1,77 @@
+T-137 reproduce (Done-when 3), 2026-12-24
+<scratch> = <P>/T-137-scratch, detached at the before commit 7ce157fdfc16019dfd9443d4049f25859ba12f63 (BASE c9bf773 plus the before evidence only).
+State: <scratch>/tests/bash-guard.test.js written over with agent-team/evidence/T-137/proposed/tests/bash-guard.test.js (Write tool); <scratch>/scripts/bash-guard-lib.mjs unchanged, as on BASE.
+Same bytes check: `git -C <scratch> diff --full-index -- tests/bash-guard.test.js` prints index 7f70b36ceff3d1172c5d73a56d99e0830ef97792..f67e9d704fd6193e0729a4c9055ad8f47e6c0a73, and `git -C <wt> diff --no-index --full-index -U0 tests/bash-guard.test.js agent-team/evidence/T-137/proposed/tests/bash-guard.test.js` prints the same two blob ids, so the scratch copy is the proposed file byte for byte.
+Command: node --test <scratch>/tests/bash-guard.test.js
+Exit code: 1
+
+Test result lines (copied from the output):
+✔ t077-table (8.4716ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.808ms)
+✔ controls (0.4843ms)
+✔ hook-input (0.4677ms)
+✖ exact-form (5.4265ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+Only 'exact-form' fails. Every A, D, N, B, C and I diagnostic line printed the same pass/deny as in agent-team/evidence/T-137/before/before-config.log, and X01 to X90 and Y01 to Y20 printed the same pass/deny and reason as there (their expectations are unchanged and only the Z ids are in the failed list).
+
+Z rows of 'exact-form' (copied from the output; BASE lib):
+ℹ Z01 deny checkout-index is not allowed with -C (G5)
+ℹ Z02 deny checkout-index is not allowed with -C (G5)
+ℹ Z03 deny checkout-index is not allowed with -C (G5)
+ℹ Z04 deny checkout-index is not allowed with -C (G5)
+ℹ Z05 deny checkout-index is not allowed with -C (G5)
+ℹ Z06 deny checkout-index is not allowed with -C (G5)
+ℹ Z07 deny checkout-index is not allowed with -C (G5)
+ℹ Z08 deny checkout-index is not allowed with -C (G5)
+ℹ Z09 deny checkout-index is not allowed with -C (G5)
+ℹ Z10 deny checkout-index is not allowed with -C (G5)
+ℹ Z11 deny checkout-index is not allowed with -C (G5)
+ℹ Z12 deny checkout-index is not allowed with -C (G5)
+ℹ Z13 deny checkout-index is not allowed with -C (G5)
+ℹ Z14 deny checkout-index is not allowed with -C (G5)
+ℹ Z15 deny checkout-index is not allowed with -C (G5)
+ℹ Z16 deny checkout-index is not allowed with -C (G5)
+ℹ Z17 deny checkout-index is not allowed with -C (G5)
+ℹ Z18 deny checkout-index is not allowed with -C (G5)
+ℹ Z19 deny checkout-index is not allowed with -C (G5)
+ℹ Z20 deny checkout-index is not allowed with -C (G5)
+ℹ Z21 deny checkout-index is not allowed with -C (G5)
+ℹ Z22 deny checkout-index is not allowed with -C (G5)
+ℹ Z23 deny checkout-index is not allowed with -C (G5)
+ℹ Z24 deny checkout-index is not allowed with -C (G5)
+ℹ Z25 deny checkout-index is not allowed with -C (G5)
+ℹ Z26 deny checkout-index is not allowed with -C (G5)
+ℹ Z27 deny checkout-index is not allowed with -C (G5)
+ℹ Z28 deny CHECKOUT-INDEX is not allowed with -C (G5)
+ℹ Z29 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ Z30 deny checkout-index is not allowed with -C (G5)
+ℹ Z31 deny checkout-index is not allowed with -C (G5)
+ℹ Z32 deny checkout-index is not allowed with -C (G5)
+ℹ Z33 deny checkout-index is not allowed with -C (G5)
+
+Failure block (copied; the test file address is written with <scratch>, the stack lines inside node: are left out):
+✖ failing tests:
+test at <scratch>/tests/bash-guard.test.js:171:1
+✖ exact-form (5.4265ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + [
+  +   'Z01',
+  +   'Z02',
+  +   'Z03',
+  +   'Z33'
+  + ]
+  - []
+      at TestContext.<anonymous> (<scratch>/tests/bash-guard.test.js:340:10)
+    actual: [ 'Z01', 'Z02', 'Z03', 'Z33' ],
+
+Result: the three C4 pass rows Z01 (scripts/verify.sh), Z02 (scripts/guards.sh) and Z03 (index.html) show reason "checkout-index is not allowed with -C (G5)" on BASE, as does Z33 (the extra pass row with the right gitdir text). This is the G5 block T-136 named and the one that refused T-092's byte copy. Every deny row is already denied on BASE.
