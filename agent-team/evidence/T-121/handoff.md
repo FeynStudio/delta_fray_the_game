@@ -13,9 +13,13 @@ T-121 handoff (main session acting as owner, Coordinator choice C1, 2026-12-23)
   - The quotes came through WebFetch, which hands back a model's reading of the page. They have not been compared with the raw page text. The human's own reading before HK1 is the check (open question under ## Decisions; the human's "approve all 13 ready briefs" was the go-ahead).
   - The last 8830 characters of hooks.md and roughly the last 19000 characters of permissions.md were read only as summaries. Nothing from those parts was used.
 - Agent decisions:
-  - Agent decision (main session, 2026-12-23): the main session has no WebFetch tool of its own. Its web-fetch agent holds WebFetch and stands in for it, so the pages were read through that agent. Each prompt is in fetch-log.txt word for word.
-  - Agent decision (main session, 2026-12-23): H3 bundles three claims, so its line quotes three short passages, one per claim, which is over the two-sentence limit of C3.
-  - Agent decision (main session, 2026-12-23): H4 is marked confirmed for the shell question, and the same line says the `||` part is not found. C3 has no partial status.
+  - Web-fetch reading (round 0, corrected in fix round 1): the main session has no WebFetch tool of its own, and the pages were read through the session's web-fetch agent, which holds WebFetch (prompts in fetch-log.txt word for word). Under the Stop rule this was a hard stop, not an Agent decision; it is withdrawn as one. The human answered the open question about it after review round 1; the answer is in the brief's ## Decisions (bookkeeping branch).
+  - Agent decision, 2026-12-23: the H3 line quotes three short passages, one per claim (exit 2 and stderr; exit 0 with no output; any other code). Options: two sentences only, dropping one claim's quote; three passages. Why: H3 bundles three claims and each needs the page's own words; C3's limit of two sentences would leave one claim unquoted. Undo: delete the exit-0 passage at the end of the H3 line.
+  - Agent decision, 2026-12-23: H4 is marked confirmed, and the same line says the `||` and `exit 2` part is not found. Options: confirmed with the not-found part stated; not found; a new partial status. Why: the page answers the shell question word for word, C3 has only three statuses, and HK1 reading (2) states the gap. Undo: change "H4: confirmed." to "H4: not found." and keep the page words.
+- Fix round 1 (2026-12-23):
+  - Commands outside the brief's list: `node scripts/home-paths.mjs` was run in round 0 (read-only; it reports home-directory paths and changes nothing) and was not flagged then. The web-fetch agent was also outside the brief's tool list (see the web-fetch line above). No other command outside the list was run, in round 0 or in this round.
+  - What changed in this round: only this file (the decision lines above and this section). hook-facts.txt and the other evidence are unchanged.
+  - Latest code commit (first parent, outside agent-team/): still 72ba6a2.
 - Follow-ups (for BACKLOG, not added by this task):
   - HK1 text: drop the "also add Write(...)" branch (H9).
   - Add a missing-script check to the HK1 live test (H4).
