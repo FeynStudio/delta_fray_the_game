@@ -9,3 +9,24 @@ PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS con
 RESULT: PASS
 Unit-test totals (log lines 1064 to 1070): tests 706, suites 1, pass 701, fail 0, cancelled 0, skipped 5, todo 0.
 N = 706.
+
+Clean run in scratch (Done-when 6): `cd <scratch> && ./scripts/verify.sh T-137-scratch --feature config --label clean`, with both proposed files written over the scratch copies (blob ids 79352ce5812f84b77050142296f9462f2a93e853 and f67e9d704fd6193e0729a4c9055ad8f47e6c0a73).
+Printed (copied):
+commit: 7ce157f  branch:   2026-12-24T20:32:04Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+The branch field is empty because <scratch> is a detached HEAD; dirty: yes because scripts/bash-guard-lib.mjs and tests/bash-guard.test.js differ from the scratch HEAD there (on purpose).
+Unit-test totals from <scratch>/agent-team/evidence/T-137-scratch/clean/clean-config.log (lines 1097 to 1103; that log stays in <scratch> and goes with it): tests 706, suites 1, pass 701, fail 0, cancelled 0, skipped 5, todo 0; line 241: ✔ exact-form.
+706 = N + 0: the change adds rows to the existing 'exact-form' test, no new test.
+`cd <scratch> && ./scripts/guards.sh`: no output, exit 0.
+
+Extra check (main session note): the proposed test imports `../scripts/bash-guard-lib.mjs`, the same relative path as BASE, so run in place it loads agent-team/evidence/T-137/proposed/scripts/bash-guard-lib.mjs.
+Command: node --test <wt>/agent-team/evidence/T-137/proposed/tests/bash-guard.test.js
+Result (copied): ✖ t077-table, ✔ bypass, ✔ controls, ✔ hook-input, ✔ exact-form; tests 5, pass 4, fail 1. Z01 to Z33 printed exactly as in test-run.txt.
+t077-table fails in place with `Error: ENOENT: no such file or directory, open '<wt>\agent-team\evidence\T-137\proposed\agent-team\evidence\T-077\commands.probe.mjs'`: its TABLE path is `join(dirname(test file), '..', 'agent-team', 'evidence', 'T-077', 'commands.probe.mjs')`, which from proposed/tests/ points inside proposed/, where no T-077 table exists. So a reviewer can run the in-place command to check bypass, controls, hook-input and exact-form (Z rows included) against the proposed lib, but t077-table runs only from the real tests/ folder (the scratch runs in test-run.txt). The import and the TABLE path were not changed.

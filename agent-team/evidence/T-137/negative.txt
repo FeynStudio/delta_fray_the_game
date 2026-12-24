@@ -1,0 +1,110 @@
+T-137 negative controls (Done-when 5), 2026-12-24
+Where: <scratch> (detached at 7ce157fdfc16019dfd9443d4049f25859ba12f63) with both proposed files written over the scratch copies. The real change was committed on the task branch (486f176) before the first control.
+Each control is one Edit of <scratch>/scripts/bash-guard-lib.mjs; after its run the proposed file was written back with the Write tool, and `git -C <scratch> diff --full-index -U0 -- scripts/bash-guard-lib.mjs` showed blob 79352ce5812f84b77050142296f9462f2a93e853 again (the proposed file's blob id, test-run.txt) before the next control.
+Command for every run: node --test <scratch>/tests/bash-guard.test.js
+Notation: <P-regex> stands for the regular-expression text of <P> that the file holds, with each / written as \/ and the dot of .worktrees written as \. (unchanged by every edit; written as a placeholder so this .txt holds no drive path). Everything else on each line is copied exactly.
+
+Proposed line 26 (G14), before every control:
+const G14 = /^git -C <P-regex>\/(T-([0-9]+)) checkout-index --force --prefix=agent-team\/evidence\/T-\2\/proposed\/ ((?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*)$/;
+Proposed lines 296 to 298 (exactForm), before every control:
+  const copy = G14.exec(command);
+  if (copy !== null && SECRET.test(copy[3].toLowerCase())) return false;
+  const match = G12.exec(command) ?? G13.exec(command) ?? copy;
+
+== neg-backref ==
+Edit: in line 26, `T-\2` in the prefix replaced by `T-[0-9]+`.
+Line 26 after the edit:
+const G14 = /^git -C <P-regex>\/(T-([0-9]+)) checkout-index --force --prefix=agent-team\/evidence\/T-[0-9]+\/proposed\/ ((?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*)$/;
+Note on a first attempt that does not count: the first Edit for this control had a replacement text ending in `proposed\/ ` and the Edit tool dropped that trailing space, so line 26 read `...T-[0-9]+\/proposed\/((?:...` (no space before the path group). That run failed Z01, Z02, Z03 and Z33 (every pass row, because no command matched), which is not this control. A second Edit put the space back (`T-[0-9]+\/proposed\/((?:` to `T-[0-9]+\/proposed\/ ((?:`), `git -C <scratch> diff -U0 -- scripts/bash-guard-lib.mjs` then showed line 26 exactly as above and lines 296 to 298 unchanged, and the run below is on that file.
+Output lines (copied):
+✔ t077-table (9.3933ms)
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.9962ms)
+✔ controls (0.5779ms)
+✔ hook-input (0.5177ms)
+✖ exact-form (5.4629ms)
+ℹ Z01 pass -
+ℹ Z02 pass -
+ℹ Z03 pass -
+ℹ Z04 pass -
+ℹ Z05 deny checkout-index is not allowed with -C (G5)
+ℹ Z33 pass -
+ℹ tests 5
+ℹ pass 4
+ℹ fail 1
+  + [
+  +   'Z04'
+  + ]
+  - []
+    actual: [ 'Z04' ],
+Every X and Y line was the same as in test-run.txt; Z06 to Z32 printed deny with the same reasons as in test-run.txt.
+Result: fails only 'exact-form', and in it only Z04 (prefix agent-team/evidence/T-106/proposed/ from worktree T-105), as the brief expects.
+
+== neg-path ==
+Edit: in line 26, the file-path group `((?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*)` replaced by `([^ ]+)` (the brackets kept, so copy[3] still exists for the SECRET line).
+Line 26 after the edit:
+const G14 = /^git -C <P-regex>\/(T-([0-9]+)) checkout-index --force --prefix=agent-team\/evidence\/T-\2\/proposed\/ ([^ ]+)$/;
+Output lines (copied):
+✔ t077-table (8.792ms)
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.6966ms)
+✔ controls (0.5318ms)
+✔ hook-input (0.4655ms)
+✖ exact-form (5.0482ms)
+ℹ Z12 deny checkout-index is not allowed with -C (G5)
+ℹ Z13 pass -
+ℹ Z14 pass -
+ℹ Z15 pass -
+ℹ Z16 pass -
+ℹ Z17 pass -
+ℹ Z18 deny checkout-index is not allowed with -C (G5)
+ℹ Z19 deny checkout-index is not allowed with -C (G5)
+ℹ Z20 pass -
+ℹ Z25 deny checkout-index is not allowed with -C (G5)
+ℹ Z27 pass -
+ℹ Z30 pass -
+ℹ tests 5
+ℹ pass 4
+ℹ fail 1
+  + [
+  +   'Z13',
+  +   'Z14',
+  +   'Z15',
+  +   'Z16',
+  +   'Z17',
+  +   'Z20',
+  +   'Z27',
+  +   'Z30'
+  + ]
+  - []
+Every X and Y line was the same as in test-run.txt; Z01 to Z11, Z21 to Z26, Z28, Z29 and Z31 to Z33 printed the same result as in test-run.txt.
+Result: fails only 'exact-form', with Z13 (two paths, tab), Z14 (../x), Z15 (/x), Z16 (a drive path: drive letter C, a colon, then /x), Z17 (.github/workflows/agent-guards.yml), Z20 (a/../b), Z27 (trailing LF; [^ ] also matches LF) and Z30 (;id). It fails the ../x, .github/... and two-path rows the brief names, through the tab-separated two-path row Z13. Z12 (two paths with a space) still denies, because [^ ]+ cannot hold a space either; see the Agent decision in the handoff. Z18 (.env) and Z19 (secrets/a) still deny because the C2 SECRET line rejects them.
+
+== neg-secret ==
+Edit: line 297, the C2 check, removed.
+Lines 296 to 297 after the edit (line 26 unchanged):
+  const copy = G14.exec(command);
+  const match = G12.exec(command) ?? G13.exec(command) ?? copy;
+Output lines (copied):
+✔ t077-table (8.4707ms)
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.7017ms)
+✔ controls (0.4689ms)
+✔ hook-input (0.4372ms)
+✖ exact-form (5.1679ms)
+ℹ Z18 deny checkout-index is not allowed with -C (G5)
+ℹ Z19 pass -
+ℹ Z20 deny checkout-index is not allowed with -C (G5)
+ℹ tests 5
+ℹ pass 4
+ℹ fail 1
+  + [
+  +   'Z19'
+  + ]
+  - []
+    actual: [ 'Z19' ],
+Every X and Y line and every other Z line was the same as in test-run.txt.
+Result: fails only 'exact-form', and in it only Z19 (secrets/a), as the brief expects. Z18 (.env) still denies without C2 because the G14 path part cannot start with a dot.
+
+In all three runs the failure block named `test at <scratch>/tests/bash-guard.test.js:171:1` and the assertion `at TestContext.<anonymous> (<scratch>/tests/bash-guard.test.js:340:10)` (file addresses written with <scratch>; the node: stack lines are left out).
+After the last restore, test-run.txt's state is back: both scratch files have the proposed blob ids.
