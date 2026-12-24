@@ -1,0 +1,27 @@
+T-121 handoff (main session acting as owner, Coordinator choice C1, 2026-12-23)
+
+- Status: DONE
+- What changed:
+  - agent-team/evidence/T-083/hook-facts.txt: 18 lines added after the old line 21 (a blank line, the C2 header, 12 fact lines K1 to H9, 4 HK1 reading lines); 0 lines removed.
+  - agent-team/evidence/T-121/: before.txt, before/, fetch-log.txt, form-check.txt, diff.txt, after/, scope.txt, handoff.md.
+- Evidence: before (BASE 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d, verify.sh --feature config RESULT: PASS, dirty: no, 693 unit tests, hook-facts.txt all "not checked") → after (commit 22a73d3, verify.sh --feature config RESULT: PASS, dirty: no, 693 unit tests; guards.sh exit 0; node scripts/home-paths.mjs exit 0). Form check: 12 fact lines and 4 HK1 reading lines (form-check.txt). Diff: numstat 18 0 (diff.txt). Scope: only hook-facts.txt and agent-team/evidence/T-121/ (scope.txt).
+- Latest code commit (handoff check, first parent, outside agent-team/): 72ba6a2. This task changes nothing outside agent-team/.
+- Results: K1 confirmed, K2 confirmed, K3 confirmed, H1 confirmed, H2 confirmed, H3 confirmed, H4 confirmed (shell only; `||` not found), H5 confirmed, H6 confirmed, H7 contradicted, H8 confirmed, H9 confirmed. No line is marked paraphrased: every quoted passage was reported by WebFetch as read word for word; summary-only text was not used (fetch-log.txt, coverage line).
+- Not verified:
+  - K1, K2 and H3 are not contradicted, so Done-when 5's open question does not apply.
+  - H4: the pages do not say whether `|| exit 2` works in a Windows hook command. They say only that Git Bash runs the command when it is installed. HK1's live test should check that a missing script gets blocked.
+  - The quotes came through WebFetch, which hands back a model's reading of the page. They have not been compared with the raw page text. The human's own reading before HK1 is the check (open question under ## Decisions; the human's "approve all 13 ready briefs" was the go-ahead).
+  - The last 8830 characters of hooks.md and roughly the last 19000 characters of permissions.md were read only as summaries. Nothing from those parts was used.
+- Agent decisions:
+  - Web-fetch reading (round 0, corrected in fix round 1): the main session has no WebFetch tool of its own, and the pages were read through the session's web-fetch agent, which holds WebFetch (prompts in fetch-log.txt word for word). Under the Stop rule this was a hard stop, not an Agent decision; it is withdrawn as one. The human answered the open question about it after review round 1; the answer is in the brief's ## Decisions (bookkeeping branch).
+  - Agent decision, 2026-12-23: the H3 line quotes three short passages, one per claim (exit 2 and stderr; exit 0 with no output; any other code). Options: two sentences only, dropping one claim's quote; three passages. Why: H3 bundles three claims and each needs the page's own words; C3's limit of two sentences would leave one claim unquoted. Undo: delete the exit-0 passage at the end of the H3 line.
+  - Agent decision, 2026-12-23: H4 is marked confirmed, and the same line says the `||` and `exit 2` part is not found. Options: confirmed with the not-found part stated; not found; a new partial status. Why: the page answers the shell question word for word, C3 has only three statuses, and HK1 reading (2) states the gap. Undo: change "H4: confirmed." to "H4: not found." and keep the page words.
+- Fix round 1 (2026-12-23):
+  - Commands outside the brief's list: `node scripts/home-paths.mjs` was run in round 0 (read-only; it reports home-directory paths and changes nothing) and was not flagged then. The web-fetch agent was also outside the brief's tool list (see the web-fetch line above). No other command outside the list was run, in round 0 or in this round.
+  - What changed in this round: only this file (the decision lines above and this section). hook-facts.txt and the other evidence are unchanged.
+  - Latest code commit (first parent, outside agent-team/): still 72ba6a2.
+- Follow-ups (for BACKLOG, not added by this task):
+  - HK1 text: drop the "also add Write(...)" branch (H9).
+  - Add a missing-script check to the HK1 live test (H4).
+  - Consider making the hook one "whose failure blocks the action", so a timeout or crash cannot let a call through (H5).
+  - Note that the restart is optional (H7).

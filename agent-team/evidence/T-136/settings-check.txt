@@ -1,0 +1,16 @@
+Copied from tool output: node --test <wt>/agent-team/evidence/T-136/settings-check.test.js, 2026-12-23, after the two Edit-tool changes of C5 to agent-team/evidence/T-136/proposed-.claude/settings.json. Exit code 0. The output held no path.
+
+Before any Edit: git -C <wt> diff --no-index --numstat .claude/settings.json agent-team/evidence/T-136/proposed-.claude/settings.json printed nothing (the checkout-index copy was byte-identical to BASE's .claude/settings.json).
+
+✔ proposed-settings (1.5074ms)
+ℹ allow 55 to 57
+ℹ deny 114 to 114
+ℹ PreToolUse 1 to 2
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.0584

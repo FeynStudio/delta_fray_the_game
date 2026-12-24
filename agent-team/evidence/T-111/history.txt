@@ -1,0 +1,80 @@
+History of tests/serve.test.js and scripts/serve.mjs between cd8ef1a and BASE 7133c3a. Each output pasted unchanged, its command on the line above.
+
+git -C <wt> log --oneline -5 7133c3a -- tests/serve.test.js
+14707b0 T-060 commit
+9a94a75 T-042: serve.mjs serves only index.html and src/ JavaScript, checks the native real path and the Host header; add tests/serve.test.js
+
+git -C <wt> log --oneline cd8ef1a..14707b0 -- tests/serve.test.js
+14707b0 T-060 commit
+
+git -C <wt> diff cd8ef1a 7133c3a -- tests/serve.test.js scripts/serve.mjs
+diff --git a/scripts/serve.mjs b/scripts/serve.mjs
+index 5795b5f..263f569 100644
+--- a/scripts/serve.mjs
++++ b/scripts/serve.mjs
+@@ -36,8 +36,8 @@ async function realFile(base, path) {
+
+ export function startServer(root, port = 0, host = '127.0.0.1') {
+   const ready = realpath(resolve(root));
++  let own = 'UNSET';
+   const server = createServer({ requireHostHeader: false }, async (req, res) => {
+-    const own = server.address().port;
+     const sent = String(req.headers.host ?? '').toLowerCase();
+     if (sent !== `127.0.0.1:${own}` && sent !== `localhost:${own}`) {
+       res.writeHead(421).end('Misdirected request');
+@@ -70,8 +70,9 @@ export function startServer(root, port = 0, host = '127.0.0.1') {
+   return ready.then(() => new Promise((ok, fail) => {
+     server.once('error', fail);
+     server.listen(port, host, () => {
++      own = server.address().port;
+       ok({
+-        url: `http://${host}:${server.address().port}`,
++        url: `http://${host}:${own}`,
+         close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }),
+       });
+     });
+diff --git a/tests/serve.test.js b/tests/serve.test.js
+index 2e63ceb..52eec93 100644
+--- a/tests/serve.test.js
++++ b/tests/serve.test.js
+@@ -1,12 +1,16 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+-import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
++import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
+ import { request } from 'node:http';
+ import { connect } from 'node:net';
+ import { tmpdir } from 'node:os';
+ import { dirname, join, resolve } from 'node:path';
+ import { startServer } from '../scripts/serve.mjs';
+
++process.on('exit', (code) => {
++  if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);
++});
++
+ const FILES = {
+   'index.html': 'fake-index',
+   'src/game.js': 'fake-game',
+
+Extra command (allowed by the same log rule), to name the serve.mjs commits:
+git -C <wt> log --oneline cd8ef1a..7133c3a -- scripts/serve.mjs
+7da1e28 Applying T-096
+14707b0 T-060 commit
+
+Extra command (allowed by the diff rule), to split the two serve.mjs changes:
+git -C <wt> diff 7da1e28~1 7da1e28 -- scripts/serve.mjs
+diff --git a/scripts/serve.mjs b/scripts/serve.mjs
+index c1160d5..263f569 100644
+--- a/scripts/serve.mjs
++++ b/scripts/serve.mjs
+@@ -36,7 +36,7 @@ async function realFile(base, path) {
+
+ export function startServer(root, port = 0, host = '127.0.0.1') {
+   const ready = realpath(resolve(root));
+-  let own;
++  let own = 'UNSET';
+   const server = createServer({ requireHostHeader: false }, async (req, res) => {
+     const sent = String(req.headers.host ?? '').toLowerCase();
+     if (sent !== `127.0.0.1:${own}` && sent !== `localhost:${own}`) {
+
+In words: cd8ef1a did NOT hold the hook; the hook was added by 14707b0 (T-060 commit), which is not an ancestor of cd8ef1a (the range cd8ef1a..14707b0 prints it). Every change between cd8ef1a and BASE in the two files: (1) tests/serve.test.js: writeSync added to the node:fs import and the process.on('exit') hook (lines 10-12), both from 14707b0; nothing else, so the 12 serve subtests are unchanged. (2) scripts/serve.mjs: the (42c) port change, `own` read from server.address().port once in the listen callback instead of in every request handler call, with the url built from it (14707b0); and T-096's start value `let own = 'UNSET';` (7da1e28, "Applying T-096"), so T-096 is applied in BASE.
