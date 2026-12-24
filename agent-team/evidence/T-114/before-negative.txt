@@ -1,0 +1,24 @@
+Copied from tool output; the worktree path in the two raw lines is written as <wt> (see the note at the end).
+Run: cd <wt> && ./scripts/verify.sh T-114 --feature render --label before-nc1, on BASE 444e7ba with the NC1 scratch edit (scratch-changes.txt), nothing committed.
+commit: 444e7ba  branch: task/T-114-smoke-catch-message  2026-12-24T07:19:51Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+smoke render: ENOENT: no such file or directory, open '<wt>\scratch-missing-file'
+FAIL render browser runs
+FAIL render browser output
+RESULT: FAIL
+before-nc1/render-smoke.json:
+  "error": "ENOENT: no such file or directory, open '<wt>\\scratch-missing-file'"
+Reproduction confirmed: the raw system error message, with ENOENT and scratch-missing-file, reaches both the smoke stderr line and the result file's error value, and the diff step copies that value into the log.
+
+Grep of agent-team/evidence/T-114/before-nc1/ for galaxy-smoke-|AppData|Users|Temp: 7 hits, all unit-test names in the log, none a machine path:
+517: countFolders: exact-case galaxy-smoke- entries, files too, give 3; ...
+703, 704, 705: findHomePaths flags home for /Users/ ...
+722, 723, 726: findHomePaths does not flag Users ... / \Users\ ... / the word Users alone
+No galaxy-smoke- followed by a path separator, no AppData, no Temp.
+
+Leftover lines: baseline and after before-nc1 both "galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0" (leftover-counts.txt).
+
+Note: the brief expected the message to hold the relative name 'scratch-missing-file'. Node resolved it against the working directory, so the real message holds the absolute worktree path (a workspace path under the projects folder, not a home or temp path). Because the brief does not allow committing a log that holds an absolute path, the before-nc1 folder is left untracked and not committed; this file carries its key lines with the path written as <wt>.

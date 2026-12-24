@@ -1,0 +1,16 @@
+Copied from tool output (git rev-parse and Grep tool on BASE, <wt> = task worktree).
+BASE: 444e7ba (origin/master after git fetch origin, 2026-12-24; Merge pull request #155)
+Grep scripts/smoke.mjs for "e.message|smoke: browser close failed \(|catch \(e\)":
+548:  const named = (...a) => p.eval(...a).catch((e) => { throw new Error(`${file}: ${e.message}`); });
+582:      process.stderr.write(`page close failed after an earlier error: ${e.message}\n`);
+594:    return p.eval(scorePixelsProbe, scores).catch((e) => { throw new Error(`${basename(out).replace(/\.json$/, '')}${suffix}.png: ${e.message}`); });
+705:} catch (e) {
+706:  result = { error: e.message };
+708:  process.stderr.write(`smoke ${feature}: ${e.message}\n`);
+713:    } catch (e) {
+720:  } catch (e) {
+Exactly one `result = { error: e.message };` (line 706) and exactly one `process.stderr.write(`smoke ${feature}: ${e.message}\n`);` (line 708), both inside the main block's catch that opens on line 705 (try on line 697).
+T-095 on BASE: one line found for `smoke: browser close failed (` pattern form: line 715 `process.stderr.write(`smoke: ${name} close failed (${e.code ?? e.name})\n`);` with name taking 'browser' from line 710. The literal text `smoke: browser close failed (` is produced by that template; a literal Grep finds 0 lines because the name is interpolated. T-095 merge 33b59e1 (PR #126) is an ancestor of BASE per the main session's dependency check.
+git -C <wt> log --oneline --grep=T-095-smoke-close-guard HEAD (HEAD = BASE):
+33b59e1 Merge pull request #126 from FeynStudio/task/T-095-smoke-close-guard
+c1b90bb Merge branch 'master' into task/T-095-smoke-close-guard
