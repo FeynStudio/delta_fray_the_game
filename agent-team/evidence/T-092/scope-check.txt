@@ -1,14 +1,16 @@
-T-092 Done-when 9, scope check
+T-092 Done-when 9, scope check (redone in fix round 1, 2026-12-24)
 
-Range measured: BASE 4a0d7f1 .. 6b08d98 (branch head when the check was run; `git -C <wt> diff --stat 4a0d7f1` compares the work tree with BASE, and the work tree had no tracked change after 6b08d98). There are no review-record commits on the branch yet (working rule (10)).
-After this check the owner adds only files under agent-team/evidence/T-092/: self-check.txt, this file and the rewritten handoff.md in one commit, then the after/ log folder of Done-when 11 in the last owner commit. Both commits are named in handoff.md.
+Range measured: BASE 4a0d7f1 .. the fix round 1 commit. The check ran on head 33c9ebe with the fix round 1 edits to precheck.txt, feature-map-line.txt and handoff.md in the work tree, not yet committed (`git -C <wt> status --short` printed exactly those three files as modified). `git -C <wt> diff --stat 4a0d7f1` compares the work tree with BASE, so it shows the content of the fix round 1 commit, apart from this file's own new text (the stat below still counts the round 1 version of scope-check.txt, 43 lines). There are no review-record commits on this branch (working rule (10)).
+After the fix round 1 commit, the last owner commit adds only agent-team/evidence/T-092/after-fix1/ and the after-fix1 result line in handoff.md. Both commits are named in handoff.md under "Fix round 1".
 
-1. `git -C <wt> diff --stat 4a0d7f1` printed 31 files, all under agent-team/evidence/T-092/:
+1. `git -C <wt> diff --stat 4a0d7f1` printed 35 files, all under agent-team/evidence/T-092/:
+ agent-team/evidence/T-092/after/after-config.log   | 950 ++++++++++++++++++++
+ agent-team/evidence/T-092/after/config.json        |  11 +
  agent-team/evidence/T-092/apply-steps.txt          |  33 +
  agent-team/evidence/T-092/before/before-config.log | 950 ++++++++++++++++++++
  agent-team/evidence/T-092/before/config.json       |  11 +
  agent-team/evidence/T-092/feature-map-line.txt     |   7 +
- agent-team/evidence/T-092/handoff.md               |  29 +
+ agent-team/evidence/T-092/handoff.md               |  68 ++
  agent-team/evidence/T-092/merged/balance.json      |  20 +
  agent-team/evidence/T-092/merged/config.json       |  11 +
  agent-team/evidence/T-092/merged/hits.json         |  37 +
@@ -30,14 +32,16 @@ After this check the owner adds only files under agent-team/evidence/T-092/: sel
  agent-team/evidence/T-092/merged/turns-smoke.json  |   7 +
  agent-team/evidence/T-092/merged/turns-smoke.png   | Bin 0 -> 24565 bytes
  agent-team/evidence/T-092/merged/turns.json        |  30 +
- agent-team/evidence/T-092/precheck.txt             |  34 +
+ agent-team/evidence/T-092/precheck.txt             |  56 ++
  agent-team/evidence/T-092/probes.txt               |  33 +
  agent-team/evidence/T-092/proposed.diff            |  23 +
  .../evidence/T-092/proposed/scripts/verify.sh      |  98 +++
+ agent-team/evidence/T-092/scope-check.txt          |  43 +
  agent-team/evidence/T-092/scratch-runs.txt         | 132 +++
- 31 files changed, 2481 insertions(+)
-The `...` lines are git's shortened names; each one is under agent-team/evidence/T-092/merged/ (the full names are in the Glob of the folder). The brief itself lives on the bookkeeping branch, not on this branch, so it is not listed. merged/ is the verify run after the merge of origin/master (commit 8f7066a), from before this resumed run.
+ agent-team/evidence/T-092/self-check.txt           |  16 +
+ 35 files changed, 3562 insertions(+)
+The `...` lines are git's shortened names; each one is under agent-team/evidence/T-092/merged/ (from the verify run after the merge of origin/master, commit 8f7066a) or is the proposed verify.sh. The brief lives on the bookkeeping branch, not on this branch, so it is not listed. proposed/scripts/verify.sh shows the same 98 lines as in round 1 (unchanged in fix round 1).
 
 2. `git -C <wt> diff --stat 4a0d7f1 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/tasks/_TEMPLATE.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md` printed nothing.
 
-3. Grep of agent-team/evidence/T-092/ (case-insensitive) for `C:/`, `C:\`, `/c/`, the machine's user folder name and `Users`: no absolute path, user name or process id. The only matches are unit-test names in before/before-config.log and merged/merged-all.log that contain the word "users" (for example "findHomePaths does not flag the word Users alone"), which every machine prints the same. Worktree paths are written as <wt> and <scratch>.
+3. A case-insensitive Grep of agent-team/evidence/T-092/ for the three search words that Done-when 9 names (the drive-letter forms with a forward slash and with a backslash, and the Git Bash drive form), plus the machine's user folder name and the word Users, found no absolute machine path, user name or process id. The search words are described here rather than written out, so this file does not match its own search. The only matches are unit-test names in before/before-config.log, after/after-config.log and merged/merged-all.log that contain the word "users" (for example "findHomePaths does not flag the word Users alone"), which every machine prints the same. Worktree paths are written as <wt> and <scratch>. The result of the same Grep after the fix round 1 commit is in handoff.md under "Fix round 1".

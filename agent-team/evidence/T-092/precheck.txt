@@ -21,13 +21,35 @@ agent-team/tasks/_TEMPLATE.md, six test files:
 - tests/template-fixed-text.test.js:8
 - tests/template-process-rules.test.js:8
 - tests/merge-eligibility.test.js:478 and :607
-Other agent-team/ files read from the checkout (known limit, Done-when 7; not a stop under the human decision of 2026-12-24):
-- tests/brief-approval.test.js:8-9 (TASKS = join(ROOT, 'agent-team', 'tasks'), DECISIONS = join(ROOT, 'agent-team', 'DECISIONS.md')): reads agent-team/DECISIONS.md and every brief in agent-team/tasks/.
+Other agent-team/ files read from the checkout (known limit, Done-when 7; not a stop under the human decision of 2026-12-24). Corrected in fix round 1 (2026-12-24) after the review of 33c9ebe: the first list named only four single-file reads and missed the whole-tree scans. Each line below was checked with Grep and Read on BASE 4a0d7f1's tests/ and scripts/ in <wt> (the branch changes only agent-team/, so those folders are BASE's).
+
+(i) Whole-tree scans that read every file under agent-team/ (so every agent-team/ change can change their result):
+- tests/conflict-markers.test.js:203-206 ("no file in this repo holds a conflict marker") runs checkTree(ROOT). scripts/conflict-markers.mjs:40-61 walks the whole checkout, skipping only .git, node_modules/, secrets/ (SKIP_DIRS, line 12), .env files and files with a NUL byte in the first 8000 bytes; it reads every other file, so every file under agent-team/, BACKLOG.md (step e) included.
+- tests/home-paths.test.js:196-199 ("no file in this repo holds a home-directory path") runs checkTree(ROOT). scripts/home-paths.mjs:148-177 walks the whole checkout the same way (SKIP_DIRS node_modules and secrets, line 8; .git, .env files other than .env.example, and binary files skipped) and reads every other file, every file under agent-team/ included.
+
+(ii) Scans that read part of agent-team/evidence/:
+- tests/child-process.test.js:206-207, 218-221 and 223-227 run checkTree(ROOT). scripts/child-process.mjs:246-255 walks scripts/, tests/ and agent-team/evidence/ (EVIDENCE, line 6) and reads every .js, .mjs and .cjs file there (EXTS, line 31); symbolic links are listed by name.
+- tests/no-comments.test.js:210-213 runs checkTree(ROOT). scripts/no-comments.mjs:226-231 reads src/, tests/, sim/, scripts/, index.html and every .js, .mjs, .sh and .html file under agent-team/evidence/ except the folders T-001 to T-014 (EVIDENCE_EXTS line 28, OLD_EVIDENCE line 29).
+- tests/evidence-deletes.test.js:144-146 runs run(ROOT). scripts/evidence-deletes.mjs:119-143 walks agent-team/evidence/ and reads every file whose name ends .test.js (SUFFIX, line 9); links are listed.
+
+(iii) Scans that list names under agent-team/ without reading their contents:
+- tests/semgrepignore-check.test.js:35-38 runs checkTree(ROOT). scripts/semgrepignore-check.mjs:69-95 reads only the root .semgrepignore, but walks every folder of the checkout except .git and node_modules (line 8) and flags any other entry named .semgrepignore in any case. So adding or renaming such a file under agent-team/ changes its result; editing other agent-team/ files does not.
+
+(iv) Single-file and single-folder reads:
+- tests/brief-approval.test.js:8-9 (TASKS = join(ROOT, 'agent-team', 'tasks'), DECISIONS = join(ROOT, 'agent-team', 'DECISIONS.md')): reads agent-team/DECISIONS.md and every brief named T-<digits>.md in agent-team/tasks/.
+- tests/handoff-check.test.js:589-596 runs checkHandoff(ROOT, taskFromBranch(currentBranch(ROOT))): reads agent-team/tasks/<id>.md for the current task branch (and git history); it skips when that brief is missing or not filled in.
 - tests/bash-guard.test.js:13: reads agent-team/evidence/T-077/commands.probe.mjs.
 - tests/evidence-deletes.test.js:133 (GRANDFATHERED, line 22): reads agent-team/evidence/T-060/scratch/serve.test.js.
-- tests/home-paths.test.js:277-278: reads every file in KNOWN_WORKSPACE_FILES (scripts/home-paths.mjs), a list of agent-team/evidence/**/*.txt files.
-Not counted (fixture paths in temporary repos or strings under test): child-process.test.js, handoff-check.test.js, home-paths.test.js tests on temporary trees, merge-eligibility.test.js fixture lines, review-exclude.test.js, template-decisions.test.js:13.
-Result: passes. _TEMPLATE.md is read by unit tests; the other reads are recorded here as a known limit.
+- tests/home-paths.test.js:280-281: reads every file in KNOWN_WORKSPACE_FILES (scripts/home-paths.mjs), a list of agent-team/evidence/**/*.txt files.
+
+(v) Checked and not a read of agent-team/:
+- tests/hidden-code.test.js:92-95 runs checkTree(ROOT), but scripts/hidden-code.mjs:10 and 52-63 scan only scripts/, tests/, src/ and sim/ (TOPS). It is a whole-folder scan, not a read of agent-team/; the review listed it with the whole-checkout scans.
+- tests/review-exclude.test.js: its agent-team/ paths are strings checked with git check-ignore in a throw-away repo (lines 28-45); it reads no checkout file.
+- tests/count-leftovers.test.js, tests/syntax-check.test.js (sim/ only, line 53), tests/gitattributes.test.js (.gitattributes only): no agent-team/ read.
+- merge-eligibility.test.js fixture lines and template-decisions.test.js:13: strings under test.
+
+So: the unit tests' whole-tree scans (conflict-markers and home-paths) read every file under agent-team/, and child-process, no-comments and evidence-deletes read part of agent-team/evidence/. Every agent-team/ change other than agent-team/tasks/_TEMPLATE.md can change a unit-test result, and none of them is counted by the `dirty:` line: that is the known limit under the human's option (a). The first version of this section was wrong to call child-process.test.js and handoff-check.test.js fixture-only, and the brief's Context makes the same mistake ("Every other agent-team/ text in tests/ is a fixture path").
+Result: passes under the 2026-12-24 rule. _TEMPLATE.md is read by unit tests; every other agent-team/ read is recorded here as a known limit.
 
 3. .claude/settings.json line 34 holds "Edit(./scripts/verify.sh)" in the deny list. Passes.
 
