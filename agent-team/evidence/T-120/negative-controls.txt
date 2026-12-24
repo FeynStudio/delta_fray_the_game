@@ -1,0 +1,238 @@
+T-120 negative controls (Done-when 6). Made after the commits of the template change (bcbc54f) and the proposed and scratch files (43926c8). Each control is a scratch edit that was never committed, undone with git -C <your worktree path> checkout -- <file> before the next one. The edits are written as diff hunks in scratch-changes.txt. Machine paths in stack lines are written as <your worktree path>.
+
+Note: my first neg-widen edit dropped the space after "session," in TAG, so that regex matched nothing and 5 unrelated tests failed. That run is not the control. I undid it with git -C <your worktree path> checkout -- agent-team/evidence/T-120/scratch/tests/brief-approval.test.js, made the edit again on the whole TAG line, checked it with git -C <your worktree path> diff (the hunk in scratch-changes.txt), and ran it again. The output below is from that second run.
+
+== neg-widen (copied from: node --test <your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js) ==
+✔ DRAFT with a failed check passes (1.0204ms)
+✔ DONE with a failed check passes (0.1338ms)
+✔ IN REVIEW with a failed check passes (0.0959ms)
+✔ READY with the auto form passes (0.1771ms)
+✔ READY with the human-request form passes (0.1812ms)
+✔ READY with a failed check and no Decisions section fails (0.3127ms)
+✔ READY with a tag dated on Created and in DECISIONS passes (0.1763ms)
+✔ READY with a tag dated after Created passes (0.0999ms)
+✔ READY with a tag dated before Created fails (0.1022ms)
+✔ READY with a tag missing from DECISIONS fails (0.2014ms)
+✔ READY with a tag outside the Decisions section fails (0.1785ms)
+✔ READY with a tag and no Created line fails (0.0887ms)
+✔ READY with no Approval line fails (0.0849ms)
+✔ READY with the auto form missing its phase fails (1.1957ms)
+✔ READY in lower case or with trailing text is checked (0.1365ms)
+✔ CRLF briefs are read as LF (0.1166ms)
+✔ a tag with a malformed date does not count (0.0707ms)
+✔ brief names (0.6232ms)
+✔ every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead (33.2069ms)
+ℹ checked 141 briefs, 4 with Status READY
+✖ READY with only an approval-to-brief tag fails (0.9555ms)
+✔ READY with an approval-to-brief tag and a tagged go-ahead passes (0.0849ms)
+✔ near variants of the approval-to-brief tag do not count (0.0959ms)
+✖ the template's approval-to-brief line is refused as a go-ahead (0.8423ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 21
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.6516
+
+✖ failing tests:
+
+test at <your worktree path>\agent-team\evidence\T-120\scratch\tests\brief-approval.test.js:185:1
+✖ READY with only an approval-to-brief tag fails (0.9555ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + null
+  - 'READY without a tagged human go-ahead'
+
+      at TestContext.<anonymous> (file:///<your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js:186:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'READY without a tagged human go-ahead',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at <your worktree path>\agent-team\evidence\T-120\scratch\tests\brief-approval.test.js:204:1
+✖ the template's approval-to-brief line is refused as a go-ahead (0.8423ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + null
+  - 'READY without a tagged human go-ahead'
+
+      at TestContext.<anonymous> (file:///<your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js:209:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'READY without a tagged human go-ahead',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: 2 fail; both named tests fail.
+Undo: git -C <your worktree path> checkout -- agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+
+== neg-unanchored (copied from: node --test <your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js) ==
+✔ DRAFT with a failed check passes (1.4165ms)
+✔ DONE with a failed check passes (0.1571ms)
+✔ IN REVIEW with a failed check passes (0.1021ms)
+✔ READY with the auto form passes (0.155ms)
+✔ READY with the human-request form passes (0.1408ms)
+✔ READY with a failed check and no Decisions section fails (0.3054ms)
+✔ READY with a tag dated on Created and in DECISIONS passes (0.3669ms)
+✔ READY with a tag dated after Created passes (0.1325ms)
+✔ READY with a tag dated before Created fails (0.1527ms)
+✔ READY with a tag missing from DECISIONS fails (0.2756ms)
+✔ READY with a tag outside the Decisions section fails (0.1907ms)
+✔ READY with a tag and no Created line fails (0.1186ms)
+✔ READY with no Approval line fails (0.0999ms)
+✔ READY with the auto form missing its phase fails (1.1412ms)
+✔ READY in lower case or with trailing text is checked (0.493ms)
+✔ CRLF briefs are read as LF (0.6005ms)
+✔ a tag with a malformed date does not count (0.4302ms)
+✔ brief names (1.7053ms)
+✔ every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead (50.8152ms)
+ℹ checked 141 briefs, 4 with Status READY
+✔ READY with only an approval-to-brief tag fails (0.4166ms)
+✔ READY with an approval-to-brief tag and a tagged go-ahead passes (0.2853ms)
+✖ near variants of the approval-to-brief tag do not count (2.9161ms)
+✔ the template's approval-to-brief line is refused as a go-ahead (0.9785ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.5592
+
+✖ failing tests:
+
+test at <your worktree path>\agent-team\evidence\T-120\scratch\tests\brief-approval.test.js:193:1
+✖ near variants of the approval-to-brief tag do not count (2.9161ms)
+  AssertionError [ERR_ASSERTION]: - Approved to brief, Decided by human in session, 2026-12-10: "go ahead"
+  + actual - expected
+
+  + null
+  - 'READY without a tagged human go-ahead'
+
+      at TestContext.<anonymous> (file:///<your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js:200:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'READY without a tagged human go-ahead',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: 1 fail; the named test fails.
+Undo: git -C <your worktree path> checkout -- agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+
+== neg-template-tag (copied from: node --test <your worktree path>/tests/template-decisions.test.js <your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js) ==
+✔ DRAFT with a failed check passes (1.5837ms)
+✔ DONE with a failed check passes (0.2414ms)
+✔ IN REVIEW with a failed check passes (0.1811ms)
+✔ READY with the auto form passes (0.2378ms)
+✔ READY with the human-request form passes (0.22ms)
+✔ READY with a failed check and no Decisions section fails (0.4944ms)
+✔ READY with a tag dated on Created and in DECISIONS passes (0.4664ms)
+✔ READY with a tag dated after Created passes (0.2495ms)
+✔ READY with a tag dated before Created fails (0.3482ms)
+✔ READY with a tag missing from DECISIONS fails (0.5956ms)
+✔ READY with a tag outside the Decisions section fails (0.3247ms)
+✔ READY with a tag and no Created line fails (0.1428ms)
+✔ READY with no Approval line fails (0.0996ms)
+✔ READY with the auto form missing its phase fails (1.0756ms)
+✔ READY in lower case or with trailing text is checked (0.2668ms)
+✔ CRLF briefs are read as LF (0.2328ms)
+✔ a tag with a malformed date does not count (0.1695ms)
+✔ brief names (1.6332ms)
+✔ every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead (41.7462ms)
+ℹ checked 141 briefs, 4 with Status READY
+✔ READY with only an approval-to-brief tag fails (0.2501ms)
+✔ READY with an approval-to-brief tag and a tagged go-ahead passes (0.1235ms)
+✔ near variants of the approval-to-brief tag do not count (0.1548ms)
+✖ the template's approval-to-brief line is refused as a go-ahead (1.5971ms)
+✔ a. the Decisions section holds the Agent decision format line exactly once (0.961ms)
+✔ b. the Decisions note line comes first and no line starts with Open question for the human (1.3437ms)
+✔ c. the Stop rule section holds the decide line and the hard-stop line once each, decide first (0.1113ms)
+✔ d. the template holds none of the old stop-and-ask wording (0.1289ms)
+✔ e. no template line starts with Human feedback or Human answer (0.2538ms)
+✖ f. the Decisions section holds the approval-to-brief tag line exactly once, directly after the Decided by human line (0.6874ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 27
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.7092
+
+✖ failing tests:
+
+test at <your worktree path>\agent-team\evidence\T-120\scratch\tests\brief-approval.test.js:204:1
+✖ the template's approval-to-brief line is refused as a go-ahead (1.5971ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file:///<your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js:207:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at <your worktree path>\tests\template-decisions.test.js:58:1
+✖ f. the Decisions section holds the approval-to-brief tag line exactly once, directly after the Decided by human line (0.6874ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file:///<your worktree path>/tests/template-decisions.test.js:60:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: 2 fail; test f and the template test both fail.
+Undo: git -C <your worktree path> checkout -- agent-team/tasks/_TEMPLATE.md
+
+== after the last undo (copied from: git -C <your worktree path> status --short) ==
+?? agent-team/evidence/T-120/scratch-runs.txt
+No tracked file changed: no scratch edit is left. The only line is scratch-runs.txt, the Done-when 5 evidence file written with the Write tool before the controls and committed with this file.
