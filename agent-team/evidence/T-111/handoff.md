@@ -1,0 +1,15 @@
+# T-111 handoff
+
+- Status: DONE
+- What changed:
+  - agent-team/evidence/T-111/precheck.txt: BASE 7133c3a; T-060 hook at tests/serve.test.js lines 10-11; verify.sh unit-test line 49 and log-redirect line 29 (brief expected 47 and 27)
+  - agent-team/evidence/T-111/history.txt: hook added by 14707b0, not held by cd8ef1a; full serve diff cd8ef1a..BASE (hook, (42c) port change, T-096 `let own = 'UNSET';` from 7da1e28)
+  - agent-team/evidence/T-111/conclusion.txt: sections rep-render-07, Survey, Runs, Conclusion; Conclusion (A) Covered
+  - agent-team/evidence/T-111/self-check.txt: guards.sh exit 0 (after one fix), path Grep results
+  - agent-team/evidence/T-111/scope-check.txt: diff --stat against BASE, evidence only
+  - agent-team/evidence/T-111/before/, watch-01/ .. watch-10/, after/: verify.sh logs (config feature)
+  - No product, script, test, FEATURE_MAP or ARCHITECTURE change.
+- Evidence: BASE 7133c3a; latest code commit 7133c3a (`git log --first-parent -1 --format=%h -- . ":(exclude)agent-team"`, a master commit). before (7133c3a, dirty: no, RESULT: PASS, tests 694 pass 693 fail 0 skipped 1) → watch-01..10 (7133c3a, all RESULT: PASS, same counts, no serve.test.js ✖ line, no hook line) → after (see agent-team/evidence/T-111/after/after-config.log). rep-render-07 has T-056's signature (534 - 12 + 1 = 523, no serve subtest counted, no stack trace or warning); cd8ef1a predates the hook (`git log cd8ef1a..14707b0 -- tests/serve.test.js` prints 14707b0); survey of every *.log under agent-team/evidence/ finds only rep-render-07 (lines 506, 543) and no hook line; T-069 has 122 saved verify.sh logs (1 failure in 122). Paths: agent-team/evidence/T-111/conclusion.txt, precheck.txt, history.txt, self-check.txt, scope-check.txt.
+- Not verified: the cause of the rep-render-07 failure itself (H6 load failure vs H7 killed/crashed child) cannot be told apart from that log, since it predates the hook; not reproduced in 11 runs on BASE (the machine had 11 chrome.exe and 0 msedge.exe processes against 95 and 58 during T-069, so H4 load was not recreated). The T-060 negative controls and the T-052 failure are saved in .txt files, outside the *.log survey, and were not re-read.
+- Follow-ups: close the BACKLOG line "Find out why tests/serve.test.js failed once at file level in the verify.sh unit-test step on a clean tree (T-069 rep-render-07 at cd8ef1a, ...)" as covered by T-056 and T-060 (T-111 Conclusion A); when the signature next appears on a commit at or after 14707b0, read the hook line (or its absence) by T-056's legend as listed at the end of conclusion.txt.
+- Decisions: see the brief's ## Decisions; no human decision was made in this run. Agent decision: the brief's expected verify.sh line numbers 47 and 27 are 49 and 29 on BASE 7133c3a; content unchanged, recorded in precheck.txt, no stop. Agent decision: two extra read-only git commands under the listed log and diff rules (`git -C <wt> log --oneline cd8ef1a..7133c3a -- scripts/serve.mjs` and `git -C <wt> diff 7da1e28~1 7da1e28 -- scripts/serve.mjs`) to attribute the serve.mjs changes; output in history.txt.
