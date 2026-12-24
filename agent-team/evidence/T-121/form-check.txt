@@ -1,0 +1,9 @@
+Copied from tool output (Grep tool, count mode, 2026-12-23).
+
+Pattern ^(K[1-3]|H[1-9]): (confirmed|contradicted|not found)\. Source:  on agent-team/evidence/T-083/hook-facts.txt
+agent-team\evidence\T-083\hook-facts.txt:12
+Found 12 total occurrences across 1 file.
+
+Pattern ^HK1 reading: on agent-team/evidence/T-083/hook-facts.txt
+agent-team\evidence\T-083\hook-facts.txt:4
+Found 4 total occurrences across 1 file.
