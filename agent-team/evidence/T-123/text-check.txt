@@ -1,0 +1,17 @@
+T-123 text check, on the branch head after commit 8e91736 (T-123: drop stale checklist note), Grep tool, file agent-team/AUTO_MERGE_CHECKLIST.md
+
+1. "stay in paths mode" (count mode)
+   result: no match (0 occurrences)
+
+2. "FEATURE_MAP.md line 101" (count mode)
+   result: no match (0 occurrences)
+
+3. "^## Know before you start$" (content mode, 6 lines after)
+   result: one match, line 50; the next "## " heading is line 56 ("## How to make each repository change")
+   Lines 51 to 54 hold exactly four "- " bullets, and line 55 is blank. They are the first four bullets of BASE, unchanged:
+   51: - Most briefs will still be human-merged. ...
+   52: - Not covered by any brief: which login `git push` uses ...
+   53: - The run-task, night-shift and triage files are workspace files ...
+   54: - After step 6, agents can no longer edit scripts/merge-eligibility.mjs or its test. ...
+   Bullets are shortened here so that no evidence line holds a drive-letter path (bullet 53 names the workspace commands folder by its absolute path).
+   They are unchanged because git diff --numstat of the edit gives "0	1	agent-team/AUTO_MERGE_CHECKLIST.md": no line added and one line (BASE line 55, the stale bullet) removed.
