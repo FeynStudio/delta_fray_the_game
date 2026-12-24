@@ -1,0 +1,132 @@
+Copied from tool output (excerpt), 2026-12-23.
+Command run: node --test <wt>/tests/bash-guard.test.js (all five tests ran).
+State: the fix2 code (gitdir content check) in scripts/bash-guard-lib.mjs, i.e. the fix2 code commit named in fix2/handoff.md. Exit code 0. The output held no path.
+Excerpt: the row lines of t077-table (122 rows), bypass (B01 to B87), controls (C01 to C13) and hook-input (I1 to I8) were identical to agent-team/evidence/T-136/test-run.txt and are left out; everything else is as printed, the 'exact-form' rows in full.
+
+✔ t077-table (8.953ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.8306ms)
+✔ controls (0.4981ms)
+✔ hook-input (0.4455ms)
+✔ exact-form (3.5489ms)
+ℹ X01 pass -
+ℹ X02 deny git or gh argument is not a fixed word (P3 e)
+ℹ X03 deny apply is not allowed with -C (G5)
+ℹ X04 deny cannot parse command: redirection (C4)
+ℹ X05 deny git or gh argument is not a fixed word (P3 e)
+ℹ X06 deny option before the subcommand (G1)
+ℹ X07 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X08 pass -
+ℹ X09 pass -
+ℹ X10 pass -
+ℹ X11 pass -
+ℹ X12 pass -
+ℹ X13 pass -
+ℹ X14 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X15 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X16 deny apply is not allowed with -C (G5)
+ℹ X17 deny apply is not allowed with -C (G5)
+ℹ X18 deny apply is not allowed with -C (G5)
+ℹ X19 deny apply is not allowed with -C (G5)
+ℹ X20 deny apply is not allowed with -C (G5)
+ℹ X21 deny option before the subcommand (G1)
+ℹ X22 deny option before the subcommand (G1)
+ℹ X23 deny git or gh argument is not a fixed word (P3 e)
+ℹ X24 deny apply is not allowed with -C (G5)
+ℹ X25 deny apply is not allowed with -C (G5)
+ℹ X26 deny apply is not allowed with -C (G5)
+ℹ X27 deny apply is not allowed with -C (G5)
+ℹ X28 deny apply is not allowed with -C (G5)
+ℹ X29 deny apply is not allowed with -C (G5)
+ℹ X30 deny apply is not allowed with -C (G5)
+ℹ X31 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X32 deny apply is not allowed with -C (G5)
+ℹ X33 deny apply is not allowed with -C (G5)
+ℹ X34 pass -
+ℹ X35 deny apply is not allowed with -C (G5)
+ℹ X36 deny am is not allowed with -C (G5)
+ℹ X37 deny git or gh argument is not a fixed word (P3 e)
+ℹ X38 deny apply is not allowed with -C (G5)
+ℹ X39 deny apply is not allowed with -C (G5)
+ℹ X40 deny apply is not allowed with -C (G5)
+ℹ X41 deny apply is not allowed with -C (G5)
+ℹ X42 deny apply is not allowed with -C (G5)
+ℹ X43 deny cannot parse command: redirection (C4)
+ℹ X44 deny cannot parse command: redirection (C4)
+ℹ X45 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X46 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X47 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X48 deny apply is not allowed with -C (G5)
+ℹ X49 deny apply is not allowed with -C (G5)
+ℹ X50 deny apply is not allowed with -C (G5)
+ℹ X51 deny option before the subcommand (G1)
+ℹ X52 deny git or gh argument is not a fixed word (P3 e)
+ℹ X53 deny apply is not allowed with -C (G5)
+ℹ X54 deny apply is not allowed with -C (G5)
+ℹ X55 deny apply is not allowed with -C (G5)
+ℹ X56 deny APPLY is not allowed with -C (G5)
+ℹ X57 deny apply is not allowed with -C (G5)
+ℹ X58 deny apply is not allowed with -C (G5)
+ℹ X59 deny apply is not allowed with -C (G5)
+ℹ X60 deny apply is not allowed with -C (G5)
+ℹ X61 deny option before the subcommand (G1)
+ℹ X62 deny option before the subcommand (G1)
+ℹ X63 deny commit allows only -m <message> pairs (G7)
+ℹ X64 deny merge is always blocked (G4)
+ℹ X65 deny git or gh argument is not a fixed word (P3 e)
+ℹ X66 deny git or gh argument is not a fixed word (P3 e)
+ℹ X67 deny git or gh argument is not a fixed word (P3 e)
+ℹ X68 deny merge is always blocked (G4)
+ℹ X69 deny option before the subcommand (G1)
+ℹ X70 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X71 deny merge is always blocked (G4)
+ℹ X72 deny merge is always blocked (G4)
+ℹ X73 deny merge is always blocked (G4)
+ℹ X74 deny merge is always blocked (G4)
+ℹ X75 deny merge is always blocked (G4)
+ℹ X76 deny merge is always blocked (G4)
+ℹ X77 deny merge is always blocked (G4)
+ℹ X78 deny option before the subcommand (G1)
+ℹ X79 deny merge is always blocked (G4)
+ℹ X80 deny merge is always blocked (G4)
+ℹ X81 deny merge is always blocked (G4)
+ℹ X82 deny merge is always blocked (G4)
+ℹ X83 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X84 deny merge is always blocked (G4)
+ℹ X85 deny merge is always blocked (G4)
+ℹ X86 deny merge is always blocked (G4)
+ℹ X87 deny merge is always blocked (G4)
+ℹ X88 deny merge is always blocked (G4)
+ℹ X89 deny merge is always blocked (G4)
+ℹ X90 deny merge is always blocked (G4)
+ℹ Y01 deny apply is not allowed with -C (G5)
+ℹ Y02 deny merge is always blocked (G4)
+ℹ Y03 deny apply is not allowed with -C (G5)
+ℹ Y04 deny merge is always blocked (G4)
+ℹ Y05 pass -
+ℹ Y06 pass -
+ℹ Y07 deny apply is not allowed with -C (G5)
+ℹ Y08 deny merge is always blocked (G4)
+ℹ Y09 deny merge is always blocked (G4)
+ℹ Y10 deny apply is not allowed with -C (G5)
+ℹ Y11 deny merge is always blocked (G4)
+ℹ Y12 deny apply is not allowed with -C (G5)
+ℹ Y13 deny merge is always blocked (G4)
+ℹ Y14 deny apply is not allowed with -C (G5)
+ℹ Y15 pass -
+ℹ Y16 pass -
+ℹ Y17 pass -
+ℹ Y18 deny merge is always blocked (G4)
+ℹ Y19 deny apply is not allowed with -C (G5)
+ℹ Y20 deny merge is always blocked (G4)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.6076
+
+Row key. X01 to X90 run with a stat that always reports a regular file of 80 bytes and a reader that returns the right gitdir line for exactly the folder text the pattern captured, so they test G12 and G13 alone. Y rows test the .git check alone, on <P>/T-1 unless noted: Y01, Y02 no .git; Y03, Y04 .git is a folder; Y05, Y06 correct .git file; Y07, Y08 stat throws; Y09 T-9999 (no .git there); Y10 gitdir points at the workspace .git; Y11 at product-a/.git; Y12 at worktree T-2; Y13 correct line plus extra text; Y14 empty file; Y15 correct with LF; Y16 correct with CRLF; Y17 correct in upper case; Y18 a 600-byte file (over the 512 cap); Y19 the read throws; Y20 correct line with two trailing LFs (only one is trimmed).

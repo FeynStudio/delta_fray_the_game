@@ -1,0 +1,38 @@
+T-111 scope check (Done-when 10), taken just before the last commit, at branch commit 2101436. Outputs pasted unchanged.
+
+git -C <wt> diff --stat 7133c3a
+ agent-team/evidence/T-111/before/before-config.log | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/before/config.json       |   11 +
+ agent-team/evidence/T-111/conclusion.txt           |  120 +++
+ agent-team/evidence/T-111/handoff.md               |   15 +
+ agent-team/evidence/T-111/history.txt              |   80 ++
+ agent-team/evidence/T-111/precheck.txt             |   22 +
+ agent-team/evidence/T-111/self-check.txt           |   18 +
+ agent-team/evidence/T-111/watch-01/config.json     |   11 +
+ .../evidence/T-111/watch-01/watch-01-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-02/config.json     |   11 +
+ .../evidence/T-111/watch-02/watch-02-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-03/config.json     |   11 +
+ .../evidence/T-111/watch-03/watch-03-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-04/config.json     |   11 +
+ .../evidence/T-111/watch-04/watch-04-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-05/config.json     |   11 +
+ .../evidence/T-111/watch-05/watch-05-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-06/config.json     |   11 +
+ .../evidence/T-111/watch-06/watch-06-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-07/config.json     |   11 +
+ .../evidence/T-111/watch-07/watch-07-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-08/config.json     |   11 +
+ .../evidence/T-111/watch-08/watch-08-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-09/config.json     |   11 +
+ .../evidence/T-111/watch-09/watch-09-config.log    | 1059 ++++++++++++++++++++
+ agent-team/evidence/T-111/watch-10/config.json     |   11 +
+ .../evidence/T-111/watch-10/watch-10-config.log    | 1059 ++++++++++++++++++++
+ 27 files changed, 12025 insertions(+)
+
+git -C <wt> diff --stat 7133c3a -- scripts/ tests/ src/ sim/ index.html .claude/ .github/ AGENTS.md package.json package-lock.json agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/REPEATS.md
+(no output)
+
+Result: every changed file is under agent-team/evidence/T-111/; the brief was not edited. The last commit adds only agent-team/evidence/T-111/after/ (after-config.log, config.json), this file, and the after-run result in handoff.md, all under agent-team/evidence/T-111/ (untracked or unstaged files are not in diff --stat against a commit).
+
+The 12025 inserted lines are almost all saved verify.sh logs (11 x 1059); the hand-written evidence is about 275 lines.

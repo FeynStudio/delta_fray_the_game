@@ -1,0 +1,61 @@
+Copied from tool output (excerpt), 2026-12-23.
+Command run: node --test <wt>/tests/bash-guard.test.js (no --test-name-pattern; all five tests ran, as the output shows).
+State: tests/bash-guard.test.js with the fix2 rows (X rows now use a stat that always reports a file and a reader that echoes the right gitdir line for the folder named; new rows Y10 to Y20), scripts/bash-guard-lib.mjs as at fix1 code commit 2461757 (no content check; it ignores the new fourth argument). Exit code 1. Worktree path replaced by <wt>.
+Excerpt: the row lines of t077-table, bypass, controls and hook-input were identical to agent-team/evidence/T-136/test-run.txt, and X01 to X90 had the same result and reason as in fix1/test-run.txt (X01, X08 to X13 and X34 pass, all other X rows deny); those lines are left out. Everything else is as printed.
+
+✔ t077-table (8.5772ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.8143ms)
+✔ controls (0.459ms)
+✔ hook-input (0.4538ms)
+✖ exact-form (4.2197ms)
+ℹ Y01 deny apply is not allowed with -C (G5)
+ℹ Y02 deny merge is always blocked (G4)
+ℹ Y03 deny apply is not allowed with -C (G5)
+ℹ Y04 deny merge is always blocked (G4)
+ℹ Y05 pass -
+ℹ Y06 pass -
+ℹ Y07 deny apply is not allowed with -C (G5)
+ℹ Y08 deny merge is always blocked (G4)
+ℹ Y09 deny merge is always blocked (G4)
+ℹ Y10 pass -
+ℹ Y11 pass -
+ℹ Y12 pass -
+ℹ Y13 pass -
+ℹ Y14 pass -
+ℹ Y15 pass -
+ℹ Y16 pass -
+ℹ Y17 pass -
+ℹ Y18 pass -
+ℹ Y19 pass -
+ℹ Y20 pass -
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.8063
+
+✖ failing tests:
+
+test at <wt>\tests\bash-guard.test.js:171:1
+✖ exact-form (4.2197ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'Y10',
+  +   'Y11',
+  +   'Y12',
+  +   'Y13',
+  +   'Y14',
+  +   'Y18',
+  +   'Y19',
+  +   'Y20'
+  + ]
+  - []
+
+Reading: on the fix1 code a .git file defers whatever it holds: pointing at the workspace .git (Y10), at product-a/.git (Y11), at another worktree (Y12), with extra text (Y13), empty (Y14), oversize (Y18), unreadable (Y19) or with two trailing newlines (Y20). This reproduces the review round 2 risk and the security round 2 "Promote to guard" item.

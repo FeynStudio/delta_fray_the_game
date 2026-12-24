@@ -1,0 +1,120 @@
+T-111 conclusion: the file-level tests/serve.test.js failure of T-069 rep-render-07 (cd8ef1a), checked against T-056 and T-060.
+BASE 7133c3a, branch task/T-111-serve-flake-check. Paths are relative to <wt>. Lines quoted below are copied from Read and Grep tool output.
+
+================================================================
+rep-render-07
+================================================================
+
+Log: agent-team/evidence/T-069/rep-render-07/rep-render-07-render.log
+
+Header:
+1: commit: cd8ef1a  branch: task/T-069-first-capture  2026-12-04T03:21:09Z
+2: dirty: no
+
+The ✖ lines:
+506: ✖ tests\serve.test.js (619.1829ms)
+543: ✖ tests\serve.test.js (619.1829ms)
+
+Summary counts:
+531: ℹ tests 523
+532: ℹ suites 1
+533: ℹ pass 521
+534: ℹ fail 1
+535: ℹ cancelled 0
+536: ℹ skipped 1
+
+Failing-tests block:
+540: ✖ failing tests:
+541: (empty)
+542: test at tests\serve.test.js:1:1
+543: ✖ tests\serve.test.js (619.1829ms)
+544:   'test failed'
+545: FAIL unit tests
+(546-548: PASS render browser runs, PASS render browser output, RESULT: FAIL)
+
+Lines 475-530 (read whole): every line is a ✔ line of another test file or the ℹ line at 518 (node --check ran on sim/balance.mjs); none is a serve subtest name, a stack trace or a warning. Line 506 sits between the score tests (490-505) and the spawn-protection tests (507-516).
+
+Passing log on the same commit and feature: agent-team/evidence/T-069/rep-render-06/rep-render-06-render.log
+1: commit: cd8ef1a  branch: task/T-069-first-capture  2026-12-04T03:20:48Z
+2: dirty: no
+544: ℹ tests 534
+546: ℹ pass 533
+547: ℹ fail 0
+549: ℹ skipped 1
+555: RESULT: PASS
+(Cross-check: agent-team/evidence/T-069/rep-render-08/rep-render-08-render.log, cd8ef1a, dirty: no, 03:21:30Z, shows the same tests 534, pass 533, fail 0, skipped 1, RESULT: PASS.)
+
+Count arithmetic: tests/serve.test.js has 12 top-level test( calls (Grep count on BASE; history.txt shows no test change between cd8ef1a and BASE, so also 12 on cd8ef1a). Passing tests 534 - 12 serve subtests + 1 file-level failure item = 523, equal to rep-render-07's tests 523. Pass: 533 - 12 = 521, equal to rep-render-07's pass 521. So none of the 12 serve subtests was counted; the file was reported as one 'test failed' item.
+
+Grep of the rep-render-07 log:
+- Error: 521: ✔ a failing line with control characters is reported by name with SyntaxError and none of them (271.8615ms)  (a passing test name in another file, not an error)
+- Warning: no hit
+- "    at ": no hit
+- exit code: 271: ✔ report gives the result lines and the exit code (0.1623ms); 373: ✔ p. report gives the result lines and exit code (0.5647ms)  (both passing test names in other files, not a hook line; the hook text "serve.test.js: test process exit code" has no hit)
+
+Signature matches T-056: yes. The log has the file-level `✖ tests\serve.test.js` line, `test at tests\serve.test.js:1:1` and `'test failed'`, the counts show none of the 12 serve subtests counted, and there is no stack trace, warning or other output from the serve child, exactly the T-052 shape T-056 studied (agent-team/evidence/T-056/report.md lines 155-172). The one difference is the file duration, 619.2 ms here against 964.2 ms in T-052; T-056's mechanism H5 (child ended during load or during test a, before any subtest result reached the parent) does not depend on a time, so this is a shorter instance of the same signature, not a different one.
+
+================================================================
+Survey
+================================================================
+
+Grep tool on agent-team/evidence/ at BASE, glob *.log, pattern ^✖ tests\\serve\.test\.js|serve\.test\.js: test process exit code (run before any T-111 log existed, so it covers only logs outside agent-team/evidence/T-111/; T-111's own logs had no serve.test.js line at all, see Runs):
+
+file                                                         | line | commit (line 1) | holds hook?                               | real run or control
+agent-team/evidence/T-069/rep-render-07/rep-render-07-render.log | 506  | cd8ef1a         | no (history.txt: cd8ef1a..14707b0 prints 14707b0) | real run
+agent-team/evidence/T-069/rep-render-07/rep-render-07-render.log | 543  | cd8ef1a         | no (same)                                 | real run (same failure, repeated in the failing-tests block)
+
+No *.log under agent-team/evidence/ holds the hook text "serve.test.js: test process exit code". No hit came from a commit other than cd8ef1a, so no further log --oneline <commit>..14707b0 check was needed.
+
+Note (outside the *.log scope of the survey, from a wider Grep of every file type for the same texts): the T-052 failure T-056 studied is saved in agent-team/evidence/T-052/before-first-run.txt, and the T-060 negative controls are saved in .txt files (agent-team/evidence/T-060/negative-controls.txt, scratch-runs.txt and others), so neither shows up as a *.log hit. These were not re-read in this task.
+
+Count of verify.sh logs under agent-team/evidence/T-069/ (Glob agent-team/evidence/T-069/**/*.log): 122.
+(after 1, before 1, before-2 1, fixtry1-all 1, rep-after-all-01..05 5, rep-after-input-01..20 20, rep-after-render-01..20 20, rep-all-01..05 5, rep-input-01..20 20, rep-render-01..20 20, scratch1-render-01..07 7, scratch2-render-01..06 6, scratch3-render-01..15 15.)
+So "1 of about 120 runs" is 1 of 122 saved T-069 logs (one file-level serve.test.js failure in 122).
+
+================================================================
+Runs
+================================================================
+
+All runs: cd <wt> && ./scripts/verify.sh T-111 --feature config --label <label>, on BASE 7133c3a, one after another.
+
+count-leftovers.mjs, run as node scripts/count-leftovers.mjs 0 just before watch-01 and just after watch-10:
+before watch-01: counted 2026-12-24T03:18:53.242Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+after watch-10: counted 2026-12-24T03:23:37.238Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+(For comparison, T-069 counted chrome.exe 95 and msedge.exe 58 just before its render group, agent-team/evidence/T-069/investigation.txt line 22; this machine was far less loaded during these runs.)
+
+label    | commit  | dirty | RESULT | tests | pass | fail | skipped | serve.test.js ✖ line | hook line
+before   | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-01 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-02 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-03 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-04 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-05 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-06 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-07 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-08 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-09 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+watch-10 | 7133c3a | no    | PASS   | 694   | 693  | 0    | 1       | none                 | none
+
+Source: Grep of agent-team/evidence/T-111/**/*.log for ^(commit:|dirty:|ℹ tests |ℹ pass |ℹ fail |ℹ skipped |RESULT:)|serve\.test\.js; in every log the counts are at lines 1047, 1049, 1050, 1052, RESULT at 1059, and no line holds serve.test.js. The hook stayed silent on all 11 passing runs, as designed (it writes only for a non-zero exit code). 0 signature failures in 11 runs.
+
+Path replacements in saved T-111 logs (Done-when 9): none needed. A Grep of agent-team/evidence/T-111/ for AppData, Temp, the workspace drive path and other drive-letter paths finds nothing; the only Users hits are fixed test names of tests/home-paths tests (see self-check.txt). No stack trace was printed in any T-111 log.
+
+================================================================
+Conclusion
+================================================================
+
+(A) Covered.
+
+The three points of "Covered":
+(i) rep-render-07 has T-056's signature: file-level `✖ tests\serve.test.js`, `test at tests\serve.test.js:1:1`, `'test failed'`, and none of the 12 serve subtests counted (534 - 12 + 1 = 523). Shown in section "rep-render-07" (Done-when 3).
+(ii) cd8ef1a does not hold the T-060 hook, and BASE does: the hook was added by 14707b0, and git log cd8ef1a..14707b0 -- tests/serve.test.js prints 14707b0 (history.txt, Done-when 2); BASE 7133c3a holds it at tests/serve.test.js lines 10-11 (precheck.txt, Done-when 1).
+(iii) Nothing in the rep-render-07 log points outside T-056's hypotheses: no stack trace, no warning, no hook line (the hook did not exist), no serve subtest output; the only difference is a shorter file duration (619 ms against 964 ms), which H5 does not depend on (section "rep-render-07", Done-when 3). By T-056's legend the missing stack trace makes a noisy load failure unlikely, but without the hook a JavaScript-level exit and a killed or crashed child (H7) look the same, so H6/H7 stay as open as T-056 left them. The survey (Done-when 4) finds no other saved failure, and the 11 runs on BASE (Done-when 5 and 6) did not reproduce it.
+
+Nothing more can be learned from rep-render-07; the BACKLOG line can be closed as covered by T-056 and T-060.
+
+What to look for in the next failure's log (any commit at or after 14707b0): the lines just before the `✖ tests\serve.test.js` line and around the failing-tests block.
+- A line `serve.test.js: test process exit code <N> after <M> ms` means a JavaScript-level exit (T-056 s8); <M> also tells whether it was a slow start-up.
+- No such line and no stack trace means the child was killed or crashed (H7).
+- A stack trace or warning before the ✖ line means a load failure (H6).
+Also record the count-leftovers.mjs browser counts around that run, for H4 (machine load).

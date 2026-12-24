@@ -1,0 +1,27 @@
+## Handoff (owner, round 2 = fix round 1, 2026-12-23)
+- Status: DONE
+- What changed:
+  - scripts/bash-guard-lib.mjs: G12 and G13 now capture the worktree folder name, and a new exactForm(command, stat) defers (decide returns null) only when the text matches AND `<P>/<folder>/.git` is a regular file. decide(command, cwd, stat = realStat) gets an optional third parameter; realStat is `lstatSync(file, { throwIfNoEntry: false })` from node:fs, so a symlink is not a file. A missing path, a .git folder, a null or undefined result, or a throwing stat falls through to the old rules (G5 blocks apply with -C, G4 blocks merge). Diff against BASE: 19 added, 1 removed.
+  - tests/bash-guard.test.js: 'exact-form' passes a fake stat function to decide. Rows X01 to X90 use a fake that reports a .git file only for T-1, T-094-r1, T-089-review-1, bookkeeping, T-106 and T-068 under <P>, and all keep their round-1 results and reasons. New rows: Y01 and Y02, no .git, apply and merge, deny (i); Y03 and Y04, .git is a folder, deny (ii); Y05 and Y06, .git file at exactly <P>/T-1/.git, pass (iii); Y07 and Y08, the stat call throws, deny (iv); Y09, the review's `T-9999 merge`, deny. The other tests, ROWS_SHA256 and all older rows are unchanged. Diff against BASE: 122 added.
+  - agent-team/evidence/T-136/feature-map-line.txt: now describes the .git check, the node:fs read and the new Known limits.
+  - agent-team/evidence/T-136/fix1/: before-test.txt, test-run.txt, negative.txt, fix1/ verify log, handoff.md.
+  - Not changed: settings-check.test.js and the proposed settings, which the fix does not touch.
+- Evidence:
+  - Before the fix: 5250493 (Y rows added, round-1 code). 'exact-form' fails on Y01, Y02, Y03, Y04, Y07, Y08 and Y09, which reproduces Issue 1 (fix1/before-test.txt).
+  - After: latest code commit 2461757 (the latest commit touching a file outside agent-team/). bash-guard.test.js gives 5 pass, 0 fail. ROWS_SHA256 0bf5509c...535a is unchanged, X01 to X90 match round 1, and Y01 to Y09 are as expected (fix1/test-run.txt).
+  - Negative control neg-git-check (`return true;` in place of the .git result test) fails only 'exact-form', on Y01, Y02, Y03, Y04 and Y09; the worktree was clean after the undo (fix1/negative.txt).
+  - verify.sh T-136 --feature config --label fix1: log header commit b16ed05, `dirty: no`, `RESULT: PASS`, 694 unit tests (689 pass, 5 skipped), i.e. N + 1 with N = 693 (agent-team/evidence/T-136/fix1/fix1-config.log). guards.sh exited 0 on that tree.
+  - Size: scripts/ plus tests/ is 19 + 1 + 122 = 142 changed lines, plus 52 for settings-check.test.js, so 194, under 400. The scope diff of .claude/, .github/, scripts/bash-guard.mjs, AGENTS.md and package.json against BASE printed nothing.
+- Not verified:
+  - The real default, realStat on an actual worktree, was not run. No listed command could run it without `node -e` or a plain `node <path>`, and the tests use fakes only. The real behaviour of lstatSync with throwIfNoEntry (undefined when missing, a Stats object whose isFile() is false for a folder or a link) is Node's documented behaviour, not observed here.
+  - Nothing is live until the human applies the proposed settings. The two allow entries must never be applied without the hook entry.
+  - No `git apply` or `git merge` was run.
+- Known limits, to add to the brief:
+  - Issue 2 (LOW, security review round 1): the patch can change the worktree's copies of protected files (scripts/guards.sh, .github/**, .claude/settings.json, .claude/hooks/**, and the bash-guard files once HK1 protects them), and those copies can then be pushed. The backstops are the CI check "Block changes to the checks" and the human's merge.
+  - Issue 3 (LOW): the proposed hook entry has no "timeout", and a hook timeout does not block (fail open). The proposed settings are deliberately left unchanged. This is a fact for T-121 to check (hook timeout default and behaviour).
+  - The .git check is text plus one lstat at decision time. A real .git file whose contents point elsewhere, or a race between the check and git running, is not covered.
+  - All round-1 Known limits stand.
+- Follow-ups (for BACKLOG):
+  - The same `.git` fallback exists today for every G2-allowed `-C` command (add, commit, checkout --, status and the rest). A folder under <P> that is not a worktree makes git walk up to the workspace repo at C:/Projects/my_ai_agent_company. This was already there before T-136 and is out of scope here. A follow-up brief could apply the same `.git` regular-file check in G2.
+- Agent decision: the .git check is testable through an injected stat function. decide takes an optional third parameter, which defaults to the real node:fs lstatSync, and the test passes fakes. I chose this over temp folders under the OS temp dir because the test then touches no disk, needs no cleanup step, cannot leave scratch files behind, and can model an fs error, which temp folders cannot do reliably.
+- Round-1 owner choices stand (handoff saved as evidence, not in the brief; `<P-regex>` in negative.txt).

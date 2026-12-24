@@ -167,3 +167,142 @@ test('hook-input', (t) => {
   }
   assert.deepEqual(failed, []);
 });
+
+test('exact-form', (t) => {
+  const W = 'C:/Projects/my_ai_agent_company/product-a';
+  const FILE = { isFile: () => true, size: 80 };
+  const DIR = { isFile: () => false, size: 0 };
+  const BIG = { isFile: () => true, size: 600 };
+  const T1 = `${P}/T-1/.git`;
+  const T1_TEXT = `gitdir: ${W}/.git/worktrees/T-1`;
+  const anyFile = () => FILE;
+  const echo = (file) => `gitdir: ${W}/.git/worktrees/` + file.slice(P.length + 1, -5) + '\n';
+  const onlyT1 = (file) => (file === T1 ? FILE : undefined);
+  const missing = () => undefined;
+  const folder = (file) => (file === T1 ? DIR : undefined);
+  const big = (file) => (file === T1 ? BIG : undefined);
+  const text = (value) => () => value;
+  const broken = () => {
+    throw new Error('EPERM');
+  };
+  const rows = [
+    ['X01', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`],
+    ['X02', 'deny', `git -C ${P}/T-1\${IFS}--work-tree=$PWD apply agent-team/evidence/x.diff`],
+    ['X03', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff\t--unsafe-paths`],
+    ['X04', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff>out`],
+    ['X05', 'deny', `git -C ${P}/T-1\${IFS}--work-tree=$PWD checkout -- src`],
+    ['X06', 'deny', `git -C ${P}/T-1\t--work-tree=. add -A`],
+    ['X07', 'deny', `git -C ${P}/../../product-a add x`],
+    ['X08', 'pass', `git -C ${P}/T-1 merge refs/remotes/origin/master`],
+    ['X09', 'pass', `git -C ${P}/T-094-r1 apply agent-team/evidence/T-094/neg-1.diff`],
+    ['X10', 'pass', `git -C ${P}/T-089-review-1 apply agent-team/evidence/T-089/scratch/n1.diff`],
+    ['X11', 'pass', `git -C ${P}/bookkeeping apply agent-team/evidence/none.diff`],
+    ['X12', 'pass', `git -C ${P}/T-106 merge refs/remotes/origin/master`],
+    ['X13', 'pass', `git -C ${P}/T-068 merge refs/remotes/origin/master`],
+    ['X14', 'deny', `git -C ${P}/../../product-a apply agent-team/evidence/x.diff`],
+    ['X15', 'deny', `git -C ${P}/T-094/../../../product-a apply agent-team/evidence/x.diff`],
+    ['X16', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/../../x.diff`],
+    ['X17', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/x.diff --unsafe-paths`],
+    ['X18', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/x.diff --directory=../../product-a`],
+    ['X19', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/x.diff D:/outside/y.diff`],
+    ['X20', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/x.diff -- y.diff`],
+    ['X21', 'deny', `git -C ${P}/T-094 --work-tree=${W} apply agent-team/evidence/x.diff`],
+    ['X22', 'deny', `git -C ${P}/T-094 --git-dir=${W}/.git apply agent-team/evidence/x.diff`],
+    ['X23', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/x.diff$IFS--unsafe-paths`],
+    ['X24', 'deny', `git -C ${P}/T-094/src apply agent-team/evidence/x.diff`],
+    ['X25', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/x.diff --index`],
+    ['X26', 'deny', `git -C ${P}/T-094 apply agent-team/evidence/x.diff --cached`],
+    ['X27', 'deny', `git -C ${P}/T-094 status --short && git -C ${P}/T-094 apply agent-team/evidence/x.diff --unsafe-paths`],
+    ['X28', 'deny', `git -C ${P}/T-094 apply -- agent-team/evidence/x.diff`],
+    ['X29', 'deny', `git -C ${P}/T-094 apply D:/outside/x.diff`],
+    ['X30', 'deny', `git -C ${P}/T-094 apply ../x.diff`],
+    ['X31', 'deny', `git -C ${W} apply agent-team/evidence/x.diff`],
+    ['X32', 'deny', `git -C ${P}/T-094 apply --unsafe-paths agent-team/evidence/x.diff`],
+    ['X33', 'deny', `git -C ${P}/T-094 apply 'agent-team/evidence/x.diff'`],
+    ['X34', 'pass', 'git apply agent-team/evidence/x.diff'],
+    ['X35', 'deny', `git -C ${P}/T-094 apply --check agent-team/evidence/x.diff`],
+    ['X36', 'deny', `git -C ${P}/T-094 am agent-team/evidence/x.patch`],
+    ['X37', 'deny', `git -C ${P}/$WT apply agent-team/evidence/x.diff`],
+    ['X38', 'deny', `git -C ${P}/T-1 apply\tagent-team/evidence/x.diff`],
+    ['X39', 'deny', `git -C ${P}/T-1\tapply agent-team/evidence/x.diff`],
+    ['X40', 'deny', `git -C ${P}/T-1\\src apply agent-team/evidence/x.diff`],
+    ['X41', 'deny', `git -C ${P}/T-1\\\\src apply agent-team/evidence/x.diff`],
+    ['X42', 'deny', `git -C '${P}/T-1\\src' apply agent-team/evidence/x.diff`],
+    ['X43', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff>${W}/.claude/settings.json`],
+    ['X44', 'deny', `git -C ${P}/T-1 apply <agent-team/evidence/x.diff`],
+    ['X45', 'deny', `git -C ${P}/ apply agent-team/evidence/x.diff`],
+    ['X46', 'deny', `git -C ${P}/. apply agent-team/evidence/x.diff`],
+    ['X47', 'deny', `git -C ${P}/.. apply agent-team/evidence/x.diff`],
+    ['X48', 'deny', `git -C "${P}/.. " apply agent-team/evidence/x.diff`],
+    ['X49', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/..`],
+    ['X50', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/T-1/..`],
+    ['X51', 'deny', `git -C ${P}/T-094 --bare apply agent-team/evidence/x.diff`],
+    ['X52', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/*.diff`],
+    ['X53', 'deny', `git -C ${P}/T-1 apply 'agent-team/evidence/x.diff::$DATA'`],
+    ['X54', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff\n`],
+    ['X55', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff\ngit -C ${P}/T-1 apply agent-team/evidence/y.diff`],
+    ['X56', 'deny', `git -C ${P}/T-1 APPLY agent-team/evidence/x.diff`],
+    ['X57', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.patch`],
+    ['X58', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff `],
+    ['X59', 'deny', ` git -C ${P}/T-1 apply agent-team/evidence/x.diff`],
+    ['X60', 'deny', 'git -C c:/projects/my_ai_agent_company/.worktrees/product-a/T-1 apply agent-team/evidence/x.diff'],
+    ['X61', 'deny', `git -C ${P}/T-106 --work-tree=${W} merge refs/remotes/origin/master`],
+    ['X62', 'deny', `git -C ${P}/T-106 --git-dir=${W}/.git merge refs/remotes/origin/master`],
+    ['X63', 'deny', `git -C ${P}/T-106 commit -m x merge refs/remotes/origin/master`],
+    ['X64', 'deny', `git -C ${P}/T-106\\..\\..\\..\\product-a merge refs/remotes/origin/master`],
+    ['X65', 'deny', `git -C ${P}/T-$X merge refs/remotes/origin/master`],
+    ['X66', 'deny', `git -C ${P}/T-$(pwd) merge refs/remotes/origin/master`],
+    ['X67', 'deny', `git -C ${P}/T-${TICK}pwd${TICK} merge refs/remotes/origin/master`],
+    ['X68', 'deny', `git -C ${P}/T-106/sub merge refs/remotes/origin/master`],
+    ['X69', 'deny', `git -C ${P}/T-106 status --short && git -C ${P}/T-106 --work-tree=${W} merge refs/remotes/origin/master`],
+    ['X70', 'deny', `git -C ${W} merge refs/remotes/origin/master`],
+    ['X71', 'deny', `git -C ${P}/bookkeeping merge refs/remotes/origin/master`],
+    ['X72', 'deny', `git -C ${P}/T-106 merge origin/master`],
+    ['X73', 'deny', `git -C ${P}/T-106 merge master`],
+    ['X74', 'deny', `git -C ${P}/T-106 merge --no-ff refs/remotes/origin/master`],
+    ['X75', 'deny', `git -C ${P}/T-106 merge --abort`],
+    ['X76', 'deny', `git -C ${P}/T-106/../bookkeeping merge refs/remotes/origin/master`],
+    ['X77', 'deny', 'git merge refs/remotes/origin/master'],
+    ['X78', 'deny', `git -C ${P}/T-106 -c core.editor=x merge refs/remotes/origin/master`],
+    ['X79', 'deny', `git -C ${P}/T-106 merge refs/remotes/origin/master refs/remotes/origin/task/T-999-x`],
+    ['X80', 'deny', `git -C ${P}/T-106 merge refs/remotes/origin/task/T-999-x`],
+    ['X81', 'deny', `git -C ${P}/T-106 merge refs/heads/master`],
+    ['X82', 'deny', `git -C ${P}/t-106 merge refs/remotes/origin/master`],
+    ['X83', 'deny', `git -C ${Pb}\\T-106 merge refs/remotes/origin/master`],
+    ['X84', 'deny', `git -C "${P}/T-106" merge refs/remotes/origin/master`],
+    ['X85', 'deny', `git -C ${P}/T-106 merge refs/remotes/origin/master~3`],
+    ['X86', 'deny', `git -C ${P}/T-106 merge refs/remotes/origin/main`],
+    ['X87', 'deny', `git -C ${P}/T-106-review-1 merge refs/remotes/origin/master`],
+    ['X88', 'deny', `git -C ${P}/T- merge refs/remotes/origin/master`],
+    ['X89', 'deny', `git -C ${P}/T-106 merge\trefs/remotes/origin/master`],
+    ['X90', 'deny', `git -C ${P}/T-106 merge refs/remotes/origin/master\n`],
+    ['Y01', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, missing],
+    ['Y02', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, missing],
+    ['Y03', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, folder],
+    ['Y04', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, folder],
+    ['Y05', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1],
+    ['Y06', 'pass', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1],
+    ['Y07', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, broken],
+    ['Y08', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, broken],
+    ['Y09', 'deny', `git -C ${P}/T-9999 merge refs/remotes/origin/master`, onlyT1],
+    ['Y10', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text('gitdir: C:/Projects/my_ai_agent_company/.git\n')],
+    ['Y11', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(`gitdir: ${W}/.git\n`)],
+    ['Y12', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text(`gitdir: ${W}/.git/worktrees/T-2\n`)],
+    ['Y13', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(T1_TEXT + ' extra\n')],
+    ['Y14', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text('')],
+    ['Y15', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text(T1_TEXT + '\n')],
+    ['Y16', 'pass', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(T1_TEXT + '\r\n')],
+    ['Y17', 'pass', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, text(T1_TEXT.toUpperCase() + '\n')],
+    ['Y18', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, big, text(T1_TEXT + '\n')],
+    ['Y19', 'deny', `git -C ${P}/T-1 apply agent-team/evidence/x.diff`, onlyT1, broken],
+    ['Y20', 'deny', `git -C ${P}/T-1 merge refs/remotes/origin/master`, onlyT1, text(T1_TEXT + '\n\n')]
+  ];
+  const failed = [];
+  for (const [id, expected, command, stat = anyFile, read = echo] of rows) {
+    const reason = decide(command, MAIN, stat, read);
+    const result = reason === null ? 'pass' : 'deny';
+    t.diagnostic(id + ' ' + result + ' ' + (reason === null ? '-' : reason));
+    if (result !== expected) failed.push(id);
+  }
+  assert.deepEqual(failed, []);
+});
