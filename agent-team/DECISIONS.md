@@ -558,3 +558,10 @@ Decided by human in session, 2026-12-24: "T-092: yes to both brief changes, set 
 Context: T-092 gets the checkout-index byte-copy command for Done-when 3 and a one-line Edit insert for Done-when 4b; Status BLOCKED to READY. Not a merge or push approval.
 Decided by human in session, 2026-12-24: "T-122 take recommended option a."
 Context: T-122 dropped and not built (Status DONE (dropped)); T-083 stays as written; its BACKLOG line moved to BACKLOG_ARCHIVE.md as CLOSED. Not a merge or push approval.
+Merged by the human, 2026-12-24: bookkeeping/2026-12-24 (PR #156) at ae6863d
+Merged by the human, 2026-12-24: task/T-114-smoke-catch-message (PR #157) at f13314d
+Merged by the human, 2026-12-24: task/T-117-template-before-outputs (PR #158) at 9bb34d8
+Merged by the human, 2026-12-24: task/T-123-checklist-hb4-note (PR #159) at 1bbac1c
+Merged by the human, 2026-12-24: task/T-133-handoff-decision-lines (PR #160) at 1a39040
+Decided by human in session, 2026-12-24: "yes, close the stale backlog lines. run one night shift for T-092, T-120, and T-135."
+Context: T-114, T-117, T-123 and T-133 set to DONE; 15 stale BACKLOG lines moved to BACKLOG_ARCHIVE.md as CLOSED (their tasks merged or their fix already in run-task.md, night-shift.md or .claude/settings.json); the route A DONE-rule line kept open with an update. Night shift run for T-092, T-120 and T-135 (all READY). Not a merge or push approval.
