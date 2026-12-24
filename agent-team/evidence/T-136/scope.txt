@@ -1,0 +1,48 @@
+Copied from tool output, 2026-12-23, retaken in fix round 2 as the last evidence step, in <wt> at commit 36087f4 (head after every code, test and evidence commit of fix round 2). It cannot include the commit that adds this file (the last commit on the branch, which changes only agent-team/evidence/T-136/scope.txt). BASE = 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d. The round-1 version of this file was taken at 0806fcb and is replaced.
+
+git -C <wt> diff --stat <BASE>:
+ agent-team/evidence/T-136/after/after-config.log   | 1041 ++++++++++++++++++
+ agent-team/evidence/T-136/after/config.json        |   11 +
+ agent-team/evidence/T-136/before-test.txt          |  377 +++++++
+ agent-team/evidence/T-136/before/before-config.log |  950 ++++++++++++++++
+ agent-team/evidence/T-136/before/config.json       |   11 +
+ agent-team/evidence/T-136/feature-map-line.txt     |    1 +
+ agent-team/evidence/T-136/fix1/before-test.txt     |   48 +
+ agent-team/evidence/T-136/fix1/config.json         |   11 +
+ agent-team/evidence/T-136/fix1/fix1-config.log     | 1050 ++++++++++++++++++
+ agent-team/evidence/T-136/fix1/handoff.md          |   27 +
+ agent-team/evidence/T-136/fix1/negative.txt        |   54 +
+ agent-team/evidence/T-136/fix1/test-run.txt        |  120 ++
+ agent-team/evidence/T-136/fix2/before-test.txt     |   61 +
+ agent-team/evidence/T-136/fix2/config.json         |   11 +
+ agent-team/evidence/T-136/fix2/fix2-config.log     | 1061 ++++++++++++++++++
+ agent-team/evidence/T-136/fix2/gitfile-format.txt  |   13 +
+ agent-team/evidence/T-136/fix2/handoff.md          |   48 +
+ agent-team/evidence/T-136/fix2/negative.txt        |  101 ++
+ agent-team/evidence/T-136/fix2/test-run.txt        |  132 +++
+ agent-team/evidence/T-136/handoff.md               |   15 +
+ agent-team/evidence/T-136/negative.txt             | 1162 ++++++++++++++++++++
+ agent-team/evidence/T-136/precheck.txt             |   21 +
+ .../evidence/T-136/proposed-.claude/settings.json  |   68 ++
+ agent-team/evidence/T-136/proposed.diff            |   24 +
+ agent-team/evidence/T-136/report.txt               |   22 +
+ agent-team/evidence/T-136/scope.txt                |   29 +
+ agent-team/evidence/T-136/self-check.txt           |   21 +
+ agent-team/evidence/T-136/settings-check.test.js   |   52 +
+ agent-team/evidence/T-136/settings-check.txt       |   16 +
+ agent-team/evidence/T-136/test-run.txt             |  339 ++++++
+ scripts/bash-guard-lib.mjs                         |   27 +-
+ tests/bash-guard.test.js                           |  139 +++
+ 32 files changed, 7062 insertions(+), 1 deletion(-)
+Reading: only scripts/bash-guard-lib.mjs, tests/bash-guard.test.js and files under agent-team/evidence/T-136/ (agent-team/tasks/T-136.md is not changed on this branch). The scope.txt line above is the round-1 version (29 lines) as committed at 36087f4.
+
+git -C <wt> diff --numstat <BASE> -- scripts/ tests/ (taken at 36087f4; no code commit came after it):
+26	1	scripts/bash-guard-lib.mjs
+139	0	tests/bash-guard.test.js
+settings-check.test.js line from the stat above: 52 insertions.
+Total: 26 + 1 + 139 + 52 = 218 changed lines, under 400.
+
+git -C <wt> diff --stat <BASE> -- .claude/ .github/ scripts/bash-guard.mjs AGENTS.md package.json:
+(no output)
+
+Note: report.txt and self-check.txt are round-1 records (N, N + 1, the round-1 greps) and were not retaken; the fix-round verify logs (fix1/fix1-config.log, fix2/fix2-config.log) and handoffs carry the later counts.

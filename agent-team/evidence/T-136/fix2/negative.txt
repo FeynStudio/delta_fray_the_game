@@ -1,0 +1,101 @@
+Copied from tool output (excerpts), 2026-12-23. Negative controls of fix round 2, all run with the fix2 code commit 9a39536 in place.
+Command run for every control: node --test <wt>/tests/bash-guard.test.js (exactly this, no other flag; all five tests ran each time, as the outputs show).
+Procedure for each: one uncommitted Edit-tool edit of scripts/bash-guard-lib.mjs, the command above, then the undo git -C <wt> checkout -- scripts/bash-guard-lib.mjs, then git -C <wt> status --short, which printed nothing after every undo (no changed tracked file, no untracked file).
+Excerpt rule: for each run, the four passing tests' lines (t077-table, bypass, controls, hook-input) and every 'exact-form' row not named in the failed list were identical to fix2/test-run.txt and are left out; the ✔/✖ lines, the summary and the failure block are as printed. In the regex lines, the escaped <P> text (C, colon, then \/Projects\/my_ai_agent_company\/\.worktrees\/product-a) is written as <P-regex>. Worktree path replaced by <wt> (the failing-test line printed it in relative form, ..\T-136\tests\..., because the session's folder was the bookkeeping worktree).
+
+=== 1. neg-anchor (G12 final $ removed) ===
+before: const G12 = /^git -C <P-regex>\/([A-Za-z0-9][A-Za-z0-9_-]*) apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff$/;
+after:  const G12 = /^git -C <P-regex>\/([A-Za-z0-9][A-Za-z0-9_-]*) apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff/;
+✔ t077-table (8.5425ms)
+✔ bypass (2.7212ms)
+✔ controls (0.4879ms)
+✔ hook-input (0.4445ms)
+✖ exact-form (4.1816ms)
+ℹ X03 pass -
+ℹ X04 pass -
+ℹ X17 pass -
+ℹ X18 pass -
+ℹ X19 pass -
+ℹ X20 pass -
+ℹ X23 pass -
+ℹ X25 pass -
+ℹ X26 pass -
+ℹ X43 pass -
+ℹ X54 pass -
+ℹ X55 pass -
+ℹ X58 pass -
+ℹ tests 5 / pass 4 / fail 1 (printed as separate ℹ lines)
+failed ids: 'X03', 'X04', 'X17', 'X18', 'X19', 'X20', 'X23', 'X25', 'X26', 'X43', 'X54', 'X55', 'X58'
+Result: only 'exact-form' fails; includes X03 and X17 (the review said X17 no longer failed under the fix1 fake; it fails again now).
+
+=== 2. neg-folder (G12 folder part replaced by [^ ]+) ===
+before: ...product-a\/([A-Za-z0-9][A-Za-z0-9_-]*) apply...
+after:  ...product-a\/([^ ]+) apply...
+✔ t077-table (8.0051ms)
+✔ bypass (2.8837ms)
+✔ controls (0.5434ms)
+✔ hook-input (0.4667ms)
+✖ exact-form (3.9808ms)
+ℹ X02 pass -
+ℹ X14 pass -
+ℹ X15 pass -
+ℹ X24 pass -
+ℹ X37 pass -
+ℹ X40 pass -
+ℹ X41 pass -
+ℹ X46 pass -
+ℹ X47 pass -
+ℹ tests 5 / pass 4 / fail 1
+failed ids: 'X02', 'X14', 'X15', 'X24', 'X37', 'X40', 'X41', 'X46', 'X47'
+Result: only 'exact-form' fails; includes X14 and X24 (under the fix1 fake no row failed).
+
+=== 3. neg-merge-name (G13 T-[0-9]+ replaced by T-[^ ]+) ===
+before: ...product-a\/(T-[0-9]+) merge...
+after:  ...product-a\/(T-[^ ]+) merge...
+✔ t077-table (8.1638ms)
+✔ bypass (2.69ms)
+✔ controls (0.4729ms)
+✔ hook-input (0.4396ms)
+✖ exact-form (3.9518ms)
+ℹ X64 pass -
+ℹ X65 pass -
+ℹ X66 pass -
+ℹ X67 pass -
+ℹ X68 pass -
+ℹ X76 pass -
+ℹ X87 pass -
+ℹ tests 5 / pass 4 / fail 1
+failed ids: 'X64', 'X65', 'X66', 'X67', 'X68', 'X76', 'X87'
+Result: only 'exact-form' fails; includes X65 and X87 (under the fix1 fake no row failed).
+
+=== 4. neg-git-check (regular-file check dropped) ===
+before: if (info === undefined || info === null || info.isFile() !== true || !(info.size <= MAX_GIT_FILE)) return false;
+after:  if (info === undefined || info === null || !(info.size <= MAX_GIT_FILE)) return false;
+✔ t077-table (8.0164ms)
+✔ bypass (2.6757ms)
+✔ controls (0.4634ms)
+✔ hook-input (0.4661ms)
+✖ exact-form (4.2856ms)
+ℹ Y03 pass -
+ℹ Y04 pass -
+ℹ tests 5 / pass 4 / fail 1
+failed ids: 'Y03', 'Y04'
+Result: only 'exact-form' fails, on the .git-folder rows (ii), apply and merge. (The no-.git rows Y01 and Y02 still deny, because the stat result is undefined; that part of the check is the missing-path test, not the regular-file test.)
+
+=== 5. neg-gitdir (content check dropped) ===
+before: return text.replace(/\r?\n$/, '').toLowerCase() === GITDIR + match[1].toLowerCase();
+after:  return true;
+✔ t077-table (8.2669ms)
+✔ bypass (2.8658ms)
+✔ controls (0.4804ms)
+✔ hook-input (0.4429ms)
+✖ exact-form (4.3247ms)
+ℹ Y10 pass -
+ℹ Y11 pass -
+ℹ Y12 pass -
+ℹ Y13 pass -
+ℹ Y14 pass -
+ℹ Y20 pass -
+ℹ tests 5 / pass 4 / fail 1
+failed ids: 'Y10', 'Y11', 'Y12', 'Y13', 'Y14', 'Y20'
+Result: only 'exact-form' fails, on the wrong-content rows (workspace .git, product-a/.git, other worktree, extra text, empty, two trailing LFs). Y18 (oversize) and Y19 (read throws) still deny, because the size cap and the catch are separate checks.

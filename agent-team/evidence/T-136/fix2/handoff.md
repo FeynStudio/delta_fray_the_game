@@ -1,0 +1,48 @@
+## Handoff (owner, round 3 = fix round 2, 2026-12-23)
+Decided by human in session, 2026-12-23: "yes, start the third T-136 fix round"
+(answering: "Should I start a third T-136 fix round that fixes the test fake, re-runs all four negative controls, and adds the `.git` contents check, then reviews it again?")
+
+- Status: DONE
+- What changed:
+  - scripts/bash-guard-lib.mjs: G12 and G13 now also check the content of `<P>/<folder>/.git`.
+    - The file must be a regular file of at most 512 bytes, checked with lstat, so a link does not count.
+    - After one trailing LF or CRLF is trimmed, the content must equal `gitdir: <main>/.git/worktrees/<folder>`, compared case-insensitively, where <main> is the product-a main checkout written out in full.
+    - decide(command, cwd, stat = realStat, read = realRead) takes two optional arguments: lstatSync (with throwIfNoEntry false) and readFileSync(utf8) from node:fs.
+    - A missing path, a non-file, an oversize file, a non-string result, any other content, or any throw falls through to the old rules, which block.
+    - Diff against BASE: 26 added, 1 removed.
+  - tests/bash-guard.test.js: 'exact-form' fakes changed (review item 1). Diff against BASE: 139 added.
+    - X01 to X90 now run with a stat that always reports an 80-byte regular file, and a reader that echoes the right gitdir line for whatever folder text the pattern captured. So the X rows test G12 and G13 alone.
+    - Y01 to Y09 keep their meaning.
+    - New Y10 to Y20:
+      - deny: .git points at the workspace .git (Y10), at product-a/.git (Y11), at another worktree (Y12), holds extra text (Y13), is empty (Y14), is 600 bytes (Y18), the read throws (Y19), or has two trailing LFs (Y20).
+      - pass: the correct line with LF (Y15), with CRLF (Y16), and in upper case (Y17).
+    - ROWS_SHA256, the other four tests and all older rows are unchanged.
+  - agent-team/evidence/T-136/feature-map-line.txt (review item 3): describes the content check and the disk read. It no longer says "judges text only", and it adds the Known limits about the gitdir target and the race between the check and git running.
+  - agent-team/evidence/T-136/fix1/negative.txt, fix1/before-test.txt, fix1/test-run.txt (review item 4): each gets a correction line. `--test-name-pattern=exact-form` came after the file path, so node passed it to the test file and all five tests ran. The command was recorded as typed, but the claim that only 'exact-form' ran was wrong. All fix2 runs use plain `node --test <wt>/tests/bash-guard.test.js`, and their records say so.
+  - agent-team/evidence/T-136/fix2/: gitfile-format.txt, before-test.txt, test-run.txt, negative.txt, fix2-config.log, config.json, handoff.md.
+  - agent-team/evidence/T-136/scope.txt (review item 2): retaken as the last evidence step, in the last commit.
+- Evidence:
+  - Real .git format (fix2/gitfile-format.txt): Read of <wt>/.git and of the bookkeeping worktree's .git. Both are one line, `gitdir: <main>/.git/worktrees/<name>`, with forward slashes, the name equal to the folder, and one LF with no CR. This matches the check asked for, so no stop.
+  - Reproduce first, on df58f89 (new rows, fix1 code): 'exact-form' fails on Y10, Y11, Y12, Y13, Y14, Y18, Y19 and Y20. All X rows and Y01 to Y09, Y15 to Y17 are as expected (fix2/before-test.txt).
+  - After, on code commit 9a39536 (the latest commit touching a file outside agent-team/): 5 pass, 0 fail. ROWS_SHA256 0bf5509c...535a is unchanged, and X01 to X90 have the same results and reasons as in round 1 (fix2/test-run.txt).
+  - Negative controls, all on 9a39536, each run as `node --test <wt>/tests/bash-guard.test.js`. Each fails only 'exact-form', and `status --short` was clean after every undo (fix2/negative.txt):
+    - neg-anchor fails X03, X04, X17, X18, X19, X20, X23, X25, X26, X43, X54, X55 and X58.
+    - neg-folder fails X02, X14, X15, X24, X37, X40, X41, X46 and X47.
+    - neg-merge-name fails X64, X65, X66, X67, X68, X76 and X87.
+    - neg-git-check fails Y03 and Y04.
+    - neg-gitdir fails Y10, Y11, Y12, Y13, Y14 and Y20.
+  - verify.sh T-136 --feature config --label fix2: log header commit cac8ba8, `dirty: no`, `RESULT: PASS`, 694 unit tests (689 pass, 5 skipped), i.e. N + 1 with N = 693 (fix2/fix2-config.log). guards.sh exits 0.
+  - Size: scripts/ and tests/ are 26 + 1 + 139 = 166 changed lines against BASE, plus 52 for settings-check.test.js, so 218, under 400 (scope.txt).
+- Not verified:
+  - The real defaults (lstatSync and readFileSync on an actual worktree) were never run through decide. No listed command can do that without `node -e` or a plain `node <path>`. Only the .git file contents were read, with the Read tool. The tests use fakes.
+  - Nothing is live until the human applies the proposed settings. The two allow entries must never be applied without the hook entry.
+  - No `git apply` or `git merge` was run.
+  - settings-check.test.js and the proposed settings are unchanged and were not rerun in this round.
+- Known limits (all earlier ones stand, plus):
+  - The hook reads only the .git file. A .git file with the right line whose gitdir target under <main>/.git/worktrees/ has been changed or replaced is not covered. Neither is a change between the check and git running.
+  - A worktree whose git name differs from its folder name (git adds a number when names collide) is refused and blocks, which is fail-closed.
+  - Issue 2 (LOW) and Issue 3 (LOW) from security review round 1 stand as recorded in the fix1 handoff.
+- Follow-ups: the same `.git` fallback to the workspace repo still exists for the other G2-allowed `-C` commands. It predates T-136 and is out of scope here; a follow-up brief could reuse this gitdir check in G2.
+- Agent decision: the .git content check is testable through two injected functions, stat and read, as decide's optional third and fourth arguments. They default to node:fs lstatSync and readFileSync. I chose two functions over one combined reader so that the regular-file check and the content check can each be broken alone in the negative controls (neg-git-check and neg-gitdir). Adding read as a separate fourth argument also kept the fix1 code callable with the new test rows, so the reproduce-first run fails only on the content rows.
+- Agent decision: the size cap is 512 bytes, checked both on the lstat size before reading and on the text length after reading. Real .git files are about 70 bytes.
+- Agent decision: the fix2 test-run and negative-control records are excerpts. Each record says which lines are left out and why: those lines are identical to fix2/test-run.txt. The ✔/✖ lines, the failed rows and the failure lists are as printed.
