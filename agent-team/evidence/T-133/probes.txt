@@ -1,0 +1,16 @@
+T-133 probes (C7), Windows only, Node's test runner, 2026-12-24.
+All probes run inside the committed test 'probes' in tests/handoff-decision-lines.test.js. It builds a throw-away tree with mkdtempSync under resolve(os.tmpdir()) (the C8 pattern, removed with rmSync in a finally block), writes the line "- Owner choices: probe" into each probe file, runs findings(base, []) (checkedFiles plus flaggedLines) on it and asserts the exact list of reported files. Nothing is made in the repo.
+
+Probe 1, case variant of the folder: agent-team/evidence/t-133/handoff.md (lower-case t). Reported: no. C1 matches the folder name T- plus three or more digits in exact case, so a lower-case folder is not checked. Known limit.
+Probe 2, case variant of the file name: agent-team/evidence/T-903/HANDOFF.MD. Reported: yes, as agent-team/evidence/T-903/HANDOFF.MD:1 (the name is lower-cased before the handoff.md test).
+Probe 3, encoded separator in the name: agent-team/evidence/T-904/handoff%2Emd. Reported: no. The name, lower-cased, ends with handoff%2emd, not handoff.md; the file system keeps the %2E literally. Known limit (such a file is not a Markdown handoff to any tool, but its text is not checked).
+Probe 4a, folder link: agent-team/evidence/T-905 made as a junction to a folder outside/ in the fixture that holds handoff.md with the flagged line. Reported: no. The walk reads directory entries with withFileTypes and a junction is not a directory entry, so it is not followed (C1: links are not followed). Known limit.
+Probe 4b, file link: agent-team/evidence/T-906/handoff.md as a file symbolic link to outside/handoff.md. Not run on this machine: symlinkSync gave EPERM (this OS user may not make a file symlink); the test prints "file symlink probe not run: EPERM" and goes on. Where it can be made, the test asserts it is not reported (a link is not a file entry). Known limit: a file link named handoff.md is not read.
+
+Test output lines for this test (from agent-team/evidence/T-133/test-run.txt):
+✔ probes (5.2539ms)
+ℹ file symlink probe not run: EPERM
+ℹ reported: agent-team/evidence/T-903/HANDOFF.MD
+ℹ not reported: t-133 folder, handoff%2Emd, junction T-905
+
+Linux and macOS not run.
