@@ -1,0 +1,11 @@
+T-137 report
+BASE: c9bf773f589ac2fd5e73230a5fb3a6f75b3aca7e
+
+Before (Done-when 2): `cd <wt> && ./scripts/verify.sh T-137 --feature config --label before`
+Log: agent-team/evidence/T-137/before/before-config.log
+Header: commit: c9bf773  branch: task/T-137-checkout-index-rule  2026-12-24T20:20:29Z
+dirty: no
+PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output
+RESULT: PASS
+Unit-test totals (log lines 1064 to 1070): tests 706, suites 1, pass 701, fail 0, cancelled 0, skipped 5, todo 0.
+N = 706.
