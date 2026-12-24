@@ -1,0 +1,1 @@
+When the browser's or the server's close fails in the top-level finally, smoke.mjs prints `smoke: <browser|server> close failed (<code, else name, else unknown>)`, and the other close, the profile removal, the result file and the screenshots still follow, also when the close rejects with null or undefined (T-135).

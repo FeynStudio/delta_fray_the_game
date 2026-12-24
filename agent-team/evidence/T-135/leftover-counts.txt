@@ -8,3 +8,15 @@ counted 2026-12-24T15:31:58.126Z after waiting 15 s: galaxy-smoke-* folders in t
 
 after before-nc1 (15 s), baseline folder count plus exactly 1, chrome.exe and msedge.exe equal to the baseline (C6 baseline move). This line is the COMPARISON BASELINE for every later run:
 counted 2026-12-24T15:32:54.673Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc1 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:34:19.985Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc2 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:35:10.642Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc3 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:36:03.306Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-nc4 (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:36:54.321Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
