@@ -565,3 +565,5 @@ Merged by the human, 2026-12-24: task/T-123-checklist-hb4-note (PR #159) at 1bba
 Merged by the human, 2026-12-24: task/T-133-handoff-decision-lines (PR #160) at 1a39040
 Decided by human in session, 2026-12-24: "yes, close the stale backlog lines. run one night shift for T-092, T-120, and T-135."
 Context: T-114, T-117, T-123 and T-133 set to DONE; 15 stale BACKLOG lines moved to BACKLOG_ARCHIVE.md as CLOSED (their tasks merged or their fix already in run-task.md, night-shift.md or .claude/settings.json); the route A DONE-rule line kept open with an update. Night shift run for T-092, T-120 and T-135 (all READY). Not a merge or push approval.
+Decided by human in session, 2026-12-24: "T-092 copy done, set it ready"
+Context: the human made T-092's proposed verify.sh byte copy with checkout-index in their own terminal (the bash-guard hook refuses it for agents, G5); checked byte-identical by the main session. T-092 BLOCKED to READY; the owner resumes at the one-line Edit insert. Not a merge or push approval.
