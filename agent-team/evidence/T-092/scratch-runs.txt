@@ -1,6 +1,8 @@
-T-092 Done-when 4, scratch runs (partial: the run stopped BLOCKED at step b)
+T-092 Done-when 4, scratch runs (with the Done-when 5 probe runs between steps f and g)
 
-Scratch: <scratch>, made with `git worktree add --detach <scratch> 4a0d7f1` (BASE). Each run: `cd <scratch> && ./scripts/verify.sh T-092-scratch --feature config --label <label>`. Lines below are copied word for word from <scratch>/agent-team/evidence/T-092-scratch/<label>/<label>-config.log.
+Scratch: <scratch>, made with `git worktree add --detach <scratch> 4a0d7f1` (BASE). Each run: `cd <scratch> && ./scripts/verify.sh T-092-scratch --feature config --label <label>`. The commit, dirty and RESULT lines below are copied word for word from <scratch>/agent-team/evidence/T-092-scratch/<label>/<label>-config.log.
+
+The untracked folder agent-team/evidence/T-092-scratch/ holds the logs of earlier scratch runs, so it shows in every status from step b on. It is under agent-team/, so BASE line 23 ignores it. It was left as it was and went away with the scratch removal in step h.
 
 Step a
 Label: base-template
@@ -13,7 +15,118 @@ dirty: no
 RESULT: PASS
 Matches the brief (dirty: no on BASE's verify.sh, reproducing the BACKLOG report). Undone with `git -C <scratch> checkout -- agent-team/tasks/_TEMPLATE.md`.
 
-Step b (not finished)
-One Edit inserted the single added line into <scratch>/scripts/verify.sh directly after the `grep -qvE` DIRTY line (line 23). The check `git -C <scratch> diff --no-index scripts/verify.sh <wt>/agent-team/evidence/T-092/proposed/scripts/verify.sh` was refused by the bash-guard hook before it ran:
-bash-guard: --no-index with an absolute or .. path (G11)
-So the scratch commit, and steps c to h, were not run. The scratch worktree is left in place with that one uncommitted Edit to scripts/verify.sh and nothing else.
+Step b
+One Edit inserted the single added line into <scratch>/scripts/verify.sh directly after the `grep -qvE` DIRTY line (BASE line 23, so the new line is 24). Read back before the hash check, lines 23 and 24 of <scratch>/scripts/verify.sh:
+[ "$DIRTY" = no ] && grep -qvE '^(.. agent-team/|\?\? node_modules/$|\?\? \.gitignore$|$)' <<< "$STATUS" && DIRTY=yes
+[ "$DIRTY" = no ] && grep -qE '^.. agent-team/tasks/_TEMPLATE\.md$' <<< "$STATUS" && DIRTY=yes
+git -C <scratch> status --short before the hash check:
+ M scripts/verify.sh
+?? agent-team/evidence/T-092-scratch/
+`git -C <scratch> hash-object scripts/verify.sh` printed:
+3b713158b89109abcccf4feb502ea3201a3d64da
+`git -C <wt> hash-object agent-team/evidence/T-092/proposed/scripts/verify.sh` printed:
+3b713158b89109abcccf4feb502ea3201a3d64da
+Same hash, and it is the proposed blob 3b71315 committed in 62b6b2d. So the scratch verify.sh is byte for byte the proposed file (after the *.sh text eol=lf rule, which both paths match).
+Then `git -C <scratch> add scripts/verify.sh` and `git -C <scratch> commit -m "T-092 scratch proposed verify"` printed:
+[detached HEAD 1bdae1a] T-092 scratch proposed verify
+ 1 file changed, 1 insertion(+)
+git -C <scratch> status --short after the commit:
+?? agent-team/evidence/T-092-scratch/
+scripts/verify.sh no longer shows. The one line left is the untracked step a log folder (see the note at the top), not a tracked change.
+
+Step c
+Label: clean
+Probe: none.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-092-scratch/
+Log lines:
+commit: 1bdae1a  branch:   2026-12-24T19:55:29Z
+dirty: no
+RESULT: PASS
+Matches the brief.
+
+Step d
+Label: template-edit
+Probe: the same one-word change as step a ("[Short title]" to "[Brief title]" on line 1 of agent-team/tasks/_TEMPLATE.md), unstaged.
+git -C <scratch> status --short just before the run:
+ M agent-team/tasks/_TEMPLATE.md
+?? agent-team/evidence/T-092-scratch/
+Log lines:
+commit: 1bdae1a  branch:   2026-12-24T19:56:02Z
+dirty: yes
+RESULT: PASS
+Matches the brief. Undone with `git -C <scratch> checkout -- agent-team/tasks/_TEMPLATE.md`.
+
+Step e
+Label: backlog-edit
+Probe: one line "- T-092 scratch probe line." added at the end of agent-team/BACKLOG.md with one Edit.
+git -C <scratch> status --short just before the run:
+ M agent-team/BACKLOG.md
+?? agent-team/evidence/T-092-scratch/
+Log lines:
+commit: 1bdae1a  branch:   2026-12-24T19:56:42Z
+dirty: no
+RESULT: PASS
+Matches the brief. Undone with `git -C <scratch> checkout -- agent-team/BACKLOG.md`.
+
+Step f
+Label: near-miss
+Probe: two new untracked files written with Write, agent-team/tasks/_TEMPLATE.md.bak and agent-team/tasks/_TEMPLATExmd, each holding one line. Left in place.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-092-scratch/
+?? agent-team/tasks/_TEMPLATE.md.bak
+?? agent-team/tasks/_TEMPLATExmd
+Log lines:
+commit: 1bdae1a  branch:   2026-12-24T19:57:16Z
+dirty: no
+RESULT: PASS
+Matches the brief.
+
+Done-when 5 probe run 1
+Label: probe-encoded
+Probe: two new untracked files written with Write, agent-team/tasks%2F_TEMPLATE.md and agent-team/tasks%5C_TEMPLATE.md (each a file in agent-team/, named with an encoded separator), one line each. Left in place. Details in probes.txt.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-092-scratch/
+?? agent-team/tasks%2F_TEMPLATE.md
+?? agent-team/tasks%5C_TEMPLATE.md
+?? agent-team/tasks/_TEMPLATE.md.bak
+?? agent-team/tasks/_TEMPLATExmd
+Log lines:
+commit: 1bdae1a  branch:   2026-12-24T19:58:04Z
+dirty: no
+RESULT: PASS
+
+Done-when 5 probe run 2
+Label: probe-shortname
+Probe: one new untracked file written with Write, agent-team/tasks/_TEMPL~9.MD (an 8.3-shaped name that is not the template's own short name), one line. Left in place. Details in probes.txt.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-092-scratch/
+?? agent-team/tasks%2F_TEMPLATE.md
+?? agent-team/tasks%5C_TEMPLATE.md
+?? agent-team/tasks/_TEMPLATE.md.bak
+?? agent-team/tasks/_TEMPLATExmd
+?? agent-team/tasks/_TEMPL~9.MD
+Log lines:
+commit: 1bdae1a  branch:   2026-12-24T19:58:36Z
+dirty: no
+RESULT: PASS
+
+Step g
+Label: template-staged
+Probe: the same one-word change as step a, then `git -C <scratch> add agent-team/tasks/_TEMPLATE.md`. Left in place.
+git -C <scratch> status --short just before the run:
+M  agent-team/tasks/_TEMPLATE.md
+?? agent-team/evidence/T-092-scratch/
+?? agent-team/tasks%2F_TEMPLATE.md
+?? agent-team/tasks%5C_TEMPLATE.md
+?? agent-team/tasks/_TEMPLATE.md.bak
+?? agent-team/tasks/_TEMPLATExmd
+?? agent-team/tasks/_TEMPL~9.MD
+Log lines:
+commit: 1bdae1a  branch:   2026-12-24T19:59:09Z
+dirty: yes
+RESULT: PASS
+Matches the brief.
+
+Step h
+`git worktree remove --force <scratch>` (run with the full path, no -C and no cd, as the coordinator's instruction for this resumed run says) printed nothing. `git worktree list` afterwards listed the product's main checkout, the bookkeeping worktree, <wt> (task/T-092-dirty-template) and other task worktrees, and no T-092-scratch entry. The scratch commit 1bdae1a was on no branch and was never pushed.
