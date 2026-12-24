@@ -1,0 +1,18 @@
+T-111 self-check (Done-when 8 and 9), 2026-12-24 UTC.
+
+1. guards.sh with all T-111 evidence in the tree (precheck.txt, history.txt, conclusion.txt and the before and watch-01..10 logs):
+command: cd <wt> && ./scripts/guards.sh
+First run: exit 1, output copied unchanged:
+GUARD FAIL [no-workspace-paths]: Replace the absolute path with a placeholder such as <wt> or <workspace>; never commit a machine path in agent-team/evidence/ .txt files
+agent-team/evidence/T-111/conclusion.txt:101: drive-path workspace path
+Cause: conclusion.txt line 101 named the workspace drive path as a Grep search word. Fixed with Edit (the word replaced by "the workspace drive path").
+Second run: no output, exit 0.
+
+2. Grep tool on every file under agent-team/evidence/T-111/ for the four words of the brief (Users, AppData, Temp, and the workspace drive path, written here without the drive letter so this file does not trip the guard):
+- AppData: no hit.
+- Temp (case-sensitive): no hit.
+- workspace drive path: no hit.
+- Users: 66 hits, 6 in each of the 11 verify.sh logs (before and watch-01..10), at lines 701, 702, 703, 720, 721 and 724 of each log. Every hit is the fixed name of a passing test in the home-paths tests, for example "721:✔ findHomePaths does not flag \Users\ with no drive letter" and "724:✔ findHomePaths does not flag the word Users alone". Allowed: test names, no user name and no path; verify.sh output is saved unchanged (Done-when 9).
+- Drive-letter paths of any kind (pattern [A-Za-z]:\\[A-Za-z]): no hit.
+
+3. Done-when 9: no saved T-111 line holds an absolute machine or worktree path, a user name, a home-directory path, a temp-dir path or a process id. No T-111 log holds a stack trace, so no log was edited. Commands in the evidence name the worktree as <wt>.

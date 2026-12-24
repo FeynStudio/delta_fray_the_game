@@ -1,0 +1,22 @@
+Copied from tool output (git rev-parse, git status and the Grep tool), 2026-12-24 UTC, in <wt>.
+
+BASE
+command: git -C <wt> rev-parse --short HEAD
+7133c3a
+command: git -C <wt> status --short --branch
+## task/T-111-serve-flake-check...origin/master
+BASE = 7133c3a (origin/master after git fetch origin; HEAD message "Merge pull request #148 from FeynStudio/task/T-136-exact-forms"), branch task/T-111-serve-flake-check.
+
+Grep tool on <wt>/tests/serve.test.js, pattern process\.on\('exit'|serve\.test\.js: test process exit code
+10:process.on('exit', (code) => {
+11:  if (code !== 0) writeSync(2, `serve.test.js: test process exit code ${code} after ${Math.round(process.uptime() * 1000)} ms\n`);
+Result: the T-060 exit hook is on BASE at lines 10-11, as expected.
+
+Grep tool on <wt>/scripts/verify.sh, pattern node --test|>>"\$LOG" 2>&1
+29:  if "$@" >>"$LOG" 2>&1; then echo "PASS $name" | tee -a "$LOG"
+49:check "unit tests" bash -c 'shopt -s nullglob; files=(tests/*.test.js); [ ${#files[@]} -gt 0 ] || exit 1; node --test "${files[@]}"'
+59:    head -n 2 "$LOG" >"$NLOG"; echo "command: node --test $TEST" >>"$NLOG"
+60:    if node --test "$TEST" >>"$NLOG" 2>&1; then echo "PASS named test $TEST" | tee -a "$LOG"
+Result: the unit-test node --test line is line 49 and the check() line sending stdout and stderr into the log is line 29 on BASE, two lines lower than the brief's expected 47 and 27 (the brief read them at 8604a75). Content is as the brief describes: one node --test call over every tests/*.test.js, and stderr goes into the log, so a hook line would land in the log. Lines 59-60 are the named-test step, not the unit-test step.
+
+Stop rule check: BASE holds the hook, so no stop.
