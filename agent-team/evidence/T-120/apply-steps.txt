@@ -1,0 +1,20 @@
+T-120 steps for the human ("Left for the human" in the brief). Agents do not edit tests/brief-approval.test.js or .claude/**.
+
+When: after both reviews approve and the task branch task/T-120-approval-to-brief-tag is merged into master. The template line must be on master first, because the proposed test reads agent-team/tasks/_TEMPLATE.md.
+
+1. In product-a, on a new branch of your own cut from an up-to-date master, copy the proposed file over the real test:
+   cp agent-team/evidence/T-120/proposed/tests/brief-approval.test.js tests/brief-approval.test.js
+2. Check that only that file changed:
+   git diff --stat
+   It must list exactly tests/brief-approval.test.js (30 insertions, 0 deletions, as in agent-team/evidence/T-120/size.txt).
+3. Run the checks; both must pass:
+   ./scripts/verify.sh T-120-applied --feature config
+   ./scripts/guards.sh
+   The unit-test count goes up by 4 over the count on master before the copy (the four approval-to-brief tests).
+4. Commit as yourself, open the pull request with the checks-change label, and merge it with a merge commit when CI passes.
+5. Paste the rule in agent-team/evidence/T-120/paste-text.txt into the workspace .claude/agents/coordinator.md, directly after rule 8 and before "Report back:".
+6. Tell the coordinator. The coordinator adds the line in agent-team/evidence/T-120/feature-map-line.txt to agent-team/FEATURE_MAP.md and closes BACKLOG line 94.
+
+Undo:
+- git revert <the copy-in commit> (puts BASE's tests/brief-approval.test.js back; the template line and test f stay, and the old test does not read them).
+- Delete the pasted rule 9 lines from .claude/agents/coordinator.md.

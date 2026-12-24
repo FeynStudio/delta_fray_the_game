@@ -1,0 +1,9 @@
+T-120 paste text for the workspace .claude/agents/coordinator.md (agents do not edit .claude/**; the human pastes it).
+Where: directly after rule 8 (the three lines starting "8. When the human answers a question you raised") and before the line "Report back: ...". Rule 8 is the last numbered rule today, so no other rule is renumbered.
+Paste these three lines exactly, with the same three-space indent rule 8 uses on its continuation lines:
+
+9. When the human's answer only approves writing a brief (for example "brief it", "approved to brief", "left for triage"), copy it into the brief's Decisions section exactly as:
+   Approved to brief by human in session, YYYY-MM-DD: "<the human's answer, word for word>"
+   Never use the Decided by human tag for it in the brief. agent-team/DECISIONS.md keeps the answer once, under its Decided by human tag. tests/brief-approval.test.js never counts the Approved to brief tag as a build go-ahead; a brief is set READY only on a later Decided by human go-ahead, an auto form or a human request form.
+
+Undo: delete those three lines from .claude/agents/coordinator.md.
