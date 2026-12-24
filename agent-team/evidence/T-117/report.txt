@@ -1,0 +1,35 @@
+T-117 report. Counts copied from tool output on 2026-12-24.
+
+Before run on BASE 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831, before any change:
+$ cd <wt> && ./scripts/verify.sh T-117 --feature config --label before
+RESULT: PASS
+Log agent-team/evidence/T-117/before/before-config.log:
+# tests 694
+# pass 689
+# fail 0
+(skipped 5)
+
+Per-file test counts on BASE (node --test <wt>/tests/<name>.test.js), for the same-count check of Done-when 4:
+template-process-rules.test.js: tests 4, pass 4, fail 0
+brief-template.test.js: tests 4, pass 4, fail 0
+template-fixed-text.test.js: tests 4, pass 4, fail 0
+template-child-process.test.js: tests 2, pass 2, fail 0
+template-decisions.test.js: tests 5, pass 5, fail 0
+merge-eligibility.test.js: tests 51, pass 51, fail 0
+
+Commit of the before outputs (made before any other commit on the branch):
+$ git -C <wt> log --oneline -1
+f2cfb2c T-117: before outputs (verify before run on BASE, precheck, report)
+
+After run on e9adc68 (template line 024f255 and all evidence committed; the before folder untouched):
+$ cd <wt> && ./scripts/verify.sh T-117 --feature config --label after
+RESULT: PASS
+Log agent-team/evidence/T-117/after/after-config.log:
+# tests 695
+# pass 690
+# fail 0
+(skipped 5)
+695 = 694 of the before run plus test e.
+
+$ cd <wt> && ./scripts/guards.sh
+exit 0, no output.

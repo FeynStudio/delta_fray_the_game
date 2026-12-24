@@ -1,0 +1,31 @@
+Copied from tool output (git -C <wt> ... and the Grep and Read tools) on 2026-12-24, before any change.
+
+$ git -C <wt> rev-parse HEAD
+444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831
+BASE = 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831
+
+$ git -C <wt> log --oneline -5
+444e7ba Merge pull request #155 from FeynStudio/bookkeeping/2026-12-23-3
+871028e Merge branch 'master' into bookkeeping/2026-12-23-3
+71d7b1c T-100 deferred to DRAFT until the auto-merge gate exists, reviewer paste text recorded, human decision
+9035de8 T-136 DONE, hook live, FEATURE_MAP entries, nine BACKLOG lines archived, T-136 Decisions order fixed
+31e6aa5 Merge pull request #154 from FeynStudio/checks/T-136-apply
+
+$ git -C <wt> log --oneline -5 -- tests/template-fixed-text.test.js
+8dbbe6a T-107: pin the fixed-text line directly after the Observable check 2 line; FEATURE_MAP clause (d); evidence
+1d55d7e T-059: template Done-when line exempting a program's fixed text; tests/template-fixed-text.test.js; FEATURE_MAP entry
+T-107 is in BASE's history (commit 8dbbe6a).
+
+Grep of agent-team/tasks/_TEMPLATE.md on BASE for R3, the [command] line, "before outputs", "`mv`" and "&&":
+26:Run verify.sh in one command as `cd <your worktree path> && ./scripts/verify.sh ...`, and guards.sh as `cd <your worktree path> && ./scripts/guards.sh`. This `cd <your worktree path> && ` prefix is the only `cd` and the only `&&` allowed, and only in front of these two scripts.
+32:List an allowed command or tool for every scratch file the owner or a reviewer creates, copies or deletes; when no listed command does such a step, write BLOCKED, and never use `node --test` for an action that is not a test.
+33:- [command]: rule `[allow rule]`
+R3 is held once (line 32) and `- [command]: rule `[allow rule]`` is directly after it (line 33). No line contains "before outputs" or "`mv`". The only line with `&&` is line 26.
+
+tests/template-process-rules.test.js on BASE (Read tool, 60 lines) holds exactly these tests and no test e:
+a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line
+b. Context holds R4 once, directly after the original-request line
+c. Allowed holds R5 once, directly after the branch line
+d. the whole template holds each of the five lines exactly once
+
+All preconditions match the brief.

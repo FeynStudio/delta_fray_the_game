@@ -1,0 +1,42 @@
+Copied from tool output on 2026-12-24, after constant R6 and test e were added and before the template line was added. The absolute worktree path is written as <wt>; nothing else is changed.
+
+$ node --test <wt>/tests/template-process-rules.test.js
+exit code 1
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.2143ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.7264ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1203ms)
+✔ d. the whole template holds each of the five lines exactly once (0.1519ms)
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.7106ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.389
+
+✖ failing tests:
+
+test at ..\T-117\tests\template-process-rules.test.js:63:1
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.7106ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:65:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Result: 5 tests, 4 pass, 1 fail; the failing test is e (the template does not yet hold R6).
