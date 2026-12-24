@@ -17,6 +17,7 @@ const R2 = 'Commit the real change before the first negative-control scratch edi
 const R3 = 'List an allowed command or tool for every scratch file the owner or a reviewer creates, copies or deletes; when no listed command does such a step, write BLOCKED, and never use `node --test` for an action that is not a test.';
 const R4 = '[Cite FEATURE_MAP entries and code by name (entry title, function, constant), not by line number; any line number the brief still cites is re-read on origin/master just before Status is set to READY, and that commit is named next to it.]';
 const R5 = '- Add your handoff to ## Handoff: replace the line (owner fills in) if it is still there, keep every other line in that section, and add a later round below the earlier ones, so the main session\'s notes stay and the branch and bookkeeping copies of the brief do not conflict at merge';
+const R6 = 'Commit the before outputs (the `--label before` folder and any other file the before run wrote) before the after run, and give the after run its own label such as `--label after`; no allow rule covers `mv`, so an evidence file is never renamed or moved, and a run that reuses a label overwrites that label\'s files.';
 
 const section = (name) => {
   const start = LINES.indexOf(`## ${name}`);
@@ -57,4 +58,12 @@ test('c. Allowed holds R5 once, directly after the branch line', () => {
 
 test('d. the whole template holds each of the five lines exactly once', () => {
   assert.deepEqual([R1, R2, R3, R4, R5].map((rule) => count(LINES, rule)), [1, 1, 1, 1, 1]);
+});
+
+test('e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once', () => {
+  const lines = section('Commands the owner runs');
+  assert.equal(count(lines, R6), 1);
+  assert.equal(count(lines, R3), 1);
+  assert.equal(lines[lines.indexOf(R3) + 1], R6);
+  assert.equal(count(LINES, R6), 1);
 });

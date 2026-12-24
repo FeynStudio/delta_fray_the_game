@@ -1,0 +1,133 @@
+Copied from tool output on 2026-12-24, with the C1 line added to agent-team/tasks/_TEMPLATE.md. The absolute worktree path is written as <wt>.
+Counts on BASE are in report.txt; every file below has 0 fail and the same test count as on BASE, except template-process-rules.test.js, which has the one new test e (4 on BASE, 5 now).
+
+$ node --test <wt>/tests/template-process-rules.test.js
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.336ms)
+✔ b. Context holds R4 once, directly after the original-request line (1.0946ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1326ms)
+✔ d. the whole template holds each of the five lines exactly once (0.1291ms)
+✔ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.138ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.8037
+
+$ node --test <wt>/tests/brief-template.test.js
+✔ the template has each of the twelve headings once, at a line start, in order (1.8548ms)
+✔ the Commands the owner runs section holds every worktree command form (0.1976ms)
+✔ the template never bans cd outright (0.0942ms)
+✔ every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it (0.1314ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.52
+
+$ node --test <wt>/tests/template-fixed-text.test.js
+✔ the Done when section holds the fixed-text line once, as a whole line (0.676ms)
+✔ the template holds no backticked lone slash or backslash (0.4959ms)
+✔ the whole template holds the fixed-text line exactly once (0.1211ms)
+✔ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (0.1056ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.484
+
+$ node --test <wt>/tests/template-child-process.test.js
+✔ the Out of scope section holds the child-process line exactly once (0.637ms)
+✔ the whole template holds the child-process line exactly once (0.1004ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.5564
+
+$ node --test <wt>/tests/template-decisions.test.js
+✔ a. the Decisions section holds the Agent decision format line exactly once (0.6814ms)
+✔ b. the Decisions note line comes first and no line starts with Open question for the human (1.2147ms)
+✔ c. the Stop rule section holds the decide line and the hard-stop line once each, decide first (0.1096ms)
+✔ d. the template holds none of the old stop-and-ask wording (0.1051ms)
+✔ e. no template line starts with Human feedback or Human answer (0.1389ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.0351
+
+$ node --test <wt>/tests/merge-eligibility.test.js
+✔ a. allowed paths give no reason (2.2678ms)
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list (0.2498ms)
+✔ c. path probes each give at least one reason (0.5131ms)
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased (0.4512ms)
+✔ e. the check itself is human-merged even with an empty deny list (0.1389ms)
+✔ f. payment and money paths are human-merged; display and replay are not (0.1447ms)
+✔ g. unreadable lines, an empty list and CRLF line ends (0.1621ms)
+✔ h. an approved brief in review with tests-only paths gives no reason (1.4551ms)
+✔ i. a Status other than IN REVIEW is named in the reason (0.4323ms)
+✔ j. the last review round must be exactly APPROVE (0.3928ms)
+✔ k. security review: required for scripts/, and its last round must start with APPROVE (0.3641ms)
+✔ l. a recorded design review makes the change human-merged; a design heading in another case is not read (0.1604ms)
+✔ m. a failed handoff check in Review blocks, a listed one is not read; a pass or a FAIL line elsewhere does not block (0.2502ms)
+✔ n. an open question for the human in Decisions blocks; an agent decision does not (0.3127ms)
+✔ o. a review round heading outside the Review section does not count (0.1586ms)
+✔ p. report gives the result lines and exit code (0.2419ms)
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs (0.7121ms)
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged (1.4613ms)
+✔ s. only exactly APPROVE passes as a verdict value (0.3282ms)
+✔ t. round headings in another case or indented, and verdicts with other list markers, are not read (0.2582ms)
+✔ u. a verdict line not under its own review round heading blocks (0.1967ms)
+✔ v. only the first exact ## Review starts the record, and every line after it must be in the fixed form (0.2134ms)
+✔ w. blockers in another case or list form in Review are not read; Decisions lines in any list form block (0.2953ms)
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings (1.4747ms)
+✔ y. the money terms coin and stripe are human-merged (0.092ms)
+✔ z. a quoted line alone cannot be read safely (0.0551ms)
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing (0.195ms)
+✔ ab. a deny pattern of many ** folders against a deep path gives no match and finishes (0.2325ms)
+✔ ac. a round or verdict look-alike before ## Review blocks, and a record after it must be in the fixed form (0.2501ms)
+✔ ad. a heading that reads Review but is not exactly ## Review does not start the record (0.5236ms)
+✔ ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed (0.2344ms)
+✔ af. open questions in plural, emphasis and every Decisions heading form block (0.2867ms)
+✔ ag. emphasis, numbered markers and label spacing in Review are not read (0.3068ms)
+✔ ah. an HTML comment or a code fence anywhere blocks (0.3051ms)
+✔ ai. a line in Review that holds verdict: but is not a verdict line blocks (0.1558ms)
+✔ aj. a Status label in another case blocks; an emphasised Status label does not (0.1649ms)
+✔ ak. a code fence of any form blocks (0.2326ms)
+✔ al. an indented review record is not read (0.1706ms)
+✔ am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks (0.5733ms)
+✔ an. a raw HTML block in the brief blocks (0.1854ms)
+✔ ao. forms that can hide, join or fake a review line fail closed (2.1324ms)
+✔ ap. a fixed-form record, code spans, run notes, CRLF, plain arrows and interleaved kinds give no reason (0.3877ms)
+✔ aq. a brief made from the template with a fixed-form record is eligible (0.4541ms)
+✔ ar. a valid record gives no reason and record mode gives ELIGIBLE without reading the review zone (0.9291ms)
+✔ as. a record not in the exact fixed form gives only the form reason (1.2977ms)
+✔ at. rounds of one kind must be numbered 1, 2, 3 in array order (0.3828ms)
+✔ au. the last round of each kind must have reviewed the head commit (0.1851ms)
+✔ av. verdict, required kind, design, handoff and question rules of the record (0.6942ms)
+✔ aw. brief line 1 must name the task and line 2 must be exactly Status IN REVIEW (0.3662ms)
+✔ ax. record-mode options, a missing record file and the reviews folder (0.2154ms)
+✔ ay. open questions are read from both the record and the brief (1.4398ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.623
