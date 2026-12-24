@@ -20,3 +20,14 @@ counted 2026-12-24T15:36:03.306Z after waiting 15 s: galaxy-smoke-* folders in t
 
 after after-nc4 (15 s), equal to the comparison baseline:
 counted 2026-12-24T15:36:54.321Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after (render, 15 s), equal to the comparison baseline:
+counted 2026-12-24T15:38:08.082Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-input (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:38:50.287Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+after after-turns (15 s), equal to the comparison baseline:
+counted 2026-12-24T15:39:32.739Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
+
+The one extra galaxy-smoke-* folder is the stray profile left by the before-nc1 reproduce run (the bug skipped its removal). It is the human's to delete; agents run no rm.
