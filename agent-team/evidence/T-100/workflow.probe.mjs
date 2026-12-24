@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..', '..');
-const PROPOSED = join(HERE, 'proposed', '.github', 'workflows', 'auto-merge-rerun.yml');
+const PROPOSED = join(HERE, 'proposed', 'github', 'workflows', 'auto-merge-rerun.yml');
 const GUARDS = join(ROOT, '.github', 'workflows', 'agent-guards.yml');
-const MISSING = 'missing file: proposed/.github/workflows/auto-merge-rerun.yml';
+const MISSING = 'missing file: proposed/github/workflows/auto-merge-rerun.yml';
 const ZERO = '0'.repeat(40);
 const TRIGGERS = ['pull_request', 'pull_request_target', 'workflow_run', 'workflow_dispatch', 'schedule', 'issue_comment'];
 const EXPRESSIONS = ['${{ github.token }}', '${{ github.event.before }}', '${{ github.sha }}'];
