@@ -1,0 +1,47 @@
+T-092 Done-when 9, scope check (redone in fix round 1, 2026-12-24)
+
+Range measured: BASE 4a0d7f1 .. the fix round 1 commit. The check ran on head 33c9ebe with the fix round 1 edits to precheck.txt, feature-map-line.txt and handoff.md in the work tree, not yet committed (`git -C <wt> status --short` printed exactly those three files as modified). `git -C <wt> diff --stat 4a0d7f1` compares the work tree with BASE, so it shows the content of the fix round 1 commit, apart from this file's own new text (the stat below still counts the round 1 version of scope-check.txt, 43 lines). There are no review-record commits on this branch (working rule (10)).
+After the fix round 1 commit, the last owner commit adds only agent-team/evidence/T-092/after-fix1/ and the after-fix1 result line in handoff.md. Both commits are named in handoff.md under "Fix round 1".
+
+1. `git -C <wt> diff --stat 4a0d7f1` printed 35 files, all under agent-team/evidence/T-092/:
+ agent-team/evidence/T-092/after/after-config.log   | 950 ++++++++++++++++++++
+ agent-team/evidence/T-092/after/config.json        |  11 +
+ agent-team/evidence/T-092/apply-steps.txt          |  33 +
+ agent-team/evidence/T-092/before/before-config.log | 950 ++++++++++++++++++++
+ agent-team/evidence/T-092/before/config.json       |  11 +
+ agent-team/evidence/T-092/feature-map-line.txt     |   7 +
+ agent-team/evidence/T-092/handoff.md               |  68 ++
+ agent-team/evidence/T-092/merged/balance.json      |  20 +
+ agent-team/evidence/T-092/merged/config.json       |  11 +
+ agent-team/evidence/T-092/merged/hits.json         |  37 +
+ .../merged/input-smoke-direction-backward.png      | Bin 0 -> 26958 bytes
+ .../T-092/merged/input-smoke-direction.png         | Bin 0 -> 27080 bytes
+ .../evidence/T-092/merged/input-smoke-power.png    | Bin 0 -> 25212 bytes
+ agent-team/evidence/T-092/merged/input-smoke.json  |  12 +
+ agent-team/evidence/T-092/merged/input-smoke.png   | Bin 0 -> 25597 bytes
+ agent-team/evidence/T-092/merged/merged-all.log    | 968 +++++++++++++++++++++
+ agent-team/evidence/T-092/merged/movement.json     |  34 +
+ .../merged/render-smoke-negative-score-1000.png    | Bin 0 -> 42538 bytes
+ .../T-092/merged/render-smoke-negative-score.png   | Bin 0 -> 24806 bytes
+ .../T-092/merged/render-smoke-title-ship.png       | Bin 0 -> 27176 bytes
+ agent-team/evidence/T-092/merged/render-smoke.json |  12 +
+ agent-team/evidence/T-092/merged/render-smoke.png  | Bin 0 -> 25212 bytes
+ .../T-092/merged/turns-smoke-backward-end.png      | Bin 0 -> 25593 bytes
+ .../T-092/merged/turns-smoke-backward-mid.png      | Bin 0 -> 25422 bytes
+ .../T-092/merged/turns-smoke-explosion.png         | Bin 0 -> 25382 bytes
+ agent-team/evidence/T-092/merged/turns-smoke.json  |   7 +
+ agent-team/evidence/T-092/merged/turns-smoke.png   | Bin 0 -> 24565 bytes
+ agent-team/evidence/T-092/merged/turns.json        |  30 +
+ agent-team/evidence/T-092/precheck.txt             |  56 ++
+ agent-team/evidence/T-092/probes.txt               |  33 +
+ agent-team/evidence/T-092/proposed.diff            |  23 +
+ .../evidence/T-092/proposed/scripts/verify.sh      |  98 +++
+ agent-team/evidence/T-092/scope-check.txt          |  43 +
+ agent-team/evidence/T-092/scratch-runs.txt         | 132 +++
+ agent-team/evidence/T-092/self-check.txt           |  16 +
+ 35 files changed, 3562 insertions(+)
+The `...` lines are git's shortened names; each one is under agent-team/evidence/T-092/merged/ (from the verify run after the merge of origin/master, commit 8f7066a) or is the proposed verify.sh. The brief lives on the bookkeeping branch, not on this branch, so it is not listed. proposed/scripts/verify.sh shows the same 98 lines as in round 1 (unchanged in fix round 1).
+
+2. `git -C <wt> diff --stat 4a0d7f1 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/tasks/_TEMPLATE.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md` printed nothing.
+
+3. A case-insensitive Grep of agent-team/evidence/T-092/ for the three search words that Done-when 9 names (the drive-letter forms with a forward slash and with a backslash, and the Git Bash drive form), plus the machine's user folder name and the word Users, found no absolute machine path, user name or process id. The search words are described here rather than written out, so this file does not match its own search. The only matches are unit-test names in before/before-config.log, after/after-config.log and merged/merged-all.log that contain the word "users" (for example "findHomePaths does not flag the word Users alone"), which every machine prints the same. Worktree paths are written as <wt> and <scratch>. The result of the same Grep after the fix round 1 commit is in handoff.md under "Fix round 1".

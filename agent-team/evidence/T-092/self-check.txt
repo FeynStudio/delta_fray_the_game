@@ -1,0 +1,16 @@
+T-092 Done-when 6, self-check
+
+1. Guards in the task worktree with the proposed file and the evidence committed:
+   Branch head 6b08d98 (proposed file committed in 62b6b2d; scratch-runs.txt, probes.txt, feature-map-line.txt and apply-steps.txt committed in 6b08d98). All evidence files written up to then were in that commit; `git -C <wt> status --short` was not run between the commit and the guards run.
+   `cd <wt> && ./scripts/guards.sh` printed nothing and exited 0 (the Bash tool reports a non-zero exit as an error; none was reported).
+   Guards run again after the handoff commit: see the handoff (Done-when 11).
+
+2. Grep of agent-team/evidence/T-092/proposed/scripts/verify.sh for `^\s*#` (a `#` at a line start, spaces allowed) found one line:
+   1:#!/usr/bin/env bash
+   Only the shebang on line 1. No comment was added.
+
+3. The added line, line 24 of the proposed file (Grep for `_TEMPLATE`, one match):
+   [ "$DIRTY" = no ] && grep -qE '^.. agent-team/tasks/_TEMPLATE\.md$' <<< "$STATUS" && DIRTY=yes
+   It uses only `[` (test), `grep -qE`, a here-string (`<<< "$STATUS"`) and a variable assignment (`DIRTY=yes`), joined with `&&`. No new command, no subshell, no file write, no child process.
+
+4. Size: proposed.diff numstat is `1	0` (1 added, 0 deleted); the scratch commit 1bdae1a printed `1 file changed, 1 insertion(+)`.
