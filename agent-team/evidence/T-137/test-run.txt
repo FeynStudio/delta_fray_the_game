@@ -1,0 +1,67 @@
+T-137 change run (Done-when 4), 2026-12-24
+State in <scratch> (detached at 7ce157fdfc16019dfd9443d4049f25859ba12f63): both proposed files written over the scratch copies with the Write tool.
+Same bytes check:
+- `git -C <scratch> diff --full-index -U0 -- scripts/bash-guard-lib.mjs` prints index e33df3cc3af0ae1dc0171b29fa7bd27cd1de0fc5..79352ce5812f84b77050142296f9462f2a93e853, and `git -C <wt> diff --no-index --full-index -U0 scripts/bash-guard-lib.mjs agent-team/evidence/T-137/proposed/scripts/bash-guard-lib.mjs` prints the same two blob ids.
+- tests/bash-guard.test.js: 7f70b36ceff3d1172c5d73a56d99e0830ef97792..f67e9d704fd6193e0729a4c9055ad8f47e6c0a73 in both (before-test.txt).
+Command: node --test <scratch>/tests/bash-guard.test.js
+Exit code: 0
+
+Test result lines (copied from the output):
+✔ t077-table (8.5728ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (3.475ms)
+✔ controls (0.4771ms)
+✔ hook-input (0.4682ms)
+✔ exact-form (4.3041ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+Existing rows: ROWS_SHA256 is the BASE value 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a (122 rows). Every A, D, N, B, C and I diagnostic line, and every X01 to X90 and Y01 to Y20 line including its reason text, is the same as in agent-team/evidence/T-137/before/before-config.log (compared line by line with Grep output of that log; no line differs). The four tests besides 'exact-form' pass with their BASE expectations, and the X and Y expectations are unchanged (the proposed test file differs from BASE only by the comma after Y20 and the Z rows).
+
+Z rows (copied from the output; proposed lib):
+ℹ Z01 pass -
+ℹ Z02 pass -
+ℹ Z03 pass -
+ℹ Z04 deny checkout-index is not allowed with -C (G5)
+ℹ Z05 deny checkout-index is not allowed with -C (G5)
+ℹ Z06 deny checkout-index is not allowed with -C (G5)
+ℹ Z07 deny checkout-index is not allowed with -C (G5)
+ℹ Z08 deny checkout-index is not allowed with -C (G5)
+ℹ Z09 deny checkout-index is not allowed with -C (G5)
+ℹ Z10 deny checkout-index is not allowed with -C (G5)
+ℹ Z11 deny checkout-index is not allowed with -C (G5)
+ℹ Z12 deny checkout-index is not allowed with -C (G5)
+ℹ Z13 deny checkout-index is not allowed with -C (G5)
+ℹ Z14 deny checkout-index is not allowed with -C (G5)
+ℹ Z15 deny checkout-index is not allowed with -C (G5)
+ℹ Z16 deny checkout-index is not allowed with -C (G5)
+ℹ Z17 deny checkout-index is not allowed with -C (G5)
+ℹ Z18 deny checkout-index is not allowed with -C (G5)
+ℹ Z19 deny checkout-index is not allowed with -C (G5)
+ℹ Z20 deny checkout-index is not allowed with -C (G5)
+ℹ Z21 deny checkout-index is not allowed with -C (G5)
+ℹ Z22 deny checkout-index is not allowed with -C (G5)
+ℹ Z23 deny checkout-index is not allowed with -C (G5)
+ℹ Z24 deny checkout-index is not allowed with -C (G5)
+ℹ Z25 deny checkout-index is not allowed with -C (G5)
+ℹ Z26 deny checkout-index is not allowed with -C (G5)
+ℹ Z27 deny checkout-index is not allowed with -C (G5)
+ℹ Z28 deny CHECKOUT-INDEX is not allowed with -C (G5)
+ℹ Z29 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ Z30 deny checkout-index is not allowed with -C (G5)
+ℹ Z31 deny checkout-index is not allowed with -C (G5)
+ℹ Z32 deny checkout-index is not allowed with -C (G5)
+ℹ Z33 pass -
+
+Z row map to brief C4 (the command is `git -C <P>/<worktree> checkout-index --force --prefix=agent-team/evidence/<id>/proposed/ <file>` unless a piece is named):
+- pass: Z01 scripts/verify.sh, Z02 scripts/guards.sh, Z03 index.html (one-part path), all from T-105 into T-105/proposed/.
+- deny, one changed piece each: Z04 prefix T-106 from worktree T-105; Z05 worktree bookkeeping; Z06 worktree T-105-review; Z07 --all added; Z08 -a added; Z09 --stdin added; Z10 --temp added; Z11 -u added; Z12 two file paths separated by a space; Z13 two file paths separated by a tab; Z14 ../x; Z15 /x; Z16 a drive path (drive letter C, a colon, then /x); Z17 .github/workflows/agent-guards.yml; Z18 .env; Z19 secrets/a; Z20 a/../b; Z21 prefix agent-team/evidence/T-105/ (no proposed/); Z22 prefix .../T-105/proposed (no trailing slash); Z23 -f instead of --force; Z24 two spaces after checkout-index; Z25 trailing space; Z26 tab after checkout-index; Z27 trailing LF; Z28 CHECKOUT-INDEX; Z29 backslash worktree path (Pb form); Z30 ;id appended.
+- Y-style: Z31 missing stat fake: deny; Z32 gitdir text naming worktrees/T-106 for worktree T-105: deny; Z33 gitdir text naming worktrees/T-105: pass (shows the .git check itself accepts the right worktree).
+Options added after --force (Z07 to Z11) are inserted between --force and --prefix; options are never valid anywhere in the G14 form, so their place only changes which piece of the pattern stops them.
+Every deny row falls through exactForm to the old rules, which block it with G5 (or G2 for Z29), the same block as on BASE.

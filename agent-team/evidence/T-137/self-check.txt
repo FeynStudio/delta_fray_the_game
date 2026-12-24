@@ -1,0 +1,15 @@
+T-137 self-check (Done-when 9), 2026-12-24
+Tool: Grep over <wt>/agent-team/evidence/T-137/ (every file, the before log included).
+
+1. Drive paths and file addresses, pattern (^|[^A-Za-z0-9_])[A-Za-z]:[\\/]+[A-Za-z0-9_]|file:[\\/]{2}
+   - In *.txt: no match (after two lines that spelled the Z16 test path were reworded in test-run.txt and negative.txt).
+   - before/before-config.log: one match, line 712 `✔ findHomePaths flags windows in a file:/// address`, a test name, not a path.
+   - proposed/scripts/bash-guard-lib.mjs and proposed/tests/bash-guard.test.js: matches only on lines that are byte for byte the same as BASE (the WORKTREES, MAIN, G12, G13, WORKTREE_ROOT, GITDIR constants, P, MAIN, W and the B, C, X, Y test rows) plus the new G14 line and row Z16, whose path is the test's own deny input; these are code, not saved output, and BASE holds the same kind of lines.
+2. Home folders, temp folders, user name, process id, pattern (?i)users[\\/]|appdata|[\\/]temp[\\/]|[\\/]tmp[\\/]|<OS user name>|\bpid\b|process id
+   - Matches only in before/before-config.log lines 716, 717, 718 and 736, the names of home-path unit tests (for example `✔ findHomePaths flags home for /Users/ at the line start`); no home path, temp-dir path, user name or process id.
+   - The temp-dir path and absolute file addresses that Node printed in the failing runs (`test at ...`, `file:///...`, the ENOENT path) were replaced by <scratch> or <wt> when saved.
+3. Proposed files, pattern child_process|console\.|//|/\*
+   - proposed/scripts/bash-guard-lib.mjs: one match, line 9 `const DRIVE = /^[A-Za-z]:\//;` (a regular expression on BASE, not a comment).
+   - proposed/tests/bash-guard.test.js: line 58 (B13, https:// inside a test string), line 100 (B55, the text require('child_process') inside a deny-row command string, on BASE), line 240 (X52, agent-team/evidence/*.diff inside a test string). All three are BASE lines.
+   - So neither proposed file adds a child_process call, a comment or a console. call; the 38 changed lines are the G14 constant, the two exactForm lines, the changed match line, the Y20 comma and the Z rows.
+4. `cd <wt> && ./scripts/guards.sh` with all of the above in place: no output, exit 0 (the no-comments, child-process, home-path and workspace-path guards walk agent-team/evidence/ too).

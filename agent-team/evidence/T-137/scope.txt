@@ -1,0 +1,25 @@
+T-137 scope (Done-when 10), saved just before the last commit, 2026-12-24
+`git -C <wt> diff --stat c9bf773f589ac2fd5e73230a5fb3a6f75b3aca7e` (BASE) with the after-run evidence staged (copied):
+ agent-team/evidence/T-137/after/after-config.log   | 1076 ++++++++++++++++++++
+ agent-team/evidence/T-137/after/config.json        |   11 +
+ agent-team/evidence/T-137/apply-steps.txt          |   39 +
+ agent-team/evidence/T-137/before-test.txt          |   77 ++
+ agent-team/evidence/T-137/before/before-config.log | 1076 ++++++++++++++++++++
+ agent-team/evidence/T-137/before/config.json       |   11 +
+ agent-team/evidence/T-137/feature-map-line.txt     |    1 +
+ agent-team/evidence/T-137/negative.txt             |  110 ++
+ agent-team/evidence/T-137/precheck.txt             |   20 +
+ .../T-137/proposed/scripts/bash-guard-lib.mjs      |  342 +++++++
+ .../T-137/proposed/tests/bash-guard.test.js        |  341 +++++++
+ agent-team/evidence/T-137/report.txt               |   32 +
+ agent-team/evidence/T-137/self-check.txt           |   15 +
+ agent-team/evidence/T-137/test-run.txt             |   67 ++
+ 14 files changed, 3218 insertions(+)
+The last commit adds this file (scope.txt) and handoff.md, both under agent-team/evidence/T-137/ too. Every path is under agent-team/evidence/T-137/; nothing under scripts/, tests/, .claude/, .github/, the brief, FEATURE_MAP, BACKLOG, DECISIONS or REPEATS changes.
+
+Proposed files against BASE:
+`git -C <wt> diff --no-index --numstat scripts/bash-guard-lib.mjs agent-team/evidence/T-137/proposed/scripts/bash-guard-lib.mjs`
+4	1	{scripts => agent-team/evidence/T-137/proposed/scripts}/bash-guard-lib.mjs
+`git -C <wt> diff --no-index --numstat tests/bash-guard.test.js agent-team/evidence/T-137/proposed/tests/bash-guard.test.js`
+34	1	{tests => agent-team/evidence/T-137/proposed/tests}/bash-guard.test.js
+Total: 38 added and 2 removed, 40 changed lines, under 400. The 2 removed lines are the changed lines (the exactForm match line, and the Y20 row that gains a trailing comma); no line differs by line ending (both proposed files are LF like BASE, and BASE has no whitespace-only line, precheck.txt).
