@@ -1,0 +1,139 @@
+T-133 negative controls, run on code commit 8f34b75 (the test file is unchanged after it), Windows, 2026-12-24.
+Command for every run: node --test <wt>/tests/handoff-decision-lines.test.js
+Machine paths in Node's stack traces are written as <wt> (the T-133 worktree); everything else is the output unchanged. The node:internal stack frames are left out after the first frame.
+Each scratch edit was made with the Edit tool, saved as a diff with the Write tool, and undone with git -C <wt> checkout -- <file> before the next control.
+
+== Control 1a: new flagged line under ## Handoff of agent-team/tasks/T-133.md ==
+Edit: the line "- Owner choices: scratch" added directly after "(owner fills in)" (line 117). Diff: agent-team/evidence/T-133/negative-control-1a.diff
+Output:
+✔ flagged lines (1.2361ms)
+✔ handoff section only (0.1732ms)
+✔ file selection (7.1097ms)
+✔ probes (5.9622ms)
+ℹ file symlink probe not run: EPERM
+ℹ reported: agent-team/evidence/T-903/HANDOFF.MD
+ℹ not reported: t-133 folder, handoff%2Emd, junction T-905
+✖ no new owner choice lines in this repo (25.5557ms)
+✔ every frozen file still holds a flagged line (17.0528ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.0931
+
+✖ failing tests:
+
+test at <wt>/tests/handoff-decision-lines.test.js:213:1
+✖ no new owner choice lines in this repo (25.5557ms)
+  AssertionError [ERR_ASSERTION]: agent-team/tasks/T-133.md:117: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)
+  + actual - expected
+
+  + [
+  +   'agent-team/tasks/T-133.md:117: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<wt>/tests/handoff-decision-lines.test.js:215:10)
+Result: FAIL as expected, naming agent-team/tasks/T-133.md:117. Undone with git -C <wt> checkout -- agent-team/tasks/T-133.md.
+
+== Control 1b: the same line in a tracked evidence handoff file not in FROZEN ==
+File: agent-team/evidence/T-121/handoff.md (not in FROZEN). Edit: "- Owner choices: scratch" added directly after "- Status: DONE" (line 4). Diff: agent-team/evidence/T-133/negative-control-1b.diff
+Output:
+✔ flagged lines (1.2052ms)
+✔ handoff section only (0.1745ms)
+✔ file selection (7.8966ms)
+✔ probes (5.1338ms)
+ℹ file symlink probe not run: EPERM
+ℹ reported: agent-team/evidence/T-903/HANDOFF.MD
+ℹ not reported: t-133 folder, handoff%2Emd, junction T-905
+✖ no new owner choice lines in this repo (25.6845ms)
+✔ every frozen file still holds a flagged line (17.7449ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.5993
+
+✖ failing tests:
+
+test at <wt>/tests/handoff-decision-lines.test.js:213:1
+✖ no new owner choice lines in this repo (25.6845ms)
+  AssertionError [ERR_ASSERTION]: agent-team/evidence/T-121/handoff.md:4: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)
+  + actual - expected
+
+  + [
+  +   'agent-team/evidence/T-121/handoff.md:4: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<wt>/tests/handoff-decision-lines.test.js:215:10)
+Result: FAIL as expected, naming agent-team/evidence/T-121/handoff.md:4. Undone with git -C <wt> checkout -- agent-team/evidence/T-121/handoff.md.
+
+== Control 2: stale frozen entry ==
+File: agent-team/tasks/T-001.md (in FROZEN; its only flagged line, line 93 "- Owner choice (ship shape):" in ## Handoff, rewritten as "- Ship shape:"). Diff: agent-team/evidence/T-133/negative-control-2.diff
+Output:
+✔ flagged lines (1.2207ms)
+✔ handoff section only (0.1718ms)
+✔ file selection (6.4744ms)
+✔ probes (4.9994ms)
+ℹ file symlink probe not run: EPERM
+ℹ reported: agent-team/evidence/T-903/HANDOFF.MD
+ℹ not reported: t-133 folder, handoff%2Emd, junction T-905
+✔ no new owner choice lines in this repo (24.4612ms)
+✖ every frozen file still holds a flagged line (18.3499ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.0086
+
+✖ failing tests:
+
+test at <wt>/tests/handoff-decision-lines.test.js:218:1
+✖ every frozen file still holds a flagged line (18.3499ms)
+  AssertionError [ERR_ASSERTION]: agent-team/tasks/T-001.md: no flagged line left; remove it from FROZEN
+  + actual - expected
+
+  + [
+  +   'agent-team/tasks/T-001.md'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<wt>/tests/handoff-decision-lines.test.js:222:10)
+Result: FAIL as expected, naming agent-team/tasks/T-001.md. Undone with git -C <wt> checkout -- agent-team/tasks/T-001.md.
+
+== After both controls: git -C <wt> status --short ==
+?? agent-team/evidence/T-133/negative-control-1a.diff
+?? agent-team/evidence/T-133/negative-control-1b.diff
+?? agent-team/evidence/T-133/negative-control-2.diff
+No change to tracked files; the only entries are the three new control diffs under agent-team/evidence/T-133/.
+
+== Round 2 (review round 1 Issue 1): diffs 1a and 1b re-saved and applied ==
+The round 1 copies of negative-control-1a.diff and negative-control-1b.diff held a blank context line, which lost its leading space, so git apply reported a corrupt patch. Both are now hand-written hunks with one non-blank context line on each side and no blank line: 1a inserts "- Owner choices: scratch" between "## Handoff" and "(owner fills in)" of agent-team/tasks/T-133.md (now line 116, one line above round 1's line 117); 1b inserts the same line between "- Status: DONE" and "- What changed:" of agent-team/evidence/T-121/handoff.md (line 4, as before).
+Check, in the T-133 worktree with a clean status, on head 64c8e1f (code unchanged since 8f34b75), 2026-12-24:
+- git -C <wt> apply agent-team/evidence/T-133/negative-control-1a.diff: no output, exit 0.
+  node --test <wt>/tests/handoff-decision-lines.test.js: tests 6, pass 5, fail 1; the failing test:
+  ✖ no new owner choice lines in this repo (63.4961ms)
+  AssertionError [ERR_ASSERTION]: agent-team/tasks/T-133.md:116: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)
+  Undone with git -C <wt> checkout -- agent-team/tasks/T-133.md.
+- git -C <wt> apply agent-team/evidence/T-133/negative-control-1b.diff: no output, exit 0.
+  node --test <wt>/tests/handoff-decision-lines.test.js: tests 6, pass 5, fail 1; the failing test:
+  ✖ no new owner choice lines in this repo (25.9795ms)
+  AssertionError [ERR_ASSERTION]: agent-team/evidence/T-121/handoff.md:4: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)
+  Undone with git -C <wt> checkout -- agent-team/evidence/T-121/handoff.md.
+- git -C <wt> status --short after both undos:
+   M agent-team/evidence/T-133/negative-control-1a.diff
+   M agent-team/evidence/T-133/negative-control-1b.diff
+  No change to tracked files outside agent-team/evidence/T-133/ (the two entries are the re-saved diffs, committed with this note).
+negative-control-2.diff is unchanged (it has no blank context line and applied cleanly in the review).
+
+Reviewer rerun: from the review worktree, git -C <review wt> apply agent-team/evidence/T-133/negative-control-<n>.diff (or make the same edit with the Edit tool), run the command above, then git -C <review wt> checkout -- <file>.

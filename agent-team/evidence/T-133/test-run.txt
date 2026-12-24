@@ -1,0 +1,20 @@
+Command: node --test <wt>/tests/handoff-decision-lines.test.js
+Run on the code commit that adds tests/handoff-decision-lines.test.js (the code is identical in the T-133 handoff's latest code commit), Windows, 2026-12-24. Output, unchanged:
+
+✔ flagged lines (1.2273ms)
+✔ handoff section only (0.1805ms)
+✔ file selection (8.4855ms)
+✔ probes (5.2539ms)
+ℹ file symlink probe not run: EPERM
+ℹ reported: agent-team/evidence/T-903/HANDOFF.MD
+ℹ not reported: t-133 folder, handoff%2Emd, junction T-905
+✔ no new owner choice lines in this repo (25.9193ms)
+✔ every frozen file still holds a flagged line (18.6173ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.6137

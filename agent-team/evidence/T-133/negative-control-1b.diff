@@ -1,0 +1,7 @@
+diff --git a/agent-team/evidence/T-121/handoff.md b/agent-team/evidence/T-121/handoff.md
+--- a/agent-team/evidence/T-121/handoff.md
++++ b/agent-team/evidence/T-121/handoff.md
+@@ -3,2 +3,3 @@
+ - Status: DONE
++- Owner choices: scratch
+ - What changed:
