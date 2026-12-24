@@ -1,0 +1,13 @@
+T-123 scope: git -C <wt> diff --numstat 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831..HEAD, run at HEAD ebb061b just before the last commit
+
+0	1	agent-team/AUTO_MERGE_CHECKLIST.md
+1061	0	agent-team/evidence/T-123/after/after-config.log
+11	0	agent-team/evidence/T-123/after/config.json
+14	0	agent-team/evidence/T-123/before-check.txt
+1061	0	agent-team/evidence/T-123/before/before-config.log
+11	0	agent-team/evidence/T-123/before/config.json
+19	0	agent-team/evidence/T-123/handoff.md
+17	0	agent-team/evidence/T-123/text-check.txt
+
+agent-team/AUTO_MERGE_CHECKLIST.md is 0 1 (no line added, one removed); every other file is under agent-team/evidence/T-123/; no file outside agent-team/ changes.
+This file cannot list itself, because the last commit adds it.
