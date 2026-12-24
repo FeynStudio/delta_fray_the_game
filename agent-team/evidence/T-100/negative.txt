@@ -1,0 +1,40 @@
+Copied from tool output: node --test <wt>/agent-team/evidence/T-100/workflow.probe.mjs, one run per scratch edit.
+Each edit was made with the Edit tool on agent-team/evidence/T-100/proposed/github/workflows/auto-merge-rerun.yml after its commit 79ce816 (probe at 9831f43), run, then undone with:
+  git -C <wt> checkout -- agent-team/evidence/T-100/proposed/github/workflows/auto-merge-rerun.yml
+After the fourth undo, git -C <wt> status --short printed nothing and the probe passed all nine tests again (probe.txt).
+Kept: the pass/fail line of every test, the summary counts and the failing test's assertion message. Dropped: run durations and stack frames.
+
+a. Added the line "  pull_request_target:" under "on:" (above "  push:"). Exit code 1.
+  ✖ W1
+  ✔ W2  ✔ W3  ✔ pinned  ✔ W4  ✔ W5  ✔ W6  ✔ W7  ✔ W8
+  ℹ tests 9  ℹ pass 8  ℹ fail 1
+  W1: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      actual   [ 'pull_request_target:', 'push:', 'branches: [master]', "paths: ['agent-team/reviews/*.json']" ]
+      expected [ 'push:', 'branches: [master]', "paths: ['agent-team/reviews/*.json']" ]
+  Result: W1 fails, as required.
+
+b. Replaced "  contents: read" with "  contents: write" in the permissions block. Exit code 1.
+  ✔ W1
+  ✖ W2
+  ✔ W3  ✔ pinned  ✔ W4  ✔ W5  ✔ W6  ✔ W7  ✔ W8
+  ℹ tests 9  ℹ pass 8  ℹ fail 1
+  W2: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      actual   [ 'actions: write', 'contents: write', 'pull-requests: read' ]
+      expected [ 'actions: write', 'contents: read', 'pull-requests: read' ]
+  Result: W2 fails, as required.
+
+c. Added the run line   echo "before: ${{ github.event.before }}"   right after the first "fi" of the run text. Exit code 1.
+  ✔ W1  ✔ W2  ✔ W3  ✔ pinned  ✔ W4  ✔ W5  ✔ W6
+  ✖ W7
+  ✔ W8
+  ℹ tests 9  ℹ pass 8  ℹ fail 1
+  W7: AssertionError [ERR_ASSERTION]: expression inside run
+  Result: W7 fails, as required.
+
+d. Added the run line   gh pr merge "$NUMBER" --merge   right after   gh run rerun "$RUN_ID" --failed. Exit code 1.
+  ✔ W1  ✔ W2  ✔ W3  ✔ pinned  ✔ W4  ✔ W5  ✔ W6
+  ✖ W7
+  ✔ W8
+  ℹ tests 9  ℹ pass 8  ℹ fail 1
+  W7: AssertionError [ERR_ASSERTION]: banned: gh pr merge
+  Result: W7 fails, as required.

@@ -1,0 +1,32 @@
+Copied from tool output: verify.sh runs for T-100 (feature config).
+
+before (label before, on BASE 5e88336):
+  log: agent-team/evidence/T-100/before/before-config.log
+  header: commit: 5e88336  branch: task/T-100-gate-rerun
+  dirty: no
+  PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output
+  RESULT: PASS
+  unit tests: tests 662, suites 1, pass 661, fail 0, cancelled 0, skipped 1, todo 0
+  the one skip: "the Handoff of the brief for the current task branch names the latest code commit in this repo" # handoff not filled in
+
+The human merged origin/master 4a0d7f1 into the branch (merge commit 413e80b), so the 662 count no longer applies. The before/after comparison uses the run below, on the merged code.
+
+before-merged (label before-merged, on 3281c1f: merged master 4a0d7f1 plus the probe path update, before the proposed file existed):
+  log: agent-team/evidence/T-100/before-merged/before-merged-config.log
+  header: commit: 3281c1f  branch: task/T-100-gate-rerun
+  dirty: no
+  PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output
+  RESULT: PASS
+  unit tests: tests 693, suites 1, pass 692, fail 0, cancelled 0, skipped 1, todo 0
+  the one skip: "the Handoff of the brief for the current task branch names the latest code commit in this repo" # handoff not filled in
+
+after (label after, on 3b414f7: proposed file, probe and all evidence committed):
+  log: agent-team/evidence/T-100/after/after-config.log
+  header: commit: 3b414f7  branch: task/T-100-gate-rerun
+  dirty: no
+  PASS guards, PASS lint, PASS unit tests, PASS config: no magic numbers, PASS config: override honored, PASS config output
+  RESULT: PASS
+  unit tests: tests 693, suites 1, pass 692, fail 0, cancelled 0, skipped 1, todo 0 (same count as before-merged)
+  the one skip: the same handoff test, "# handoff not filled in": the brief on this branch still has the "(owner fills in)" placeholder, because the owner does not edit the brief; the main session copies handoff.md into it on the bookkeeping branch.
+
+guards (cd <wt> && ./scripts/guards.sh, after the after run): exit code 0, no output.

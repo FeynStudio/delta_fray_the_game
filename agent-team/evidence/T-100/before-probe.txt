@@ -1,0 +1,35 @@
+Copied from tool output: node --test <wt>/agent-team/evidence/T-100/workflow.probe.mjs
+Run on commit 9831f43 (probe reads proposed/github/ after the human's 2026-12-22 answer, option 2, plus the two probe fixes of 9831f43; the proposed file did not exist yet). Exit code 1.
+Kept: the summary and, for each test, its name, line and assertion message. Dropped: the run durations, the node:internal stack frames and the assertion object fields, identical for all nine (actual: false, expected: true, operator: '=='), and each failure's first two frames, which point at workflow.probe.mjs line 19 (load) and the test's own line.
+Earlier runs: 2026-12-21 on 4849323 (old path proposed/.github/) and 2026-12-23 on 3281c1f (new path, before the probe fixes) gave the same nine missing-file failures; replaced by this run.
+
+✖ W1
+✖ W2
+✖ W3
+✖ pinned
+✖ W4
+✖ W5
+✖ W6
+✖ W7
+✖ W8
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+✖ failing tests:
+
+test at workflow.probe.mjs:61:1  ✖ W1      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:71:1  ✖ W2      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:86:1  ✖ W3      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:101:1 ✖ pinned  AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:110:1 ✖ W4      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:129:1 ✖ W5      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:145:1 ✖ W6      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:160:1 ✖ W7      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+test at workflow.probe.mjs:170:1 ✖ W8      AssertionError [ERR_ASSERTION]: missing file: proposed/github/workflows/auto-merge-rerun.yml
+
+Result: every W test (and pinned) fails with the missing-file reason, as Done-when 3 requires.

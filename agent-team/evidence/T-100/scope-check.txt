@@ -1,0 +1,14 @@
+Copied from tool output, 2026-12-23, just before the last commit (head 3b414f7 at the time; the last commit adds only this file, handoff.md, report.txt and the after/ verify log).
+
+Diff base: 4a0d7f1, not the original BASE 5e88336. The human merged origin/master 4a0d7f1 into the branch (merge commit 413e80b), so a diff against 5e88336 also shows the master changes 5e88336..4a0d7f1 that are not this task's work. Original BASE: 5e88336 (precheck.txt).
+
+1. git -C <wt> diff --stat 4a0d7f1
+   35 files changed, 3450 insertions(+), all under agent-team/evidence/T-100/:
+   apply-steps.txt, before-merged/ (before-merged-config.log, config.json), before-probe.txt, before/ (before-config.log, config.json), feature-map-line.txt, merged/ (the verify run of 8f2049d after the merge: 18 json and png files plus merged-all.log), negative.txt, precheck.txt, probe.txt, proposed/github/workflows/auto-merge-rerun.yml (69), report.txt, self-check.txt, workflow.probe.mjs (177).
+   agent-team/tasks/T-100.md is not in the list: the owner does not edit the brief (the main session writes the handoff into it on the bookkeeping branch).
+   The last commit adds handoff.md, scope-check.txt, after/ (after-config.log, config.json) and the after lines in report.txt, all under agent-team/evidence/T-100/.
+
+2. git -C <wt> diff --stat 4a0d7f1 -- .github/ .claude/ scripts/ tests/ src/ AGENTS.md package.json agent-team/AUTO_MERGE_CHECKLIST.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md
+   (printed nothing)
+
+For reference, the same path-limited diff against the original BASE 5e88336 lists agent-team/BACKLOG.md, agent-team/FEATURE_MAP.md, scripts/home-paths.mjs, scripts/verify.sh and tests/home-paths.test.js (5 files, 257 insertions, 15 deletions). All five come from master 4a0d7f1 through the human's merge 413e80b; check 2 shows that no task commit touches them.

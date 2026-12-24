@@ -1,0 +1,13 @@
+Copied word for word from agent-team/tasks/T-100.md, ## For the human (after both reviews approve and the task branch is merged), as the brief stood on bookkeeping/2026-12-23-3 (after the 2026-12-22 path change to proposed/github/).
+
+- H1. Check that .github/workflows/auto-merge-gate.yml (AUTO_MERGE_CHECKLIST step 7) is on master and its workflow file name is exactly auto-merge-gate.yml; if you named it otherwise, tell the main session first.
+- H2. In product-a, on a branch of your own, copy the file and check it:
+  ```
+  cp agent-team/evidence/T-100/proposed/github/workflows/auto-merge-rerun.yml .github/workflows/auto-merge-rerun.yml
+  git diff --stat
+  ./scripts/verify.sh T-100-applied --feature config
+  ```
+  `git diff --stat` must list only the new file. Commit as yourself, open the pull request with the checks-change and human-merge labels, merge with a merge commit when CI passes.
+- H3. Live check, the next time a review record arrives (AUTO_MERGE_CHECKLIST "Every time a review record arrives"): do item 1 (check the record) and item 2 (merge the bookkeeping pull request) as before, but not item 3. Within a few minutes the Actions tab must show an `auto-merge-rerun` run printing `rerun: <id> <number>`, and the task pull request's auto-merge-paths check must re-run. If it does not, press "Re-run jobs" as before and give the main session the auto-merge-rerun run's log.
+- H4. After H3 works once, the main session gives you paste text that drops item 3 from the routine in AUTO_MERGE_CHECKLIST.md (the coordinator edits that file on the bookkeeping branch).
+- Undo: delete the file through a pull request.
