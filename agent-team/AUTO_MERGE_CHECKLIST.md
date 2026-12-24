@@ -130,6 +130,9 @@ Unless a step says otherwise: create a branch from master (named human/<somethin
 /tests/child-process.test.js @OWNER
 /scripts/serve.mjs @OWNER
 /tests/serve.test.js @OWNER
+/scripts/bash-guard.mjs @OWNER
+/scripts/bash-guard-lib.mjs @OWNER
+/tests/bash-guard.test.js @OWNER
 *pay* @OWNER
 *Pay* @OWNER
 *money* @OWNER
