@@ -1,0 +1,950 @@
+commit: 4a0d7f1  branch: task/T-136-exact-forms  2026-12-23T20:24:28Z
+dirty: no
+PASS guards
+PASS lint
+✔ t077-table (12.6862ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+ℹ A01 pass
+ℹ A02 pass
+ℹ A03 pass
+ℹ A04 pass
+ℹ A05 pass
+ℹ A06 pass
+ℹ A07 pass
+ℹ A08 pass
+ℹ A09 pass
+ℹ A10 pass
+ℹ A11 pass
+ℹ A12 pass
+ℹ A13 pass
+ℹ A14 pass
+ℹ A15 pass
+ℹ A16 pass
+ℹ A17 pass
+ℹ A18 pass
+ℹ A19 pass
+ℹ A20 pass
+ℹ A21 pass
+ℹ A22 pass
+ℹ A23 pass
+ℹ A24 pass
+ℹ A25 pass
+ℹ A26 pass
+ℹ A27 pass
+ℹ A28 pass
+ℹ A29 pass
+ℹ A30 pass
+ℹ A31 pass
+ℹ A32 pass
+ℹ A33 pass
+ℹ A34 pass
+ℹ A35 pass
+ℹ A36 pass
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+ℹ D15 deny
+ℹ D16 deny
+ℹ D17 deny
+ℹ D18 deny
+ℹ D19 deny
+ℹ D20 deny
+ℹ D21 deny
+ℹ D22 deny
+ℹ D23 deny
+ℹ D24 deny
+ℹ D25 deny
+ℹ D26 deny
+ℹ D27 deny
+ℹ D28 deny
+ℹ D29 deny
+ℹ D30 deny
+ℹ D31 deny
+ℹ D32 deny
+ℹ D33 deny
+ℹ D34 deny
+ℹ D35 deny
+ℹ D36 deny
+ℹ D37 deny
+ℹ D38 deny
+ℹ D39 deny
+ℹ D40 deny
+ℹ D41 deny
+ℹ D42 deny
+ℹ D43 deny
+ℹ D44 deny
+ℹ D45 deny
+ℹ D46 deny
+ℹ D47 deny
+ℹ D48 deny
+ℹ D49 deny
+ℹ D50 deny
+ℹ D51 deny
+ℹ D52 deny
+ℹ D53 deny
+ℹ D54 deny
+ℹ D55 deny
+ℹ D56 deny
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+ℹ N01 pass
+ℹ N02 pass
+ℹ N03 deny
+ℹ N04 deny
+ℹ N05 deny
+ℹ N06 deny
+ℹ N07 deny
+ℹ N08 deny
+ℹ N09 deny
+ℹ N10 deny
+ℹ N11 deny
+ℹ N12 deny
+ℹ N13 deny
+ℹ N14 pass
+✔ bypass (6.0428ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
+ℹ B06 deny
+ℹ B07 deny
+ℹ B08 deny
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 deny
+ℹ B25 deny
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
+ℹ B32 deny
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
+ℹ B45 deny
+ℹ B46 deny
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
+ℹ B57 deny
+ℹ B58 deny
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
+ℹ B77 deny
+ℹ B78 deny
+ℹ B79 pass
+ℹ B80 pass
+ℹ B81 pass
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (1.6496ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✔ hook-input (1.3118ms)
+ℹ I1 0
+ℹ I2 2
+ℹ I3 2
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
+ℹ I7 2
+ℹ I8 2
+✔ DRAFT with a failed check passes (1.6686ms)
+✔ DONE with a failed check passes (0.2521ms)
+✔ IN REVIEW with a failed check passes (0.2098ms)
+✔ READY with the auto form passes (0.2562ms)
+✔ READY with the human-request form passes (0.2047ms)
+✔ READY with a failed check and no Decisions section fails (0.8632ms)
+✔ READY with a tag dated on Created and in DECISIONS passes (0.3082ms)
+✔ READY with a tag dated after Created passes (0.2093ms)
+✔ READY with a tag dated before Created fails (0.2099ms)
+✔ READY with a tag missing from DECISIONS fails (0.3611ms)
+✔ READY with a tag outside the Decisions section fails (0.2365ms)
+✔ READY with a tag and no Created line fails (0.1586ms)
+✔ READY with no Approval line fails (0.1338ms)
+✔ READY with the auto form missing its phase fails (0.2438ms)
+✔ READY in lower case or with trailing text is checked (1.3952ms)
+✔ CRLF briefs are read as LF (0.2638ms)
+✔ a tag with a malformed date does not count (0.1276ms)
+✔ brief names (1.0609ms)
+✔ every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead (76.6205ms)
+ℹ checked 135 briefs, 30 with Status READY
+✔ the template has each of the twelve headings once, at a line start, in order (3.0195ms)
+✔ the Commands the owner runs section holds every worktree command form (0.4163ms)
+✔ the template never bans cd outright (0.1809ms)
+✔ every && in the template is the worktree prefix of verify.sh or guards.sh, or the rule naming it (0.2461ms)
+✔ checkTree passes a 'git' command (11.2733ms)
+✔ checkTree passes a "git" command (3.267ms)
+✔ checkTree passes process.execPath as the command (2.7244ms)
+✔ checkTree passes an options literal without the option (3.0312ms)
+✔ checkTree passes a call spread over several lines (2.7421ms)
+✔ checkTree passes an arguments array with spreads (3.2837ms)
+✔ checkTree passes a callback as fourth argument (3.4236ms)
+✔ checkTree passes /re/.exec(x) and obj.exec(x) (2.6111ms)
+✔ checkTree passes the smoke exception once in scripts/smoke.mjs (3.8842ms)
+✔ checkTree passes the full System32 path of tasklist (3.5635ms)
+✔ checkTree passes the full System32 path in upper case (2.6341ms)
+✔ checkTree flags shell: true (2.8735ms)
+✔ checkTree flags shell: false (2.3783ms)
+✔ checkTree flags 'shell': true (2.7963ms)
+✔ checkTree flags { shell } (2.5491ms)
+✔ checkTree flags { ...opts } (2.6281ms)
+✔ checkTree flags options passed as a variable (5.7112ms)
+✔ checkTree flags a variable as the command (3.6388ms)
+✔ checkTree flags a member as the command (4.606ms)
+✔ checkTree flags a call as the command (3.0439ms)
+✔ checkTree flags a template literal as the command (2.9139ms)
+✔ checkTree flags bare exec( without an import (3.5114ms)
+✔ checkTree flags bare execSync( with an import (3.4228ms)
+✔ checkTree flags bare exec( with an import (2.3679ms)
+✔ checkTree flags bare execSync( without an import (3.5571ms)
+✔ checkTree flags a computed options key (3.5899ms)
+✔ checkTree flags a __proto__ options key (2.7519ms)
+✔ checkTree flags a third argument that only starts like a function (3.5553ms)
+✔ checkTree flags a variable named async as third argument (4.0595ms)
+✔ checkTree flags an octal escape in the specifier (3.0957ms)
+✔ checkTree flags a regular expression after ) holding a backtick (2.5223ms)
+✔ checkTree flags an octal escape in the options key (2.3499ms)
+✔ checkTree flags importing exec (2.8502ms)
+✔ checkTree flags importing execSync (2.6532ms)
+✔ checkTree flags importing fork (3.6346ms)
+✔ checkTree flags a namespace import (2.5158ms)
+✔ checkTree flags a default import (2.522ms)
+✔ checkTree flags an as rename (3.0009ms)
+✔ checkTree flags the specifier 'child_process' (2.3176ms)
+✔ checkTree flags require('node:child_process') (2.6413ms)
+✔ checkTree flags import('node:child_process') (2.6516ms)
+✔ checkTree flags promisify(execFile) (3.3289ms)
+✔ checkTree flags const run = spawn (2.3013ms)
+✔ checkTree flags a second spawn(exe, in scripts/smoke.mjs (3.0201ms)
+✔ checkTree flags spawn(exe, in another file (2.8269ms)
+✔ checkTree flags spawn(exe, [], { shell: true }) in scripts/smoke.mjs (2.4401ms)
+✔ checkTree flags a bare tasklist (2.7546ms)
+✔ checkTree flags a bare TaskKill.EXE (2.2313ms)
+✔ checkTree flags a forward-slash System32 path (3.3352ms)
+✔ checkTree flags a SysWOW64 path (2.5502ms)
+✔ checkTree flags a relative .\where.exe (2.1485ms)
+✔ checkTree flags an escaped task\x6cist (2.1101ms)
+✔ checkTree flags a %SystemRoot% path (2.5631ms)
+✔ checkTree flags every name in the system tool list given by bare name (47.5843ms)
+✔ checkTree walks scripts/, tests/ and agent-team/evidence/ at any depth for .js, .mjs and .cjs in any case, and nothing else (20.7949ms)
+✔ checkTree flags .ts, .mts and .cts in any case and files with no extension under scripts/ and tests/ as type (12.269ms)
+✔ checkTree does not ban .sh, .json, .tsx, folders with no extension or files outside scripts/ and tests/ (24.3167ms)
+✔ checkTree reports a junction under tests/ as a link and does not follow it (7.8161ms)
+✔ checkTree reports a link under agent-team/evidence/ and does not follow it (12.5682ms)
+✔ checkTree drops only the exact frozen evidence findings (17.5297ms)
+﹣ checkTree reports a file symlink under tests/ as a link and does not follow it (5.039ms) # this OS user may not make a file symlink: EPERM
+✔ report gives no lines and code 0 for no finding (0.259ms)
+✔ report gives the message, then one path:line: rule line per finding in order, and code 1 (0.1627ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a bad call (566.7118ms)
+✔ every child_process call in scripts/ and tests/ of this repo follows the rules (397.8136ms)
+✔ agent-team/evidence/ of this repo has no child-process finding outside the frozen list (293.2146ms)
+✔ every frozen evidence finding is still found (392.598ms)
+✔ config holds the Prototype 1 starting values (3.2744ms)
+✔ config is a plain, mutable object (0.22ms)
+✔ spawns are on opposite sides of the map, 850 to 950 units apart (0.2849ms)
+✔ the ship triangle is narrower than equilateral (0.1426ms)
+✔ each spawned narrow ship, outline included, lies fully inside the map without touching an edge (0.3667ms)
+✔ each spawn heading points at the other spawn (within 1 degree) (0.2407ms)
+✔ findMarkers flags an opening marker followed by a space and text (3.1325ms)
+✔ findMarkers flags a closing marker followed by a space and text (0.2539ms)
+✔ findMarkers flags a closing marker alone in the text, with no opening marker (0.2406ms)
+✔ findMarkers flags a base marker of a diff3-style conflict (1.882ms)
+✔ findMarkers flags an opening marker that is the whole line (0.2737ms)
+✔ findMarkers flags a closing marker that is the whole line (0.225ms)
+✔ findMarkers flags a base marker that is the whole line (0.1578ms)
+✔ findMarkers flags a marker on line 1 (0.13ms)
+✔ findMarkers flags a marker on the last line with no line feed after it (0.2482ms)
+✔ findMarkers flags a marker that is the whole text (0.2555ms)
+✔ findMarkers flags a marker followed by a space only (0.1729ms)
+✔ findMarkers flags a whole-line marker that ends with a carriage return and a line feed (0.1411ms)
+✔ findMarkers flags a marker with text that ends with a carriage return and a line feed (0.0924ms)
+✔ findMarkers flags two markers in one text (0.0859ms)
+✔ findMarkers flags all three markers of a diff3-style conflict (0.0976ms)
+✔ findMarkers flags the same marker twice (0.0816ms)
+✔ findMarkers does not flag a marker with a space before it (0.1139ms)
+✔ findMarkers does not flag a marker with a tab before it (0.0607ms)
+✔ findMarkers does not flag a marker with other text before it (0.0573ms)
+✔ findMarkers does not flag a marker later on a line that starts with the same character (0.0594ms)
+✔ findMarkers does not flag a bare line of seven equals signs (0.0669ms)
+✔ findMarkers does not flag seven of the character followed by a tab (0.0583ms)
+✔ findMarkers does not flag a carriage return that is not before the line feed (0.0702ms)
+✔ findMarkers does not flag a clean text (0.071ms)
+✔ findMarkers does not flag an empty text (0.0811ms)
+✔ findMarkers does not flag a text of line feeds only (0.0621ms)
+✔ findMarkers does not flag eight of the opening character in a row (0.0597ms)
+✔ findMarkers does not flag six of the opening character in a row (0.0551ms)
+✔ findMarkers does not flag seven of the opening character followed directly by a letter (0.0524ms)
+✔ findMarkers does not flag eight of the closing character in a row (0.0577ms)
+✔ findMarkers does not flag six of the closing character in a row (0.0805ms)
+✔ findMarkers does not flag seven of the closing character followed directly by a letter (0.0555ms)
+✔ findMarkers does not flag eight of the base character in a row (0.0515ms)
+✔ findMarkers does not flag six of the base character in a row (0.0485ms)
+✔ findMarkers does not flag seven of the base character followed directly by a letter (0.094ms)
+✔ findMarkers returns the marker line without control characters (0.1585ms)
+✔ checkTree reports a marker in every checked place with file and line, in sorted order (29.0965ms)
+✔ checkTree returns file, line and text for each finding (3.4387ms)
+✔ checkTree reports nothing on a clean tree (8.3479ms)
+✔ checkTree does not open .git, node_modules, .env files, secrets folders or binary files (25.628ms)
+✔ checkTree reads a file whose first zero byte comes after the first 8000 bytes (2.2082ms)
+✔ checkTree does not follow a link to a folder (8.5239ms)
+✔ checkTree fails on a folder that does not exist (2.4885ms)
+✔ report gives no lines and code 0 when nothing is found (0.3231ms)
+✔ report gives the message, then one path:line: text line per finding in the given order, and code 1 (0.2321ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the message and path:line: text with exit 1 on a marker (606.4659ms)
+✔ no file in this repo holds a conflict marker (923.6074ms)
+✔ parseWait: [] gives 0 (1.6106ms)
+✔ parseWait: ["0"] gives 0 (0.2401ms)
+✔ parseWait: ["15"] gives 15 (0.203ms)
+✔ parseWait: ["120"] gives 120 (0.1655ms)
+✔ parseWait: ["121"] gives null (0.1764ms)
+✔ parseWait: ["-1"] gives null (0.1605ms)
+✔ parseWait: ["1.5"] gives null (0.128ms)
+✔ parseWait: ["abc"] gives null (0.1094ms)
+✔ parseWait: [""] gives null (0.2234ms)
+✔ parseWait: ["1e1"] gives null (0.259ms)
+✔ parseWait: ["0x1"] gives null (0.1442ms)
+✔ parseWait: ["15","1"] gives null (0.2483ms)
+✔ countImage: a CRLF listing gives 2 for chrome.exe (0.3432ms)
+✔ countImage: a CRLF listing gives 1 for msedge.exe (1.5469ms)
+✔ countImage: an LF listing gives 2 for chrome.exe (0.1521ms)
+✔ countImage: an LF listing gives 1 for msedge.exe (0.0734ms)
+✔ countImage: the INFO line for no match gives 0 for chrome.exe (0.0679ms)
+✔ countImage: another case gives 0 for chrome.exe (0.1202ms)
+✔ countImage: a longer name gives 0 for chrome.exe (0.0777ms)
+✔ countImage: a leading blank gives 0 for chrome.exe (0.099ms)
+✔ countImage: an empty string gives 0 for chrome.exe (0.0631ms)
+✔ countFolders: exact-case galaxy-smoke- entries, files too, give 3; an empty folder gives 0; a missing folder throws (7.0805ms)
+✔ formatCounts: the line with process counts and the line with processes null, neither holding a slash (1.8054ms)
+✔ run directly with a bad argument: usage line, exit 2, empty stderr (141.6121ms)
+✔ the one tasklist call uses the full System32 path (0.5346ms)
+✔ import: importing the module prints nothing and starts no wait (2.344ms)
+✔ a. the T-060 shape: a cleanup test deleting a file next to itself gives one delete finding and run fails with the message first (11.2437ms)
+✔ b. deletes of a literal, another name, .., a nested literal, a member, a parameter, an unclosed or split call, ?. or a comment before ( are findings (3.6579ms)
+✔ c. a temp name from each of the four tmpdir forms passes; other roots, a reassignment or an own tmpdir fail (1.1041ms)
+✔ d. only names ending .test.js in any case are checked, and node_modules is skipped (12.7802ms)
+✔ e. a junction or a symbolic link under agent-team/evidence/ is a link finding and is not followed (8.3763ms)
+ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+✔ f. a grandfathered file passes only with its pinned bytes at its pinned path (22.752ms)
+✔ g. the real tree gives exit 0 and no lines (97.3836ms)
+✔ h. output drops control characters and never holds the temp-dir path (5.0927ms)
+✔ the protection blink in src/config.js flashes at most 3 times a second (2.4683ms)
+✔ blink periods of 400 and 600 ms with a full fade pass (0.3073ms)
+✔ blink periods of 333 and 300 ms with a full fade fail and name the numbers and the rule (1.093ms)
+✔ a shallow blink that stays at 0.6 alpha or above is exempt at 300 ms (0.288ms)
+✔ overrides are restored after each check (0.9064ms)
+✔ protectionAlpha snaps back once per period, so flashes a second is 1000 / protectionBlinkMs (0.9742ms)
+✔ a shallow blink down to 0.5, 0.6 or 0.9 alpha still snaps back once per period (0.7822ms)
+✔ protectionMinAlpha 1 means no blink, so there are no snap backs (0.2995ms)
+✔ second Space flies ship 0 to the rules end point; gauge back to power, turn passes to 1 (6.5104ms)
+✔ with Shift the ship turns to the travel angle at launch, flies there and keeps that heading (2.9028ms)
+✔ after a backward move, on its next turn the dial sits at the new nose and a forward move follows it (1.0716ms)
+✔ halfway: still moving, Space and Shift change nothing, ship not yet at its end point (0.8059ms)
+✔ a large step never takes the ship past the applyMove end point (0.6338ms)
+✔ a real Space keydown launches the move like press(); key repeat is ignored (0.5412ms)
+✔ turns smoke scenario: enemy destroyed on the path respawns, attacker stays, turn 1 on power (0.5344ms)
+✔ the end point is the resolveMove result: the enemy stays drawn alive until the move ends (0.4728ms)
+✔ a move into the wall: the mover is back at its spawn point, alive, and the turn has passed (0.5391ms)
+✔ a plain move passes the turn, and the next Space, Space moves the other ship (0.6213ms)
+✔ later steps never change the turn again: no turn timer and no second endTurn (0.6772ms)
+✔ double kill through the game: both respawn, the turn passes once, and the next mover is alive (0.4995ms)
+✔ explosion after a hit: one entry at the enemy where it was hit; turn and gauge as before T-007 (0.4825ms)
+✔ explosion after a wall death: centre moved so the whole triangle is inside the map (0.5022ms)
+✔ explosions after a double kill: two entries, enemy where hit, mover inside the map (0.4939ms)
+✔ no explosion after a plain move (0.3953ms)
+✔ an explosion is present at explosionMs - 1 and gone at explosionMs; turn, ships, gauge untouched (0.5452ms)
+✔ the next player can press Space while an explosion plays, and its move ends on time (0.6031ms)
+✔ score after a hit: unchanged during the animation, +1 for the mover in the step it ends (0.4704ms)
+✔ score after a wall death: unchanged during the animation, -2 for the mover when it ends (0.3821ms)
+✔ scores add up over several turns; turn and gauge behave as before (0.9732ms)
+✔ a state loaded without scores starts from [0, 0] when a move ends (0.4892ms)
+✔ moving phase with no anim: step goes back to power, same player, ships unmoved; then plays on (0.7768ms)
+✔ the game starts with clock 0 and both ships spawn protected (0.2618ms)
+✔ step(ms) grows the clock by exactly ms, in every phase and across the end of a move (0.6453ms)
+✔ after player 1's first move only player 2's ship is still protected (blinks) (0.3148ms)
+✔ loading the game logs one start-up line through the project logger; console.info is put back after (0.1921ms)
+✔ .gitattributes keeps .semgrepignore at LF with exactly one rule line (1.5766ms)
+✔ .gitattributes still holds the four existing LF rules (1.1585ms)
+✔ taskFromBranch gives T-016 for the branch name 'task/T-016-stale-handoff-check' (3.6241ms)
+✔ taskFromBranch gives T-1234 for the branch name 'task/T-1234-x' (0.2726ms)
+✔ taskFromBranch gives T-016 for the branch name 'task/T-016' (0.1376ms)
+✔ taskFromBranch gives null for the branch name 'master' (0.0927ms)
+✔ taskFromBranch gives null for the branch name '' (0.1081ms)
+✔ taskFromBranch gives null for the branch name 'fix/master-conflict-markers' (0.1078ms)
+✔ taskFromBranch gives null for the branch name 'task/adhoc' (0.1006ms)
+✔ taskFromBranch gives null for the branch name 'task/T-01-x' (0.0812ms)
+✔ taskFromBranch gives null for the branch name 'task/T-016x' (0.1363ms)
+✔ taskFromBranch gives null for the branch name 'T-016' (0.2153ms)
+✔ taskFromBranch gives null for the branch name 'undefined' (0.1065ms)
+▶ checkHandoff on throw-away git repos
+  ✔ skips when the task has no brief (2298.3422ms)
+  ✔ skips while the Handoff is the placeholder (2571.3756ms)
+  ✔ skips a brief whose Status is DONE, and fails the same brief while it is IN REVIEW (5397.3289ms)
+  ✔ skips when there is no task, and fails the same repo for its own branch name (5635.078ms)
+  ✔ skips a folder that is not a git repo (295.1066ms)
+  ✔ passes when the Handoff names the code commit, here the root commit (4606.9474ms)
+  ✔ fails on a code commit made after the Handoff and names that commit and its subject (5692.8614ms)
+  ✔ passes when only agent-team commits follow the code commit (8660.8914ms)
+  ✔ fails on a merge commit that brings in code until the Handoff names the merge (10025.5981ms)
+  ✔ uses brief T-900 for the task T-900-review (6749.0519ms)
+  ✔ reads the brief from the working tree, so a saved but uncommitted Handoff counts (6474.3833ms)
+  ✔ looks for the hash in the Handoff section only (4148.8122ms)
+  ✔ skips a subfolder of a git repo (3083.3785ms)
+  ✔ skips a repo whose commits touch agent-team/ only (2259.7936ms)
+  ✔ skips a repo that has no commit yet (945.7298ms)
+  ✔ removes control characters from the subject and the reason (2050.1678ms)
+  ✔ removes U+001F and DEL from the subject and the reason, and keeps the space and U+00A0 (3003.8965ms)
+  ✔ keeps U+007E and removes U+009F in the subject and the reason (2720.4191ms)
+  ✔ does not run the upload-pack command of a promisor remote when an object is missing (4887.6019ms)
+  ✔ does not run the fsmonitor command of the repo (4720.1569ms)
+  ✔ does not run the gpg program of the repo for a signed commit and names that commit (6392.9986ms)
+  ✔ walks first parents only, so a merged side branch that adds and removes code is not the latest code commit (10814.0609ms)
+  ✔ counts a name that only starts like agent-team/, a nested agent-team folder and a deleted code file as code (12626.3648ms)
+  ✔ ignores a replace ref that hides the latest code commit (7968.3208ms)
+  ✔ ignores a graft in .git/info/grafts or in GIT_GRAFT_FILE that hides the latest code commit (9525.9258ms)
+  ✔ ignores a forged commit-graph file or chain that hides the latest code commit (11265.3939ms)
+  ✔ fails a stale Handoff and names the latest code commit when GIT_TEST_ASSUME_DIFFERENT_OWNER or GIT_TEST_COMMIT_GRAPH_DIE_ON_PARSE is 1 (9317.9618ms)
+✔ checkHandoff on throw-away git repos (12918.978ms)
+✔ gitEnv removes GIT_DIR from the environment given to git (0.1766ms)
+✔ gitEnv removes git_dir from the environment given to git (0.0579ms)
+✔ gitEnv removes Git_Dir from the environment given to git (0.0476ms)
+✔ gitEnv removes GIT_WORK_TREE from the environment given to git (0.0386ms)
+✔ gitEnv removes git_work_tree from the environment given to git (0.0389ms)
+✔ gitEnv removes Git_Work_Tree from the environment given to git (0.0575ms)
+✔ gitEnv removes GIT_INDEX_FILE from the environment given to git (0.0416ms)
+✔ gitEnv removes git_index_file from the environment given to git (0.0385ms)
+✔ gitEnv removes Git_Index_File from the environment given to git (0.044ms)
+✔ gitEnv removes GIT_OBJECT_DIRECTORY from the environment given to git (0.0444ms)
+✔ gitEnv removes git_object_directory from the environment given to git (0.0411ms)
+✔ gitEnv removes Git_Object_Directory from the environment given to git (0.037ms)
+✔ gitEnv removes GIT_COMMON_DIR from the environment given to git (0.0449ms)
+✔ gitEnv removes git_common_dir from the environment given to git (0.0364ms)
+✔ gitEnv removes Git_Common_Dir from the environment given to git (0.033ms)
+✔ gitEnv removes GIT_NAMESPACE from the environment given to git (0.0326ms)
+✔ gitEnv removes git_namespace from the environment given to git (0.0344ms)
+✔ gitEnv removes Git_Namespace from the environment given to git (0.0347ms)
+✔ gitEnv removes GIT_PREFIX from the environment given to git (0.0424ms)
+✔ gitEnv removes git_prefix from the environment given to git (0.0353ms)
+✔ gitEnv removes Git_Prefix from the environment given to git (0.0617ms)
+✔ gitEnv removes GIT_LITERAL_PATHSPECS from the environment given to git (0.0363ms)
+✔ gitEnv removes git_literal_pathspecs from the environment given to git (0.4076ms)
+✔ gitEnv removes Git_Literal_Pathspecs from the environment given to git (0.0491ms)
+✔ gitEnv removes GIT_GLOB_PATHSPECS from the environment given to git (0.036ms)
+✔ gitEnv removes git_glob_pathspecs from the environment given to git (0.034ms)
+✔ gitEnv removes Git_Glob_Pathspecs from the environment given to git (0.0343ms)
+✔ gitEnv removes GIT_NOGLOB_PATHSPECS from the environment given to git (0.0322ms)
+✔ gitEnv removes git_noglob_pathspecs from the environment given to git (0.0344ms)
+✔ gitEnv removes Git_Noglob_Pathspecs from the environment given to git (0.0333ms)
+✔ gitEnv removes GIT_ICASE_PATHSPECS from the environment given to git (0.0327ms)
+✔ gitEnv removes git_icase_pathspecs from the environment given to git (0.0341ms)
+✔ gitEnv removes Git_Icase_Pathspecs from the environment given to git (0.0322ms)
+✔ gitEnv sets GIT_GRAFT_FILE to a file that cannot exist over any value (0.178ms)
+✔ gitEnv sets git_graft_file to a file that cannot exist over any value (0.0744ms)
+✔ gitEnv sets Git_Graft_File to a file that cannot exist over any value (0.0649ms)
+✔ gitEnv sets GIT_TEST_COMMIT_GRAPH to 0 over any value (0.0833ms)
+✔ gitEnv sets git_test_commit_graph to 0 over any value (0.0426ms)
+✔ gitEnv sets Git_Test_Commit_Graph to 0 over any value (0.0435ms)
+✔ gitEnv sets GIT_TEST_ASSUME_DIFFERENT_OWNER to 0 over any value (0.049ms)
+✔ gitEnv sets git_test_assume_different_owner to 0 over any value (0.0411ms)
+✔ gitEnv sets Git_Test_Assume_Different_Owner to 0 over any value (0.0384ms)
+✔ gitEnv sets GIT_TEST_COMMIT_GRAPH_DIE_ON_PARSE to 0 over any value (0.0379ms)
+✔ gitEnv sets git_test_commit_graph_die_on_parse to 0 over any value (0.0379ms)
+✔ gitEnv sets Git_Test_Commit_Graph_Die_On_Parse to 0 over any value (0.0443ms)
+✔ gitEnv sets GIT_NO_LAZY_FETCH to 1 over any value (0.0764ms)
+✔ gitEnv sets git_no_lazy_fetch to 1 over any value (0.0411ms)
+✔ gitEnv sets Git_No_Lazy_Fetch to 1 over any value (0.0455ms)
+✔ gitEnv sets GIT_NO_REPLACE_OBJECTS to 1 over any value (0.0688ms)
+✔ gitEnv sets git_no_replace_objects to 1 over any value (0.0427ms)
+✔ gitEnv sets Git_No_Replace_Objects to 1 over any value (0.0727ms)
+✔ every name that gitEnv forces has a caseVariants table (0.1361ms)
+✔ gitEnv keeps the other names and always sets GIT_NO_LAZY_FETCH to 1 (0.1013ms)
+✔ gitEnv sets GIT_NO_LAZY_FETCH and GIT_NO_REPLACE_OBJECTS to 1 over any value or case of the name, and keeps names that only look like a removed one (0.1175ms)
+✔ checkHandoff and currentBranch answer for the repo at root when a lower-case git_dir points at another repo (539.6127ms)
+✔ checkHandoff and currentBranch answer for the repo at root when GIT_DIR and GIT_WORK_TREE point at another repo (675.7432ms)
+✔ skips when git cannot be run (2.3151ms)
+✔ report gives the result lines and the exit code (0.1623ms)
+﹣ the Handoff of the brief for the current task branch names the latest code commit in this repo (37.0796ms) # no brief agent-team/tasks/T-136.md
+✔ findHidden reports a lone CR, U+2028 and U+2029 in any file (5.4324ms)
+✔ findHidden reports HTML comment markers only in .js, .mjs and .cjs in any case (0.401ms)
+✔ checkTree walks scripts/, tests/, src/ and sim/ at any depth and nothing else (22.9415ms)
+✔ checkTree reports links without following them (9.8029ms)
+ℹ file symlink not made (EPERM): this OS user may not create file symlinks
+✔ report gives the message and one line per finding (0.4856ms)
+✔ scripts/, tests/, src/ and sim/ of this repo have no hidden code (29.9152ms)
+✔ FEATURE_MAP 5 example: the swept path destroys the enemy, the attacker survives at the end (3.8327ms)
+✔ grazing contact counts: touching the swept area destroys, a little further away survives (0.6763ms)
+✔ grazing contact counts tip to tip along the path (0.6365ms)
+✔ no tunneling: an enemy fully between the start and end of a max-distance move is destroyed (0.5368ms)
+✔ an enemy behind the start survives, as does one well beside the path (0.5399ms)
+✔ stopping short of the enemy misses (1.8684ms)
+✔ the wall on each of the four edges destroys the mover, forward and backward (0.8125ms)
+✔ any part counts at the wall: the centre stays inside but the tip touches or crosses the edge (0.5895ms)
+✔ any part counts at the wall: a back corner grazing the top edge while moving along it (0.3973ms)
+✔ a backward move: the ship turns to the travel angle and its tip leads into the wall (0.4513ms)
+✔ a backward move resolves exactly like the forward move with the same angle (6.1692ms)
+✔ hit then wall destroys both (0.3267ms)
+✔ turn 1 can destroy the turn 0 ship (0.2808ms)
+✔ a move longer than maxMove is refused: state unchanged, nobody destroyed (0.2583ms)
+✔ no respawn and no turn change: dead ships keep x, y and heading; other fields carry over (0.3603ms)
+✔ an already destroyed enemy stays as it is (0.1911ms)
+✔ the swept triangle uses the heading the ship turns to as the move starts (0.2903ms)
+✔ shipWidth is read at call time: a near miss becomes a hit with wider ships (0.2794ms)
+✔ shipSize is read at call time: a near miss tip to tip becomes a hit with longer ships (0.3742ms)
+✔ world size is read at call time for the wall (0.3739ms)
+✔ hits use the same triangle that render.js draws (2.2897ms)
+✔ findHomePaths flags windows with backslashes (3.9595ms)
+✔ findHomePaths flags windows with forward slashes (0.4683ms)
+✔ findHomePaths flags windows with doubled backslashes inside JSON text (0.2175ms)
+✔ findHomePaths flags windows with lower-case users (0.1908ms)
+✔ findHomePaths flags windows in a file:/// address (0.1946ms)
+✔ findHomePaths flags windows with an 8.3 short name (0.1521ms)
+✔ findHomePaths flags drive-mount in the Git Bash form (0.1655ms)
+✔ findHomePaths flags drive-mount in the WSL form (0.1258ms)
+✔ findHomePaths flags home for /Users/ at the line start (0.1504ms)
+✔ findHomePaths flags home for /Users/ after a space (0.2546ms)
+✔ findHomePaths flags home for /Users/ after a quote (0.1851ms)
+✔ findHomePaths flags home for /home/ after a space (0.1336ms)
+✔ findHomePaths flags home for /home/ after = (0.1203ms)
+✔ findHomePaths flags home for /home/ after ( (0.0797ms)
+✔ findHomePaths flags home for /home/ after a quote (0.0808ms)
+✔ findHomePaths flags two hits on one line as one entry with the kind of the first (0.0759ms)
+✔ findHomePaths flags the kind of the first hit when a later one is windows (0.0681ms)
+✔ findHomePaths does not flag the placeholder <user> (0.1271ms)
+✔ findHomePaths does not flag the placeholder <account> (0.0669ms)
+✔ findHomePaths does not flag the placeholder <name> with <drive> (0.064ms)
+✔ findHomePaths does not flag the placeholder %USERNAME% (0.061ms)
+✔ findHomePaths does not flag the placeholder $USER (0.0692ms)
+✔ findHomePaths does not flag the placeholder ${USER} (0.0598ms)
+✔ findHomePaths does not flag a tilde (0.0634ms)
+✔ findHomePaths does not flag a star (0.0886ms)
+✔ findHomePaths does not flag a backtick (0.071ms)
+✔ findHomePaths does not flag the end of the line (0.0804ms)
+✔ findHomePaths does not flag Users or home with nothing after the separator (0.0935ms)
+✔ findHomePaths does not flag \Users\ with no drive letter (0.0865ms)
+✔ findHomePaths does not flag example.com/home/page (0.093ms)
+✔ findHomePaths does not flag /homework/ (0.0889ms)
+✔ findHomePaths does not flag the word Users alone (0.0619ms)
+✔ findHomePaths does not flag a clean text (0.0636ms)
+✔ findHomePaths does not flag an empty text (0.1083ms)
+✔ findHomePaths gives one entry per line with a hit (0.1842ms)
+✔ checkTree reports a hit in every checked place with file, line and kind, in sorted order (23.8348ms)
+✔ checkTree returns file, line and kind only for each finding (4.334ms)
+✔ checkTree does not open .git, node_modules, secrets folders, .env files other than .env.example, or binary files (25.2035ms)
+✔ checkTree reads a file whose first zero byte comes after the first 8000 bytes (5.1187ms)
+✔ checkTree does not follow a link to a folder (8.4887ms)
+✔ checkTree fails on a folder that does not exist (1.2837ms)
+✔ report gives no lines and code 0 when nothing is found (0.2632ms)
+✔ report gives the message, then one path:line: kind line per finding, and code 1 (5.8147ms)
+✔ run directly, the checker is silent with exit 0 on a clean tree and prints the report with exit 1 on a hit (591.901ms)
+✔ no file in this repo holds a home-directory path (1059.5211ms)
+✔ findWorkspacePaths flags a file address with a drive letter (0.3444ms)
+✔ findWorkspacePaths flags an upper-case file address with a host (0.102ms)
+✔ findWorkspacePaths flags a file address with a POSIX path (0.0822ms)
+✔ findWorkspacePaths flags a drive path with forward slashes (0.0915ms)
+✔ findWorkspacePaths flags a lower-case drive path with a backslash (0.0808ms)
+✔ findWorkspacePaths flags a drive path with doubled backslashes inside JSON text (0.0708ms)
+✔ findWorkspacePaths flags a drive path after the long-path prefix (0.0817ms)
+✔ findWorkspacePaths flags a drive path after a space (0.0723ms)
+✔ findWorkspacePaths flags a drive path after a quote (0.0742ms)
+✔ findWorkspacePaths flags a drive path after ( (0.0785ms)
+✔ findWorkspacePaths flags two hits on one line as one entry with the kind of the first (0.0706ms)
+✔ findWorkspacePaths flags the kind of the first hit when a later one is a file address (0.0619ms)
+✔ findWorkspacePaths does not flag the placeholder <wt> (0.1184ms)
+✔ findWorkspacePaths does not flag the placeholder <workspace> (0.0667ms)
+✔ findWorkspacePaths does not flag the placeholder <drive> (0.0642ms)
+✔ findWorkspacePaths does not flag a drive letter before <wt> (0.0609ms)
+✔ findWorkspacePaths does not flag a file address to <wt> (0.0601ms)
+✔ findWorkspacePaths does not flag a drive letter at the end of a line (0.0633ms)
+✔ findWorkspacePaths does not flag a web address (0.1496ms)
+✔ findWorkspacePaths does not flag a local web address with a port (0.0637ms)
+✔ findWorkspacePaths does not flag a node: specifier (0.0804ms)
+✔ findWorkspacePaths does not flag a letter, a colon and a letter (0.0773ms)
+✔ findWorkspacePaths does not flag two letters before the colon (0.0953ms)
+✔ findWorkspacePaths does not flag an empty text (0.0821ms)
+✔ inWorkspaceScope is true only for .txt files under agent-team/evidence/ in any case (0.2124ms)
+✔ checkTree reports workspace paths only in .txt files under agent-team/evidence/ (21.3266ms)
+✔ checkTree does not report a listed file and reports a case variant of it (6.9559ms)
+✔ checkTree gives the home kind once for a line with both a home and a workspace path (4.9088ms)
+✔ every listed file exists in this repo and still holds a workspace path (28.1948ms)
+✔ report prints the workspace message and one line per workspace finding (0.3024ms)
+✔ run directly, the checker prints the workspace report with exit 1 on an unlisted evidence .txt hit (367.5073ms)
+✔ the starting gauge is in the power phase (2.1588ms)
+✔ power sweeps with elapsed time, stays within 0..1 and turns back at both ends (1.932ms)
+✔ first Space locks distance = power x maxMove (1.7116ms)
+✔ first Space reads maxMove at call time (override to 200) (0.4376ms)
+✔ sweep speeds are read from config at call time (0.4479ms)
+✔ direction phase: needle sweeps with time within -max..max, backward starts false (1.4535ms)
+✔ Shift flips backward in the direction phase only (1.0585ms)
+✔ second Space launches and keeps the needle, backward and distance it had (0.4497ms)
+✔ Space, Shift and time change nothing in the moving phase (0.3542ms)
+✔ no function mutates the state passed in (1.4181ms)
+✔ keyFromEvent maps Space and both Shift keys and ignores key repeat (0.2664ms)
+✔ moveFromGauge: 60% power, needle 30, forward, heading 0 gives 0.6 x maxMove at 30 (FEATURE_MAP 3) (0.4088ms)
+✔ moveFromGauge: forward = heading + needle, backward = heading + 180 + needle, within 0..360 (0.3633ms)
+✔ moveFromGauge uses the ship whose turn it is (0.2363ms)
+✔ pointAlong: start, middle and end of the segment, never past either end (0.3071ms)
+✔ startMove/stepMove: constant speed along the segment, ends exactly at the applyMove result (0.6249ms)
+✔ stepMove: moving phase with no anim goes back to the power phase, ships and turn unchanged (0.36ms)
+✔ stepMove: moving phase with no anim and ms 0 changes nothing (0.1988ms)
+✔ stepMove recovery carries every other state field over unchanged (0.3098ms)
+✔ a. allowed paths give no reason (4.8763ms)
+✔ b. player-facing, protected and top-level paths are off the auto-merge path list (0.5526ms)
+✔ c. path probes each give at least one reason (1.1018ms)
+✔ d. the deny list in .claude/settings.json protects its Edit entries, compared lower-cased (0.8211ms)
+✔ e. the check itself is human-merged even with an empty deny list (0.2785ms)
+✔ f. payment and money paths are human-merged; display and replay are not (0.2832ms)
+✔ g. unreadable lines, an empty list and CRLF line ends (0.3137ms)
+✔ h. an approved brief in review with tests-only paths gives no reason (2.7966ms)
+✔ i. a Status other than IN REVIEW is named in the reason (0.9533ms)
+✔ j. the last review round must be exactly APPROVE (0.92ms)
+✔ k. security review: required for scripts/, and its last round must start with APPROVE (0.8391ms)
+✔ l. a recorded design review makes the change human-merged; a design heading in another case is not read (0.3473ms)
+✔ m. a failed handoff check in Review blocks, a listed one is not read; a pass or a FAIL line elsewhere does not block (0.5116ms)
+✔ n. an open question for the human in Decisions blocks; an agent decision does not (0.7761ms)
+✔ o. a review round heading outside the Review section does not count (0.3249ms)
+✔ p. report gives the result lines and exit code (0.5231ms)
+✔ q. parseArgs and run: usage errors, unreadable files, bad settings and full runs (1.4087ms)
+✔ r. briefs, DECISIONS, REPEATS, the spec runners and the brief and game-rule tests are human-merged (2.961ms)
+✔ s. only exactly APPROVE passes as a verdict value (0.7384ms)
+✔ t. round headings in another case or indented, and verdicts with other list markers, are not read (0.5378ms)
+✔ u. a verdict line not under its own review round heading blocks (0.3702ms)
+✔ v. only the first exact ## Review starts the record, and every line after it must be in the fixed form (0.3633ms)
+✔ w. blockers in another case or list form in Review are not read; Decisions lines in any list form block (0.6312ms)
+✔ x. deny entries: every file tool, bare names and gitignore-style paths; untranslatable entries are bad settings (3.8683ms)
+✔ y. the money terms coin and stripe are human-merged (0.3319ms)
+✔ z. a quoted line alone cannot be read safely (0.1233ms)
+✔ aa. an empty option value or one starting -- is a usage error, and an empty Status is missing (0.4437ms)
+✔ ab. a deny pattern of many ** folders against a deep path gives no match and finishes (0.3778ms)
+✔ ac. a round or verdict look-alike before ## Review blocks, and a record after it must be in the fixed form (0.4331ms)
+✔ ad. a heading that reads Review but is not exactly ## Review does not start the record (0.7369ms)
+✔ ae. a deny pattern starting or ending with white space is bad settings; inner spaces stay allowed (1.8197ms)
+✔ af. open questions in plural, emphasis and every Decisions heading form block (0.7436ms)
+✔ ag. emphasis, numbered markers and label spacing in Review are not read (0.7925ms)
+✔ ah. an HTML comment or a code fence anywhere blocks (0.6318ms)
+✔ ai. a line in Review that holds verdict: but is not a verdict line blocks (0.3199ms)
+✔ aj. a Status label in another case blocks; an emphasised Status label does not (0.3398ms)
+✔ ak. a code fence of any form blocks (0.571ms)
+✔ al. an indented review record is not read (0.3781ms)
+✔ am. a Review heading or verdict wording it cannot read, or a character outside printable ASCII, blocks (1.0472ms)
+✔ an. a raw HTML block in the brief blocks (0.4138ms)
+✔ ao. forms that can hide, join or fake a review line fail closed (4.739ms)
+✔ ap. a fixed-form record, code spans, run notes, CRLF, plain arrows and interleaved kinds give no reason (0.8854ms)
+✔ aq. a brief made from the template with a fixed-form record is eligible (0.8504ms)
+✔ ar. a valid record gives no reason and record mode gives ELIGIBLE without reading the review zone (2.1177ms)
+✔ as. a record not in the exact fixed form gives only the form reason (2.9803ms)
+✔ at. rounds of one kind must be numbered 1, 2, 3 in array order (1.0278ms)
+✔ au. the last round of each kind must have reviewed the head commit (0.5595ms)
+✔ av. verdict, required kind, design, handoff and question rules of the record (10.0705ms)
+✔ aw. brief line 1 must name the task and line 2 must be exactly Status IN REVIEW (0.8934ms)
+✔ ax. record-mode options, a missing record file and the reviews folder (0.4746ms)
+✔ ay. open questions are read from both the record and the brief (2.8952ms)
+✔ forward moves at 0, 90, 180 and 270 go right, down, left and up and turn the heading (7.4795ms)
+✔ 45 degrees uses degrees, not radians (0.4593ms)
+✔ forward heading is kept within 0 to 360 (14.8233ms)
+✔ a backward move travels along the angle and turns the heading to the travel angle (1.1146ms)
+✔ only the ship whose turn it is moves; every other field is carried over (1.3475ms)
+✔ works without a gauge field (scenario states have none) (0.4642ms)
+✔ a move longer than maxMove is refused; exactly maxMove is made (human decision 2026-11-08) (1.1145ms)
+✔ distance comes from the move and the limit from config at call time (maxMove 200) (0.3546ms)
+✔ findComments flags a whole-line comment (js) (5.1423ms)
+✔ findComments flags a trailing comment after code (js) (0.311ms)
+✔ findComments flags a trailing comment after a division (js) (0.1721ms)
+✔ findComments flags a one-line block comment (js) (0.1426ms)
+✔ findComments flags a block comment over several lines (js) (0.1541ms)
+✔ findComments flags a block comment in the middle of a line (js) (0.1757ms)
+✔ findComments flags a comment inside the code part of a template literal (js) (0.2884ms)
+✔ findComments flags a comment on line 2 under a shebang (js) (0.1809ms)
+✔ findComments flags a shebang that is not on line 1 (js) (0.1559ms)
+✔ findComments flags a whole-line comment (sh) (0.3729ms)
+✔ findComments flags a trailing comment after a command (sh) (0.1815ms)
+✔ findComments flags a one-line comment (html) (0.3777ms)
+✔ findComments flags a comment across lines (html) (0.1457ms)
+✔ findComments flags a block comment inside style (html) (0.1234ms)
+✔ findComments flags a comment inside an inline script (html) (0.118ms)
+✔ findComments flags a line comment after a division by o.of (js) (0.0971ms)
+✔ findComments flags a block comment after a division by o.of (js) (0.1975ms)
+✔ findComments flags a line comment after a division by o.in (js) (0.0894ms)
+✔ findComments flags a block comment after a division by o.in (js) (0.094ms)
+✔ findComments flags a line comment after a division by o.case (js) (0.0821ms)
+✔ findComments flags a block comment after a division by o.case (js) (0.1009ms)
+✔ findComments flags a line comment after a division by o.new (js) (0.0941ms)
+✔ findComments flags a block comment after a division by o.new (js) (0.1467ms)
+✔ findComments flags a line comment after a division by o.delete (js) (0.0799ms)
+✔ findComments flags a block comment after a division by o.delete (js) (0.0854ms)
+✔ findComments flags a line comment after a division by o?.of (js) (0.1093ms)
+✔ findComments flags a block comment after a division by o?.of (js) (0.0889ms)
+✔ findComments does not flag comment marks in a single-quoted string (js) (0.194ms)
+✔ findComments does not flag comment marks in a double-quoted string (js) (0.09ms)
+✔ findComments does not flag comment marks in a template string (js) (0.0964ms)
+✔ findComments does not flag an escaped quote before comment marks (js) (0.0867ms)
+✔ findComments does not flag comment marks in a regular expression (js) (0.1111ms)
+✔ findComments does not flag comment marks in a character class (js) (0.0756ms)
+✔ findComments does not flag a regular expression after ( , = and return (js) (0.0926ms)
+✔ findComments does not flag a regular expression with comment marks after the keywords return, typeof and case (js) (0.0892ms)
+✔ findComments does not flag division (js) (0.1238ms)
+✔ findComments does not flag a shebang on line 1 (js) (0.0935ms)
+✔ findComments does not flag a shebang on line 1 (sh) (0.0841ms)
+✔ findComments does not flag the argument count and an array length (sh) (0.0875ms)
+✔ findComments does not flag a hash inside single and double quotes (sh) (0.0662ms)
+✔ findComments does not flag a path with a glob (sh) (0.1297ms)
+✔ findComments does not flag the doctype (html) (0.0945ms)
+✔ findComments does not flag a block comment mark in an attribute value (html) (0.1428ms)
+✔ findComments does not flag a colour inside style (html) (0.1253ms)
+✔ findComments returns the comment text and rejects an unknown kind (0.5332ms)
+✔ a slash after of whose regular-expression reading holds a backtick is reported (0.2065ms)
+✔ a slash after of with a quote in its regular-expression reading is reported (0.2248ms)
+✔ a slash after of followed by a block comment holding a backtick is reported (0.281ms)
+✔ a slash after of followed by a line comment and a backtick is reported (0.1586ms)
+✔ a slash after of with a backtick after its regular-expression reading is reported (0.1416ms)
+✔ a plain regular expression after of passes (0.1117ms)
+✔ of after a dot is still a property name (0.0938ms)
+✔ checkTree reports a comment in every checked place with file and line (28.1488ms)
+✔ checkTree skips old evidence, unchecked files and node_modules (24.905ms)
+✔ checkTree skips only the evidence folders named exactly T-001 to T-014 (23.0594ms)
+✔ checkTree accepts each scanner directive only in its own file with its exact text (10.8177ms)
+✔ checkTree accepts each scanner directive once per file and reports the second copy on its line (6.9053ms)
+✔ the two real scanner directives are seen by the tokenizer (5.982ms)
+✔ no code file in this repo holds a comment (287.0227ms)
+✔ fitScale fills one window dimension and keeps the aspect ratio (2.1121ms)
+✔ shipPoints is a narrow isosceles triangle with its tip along the heading (0.6082ms)
+✔ drawShips draws outlines only: stroke, no fill or gradient (0.8321ms)
+✔ fitCanvas sizes the canvas to fit, keep aspect and stay sharp (same checks as the smoke probe) (0.4496ms)
+✔ drawGauge only reads state and draws only around the active ship (5.1712ms)
+✔ gauges are scaled: power bar 0.5 x 60% = 0.3 and dial 0.7 x 80% = 0.56 of base size (read from config) (0.3036ms)
+✔ power bar sits below the active ship, clear of its body, centred on it (0.4267ms)
+✔ the power bar does not move when the dial appears or flips (any heading) (0.7667ms)
+✔ direction dial is on the nose side when forward and the tail side when backward, on the long axis (0.471ms)
+✔ the dial size does not depend on the locked distance (no path preview) (0.5948ms)
+✔ gauges follow the ship: a moved ship carries its gauges along (0.3203ms)
+✔ near the map edges every gauge part stays inside the map (0.8433ms)
+✔ the power bar does not overlap the direction dial (7.8601ms)
+✔ explosionPieces at 0 ms: 6 segments joined end to end into the ship triangle (0.6782ms)
+✔ explosionPieces: the two pieces of each side differ in length (0.2669ms)
+✔ explosionPieces at explosionMs: each piece is explosionEndScale of its 0 ms length (0.2276ms)
+✔ explosionPieces: at 500 ms each midpoint is explosionSpeed x 0.5 farther from the centre (0.2799ms)
+✔ drawExplosions: nothing without explosions; strokes in the ship colour with one; state unchanged (0.7528ms)
+✔ drawScores: player 1 top-left, player 2 top-right, each in its ship colour, minus sign kept (0.5657ms)
+✔ drawScores: a state without scores draws 0 for both; margins come from config (0.2544ms)
+✔ protectionAlpha: 1, 0.75, 0.5, 0.25 at 0, 1/4, 1/2, 3/4 of the period and 1 again at one period (0.2409ms)
+✔ protectionAlpha falls strictly within a cycle (no fade back in) and snaps back to 1 (0.5591ms)
+✔ protectionAlpha reads period and minimum from config at call time (0.2146ms)
+✔ drawShips: only a spawn-protected ship is drawn below full opacity; globalAlpha back at 1; state unchanged (1.2401ms)
+✔ drawShips: a state without clock draws a protected ship at full opacity (clock 0) (0.1924ms)
+✔ respawn turn with an explosion running: only the respawned protected ship blinks (1.5048ms)
+✔ config holds the title text exactly as the human typed it (0.1141ms)
+✔ the title is drawn at 72px monospace, letter spacing 12px, line width 2.25, y 16, each equal to its config value (0.7056ms)
+✔ drawFrame draws the title last: strokeText "DELTA FRAY", centred at worldWidth / 2 in the top half, outline only (2.0205ms)
+✔ drawTitle makes no fill call and leaves the context settings as it found them (0.3653ms)
+✔ the scores of the next frame are not drawn with the title font or letter spacing (0.4172ms)
+✔ the title comes from config at call time, upper-cased, and does not depend on state (0.9332ms)
+✔ rule ignores reviewer output agent-team/evidence/T-001-review/run/run-config.log (1055.9472ms)
+✔ rule ignores reviewer output agent-team/evidence/T-058-review/run/run-config.log (928.8053ms)
+✔ rule ignores reviewer output agent-team/evidence/T-1234-review/x.log (294.8565ms)
+✔ rule does not ignore agent-team/evidence/T-001/run/run-config.log (471.5918ms)
+✔ rule does not ignore agent-team/evidence/T-001/before/before-config.log (308.9795ms)
+✔ rule does not ignore agent-team/evidence/T-001-reviewer/x.log (375.5347ms)
+✔ rule does not ignore agent-team/evidence/T-001/T-001-review/x.log (254.2786ms)
+✔ rule does not ignore T-001-review/x.log (235.0607ms)
+✔ rule does not ignore agent-team/tasks/T-001.md (223.4152ms)
+✔ plain worktree remove removes a review worktree holding an untracked reviewer log (480.4836ms)
+✔ control: plain worktree remove refuses a worktree holding an untracked owner log (306.8909ms)
+✔ fresh-clone control: without the exclude line plain worktree remove refuses a review worktree (358.2614ms)
+✔ createInitialState starts on turn 0 with both ships alive at their spawns (3.0815ms)
+✔ createInitialState reads config at call time (1.62ms)
+✔ createInitialState does not share objects with config (0.3568ms)
+✔ createInitialState starts both scores at config.scoreStart (0) (3.1152ms)
+✔ a kill gives the mover +1 and leaves the other score alone (1.5418ms)
+✔ a wall death gives the mover -2 (0.4499ms)
+✔ hit-then-wall gives the mover -1 in total and leaves the other score unchanged (0.4827ms)
+✔ a plain move changes nothing (0.5806ms)
+✔ a kill by player 2 changes only player 2's score (0.5432ms)
+✔ a wall death at 0 gives -2 and a second one gives -4 (no clamping at 0) (0.9175ms)
+✔ a refused move over maxMove changes nothing (0.3961ms)
+✔ sweeping a spawn-protected enemy scores nothing (T-006) (2.3273ms)
+✔ a state without scores starts from [0, 0] (0.5901ms)
+✔ points overridden in config are used, read at call time (0.4124ms)
+✔ scoreMove never mutates its inputs and returns a new array (0.3349ms)
+✔ endTurn keeps scores unchanged (0.3643ms)
+✔ a. the real repo root gives no finding (118.0622ms)
+✔ b. the approved lines with LF or CRLF line ends give no finding (6.4806ms)
+✔ c. a 21st line tests/ gives not approved and tests entry at line 21 (0.5869ms)
+✔ d. the extra line "/tests/" gives tests entry (0.3011ms)
+✔ d. the extra line "**/test/**" gives tests entry (0.2462ms)
+✔ d. the extra line "TESTS" gives tests entry (0.2125ms)
+✔ d. the extra line " tests/ " gives tests entry (0.19ms)
+✔ d. the extra line "test/*" gives tests entry (0.1874ms)
+✔ d. the extra line "**/**/tests/*" gives tests entry (0.2798ms)
+✔ d. the extra line "//test" gives tests entry (0.3485ms)
+✔ d. the extra line "test" gives tests entry (0.2482ms)
+✔ d. lines that only look like tests are not a tests entry (0.4739ms)
+✔ e. a removed line is not approved from its place to the end (0.2975ms)
+✔ e. two swapped lines are not approved at both places (0.2227ms)
+✔ e. a BOM before line 1 is not approved at line 1 (0.2101ms)
+✔ e. an added blank line is not approved from its place to the end (0.2138ms)
+✔ e. a trailing space on one line is not approved at that line (0.1858ms)
+✔ e. a missing final line feed is fine, a doubled one is an extra line (0.2159ms)
+✔ f. no root file, or a folder named .semgrepignore at the root, gives missing (4.6598ms)
+✔ g. copies below the root in any case and as a folder give copy, sorted by path (22.0359ms)
+✔ g. copies under node_modules and .git give nothing (9.1851ms)
+✔ g. a folder named like a skipped one is still walked (7.6573ms)
+✔ h. a folder link named .semgrepignore gives copy and is not followed (11.6034ms)
+﹣ h. a file link named .semgrepignore gives copy and is not followed (29.9034ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+﹣ h. a file link at the root is missing, not read (8.5581ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+✔ i. report gives no lines and code 0 for no finding (0.3964ms)
+✔ i. report gives the message, then one path:line: rule line per finding in order, and code 1 (0.2766ms)
+✔ j. APPROVED is frozen, holds 20 lines and passes checkLines (0.2827ms)
+✔ a: encoded separators %5C and %2F get 404 (234.0394ms)
+✔ b: case variants of secrets, dotfiles, index.html and src get 404 (141.5346ms)
+✔ c: 8.3 short names and any ~ get 404 (88.2849ms)
+ℹ short name ENV~1 existed in the fixture: yes
+ℹ short name src/LONGMO~1.JS existed in the fixture: yes
+✔ d: NTFS stream names and colons get 404 (60.6206ms)
+✔ e: trailing dots and spaces get 404 (118.1398ms)
+✔ f: folder links inside the root to secrets/ or outside the root get 404 (37.5404ms)
+﹣ f: a file symlink src/env.js to .env gets 404 (39.4419ms) # file symlink not made (EPERM): this OS user may not create file symlinks
+✔ g: a wrong or missing Host gets 421; 127.0.0.1 and localhost with the own port get what the path alone gets (94.5321ms)
+✔ h: dotfiles, secrets/, files outside the allow-list, control characters and device names get 404, a bad escape 400 (42.183ms)
+✔ i: / and /index.html and JavaScript under src/ are served with their type (38.419ms)
+✔ a server started on a folder link to the root serves the same files and refuses every kind (53.5575ms)
+✔ startServer rejects when the root cannot be resolved (2.3764ms)
+✔ (1) at game start, player 1 sweeping over player 2 on its spawn point leaves player 2 alive (5.1402ms)
+✔ (2) a ship on its spawn point that has moved since spawning is destroyed (0.8615ms)
+✔ (3) unmovedSinceSpawn: true but 1 unit off the spawn point is not protected and is destroyed (0.8895ms)
+✔ (4) a ship respawned by endTurn is protected until its own next move (also distance 0), then not (0.8009ms)
+✔ (5) a config.spawns override moves the protected point (0.7326ms)
+✔ (6) a protected mover that reaches the wall still dies (0.5708ms)
+✔ (7) hit then wall where the swept enemy is protected destroys only the mover (1.5353ms)
+✔ (8) a ship with no unmovedSinceSpawn field on its spawn point is destroyed (scenario states) (0.3453ms)
+✔ (9) isSpawnProtected is false for a ship with alive: false (0.4481ms)
+✔ applyMove clears only the mover's flag; a refused move keeps the state; endTurn sets it on respawn only (0.528ms)
+✔ every .js and .mjs file under sim/ passes node --check (410.6412ms)
+ℹ node --check ran on sim/balance.mjs
+✔ the walk and the check report a broken file by name, pass clean files, skip other files and report a folder with no code file (1192.0906ms)
+✔ plain removes every C0 control except the line feed, DEL and every C1 control (1.9341ms)
+✔ a failing line with control characters is reported by name with SyntaxError and none of them (182.7444ms)
+✔ the walk does not follow a folder link under sim/, while the linked folder itself is reported (95.8548ms)
+✔ the Out of scope section holds the child-process line exactly once (1.3497ms)
+✔ the whole template holds the child-process line exactly once (0.1903ms)
+✔ a. the Decisions section holds the Agent decision format line exactly once (1.3764ms)
+✔ b. the Decisions note line comes first and no line starts with Open question for the human (2.9772ms)
+✔ c. the Stop rule section holds the decide line and the hard-stop line once each, decide first (0.2662ms)
+✔ d. the template holds none of the old stop-and-ask wording (0.2175ms)
+✔ e. no template line starts with Human feedback or Human answer (0.2994ms)
+✔ the Done when section holds the fixed-text line once, as a whole line (19.23ms)
+✔ the template holds no backticked lone slash or backslash (1.1925ms)
+✔ the whole template holds the fixed-text line exactly once (1.2823ms)
+✔ the fixed-text line comes directly after the Observable check 2 line, which the template holds once (0.355ms)
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (2.9762ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.4015ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.3089ms)
+✔ d. the whole template holds each of the five lines exactly once (0.299ms)
+✔ a destroyed ship respawns at its spawn point; the living ship is unchanged; turn 0 -> 1 (4.2555ms)
+✔ turn 1 -> 0, and a move with no destruction respawns nothing (0.5341ms)
+✔ double kill: both ships respawn and the turn changes exactly once (no skipped turn) (0.4771ms)
+✔ the mover destroyed by the wall respawns at its own spawn point (1.002ms)
+✔ reads config.spawns at call time (override) (1.256ms)
+✔ respawned ships do not share objects with config (0.6608ms)
+✔ other fields are carried over, and a state with no gauge works (0.4755ms)
+✔ after endTurn no ship is left destroyed, so the player whose turn it is always has a live ship (0.4956ms)
+ℹ tests 693
+ℹ suites 1
+ℹ pass 688
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 14407.9689
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS

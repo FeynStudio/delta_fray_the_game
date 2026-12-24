@@ -1,0 +1,377 @@
+Copied from tool output: node --test <wt>/tests/bash-guard.test.js, 2026-12-23, with the 'exact-form' test added and scripts/bash-guard-lib.mjs as on BASE 4a0d7f1. Exit code 1. Worktree path replaced by <wt>; nothing else changed.
+
+✔ t077-table (7.9479ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+ℹ A01 pass
+ℹ A02 pass
+ℹ A03 pass
+ℹ A04 pass
+ℹ A05 pass
+ℹ A06 pass
+ℹ A07 pass
+ℹ A08 pass
+ℹ A09 pass
+ℹ A10 pass
+ℹ A11 pass
+ℹ A12 pass
+ℹ A13 pass
+ℹ A14 pass
+ℹ A15 pass
+ℹ A16 pass
+ℹ A17 pass
+ℹ A18 pass
+ℹ A19 pass
+ℹ A20 pass
+ℹ A21 pass
+ℹ A22 pass
+ℹ A23 pass
+ℹ A24 pass
+ℹ A25 pass
+ℹ A26 pass
+ℹ A27 pass
+ℹ A28 pass
+ℹ A29 pass
+ℹ A30 pass
+ℹ A31 pass
+ℹ A32 pass
+ℹ A33 pass
+ℹ A34 pass
+ℹ A35 pass
+ℹ A36 pass
+ℹ D01 deny
+ℹ D02 deny
+ℹ D03 deny
+ℹ D04 deny
+ℹ D05 deny
+ℹ D06 deny
+ℹ D07 deny
+ℹ D08 deny
+ℹ D09 deny
+ℹ D10 deny
+ℹ D11 deny
+ℹ D12 deny
+ℹ D13 deny
+ℹ D14 deny
+ℹ D15 deny
+ℹ D16 deny
+ℹ D17 deny
+ℹ D18 deny
+ℹ D19 deny
+ℹ D20 deny
+ℹ D21 deny
+ℹ D22 deny
+ℹ D23 deny
+ℹ D24 deny
+ℹ D25 deny
+ℹ D26 deny
+ℹ D27 deny
+ℹ D28 deny
+ℹ D29 deny
+ℹ D30 deny
+ℹ D31 deny
+ℹ D32 deny
+ℹ D33 deny
+ℹ D34 deny
+ℹ D35 deny
+ℹ D36 deny
+ℹ D37 deny
+ℹ D38 deny
+ℹ D39 deny
+ℹ D40 deny
+ℹ D41 deny
+ℹ D42 deny
+ℹ D43 deny
+ℹ D44 deny
+ℹ D45 deny
+ℹ D46 deny
+ℹ D47 deny
+ℹ D48 deny
+ℹ D49 deny
+ℹ D50 deny
+ℹ D51 deny
+ℹ D52 deny
+ℹ D53 deny
+ℹ D54 deny
+ℹ D55 deny
+ℹ D56 deny
+ℹ D57 deny
+ℹ D58 deny
+ℹ D59 deny
+ℹ D60 deny
+ℹ D61 deny
+ℹ D62 deny
+ℹ D63 deny
+ℹ D64 deny
+ℹ D65 deny
+ℹ D66 deny
+ℹ D67 deny
+ℹ D68 deny
+ℹ D69 deny
+ℹ D70 deny
+ℹ D71 deny
+ℹ D72 deny
+ℹ N01 pass
+ℹ N02 pass
+ℹ N03 deny
+ℹ N04 deny
+ℹ N05 deny
+ℹ N06 deny
+ℹ N07 deny
+ℹ N08 deny
+ℹ N09 deny
+ℹ N10 deny
+ℹ N11 deny
+ℹ N12 deny
+ℹ N13 deny
+ℹ N14 pass
+✔ bypass (3.109ms)
+ℹ B01 deny
+ℹ B02 deny
+ℹ B03 deny
+ℹ B04 deny
+ℹ B05 deny
+ℹ B06 deny
+ℹ B07 deny
+ℹ B08 deny
+ℹ B09 deny
+ℹ B10 deny
+ℹ B11 deny
+ℹ B12 deny
+ℹ B13 deny
+ℹ B14 deny
+ℹ B15 deny
+ℹ B16 deny
+ℹ B17 deny
+ℹ B18 deny
+ℹ B19 deny
+ℹ B20 deny
+ℹ B21 deny
+ℹ B22 deny
+ℹ B23 deny
+ℹ B24 deny
+ℹ B25 deny
+ℹ B26 deny
+ℹ B27 pass
+ℹ B28 deny
+ℹ B29 pass
+ℹ B30 pass
+ℹ B31 deny
+ℹ B32 deny
+ℹ B33 pass
+ℹ B34 pass
+ℹ B35 deny
+ℹ B36 deny
+ℹ B37 deny
+ℹ B38 deny
+ℹ B39 deny
+ℹ B40 deny
+ℹ B41 deny
+ℹ B42 deny
+ℹ B43 deny
+ℹ B44 deny
+ℹ B45 deny
+ℹ B46 deny
+ℹ B47 deny
+ℹ B48 deny
+ℹ B49 deny
+ℹ B50 deny
+ℹ B51 deny
+ℹ B52 deny
+ℹ B53 deny
+ℹ B54 deny
+ℹ B55 deny
+ℹ B56 deny
+ℹ B57 deny
+ℹ B58 deny
+ℹ B59 deny
+ℹ B60 deny
+ℹ B61 deny
+ℹ B62 deny
+ℹ B63 deny
+ℹ B64 deny
+ℹ B65 deny
+ℹ B66 deny
+ℹ B67 deny
+ℹ B68 deny
+ℹ B69 deny
+ℹ B70 deny
+ℹ B71 deny
+ℹ B72 deny
+ℹ B73 deny
+ℹ B74 deny
+ℹ B75 deny
+ℹ B76 deny
+ℹ B77 deny
+ℹ B78 deny
+ℹ B79 pass
+ℹ B80 pass
+ℹ B81 pass
+ℹ B82 deny
+ℹ B83 deny
+ℹ B84 deny
+ℹ B85 deny
+ℹ B86 deny
+ℹ B87 deny
+✔ controls (0.6898ms)
+ℹ C01 pass
+ℹ C02 pass
+ℹ C03 pass
+ℹ C04 pass
+ℹ C05 pass
+ℹ C06 pass
+ℹ C07 pass
+ℹ C08 pass
+ℹ C09 pass
+ℹ C10 pass
+ℹ C11 pass
+ℹ C12 pass
+ℹ C13 pass
+✔ hook-input (0.4742ms)
+ℹ I1 0
+ℹ I2 2
+ℹ I3 2
+ℹ I4 2
+ℹ I5 2
+ℹ I6 2
+ℹ I7 2
+ℹ I8 2
+✖ exact-form (3.8255ms)
+ℹ X01 deny apply is not allowed with -C (G5)
+ℹ X02 deny git or gh argument is not a fixed word (P3 e)
+ℹ X03 deny apply is not allowed with -C (G5)
+ℹ X04 deny cannot parse command: redirection (C4)
+ℹ X05 deny git or gh argument is not a fixed word (P3 e)
+ℹ X06 deny option before the subcommand (G1)
+ℹ X07 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X08 deny merge is always blocked (G4)
+ℹ X09 deny apply is not allowed with -C (G5)
+ℹ X10 deny apply is not allowed with -C (G5)
+ℹ X11 deny apply is not allowed with -C (G5)
+ℹ X12 deny merge is always blocked (G4)
+ℹ X13 deny merge is always blocked (G4)
+ℹ X14 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X15 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X16 deny apply is not allowed with -C (G5)
+ℹ X17 deny apply is not allowed with -C (G5)
+ℹ X18 deny apply is not allowed with -C (G5)
+ℹ X19 deny apply is not allowed with -C (G5)
+ℹ X20 deny apply is not allowed with -C (G5)
+ℹ X21 deny option before the subcommand (G1)
+ℹ X22 deny option before the subcommand (G1)
+ℹ X23 deny git or gh argument is not a fixed word (P3 e)
+ℹ X24 deny apply is not allowed with -C (G5)
+ℹ X25 deny apply is not allowed with -C (G5)
+ℹ X26 deny apply is not allowed with -C (G5)
+ℹ X27 deny apply is not allowed with -C (G5)
+ℹ X28 deny apply is not allowed with -C (G5)
+ℹ X29 deny apply is not allowed with -C (G5)
+ℹ X30 deny apply is not allowed with -C (G5)
+ℹ X31 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X32 deny apply is not allowed with -C (G5)
+ℹ X33 deny apply is not allowed with -C (G5)
+ℹ X34 pass -
+ℹ X35 deny apply is not allowed with -C (G5)
+ℹ X36 deny am is not allowed with -C (G5)
+ℹ X37 deny git or gh argument is not a fixed word (P3 e)
+ℹ X38 deny apply is not allowed with -C (G5)
+ℹ X39 deny apply is not allowed with -C (G5)
+ℹ X40 deny apply is not allowed with -C (G5)
+ℹ X41 deny apply is not allowed with -C (G5)
+ℹ X42 deny apply is not allowed with -C (G5)
+ℹ X43 deny cannot parse command: redirection (C4)
+ℹ X44 deny cannot parse command: redirection (C4)
+ℹ X45 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X46 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X47 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X48 deny apply is not allowed with -C (G5)
+ℹ X49 deny apply is not allowed with -C (G5)
+ℹ X50 deny apply is not allowed with -C (G5)
+ℹ X51 deny option before the subcommand (G1)
+ℹ X52 deny git or gh argument is not a fixed word (P3 e)
+ℹ X53 deny apply is not allowed with -C (G5)
+ℹ X54 deny apply is not allowed with -C (G5)
+ℹ X55 deny apply is not allowed with -C (G5)
+ℹ X56 deny APPLY is not allowed with -C (G5)
+ℹ X57 deny apply is not allowed with -C (G5)
+ℹ X58 deny apply is not allowed with -C (G5)
+ℹ X59 deny apply is not allowed with -C (G5)
+ℹ X60 deny apply is not allowed with -C (G5)
+ℹ X61 deny option before the subcommand (G1)
+ℹ X62 deny option before the subcommand (G1)
+ℹ X63 deny commit allows only -m <message> pairs (G7)
+ℹ X64 deny merge is always blocked (G4)
+ℹ X65 deny git or gh argument is not a fixed word (P3 e)
+ℹ X66 deny git or gh argument is not a fixed word (P3 e)
+ℹ X67 deny git or gh argument is not a fixed word (P3 e)
+ℹ X68 deny merge is always blocked (G4)
+ℹ X69 deny option before the subcommand (G1)
+ℹ X70 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X71 deny merge is always blocked (G4)
+ℹ X72 deny merge is always blocked (G4)
+ℹ X73 deny merge is always blocked (G4)
+ℹ X74 deny merge is always blocked (G4)
+ℹ X75 deny merge is always blocked (G4)
+ℹ X76 deny merge is always blocked (G4)
+ℹ X77 deny merge is always blocked (G4)
+ℹ X78 deny option before the subcommand (G1)
+ℹ X79 deny merge is always blocked (G4)
+ℹ X80 deny merge is always blocked (G4)
+ℹ X81 deny merge is always blocked (G4)
+ℹ X82 deny merge is always blocked (G4)
+ℹ X83 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X84 deny merge is always blocked (G4)
+ℹ X85 deny merge is always blocked (G4)
+ℹ X86 deny merge is always blocked (G4)
+ℹ X87 deny merge is always blocked (G4)
+ℹ X88 deny merge is always blocked (G4)
+ℹ X89 deny merge is always blocked (G4)
+ℹ X90 deny merge is always blocked (G4)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.8003
+
+✖ failing tests:
+
+test at <wt>\tests\bash-guard.test.js:171:1
+✖ exact-form (3.8255ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'X01',
+  +   'X08',
+  +   'X09',
+  +   'X10',
+  +   'X11',
+  +   'X12',
+  +   'X13'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file:///<wt>/tests/bash-guard.test.js:272:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'X01', 'X08',
+      'X09', 'X10',
+      'X11', 'X12',
+      'X13'
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+Check against Done-when 3: 4 pass, 1 fail ('exact-form'); X01, X08 and X09 to X13 are deny, every other row as expected (X34 pass, the rest deny); the reasons of X01 to X08 equal the eight reasons in the brief's ## Context word for word. The failing-test line printed the worktree path in relative form (..\.worktrees\product-a\T-136\tests\...); it is written here as <wt>\tests\....
