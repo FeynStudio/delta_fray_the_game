@@ -1,0 +1,25 @@
+copied from: git -C <your worktree path> diff --stat 1a39040e8c55d61af56650a8041d7154c1f92f94
+(run at commit da9bc19, before this file, the after run and handoff.md were committed)
+ agent-team/evidence/T-120/apply-steps.txt          |   20 +
+ agent-team/evidence/T-120/before.txt               |   76 ++
+ agent-team/evidence/T-120/before/before-config.log | 1071 ++++++++++++++++++++
+ agent-team/evidence/T-120/before/config.json       |   11 +
+ agent-team/evidence/T-120/feature-map-line.txt     |    5 +
+ agent-team/evidence/T-120/negative-controls.txt    |  238 +++++
+ agent-team/evidence/T-120/paste-text.txt           |    9 +
+ agent-team/evidence/T-120/proposed.diff            |   51 +
+ .../T-120/proposed/tests/brief-approval.test.js    |  210 ++++
+ agent-team/evidence/T-120/scratch-changes.txt      |   44 +
+ agent-team/evidence/T-120/scratch-match.txt        |   16 +
+ agent-team/evidence/T-120/scratch-runs.txt         |   43 +
+ .../T-120/scratch/tests/brief-approval.test.js     |  210 ++++
+ agent-team/evidence/T-120/size.txt                 |    9 +
+ agent-team/evidence/T-120/template-tests.txt       |   92 ++
+ agent-team/evidence/T-120/template.diff            |   37 +
+ agent-team/tasks/_TEMPLATE.md                      |    1 +
+ tests/template-decisions.test.js                   |    9 +
+ 18 files changed, 2152 insertions(+)
+
+Only agent-team/tasks/_TEMPLATE.md (1 line), tests/template-decisions.test.js (9 lines) and files under agent-team/evidence/T-120/ change. 0 deletions. agent-team/tasks/T-120.md is not changed: the main session told this run not to edit the brief and copies the handoff into it itself.
+Committed after this listing, all under agent-team/evidence/T-120/: scope.txt (this file), the after/ folder from the verify.sh --label after run, and handoff.md.
+Changed lines outside evidence: 10 (1 in the template, 9 in tests/template-decisions.test.js), plus the 30-line proposed test in evidence that the human copies in.
