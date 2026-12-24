@@ -52,7 +52,7 @@ const unquotedVars = (line) => {
       if (ch === '\'') quote = '';
     } else if (ch === '\\') i += 1;
     else if (ch === '"') quote = quote === '"' ? '' : '"';
-    else if (ch === '\'') quote = '\'';
+    else if (ch === '\'' && quote === '') quote = '\'';
     else if (ch === '$' && quote === '' && /[A-Za-z_{]/.test(line[i + 1] ?? '')) count += 1;
   }
   return count;
@@ -93,7 +93,8 @@ test('W3', (t) => {
   assert.deepEqual(trimmed(block(lines, withAt)), ['fetch-depth: 0', 'persist-credentials: false']);
   assert.equal(lines.some((line) => /^\s*ref\s*:/.test(line)), false, 'ref input');
   const text = lines.join('\n');
-  for (const part of ['setup-node', 'npm', 'node ', 'scripts/', '.sh', './']) assert.equal(text.includes(part), false, 'runs ' + part);
+  for (const part of ['setup-node', 'npm', 'node ', 'scripts/', './']) assert.equal(text.includes(part), false, 'runs ' + part);
+  assert.equal(/\.sh\b/.test(text), false, 'runs .sh');
   t.diagnostic('W3 pass');
 });
 
