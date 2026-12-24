@@ -558,3 +558,20 @@ Decided by human in session, 2026-12-24: "T-092: yes to both brief changes, set 
 Context: T-092 gets the checkout-index byte-copy command for Done-when 3 and a one-line Edit insert for Done-when 4b; Status BLOCKED to READY. Not a merge or push approval.
 Decided by human in session, 2026-12-24: "T-122 take recommended option a."
 Context: T-122 dropped and not built (Status DONE (dropped)); T-083 stays as written; its BACKLOG line moved to BACKLOG_ARCHIVE.md as CLOSED. Not a merge or push approval.
+Merged by the human, 2026-12-24: bookkeeping/2026-12-24 (PR #156) at ae6863d
+Merged by the human, 2026-12-24: task/T-114-smoke-catch-message (PR #157) at f13314d
+Merged by the human, 2026-12-24: task/T-117-template-before-outputs (PR #158) at 9bb34d8
+Merged by the human, 2026-12-24: task/T-123-checklist-hb4-note (PR #159) at 1bbac1c
+Merged by the human, 2026-12-24: task/T-133-handoff-decision-lines (PR #160) at 1a39040
+Decided by human in session, 2026-12-24: "yes, close the stale backlog lines. run one night shift for T-092, T-120, and T-135."
+Context: T-114, T-117, T-123 and T-133 set to DONE; 15 stale BACKLOG lines moved to BACKLOG_ARCHIVE.md as CLOSED (their tasks merged or their fix already in run-task.md, night-shift.md or .claude/settings.json); the route A DONE-rule line kept open with an update. Night shift run for T-092, T-120 and T-135 (all READY). Not a merge or push approval.
+Decided by human in session, 2026-12-24: "T-092 copy done, set it ready"
+Context: the human made T-092's proposed verify.sh byte copy with checkout-index in their own terminal (the bash-guard hook refuses it for agents, G5); checked byte-identical by the main session. T-092 BLOCKED to READY; the owner resumes at the one-line Edit insert. Not a merge or push approval.
+Decided by human in session, 2026-12-24: "approve T-137"
+Context: build go-ahead for T-137 (hook rule G14 for the exact route A checkout-index byte-copy form; route A, the human copies the proposed bash-guard-lib.mjs and bash-guard.test.js in). Status DRAFT to READY. Not a merge or push approval.
+Decided by human in session, 2026-12-24: "T-092 use hash-object for 4b, set it ready; T-135 accept owner logs"
+Context: T-092: Done-when 4b now compares the two `git -C ... hash-object` outputs (scratch scripts/verify.sh against the committed proposed file, expected blob 3b71315...) in place of the cross-worktree diff --no-index the hook refuses (G11); both commands listed under "Commands the owner runs". BLOCKED to READY; the owner resumes at that check in the existing scratch worktree. T-135: option (a), the owner's negative-control logs are accepted in place of a reviewer rerun; BLOCKED to IN REVIEW, pull request #163 waits for the human's merge; T-140 stays DRAFT. Not a merge or push approval.
+Merged by the human, 2026-12-24: task/T-120-approval-to-brief-tag (PR #162) at f916905
+Merged by the human, 2026-12-24: human/T-120-apply (PR #164) at cf040af
+Decided by human in session, 2026-12-24: "both copy-ins done, close T-120"
+Context: the human applied T-120's proposed tests/brief-approval.test.js (924d05b, PR #164; the main session checked it is identical to the proposed file on master) and pasted rule 9 into the workspace .claude/agents/coordinator.md (checked present after rule 8). T-120 IN REVIEW to DONE; FEATURE_MAP section 9 gets the brief-approval entry; the BACKLOG line for the approval-to-brief tag moved to BACKLOG_ARCHIVE.md as CLOSED.
