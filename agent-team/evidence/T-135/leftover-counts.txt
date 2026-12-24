@@ -1,0 +1,10 @@
+Each counted line is copied unchanged from `node scripts/count-leftovers.mjs` output. The command was run from the bookkeeping worktree, the Bash tool's start folder (see the Agent decision in handoff.md); the counts are machine-wide (OS temp dir and the Windows process list), so the folder it runs from does not change them.
+
+baseline (no wait, before the first verify.sh run):
+counted 2026-12-24T15:31:11.707Z after waiting 0 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+
+after before (15 s), equal to the baseline:
+counted 2026-12-24T15:31:58.126Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 0; chrome.exe processes 11; msedge.exe processes 0
+
+after before-nc1 (15 s), baseline folder count plus exactly 1, chrome.exe and msedge.exe equal to the baseline (C6 baseline move). This line is the COMPARISON BASELINE for every later run:
+counted 2026-12-24T15:32:54.673Z after waiting 15 s: galaxy-smoke-* folders in the OS temp dir 1; chrome.exe processes 11; msedge.exe processes 0
