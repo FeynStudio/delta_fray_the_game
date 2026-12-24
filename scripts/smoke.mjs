@@ -713,7 +713,7 @@ try {
       await part?.close();
     } catch (e) {
       code = 1;
-      process.stderr.write(`smoke: ${name} close failed (${e.code ?? e.name})\n`);
+      process.stderr.write(`smoke: ${name} close failed (${e?.code ?? e?.name ?? 'unknown'})\n`);
     }
   }
   try {

@@ -1,0 +1,43 @@
+copied from: node --test <your worktree path>/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+(run after the template commit bcbc54f and the proposed/scratch commit 43926c8)
+✔ DRAFT with a failed check passes (1.0434ms)
+✔ DONE with a failed check passes (0.108ms)
+✔ IN REVIEW with a failed check passes (0.1419ms)
+✔ READY with the auto form passes (0.1709ms)
+✔ READY with the human-request form passes (0.3895ms)
+✔ READY with a failed check and no Decisions section fails (1.0811ms)
+✔ READY with a tag dated on Created and in DECISIONS passes (0.387ms)
+✔ READY with a tag dated after Created passes (0.1037ms)
+✔ READY with a tag dated before Created fails (0.1497ms)
+✔ READY with a tag missing from DECISIONS fails (0.2874ms)
+✔ READY with a tag outside the Decisions section fails (0.4733ms)
+✔ READY with a tag and no Created line fails (0.2833ms)
+✔ READY with no Approval line fails (0.2126ms)
+✔ READY with the auto form missing its phase fails (2.3965ms)
+✔ READY in lower case or with trailing text is checked (0.4248ms)
+✔ CRLF briefs are read as LF (0.5241ms)
+✔ a tag with a malformed date does not count (0.3949ms)
+✔ brief names (1.4563ms)
+✔ every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead (42.2957ms)
+ℹ checked 141 briefs, 4 with Status READY
+✔ READY with only an approval-to-brief tag fails (0.1736ms)
+✔ READY with an approval-to-brief tag and a tagged go-ahead passes (0.1075ms)
+✔ near variants of the approval-to-brief tag do not count (0.1515ms)
+✔ the template's approval-to-brief line is refused as a go-ahead (0.5535ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.7497
+
+Exit 0, 23 tests (BASE's 19 plus the 4 new ones; the brief says 18 plus 4 = 22 because it counted BASE as 18, see before.txt), 0 fail.
+The four C4 test names all pass. The real-tree test passes, and its diagnostic gives r = 4, the same as Done-when 1.
+
+READY briefs from the Done-when 1 list:
+- T-092.md passes
+- T-105.md passes
+- T-120.md passes
+- T-135.md passes

@@ -1,0 +1,16 @@
+copied from: git -C <your worktree path> diff --no-index agent-team/evidence/T-120/proposed/tests/brief-approval.test.js agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+diff --git a/agent-team/evidence/T-120/proposed/tests/brief-approval.test.js b/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+index 4ae1cec..6c7e8a0 100644
+--- a/agent-team/evidence/T-120/proposed/tests/brief-approval.test.js
++++ b/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
+ import { dirname, join, resolve } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+
+-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..');
+ const TASKS = join(ROOT, 'agent-team', 'tasks');
+ const DECISIONS = join(ROOT, 'agent-team', 'DECISIONS.md');
+ const REASON = 'READY without a tagged human go-ahead';
+
+Only the ROOT line of C5 differs.

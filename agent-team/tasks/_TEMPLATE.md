@@ -55,6 +55,7 @@ Done means ALL of:
 ## Decisions
 (one line each, also copied to agent-team/DECISIONS.md. Human lines hold only the human's own words, tagged as below. Agents write an Agent decision line, in the format below, for a judgment call or open question that is not a hard stop, and an Open question for the human line only for a hard stop (see ## Stop rule). Agents never write Human feedback or Human answer lines.)
 - Decided by human in session, YYYY-MM-DD: "[the human's answer, word for word]"
+- Approved to brief by human in session, YYYY-MM-DD: "[the human's answer, word for word, when it only approves writing this brief; not a build go-ahead]"
 - Agent decision, YYYY-MM-DD: [choice]. Options: [the options considered]. Why: [the reason]. Undo: [how to reverse it].
 
 ## Handoff

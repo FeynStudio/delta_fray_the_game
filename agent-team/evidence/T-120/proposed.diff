@@ -1,0 +1,51 @@
+copied from: git -C <your worktree path> diff --no-index tests/brief-approval.test.js agent-team/evidence/T-120/proposed/tests/brief-approval.test.js
+diff --git a/tests/brief-approval.test.js b/agent-team/evidence/T-120/proposed/tests/brief-approval.test.js
+index d0893ad..4ae1cec 100644
+--- a/tests/brief-approval.test.js
++++ b/agent-team/evidence/T-120/proposed/tests/brief-approval.test.js
+@@ -56,11 +56,14 @@ const DEC = [
+   'Decided by human in session, 2026-12-10: "go ahead"',
+   'Decided by human in session, 2026-12-1: "short date"',
+   'Decided by human in session, 2026/12/10: "slash date"',
++  'Approved to brief by human in session, 2026-12-10: "go ahead"',
+ ].join('\n');
+ const FAILED = 'Approval: human: check a failed, fixture';
+ const AUTO_LINE = 'Approval: auto: passes all checks, phase 1';
+ const GO = '- Decided by human in session, 2026-12-10: "go ahead"';
+ const EARLY = '- Decided by human in session, 2026-12-01: "take all recommendations"';
++const BRIEF_LINE = '- Approved to brief by human in session, YYYY-MM-DD: "[the human\'s answer, word for word, when it only approves writing this brief; not a build go-ahead]"';
++const BRIEF_GO = '- Approved to brief by human in session, 2026-12-10: "go ahead"';
+
+ const brief = ({ status = 'Status: READY', approval = FAILED, created = 'Created: 2026-12-10', decisions = [], goal = [], handoff = [] } = {}) => [
+   '# T-999 fixture',
+@@ -178,3 +181,30 @@ test('every READY brief in agent-team/tasks has an auto form or a tagged human g
+   t.diagnostic(`checked ${names.length} briefs, ${ready} with Status READY`);
+   assert.deepEqual(failing, []);
+ });
++
++test('READY with only an approval-to-brief tag fails', () => {
++  assert.equal(checkBrief(brief({ decisions: [BRIEF_GO] }), DEC), REASON);
++});
++
++test('READY with an approval-to-brief tag and a tagged go-ahead passes', () => {
++  assert.equal(checkBrief(brief({ decisions: [BRIEF_GO, GO] }), DEC), null);
++});
++
++test('near variants of the approval-to-brief tag do not count', () => {
++  const variants = [
++    '- approved to brief by human in session, 2026-12-10: "go ahead"',
++    '- Approved to brief, Decided by human in session, 2026-12-10: "go ahead"',
++    '- Decided by human in session (approved to brief), 2026-12-10: "go ahead"',
++  ];
++  for (const line of variants) {
++    assert.equal(checkBrief(brief({ decisions: [line] }), `${DEC}\n${line.slice(2)}`), REASON, line);
++  }
++});
++
++test('the template\'s approval-to-brief line is refused as a go-ahead', () => {
++  const template = readFileSync(join(TASKS, '_TEMPLATE.md'), 'utf8');
++  const section = decisionsSection(toLines(template));
++  assert.equal(section.filter((line) => line === BRIEF_LINE).length, 1);
++  const filled = BRIEF_LINE.replace('YYYY-MM-DD', '2026-12-10').replace(/\[[^\]]*\]/, 'go ahead');
++  assert.equal(checkBrief(brief({ decisions: [filled] }), `${DEC}\n${filled.slice(2)}`), REASON);
++});
