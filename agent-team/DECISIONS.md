@@ -556,3 +556,5 @@ Decided by human in session, 2026-12-24: "paragraph added to both fies. defer T-
 Context: (1) the human added the negative-control exception paragraph (apply a saved control .diff in the own review worktree with the full-path G12 form, undo with checkout --, never commit) to the workspace .claude/agents/reviewer.md (line 12) and security-reviewer.md (line 10); checked by the main session with Grep. (2) T-100 deferred: Status BLOCKED to DRAFT until AUTO_MERGE_CHECKLIST step 7 (auto-merge-gate.yml) is on master; its BACKLOG line tagged DEFERRED. Not a merge or push approval.
 Decided by human in session, 2026-12-24: "T-092: yes to both brief changes, set it ready"
 Context: T-092 gets the checkout-index byte-copy command for Done-when 3 and a one-line Edit insert for Done-when 4b; Status BLOCKED to READY. Not a merge or push approval.
+Decided by human in session, 2026-12-24: "T-122 take recommended option a."
+Context: T-122 dropped and not built (Status DONE (dropped)); T-083 stays as written; its BACKLOG line moved to BACKLOG_ARCHIVE.md as CLOSED. Not a merge or push approval.
