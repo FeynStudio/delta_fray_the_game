@@ -1,14 +1,20 @@
 # T-092 handoff
 
 - Status: BLOCKED
-- What changed: agent-team/evidence/T-092/handoff.md only (this file). No proposed verify.sh, no scratch worktree, no verify.sh run, no code change.
-- Evidence: BASE c118d9b (origin/master after `git fetch origin` on 2026-12-20, full c118d9b3733d26d39fe425e4f6b81f26bdf79b42). Latest code commit, as `git -C <wt> log -1 --first-parent --format=%h -- . ":(exclude)agent-team/*"` prints it: 33b59e1 (a master commit; this branch changes only agent-team/). Before: not run, by the brief's Depends-on rule. After: not run.
-- Dependency check (the brief's "Depends on" line: "If T-080's change is not in BASE's scripts/verify.sh, do not start"):
-  - Files read: <wt>/scripts/verify.sh (whole, 81 lines), agent-team/tasks/T-080.md in the bookkeeping worktree (Status DONE; its change adds a `--test)` case arm, `TEST=; TESTN=0` and a 14-line block after the unit-test check, 16 added lines).
-  - <wt>/scripts/verify.sh on BASE: the option loop (lines 6-12) holds only `--feature`, `--label` and `*) shift;;`. A Grep for `--test\)|TESTN` finds 0 matches. The file has 81 lines, the same as before T-080.
-  - `git -C <wt> log --oneline -5 origin/master -- scripts/verify.sh`: latest commit touching it is 569c7ec, then d47fac1 "Apply T-036 replacement files"; there is no "Apply T-080" commit.
-  - agent-team/evidence/T-080/proposed/scripts/verify.sh is present on BASE, so the T-080 task branch is merged, but the human's copy step (T-080 "Left for the human") has not been done.
-  - So T-080's change is not in BASE's scripts/verify.sh, and the brief says do not start.
-- Not verified: everything in Done-when 1-11; nothing was built. Lines 19, 20, 21 and 23 of BASE verify.sh read as quoted in the brief's Context (by Read, not saved as precheck.txt).
-- Follow-ups: none new. Once the human applies agent-team/evidence/T-080/proposed/scripts/verify.sh to scripts/verify.sh on master, T-092 can be rerun from a fresh BASE; the line numbers in its Context (19, 20, 21, 23, 47) will shift because T-080 inserts lines (at least its `--test)` arm sits in the option loop above line 19), so the coordinator may want to recheck them before the rerun.
-- BLOCKED: the human needs to apply T-080's replacement verify.sh (copy agent-team/evidence/T-080/proposed/scripts/verify.sh to scripts/verify.sh, commit, PR, merge per T-080's "Left for the human") so it is on master; then T-092 is restarted from a new BASE.
+- What changed:
+  - agent-team/evidence/T-092/precheck.txt: new, Done-when 1 results (BASE hash, verify.sh lines at their new numbers, the agent-team/ reads by unit tests, the settings deny entry).
+  - agent-team/evidence/T-092/handoff.md: this file, written over the BLOCKED handoff of 2026-12-20.
+  - No proposed verify.sh, no scratch worktree, no verify.sh run, no code change.
+- Evidence: BASE 4a0d7f1 (origin/master, full 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d; it holds T-080's applied verify.sh, 17c15bc). Merge commit: c6f8d47 (the human's merge of origin/master 4a0d7f1 into this branch). Latest code commit: `git -C <wt> log -1 --format=%h -- . ":(exclude)agent-team"` prints 70fe1f0 (a master commit, "Applying T-091-apply-2", reached through the merge c6f8d47; plain path-limited log skips the merge because it is TREESAME to a parent outside agent-team/). With `--first-parent` the same command prints c6f8d47, the merge commit. The handoff check should be read against whichever form it uses; both are master content, since this branch changes only agent-team/. Before: not run (Done-when 1 stop comes first). After: not run. Paths: agent-team/evidence/T-092/precheck.txt.
+- Cause of the stop (files read: <wt>/scripts/verify.sh, <wt>/.claude/settings.json, <wt>/tests/brief-approval.test.js, tests/bash-guard.test.js, tests/evidence-deletes.test.js, tests/home-paths.test.js lines 270-284, scripts/home-paths.mjs lines 26-28, tests/no-comments.test.js lines 195-209, plus a Grep of tests/ for agent-team, readFileSync and readdirSync):
+  - verify.sh part passes: the Context lines moved (19, 20, 21, 23, 47 are now 21, 22, 23, 25, 49) and their text is unchanged; Edit(./scripts/verify.sh) is denied in .claude/settings.json line 34.
+  - The tests part fails. On BASE, unit tests read these agent-team/ files from the checkout besides _TEMPLATE.md:
+    - tests/brief-approval.test.js:8-9, 170-172: agent-team/DECISIONS.md and every agent-team/tasks/*.md brief (T-086, c848419, 2026-12-13).
+    - tests/bash-guard.test.js:13, 32: agent-team/evidence/T-077/commands.probe.mjs (T-083, 67a63de, 2026-12-12).
+    - tests/evidence-deletes.test.js:22, 133: agent-team/evidence/T-060/scratch/serve.test.js (T-090, fffe570, 2026-12-17).
+    - tests/home-paths.test.js:276-282: every file in KNOWN_WORKSPACE_FILES (scripts/home-paths.mjs:26, agent-team/evidence/**/*.txt).
+  - _TEMPLATE.md is now read by six test files, not five; the sixth is tests/template-process-rules.test.js:8 (T-101).
+  - The brief's Stop rule says: "Done-when 1 finds ... tests reading an agent-team/ file other than _TEMPLATE.md: stop BLOCKED with what you found." So the owner stopped.
+- Not verified: Done-when 2 to 11. Nothing was built or run. I did not check whether a wider pattern (for example agent-team/tasks/, agent-team/DECISIONS.md and the named evidence files) would still fit in 3 added lines.
+- Follow-ups: the coordinator rewrites T-092's Coordinator choices and Done-when 1 for the current set of agent-team/ files that unit tests read (listed above and in precheck.txt), or the human narrows the Goal to _TEMPLATE.md only.
+- BLOCKED: need a human or coordinator decision on scope. The fixed one-path list in the brief (agent-team/tasks/_TEMPLATE.md) no longer covers "agent-team/ files that unit tests read" (DECISIONS.md 2026-12-10 item 5). Unit tests on BASE 4a0d7f1 also read agent-team/DECISIONS.md, every agent-team/tasks/*.md, agent-team/evidence/T-077/commands.probe.mjs, agent-team/evidence/T-060/scratch/serve.test.js and the KNOWN_WORKSPACE_FILES evidence files. Choose one: (a) keep the _TEMPLATE.md-only line and accept the wider gap as a known limit, and change Done-when 1 and the Stop rule to allow it; or (b) widen the list and rebrief (the 3-line cap and the probes in Done-when 4 and 5 would need to change too).

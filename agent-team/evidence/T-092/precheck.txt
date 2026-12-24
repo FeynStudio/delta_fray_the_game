@@ -1,0 +1,34 @@
+T-092 precheck (Done-when 1), night shift 2026-12-23
+Worktree: <wt> on branch task/T-092-dirty-template, HEAD 8f7066a (merge c6f8d47 of origin/master into the branch, then a verify run under evidence/T-092/merged/).
+
+BASE: 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d (origin/master 4a0d7f1, which holds T-080's applied verify.sh at 17c15bc)
+`git -C <wt> diff --stat <BASE>` lists only files under agent-team/evidence/T-092/ (handoff.md and merged/), so scripts/, tests/ and .claude/ in <wt> equal BASE; the Grep results below were taken in <wt>.
+
+1. scripts/verify.sh on BASE (97 lines, LF line endings; Grep for \r$ found 0). The Context lines, each found exactly once, at moved line numbers with the text unchanged:
+- Context line 19 is now line 21: DIRTY=unknown
+- Context line 20 is now line 22: STATUS=$(git --no-optional-locks -c core.fsmonitor=false status --porcelain --no-renames --untracked-files=normal 2>/dev/null) && DIRTY=no
+- Context line 21 is now line 23: [ "$DIRTY" = no ] && grep -qvE '^(.. agent-team/|\?\? node_modules/$|\?\? \.gitignore$|$)' <<< "$STATUS" && DIRTY=yes
+- Context line 22 (commit: line) is now line 24; Context line 23 (dirty: line) is now line 25: echo "dirty: $DIRTY" | tee -a "$LOG"
+- Context line 47 (unit-test step) is now line 49: check "unit tests" bash -c '... node --test "${files[@]}"'
+Result: the verify.sh part of Done-when 1 passes (moved lines, same text).
+
+2. Unit tests that read a file under agent-team/ from the checkout (Grep of <wt>/tests for `agent-team`, `readFileSync`, `readdirSync`, and the constants they use):
+Expected by the brief: only agent-team/tasks/_TEMPLATE.md, in five files.
+Found, _TEMPLATE.md:
+- tests/brief-template.test.js:8
+- tests/template-child-process.test.js:8
+- tests/template-decisions.test.js:8
+- tests/template-fixed-text.test.js:8
+- tests/template-process-rules.test.js:8 (a sixth file, added 993146e, 2026-12-17, T-101)
+- tests/merge-eligibility.test.js:478 and :607
+Found, OTHER agent-team/ files read from the checkout:
+- tests/brief-approval.test.js:8-9 `const TASKS = join(ROOT, 'agent-team', 'tasks')`, `const DECISIONS = join(ROOT, 'agent-team', 'DECISIONS.md')`; lines 170-172 read agent-team/DECISIONS.md and every brief file in agent-team/tasks/ (readdirSync + readFileSync). Added c848419, 2026-12-13, T-086.
+- tests/bash-guard.test.js:13 `const TABLE = join(dirname(fileURLToPath(import.meta.url)), '..', 'agent-team', 'evidence', 'T-077', 'commands.probe.mjs')`; line 32 reads it with readFileSync. Added 67a63de, 2026-12-12, T-083.
+- tests/evidence-deletes.test.js:22 `const GRANDFATHERED = 'agent-team/evidence/T-060/scratch/serve.test.js'`; line 133 `readFileSync(join(ROOT, GRANDFATHERED))`. Added fffe570, 2026-12-17, T-090.
+- tests/home-paths.test.js:276-282 reads every file in KNOWN_WORKSPACE_FILES (scripts/home-paths.mjs:26, a list of agent-team/evidence/**/*.txt files such as agent-team/evidence/T-016/negative-control.txt) from the checkout with existsSync, readdirSync and readFileSync.
+Not counted (fixture paths in temporary repos or strings under test): child-process.test.js, handoff-check.test.js, home-paths.test.js:207-273, merge-eligibility.test.js:68/185/600, review-exclude.test.js, template-decisions.test.js:13.
+Result: Done-when 1 FAILS. The unit tests on BASE read agent-team/ files other than _TEMPLATE.md (agent-team/DECISIONS.md, every agent-team/tasks/*.md brief, agent-team/evidence/T-077/commands.probe.mjs, agent-team/evidence/T-060/scratch/serve.test.js and the KNOWN_WORKSPACE_FILES evidence .txt files). The brief's fixed one-path list would no longer meet its Goal ("agent-team/ files that unit tests read").
+
+3. .claude/settings.json line 34 holds "Edit(./scripts/verify.sh)" in the deny list. Passes.
+
+Stop rule applied: "Done-when 1 finds ... tests reading an agent-team/ file other than _TEMPLATE.md: stop BLOCKED with what you found." The owner stopped here: no before run, no proposed file, no scratch worktree was made.
