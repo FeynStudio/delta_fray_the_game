@@ -576,3 +576,9 @@ Merged by the human, 2026-12-24: human/T-120-apply (PR #164) at cf040af
 Decided by human in session, 2026-12-24: "both copy-ins done, close T-120"
 Context: the human applied T-120's proposed tests/brief-approval.test.js (924d05b, PR #164; the main session checked it is identical to the proposed file on master) and pasted rule 9 into the workspace .claude/agents/coordinator.md (checked present after rule 8). T-120 IN REVIEW to DONE; FEATURE_MAP section 9 gets the brief-approval entry; the BACKLOG line for the approval-to-brief tag moved to BACKLOG_ARCHIVE.md as CLOSED.
 Merged by the human, 2026-12-24: task/T-135-smoke-close-null (PR #163) at 66607dd
+Merged by the human, 2026-12-24: task/T-092-dirty-template (PR #165) at 53f8f9f
+Merged by the human, 2026-12-24: task/T-137-checkout-index-rule (PR #167) at 448bbc9
+Merged by the human, 2026-12-24: checks/T-092-apply (PR #168) at 3a716e9
+Merged by the human, 2026-12-24: task/T-137-apply (PR #169) at 14eafa4
+Decided by human in session, 2026-12-24: "copy-in merged. and HC2 went successful"
+Context: the human applied T-092's proposed scripts/verify.sh (PR #168) and T-137's proposed scripts/bash-guard-lib.mjs and tests/bash-guard.test.js (PR #169), brought the main checkout up to master, and reported T-137's HC2 live test successful (not rerun by the main session). The main session checked that the three files on master are the reviewed proposed blobs (3b71315, 79352ce, f67e9d7) with numstat 1 0, 4 1 and 34 1. T-092 and T-137 IN REVIEW to DONE; FEATURE_MAP updated (T-092's verify.sh log header line replaced, T-137's G14 entry added with the security review's link wording); four BACKLOG lines moved to BACKLOG_ARCHIVE.md as CLOSED. T-105's dependency (T-092 applied) is now met.
