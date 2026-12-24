@@ -867,3 +867,7 @@ Moved from BACKLOG.md on 2026-12-24 (stale-line review and close of T-114, T-117
 Moved from BACKLOG.md on 2026-12-24 (close of T-120, merged by the human: PR #162 at f916905, copy-in PR #164 at cf040af; human message "both copy-ins done, close T-120"):
 
 - Needs the human: choose a rule that tells a build go-ahead from an approval to brief, since the 2026-12-12 "brief it, not a build go-ahead" tag on T-094 to T-100 is dated on their Created date and passes tests/brief-approval.test.js if they are set READY (from T-086 night shift 2026-12-15; phase 1). DECIDED 2026-12-16 (DECISIONS.md 2026-12-16 "go with all your recommendations", item 12): A: an approval to brief uses a different tag that tests/brief-approval.test.js does not accept as a go-ahead; brief it (the test is protected once item 10 is applied, so route A). T-120 CLOSED 2026-12-24: T-120 DONE (task/T-120-approval-to-brief-tag, PR #162, merge f916905; proposed tests/brief-approval.test.js applied by the human in PR #164, merge cf040af; rule 9 pasted into the workspace .claude/agents/coordinator.md).
+
+Moved from BACKLOG.md on 2026-12-24 (close of T-135, merged by the human: PR #163 at 66607dd):
+
+- In scripts/smoke.mjs's top-level close loop (T-095), read the error as `e?.code ?? e?.name` or similar, so a close that rejects with null or undefined does not throw inside the catch and skip the profile removal and the result file (from T-095 night shift 2026-12-18; phase 1). T-135 CLOSED 2026-12-24: T-135 DONE (task/T-135-smoke-close-null, PR #163, merge 66607dd).
