@@ -1,0 +1,76 @@
+T-120 before evidence (Done-when 1 and 2), BASE 1a39040e8c55d61af56650a8041d7154c1f92f94 (origin/master after git fetch origin, 2026-12-24), nothing changed.
+
+== verify.sh (copied from: cd <your worktree path> && ./scripts/verify.sh T-120 --feature config --label before) ==
+commit: 1a39040  branch: task/T-120-approval-to-brief-tag  2026-12-24T15:15:01Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+Unit-test count N (from agent-team/evidence/T-120/before/before-config.log): tests 701, pass 696, fail 0, skipped 5.
+
+== T-117 is on BASE (copied from: git -C <your worktree path> log --oneline -5 -- agent-team/tasks/_TEMPLATE.md) ==
+024f255 T-117: template line R6, commit the before outputs before the after run and never rename evidence
+101d3a4 T-101: add the five process-rule lines to the brief template and the FEATURE_MAP entry
+b88313d Merge branch 'master' into task/T-064-decide-and-flag
+14a41d7 Merge branch 'master' into task/T-062-template-child-process
+19f16a7 T-064: decide-and-flag wording in the brief template, pinning test, FEATURE_MAP line
+
+== T-117 test e on BASE (copied from: Grep of <your worktree path>/tests/template-process-rules.test.js for ^test\('e\.) ==
+63:test('e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once', () => {
+
+== deny rule on BASE (copied from: Grep of <your worktree path>/.claude/settings.json for Edit\(\./tests/brief-approval\.test\.js\)) ==
+61:      "Bash(git -C *../*)", "Edit(./tests/brief-approval.test.js)", "Edit(./.claude/hooks/**)",
+One hit.
+
+== TAG line on BASE (copied from: Grep of <your worktree path>/tests/brief-approval.test.js for ^const TAG = ) ==
+13:const TAG = /^- Decided by human in session, ([0-9]{4}-[0-9]{2}-[0-9]{2}): ".+"/;
+One hit, the text in the brief's Context.
+
+== brief-approval test on BASE (copied from: node --test <your worktree path>/tests/brief-approval.test.js) ==
+✔ DRAFT with a failed check passes (0.8866ms)
+✔ DONE with a failed check passes (0.1185ms)
+✔ IN REVIEW with a failed check passes (0.0954ms)
+✔ READY with the auto form passes (0.1567ms)
+✔ READY with the human-request form passes (0.1333ms)
+✔ READY with a failed check and no Decisions section fails (0.3093ms)
+✔ READY with a tag dated on Created and in DECISIONS passes (0.173ms)
+✔ READY with a tag dated after Created passes (0.1048ms)
+✔ READY with a tag dated before Created fails (0.1094ms)
+✔ READY with a tag missing from DECISIONS fails (0.2214ms)
+✔ READY with a tag outside the Decisions section fails (0.1596ms)
+✔ READY with a tag and no Created line fails (0.0994ms)
+✔ READY with no Approval line fails (0.0624ms)
+✔ READY with the auto form missing its phase fails (0.0814ms)
+✔ READY in lower case or with trailing text is checked (0.1102ms)
+✔ CRLF briefs are read as LF (0.7542ms)
+✔ a tag with a malformed date does not count (0.0845ms)
+✔ brief names (0.5466ms)
+✔ every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead (32.0264ms)
+ℹ checked 141 briefs, 4 with Status READY
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.3649
+Note: BASE's file holds 19 tests, not the 18 the brief names; 0 fail. r = 4.
+
+== READY briefs on BASE (copied from: Grep of <your worktree path>/agent-team/tasks for ^Status: READY) ==
+<your worktree path>\agent-team\tasks\T-092.md:2:Status: READY
+<your worktree path>\agent-team\tasks\T-105.md:2:Status: READY
+<your worktree path>\agent-team\tasks\T-120.md:2:Status: READY
+<your worktree path>\agent-team\tasks\T-135.md:2:Status: READY
+Count 4, equal to r = 4.
+
+== Done-when 2, reproduce first (copied from: Grep of <your worktree path>/agent-team/tasks/_TEMPLATE.md for Approved to brief by human in session) ==
+No matches found
+
+== Done-when 2, reproduce first (copied from: Grep of <your worktree path>/tests for Approved to brief by human in session) ==
+No matches found
+No tag in the template and no test that pins its refusal.
