@@ -811,3 +811,7 @@ Moved from BACKLOG.md on 2026-12-21 (T-089, T-096, T-097 and T-098 applied on ma
 Moved from BACKLOG.md on 2026-12-23 (T-091 applied on master by the human, 72ba6a2; human message "T-091 copy-in merged, close it out"):
 
 - Needs the human: extend scripts/home-paths.mjs (or add a check) so evidence .txt files holding absolute workspace paths such as file:///C:/Projects/... are flagged, not only home-directory paths (T-060 security review round 1 promote-to-guard) (from T-060 night shift 2026-12-02; phase 1). DECIDED 2026-12-10 (DECISIONS.md 2026-12-10 "take all recommendations", item 10): yes, brief it; route A. T-091
+
+Moved from BACKLOG.md on 2026-12-24 (T-111 DONE, merged by the human: task/t-111-serve-flake-check (pr #152) at f092c37; human message "merged #151 and #152"):
+
+- Find out why tests/serve.test.js failed once at file level in the verify.sh unit-test step on a clean tree (T-069 rep-render-07 at cd8ef1a, 1 of about 120 runs, no detail printed), if T-060 does not already cover it (from T-069 night shift 2026-12-03; phase 1). DECIDED 2026-12-12 (DECISIONS.md 2026-12-12 "backlog decisions", item 7): left for triage. T-111 CLOSED 2026-12-24: T-111 Conclusion A, covered by T-056 and T-060; when the signature next appears on a commit at or after 14707b0, read it by T-056's legend at the end of agent-team/evidence/T-111/conclusion.txt.
