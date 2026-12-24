@@ -1,0 +1,31 @@
+Copied from tool output: node --test <wt>/agent-team/evidence/T-100/workflow.probe.mjs
+Run on commit 79ce816 (proposed file agent-team/evidence/T-100/proposed/github/workflows/auto-merge-rerun.yml committed, 69 lines by Grep count of "^"). Exit code 0. Run twice: right after the commit, and again after the four negative controls were undone (git status --short printed nothing); both runs gave the result below.
+Dropped: the run durations.
+
+✔ W1
+ℹ W1 pass
+✔ W2
+ℹ W2 pass
+✔ W3
+ℹ W3 pass
+✔ pinned
+ℹ pinned pass
+✔ W4
+ℹ W4 pass
+✔ W5
+ℹ W5 pass
+✔ W6
+ℹ W6 pass
+✔ W7
+ℹ W7 pass
+✔ W8
+ℹ W8 pass
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+Result: all nine tests pass by name (W1 to W8 and pinned), as Done-when 4 requires.

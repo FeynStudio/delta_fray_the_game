@@ -1,0 +1,18 @@
+Copied from Grep tool output on <wt>, 2026-12-23, after the proposed file was committed (79ce816) and the negative controls were undone.
+
+1. Grep of agent-team/evidence/T-100/workflow.probe.mjs for "child_process|//|/\*|console\." (one search covering child_process, line and block comments, console.):
+   64:  assert.deepEqual(topBlock(lines, 'on'), ['push:', 'branches: [master]', 'paths: [\'agent-team/reviews/*.json\']']);
+   The one hit is the "/*" inside the string 'agent-team/reviews/*.json', not a comment. No child_process, no comment, no console.
+   The probe imports only node:test, node:assert/strict, node:fs, node:path and node:url, starts no child process and writes nothing; 177 lines (Grep count of "^").
+
+2. Grep of every file under agent-team/evidence/T-100/ for "Users|AppData|Temp":
+   No hit in any file the owner wrote (precheck.txt, report.txt, before-probe.txt, probe.txt, negative.txt, apply-steps.txt, feature-map-line.txt, self-check.txt, handoff.md, scope-check.txt, workflow.probe.mjs, the proposed workflow).
+   The only hits are 6 lines in each verify.sh log (before/before-config.log, before-merged/before-merged-config.log, merged/merged-all.log, and the after log), all of them unit test titles of the guards' home-path test, for example:
+   590:✔ findHomePaths flags home for /Users/ at the line start (0.1333ms)
+   613:✔ findHomePaths does not flag the word Users alone (0.0679ms)
+   They are test names, not paths. A second Grep for "\bpid\b|PID|[A-Za-z]:[\\/]+Users|/home/|AIAgent" (case-insensitive) found only the same test's titles ("findHomePaths flags home for /home/ ...") and no drive-letter user path, no user name and no process id.
+   AppData and Temp: no hit anywhere.
+
+3. Grep of agent-team/evidence/T-100/proposed/github/workflows/auto-merge-rerun.yml for "FeynStudio|ghp_|github_pat_|gho_|secrets\.|AIAgent|repository_owner|@[A-Za-z]":
+   15:      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+   The one hit is the pinned action reference (the action's publisher "actions", the same line as agent-guards.yml). The file names no account, no token value and no repository owner; its only token is the expression ${{ github.token }}.

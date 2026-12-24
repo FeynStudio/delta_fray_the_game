@@ -16,4 +16,10 @@ No files found
 auto-merge-gate.yml exists on BASE: no (so no name:, job id or on: lines to record). The build does not need it (brief, Depends on); the human checks it in H1 before applying.
 .github/workflows/auto-merge-rerun.yml exists on BASE: no, so no BLOCKED stop.
 
+Rechecked 2026-12-23 on the merged code (the human merged origin/master 4a0d7f1 into the branch as 413e80b), copied from Glob and Grep output in <wt>:
+Glob .github/** : .github/workflows/agent-guards.yml (only file; no auto-merge-gate.yml, no auto-merge-rerun.yml, so no BLOCKED stop).
+Grep "uses: actions/checkout" in .github/workflows/agent-guards.yml:
+10:      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+32:      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
 Reference for the gate's names: agent-team/AUTO_MERGE_CHECKLIST.md step 7 exact text, lines 228 to 236 on BASE: "name: auto-merge-gate", "on:" with "pull_request:" to branches [master], job id "auto-merge-paths".
