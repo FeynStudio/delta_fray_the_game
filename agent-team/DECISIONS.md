@@ -567,3 +567,5 @@ Decided by human in session, 2026-12-24: "yes, close the stale backlog lines. ru
 Context: T-114, T-117, T-123 and T-133 set to DONE; 15 stale BACKLOG lines moved to BACKLOG_ARCHIVE.md as CLOSED (their tasks merged or their fix already in run-task.md, night-shift.md or .claude/settings.json); the route A DONE-rule line kept open with an update. Night shift run for T-092, T-120 and T-135 (all READY). Not a merge or push approval.
 Decided by human in session, 2026-12-24: "T-092 copy done, set it ready"
 Context: the human made T-092's proposed verify.sh byte copy with checkout-index in their own terminal (the bash-guard hook refuses it for agents, G5); checked byte-identical by the main session. T-092 BLOCKED to READY; the owner resumes at the one-line Edit insert. Not a merge or push approval.
+Decided by human in session, 2026-12-24: "approve T-137"
+Context: build go-ahead for T-137 (hook rule G14 for the exact route A checkout-index byte-copy form; route A, the human copies the proposed bash-guard-lib.mjs and bash-guard.test.js in). Status DRAFT to READY. Not a merge or push approval.
