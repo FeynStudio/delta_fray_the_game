@@ -1,0 +1,9 @@
+copied from: git -C <your worktree path> diff --no-index --numstat tests/brief-approval.test.js agent-team/evidence/T-120/proposed/tests/brief-approval.test.js
+30	0	{tests => agent-team/evidence/T-120/proposed/tests}/brief-approval.test.js
+
+Added lines: 30 (limit 60). Deleted lines: 0 (limit 0).
+Where the added lines sit (from proposed.diff):
+- 1 line in the DEC fixture array, directly before ].join('\n')
+- 2 lines, constants BRIEF_LINE and BRIEF_GO, directly after EARLY
+- 27 lines, the four new tests and the blank lines between them, after the last BASE test
+None of the added lines is inside REASON, AUTO, REQUEST, TAG, DATE, NAME, toLines, firstStarting, isBriefName, isReady, decisionsSection or checkBrief; those lines and the 19 BASE tests are byte-identical to BASE.

@@ -1,0 +1,54 @@
+Correction (fix round 2, review round 2 item 4): the command below was typed exactly as written, but --test-name-pattern=exact-form came after the test file path, so node passed it to the test file as a script argument instead of reading it as a node option, and all five tests ran, as the output shows. The record of the command is accurate; the claim that it ran only 'exact-form' was wrong. The fix-round-2 controls (fix2/negative.txt) were run as plain node --test <wt>/tests/bash-guard.test.js.
+Copied from tool output (excerpt), 2026-12-23. Negative control of fix round 1, run with the fix1 code commit 2461757 in place: one uncommitted Edit-tool edit of scripts/bash-guard-lib.mjs, then node --test <wt>/tests/bash-guard.test.js --test-name-pattern=exact-form, then the undo git -C <wt> checkout -- scripts/bash-guard-lib.mjs. Worktree path replaced by <wt>.
+Excerpt: the row lines of t077-table, bypass, controls and hook-input, and X01 to X90, were identical to fix1/test-run.txt (all as expected) and are left out here; everything else is as printed.
+
+=== neg-git-check ===
+Scratch edit (in exactForm, scripts/bash-guard-lib.mjs), before:
+    return info !== undefined && info !== null && info.isFile() === true;
+after:
+    return true;
+(the .git result is ignored: any match defers unless the stat call throws)
+
+✔ t077-table (9.3609ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.8917ms)
+✔ controls (0.4783ms)
+✔ hook-input (0.4793ms)
+✖ exact-form (4.0918ms)
+ℹ Y01 pass -
+ℹ Y02 pass -
+ℹ Y03 pass -
+ℹ Y04 pass -
+ℹ Y05 pass -
+ℹ Y06 pass -
+ℹ Y07 deny apply is not allowed with -C (G5)
+ℹ Y08 deny merge is always blocked (G4)
+ℹ Y09 pass -
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.159
+
+✖ failing tests:
+
+test at <wt>\tests\bash-guard.test.js:171:1
+✖ exact-form (4.0918ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'Y01',
+  +   'Y02',
+  +   'Y03',
+  +   'Y04',
+  +   'Y09'
+  + ]
+  - []
+
+Result: only 'exact-form' fails, on Y01 and Y02 (row (i), a folder with no .git, apply and merge), Y03 and Y04 (row (ii), a .git folder) and Y09 (T-9999). Y07 and Y08 still deny because the throwing stat call is still caught.
+Undo: git -C <wt> checkout -- scripts/bash-guard-lib.mjs (no output); then git -C <wt> status --short printed nothing (no changed tracked file).

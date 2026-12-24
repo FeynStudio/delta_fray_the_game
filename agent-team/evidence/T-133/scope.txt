@@ -1,0 +1,19 @@
+Command: git -C <wt> diff --numstat 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831..HEAD
+Run on 43d3ea6, just before the last commit (which adds only this file; scope.txt cannot list itself). Output, unchanged:
+
+1070	0	agent-team/evidence/T-133/after/after-config.log
+11	0	agent-team/evidence/T-133/after/config.json
+1061	0	agent-team/evidence/T-133/before/before-config.log
+11	0	agent-team/evidence/T-133/before/config.json
+3	0	agent-team/evidence/T-133/feature-map-line.txt
+92	0	agent-team/evidence/T-133/frozen-list.txt
+20	0	agent-team/evidence/T-133/handoff.md
+12	0	agent-team/evidence/T-133/negative-control-1a.diff
+12	0	agent-team/evidence/T-133/negative-control-1b.diff
+13	0	agent-team/evidence/T-133/negative-control-2.diff
+120	0	agent-team/evidence/T-133/negative-controls.txt
+16	0	agent-team/evidence/T-133/probes.txt
+20	0	agent-team/evidence/T-133/test-run.txt
+223	0	tests/handoff-decision-lines.test.js
+
+Result: tests/handoff-decision-lines.test.js added (223 lines, under 250); every other file is under agent-team/evidence/T-133/; agent-team/tasks/T-133.md is unchanged on the branch.

@@ -1,0 +1,21 @@
+Copied from tool output (git via Bash tool, Grep tool) on 2026-12-23 in <wt>.
+
+BASE (git -C <wt> rev-parse HEAD, right after git worktree add from origin/master):
+4a0d7f1677bf9573542f0dcc6cd0b97b509f194d
+
+git -C <wt> log --oneline -3:
+4a0d7f1 Merge pull request #146 from FeynStudio/bookkeeping/2026-12-23-2
+a695941 T-091: DONE, applied on master, FEATURE_MAP line, BACKLOG closed
+72ba6a2 Merge pull request #145 from FeynStudio/checks/T-091-apply-2
+
+Grep of <wt>/.claude/settings.json for bash-guard| apply | merge refs/|Edit\(\./\.claude/settings\.json\)|checkout-index --force --prefix=agent-team/evidence/\* (content mode):
+27:      "Bash(git -C <P>/* checkout-index --force --prefix=agent-team/evidence/*)",
+36:      "Edit(./.claude/settings.json)", "Edit(./agent-team/design/DESIGN.md)",
+Result: no bash-guard text, no " apply " text, no " merge refs/" text; Edit(./.claude/settings.json) present; checkout-index --force --prefix=agent-team/evidence/* present.
+
+Grep of <wt>/scripts/bash-guard-lib.mjs for const ALWAYS_BLOCKED|const WITH_C:
+17:const ALWAYS_BLOCKED = new Set(['pull', 'rebase', 'merge', 'config']);
+18:const WITH_C = new Set(['status', 'diff', 'log', 'show', 'rev-parse', 'merge-base', 'ls-files', 'check-attr', 'hash-object', 'branch', 'worktree', 'add', 'commit', 'checkout', 'fetch', 'push']);
+Result: ALWAYS_BLOCKED as required; WITH_C holds no apply.
+
+Conclusion: the hook is not live and no apply or merge refs/ entry exists; no stop.

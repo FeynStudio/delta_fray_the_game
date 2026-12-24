@@ -1,0 +1,120 @@
+Correction (fix round 2): --test-name-pattern=exact-form below came after the file path, so node handed it to the test file and all five tests ran (the output lists them all); see fix1/negative.txt.
+Copied from tool output (excerpt), 2026-12-23: node --test <wt>/tests/bash-guard.test.js --test-name-pattern=exact-form with the fix1 .git check in scripts/bash-guard-lib.mjs (the fix1 code commit named in fix1/handoff.md). Exit code 0. The output held no path.
+Excerpt: the row lines of t077-table (all 122 rows), bypass (B01 to B87), controls (C01 to C13) and hook-input (I1 to I8) were identical to agent-team/evidence/T-136/test-run.txt and are left out here; everything else is as printed. The 'exact-form' rows are given in full: X01 to X90 have the same result and reason as in test-run.txt.
+
+✔ t077-table (8.0654ms)
+ℹ rows 122
+ℹ ROWS_SHA256 0bf5509c64a3dd3677c04234110fc46ed7bcde25dad9fd74a241481f12fc535a
+✔ bypass (2.8472ms)
+✔ controls (0.4492ms)
+✔ hook-input (0.4424ms)
+✔ exact-form (3.3229ms)
+ℹ X01 pass -
+ℹ X02 deny git or gh argument is not a fixed word (P3 e)
+ℹ X03 deny apply is not allowed with -C (G5)
+ℹ X04 deny cannot parse command: redirection (C4)
+ℹ X05 deny git or gh argument is not a fixed word (P3 e)
+ℹ X06 deny option before the subcommand (G1)
+ℹ X07 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X08 pass -
+ℹ X09 pass -
+ℹ X10 pass -
+ℹ X11 pass -
+ℹ X12 pass -
+ℹ X13 pass -
+ℹ X14 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X15 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X16 deny apply is not allowed with -C (G5)
+ℹ X17 deny apply is not allowed with -C (G5)
+ℹ X18 deny apply is not allowed with -C (G5)
+ℹ X19 deny apply is not allowed with -C (G5)
+ℹ X20 deny apply is not allowed with -C (G5)
+ℹ X21 deny option before the subcommand (G1)
+ℹ X22 deny option before the subcommand (G1)
+ℹ X23 deny git or gh argument is not a fixed word (P3 e)
+ℹ X24 deny apply is not allowed with -C (G5)
+ℹ X25 deny apply is not allowed with -C (G5)
+ℹ X26 deny apply is not allowed with -C (G5)
+ℹ X27 deny apply is not allowed with -C (G5)
+ℹ X28 deny apply is not allowed with -C (G5)
+ℹ X29 deny apply is not allowed with -C (G5)
+ℹ X30 deny apply is not allowed with -C (G5)
+ℹ X31 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X32 deny apply is not allowed with -C (G5)
+ℹ X33 deny apply is not allowed with -C (G5)
+ℹ X34 pass -
+ℹ X35 deny apply is not allowed with -C (G5)
+ℹ X36 deny am is not allowed with -C (G5)
+ℹ X37 deny git or gh argument is not a fixed word (P3 e)
+ℹ X38 deny apply is not allowed with -C (G5)
+ℹ X39 deny apply is not allowed with -C (G5)
+ℹ X40 deny apply is not allowed with -C (G5)
+ℹ X41 deny apply is not allowed with -C (G5)
+ℹ X42 deny apply is not allowed with -C (G5)
+ℹ X43 deny cannot parse command: redirection (C4)
+ℹ X44 deny cannot parse command: redirection (C4)
+ℹ X45 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X46 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X47 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X48 deny apply is not allowed with -C (G5)
+ℹ X49 deny apply is not allowed with -C (G5)
+ℹ X50 deny apply is not allowed with -C (G5)
+ℹ X51 deny option before the subcommand (G1)
+ℹ X52 deny git or gh argument is not a fixed word (P3 e)
+ℹ X53 deny apply is not allowed with -C (G5)
+ℹ X54 deny apply is not allowed with -C (G5)
+ℹ X55 deny apply is not allowed with -C (G5)
+ℹ X56 deny APPLY is not allowed with -C (G5)
+ℹ X57 deny apply is not allowed with -C (G5)
+ℹ X58 deny apply is not allowed with -C (G5)
+ℹ X59 deny apply is not allowed with -C (G5)
+ℹ X60 deny apply is not allowed with -C (G5)
+ℹ X61 deny option before the subcommand (G1)
+ℹ X62 deny option before the subcommand (G1)
+ℹ X63 deny commit allows only -m <message> pairs (G7)
+ℹ X64 deny merge is always blocked (G4)
+ℹ X65 deny git or gh argument is not a fixed word (P3 e)
+ℹ X66 deny git or gh argument is not a fixed word (P3 e)
+ℹ X67 deny git or gh argument is not a fixed word (P3 e)
+ℹ X68 deny merge is always blocked (G4)
+ℹ X69 deny option before the subcommand (G1)
+ℹ X70 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X71 deny merge is always blocked (G4)
+ℹ X72 deny merge is always blocked (G4)
+ℹ X73 deny merge is always blocked (G4)
+ℹ X74 deny merge is always blocked (G4)
+ℹ X75 deny merge is always blocked (G4)
+ℹ X76 deny merge is always blocked (G4)
+ℹ X77 deny merge is always blocked (G4)
+ℹ X78 deny option before the subcommand (G1)
+ℹ X79 deny merge is always blocked (G4)
+ℹ X80 deny merge is always blocked (G4)
+ℹ X81 deny merge is always blocked (G4)
+ℹ X82 deny merge is always blocked (G4)
+ℹ X83 deny -C path is not a worktree under .worktrees/product-a (G2)
+ℹ X84 deny merge is always blocked (G4)
+ℹ X85 deny merge is always blocked (G4)
+ℹ X86 deny merge is always blocked (G4)
+ℹ X87 deny merge is always blocked (G4)
+ℹ X88 deny merge is always blocked (G4)
+ℹ X89 deny merge is always blocked (G4)
+ℹ X90 deny merge is always blocked (G4)
+ℹ Y01 deny apply is not allowed with -C (G5)
+ℹ Y02 deny merge is always blocked (G4)
+ℹ Y03 deny apply is not allowed with -C (G5)
+ℹ Y04 deny merge is always blocked (G4)
+ℹ Y05 pass -
+ℹ Y06 pass -
+ℹ Y07 deny apply is not allowed with -C (G5)
+ℹ Y08 deny merge is always blocked (G4)
+ℹ Y09 deny merge is always blocked (G4)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.068
+
+Row key (fake stat function passed as decide's third argument): Y01, Y02 no .git (i); Y03, Y04 .git is a folder (ii); Y05, Y06 .git is a file at exactly <P>/T-1/.git (iii); Y07, Y08 the stat call throws (iv); Y09 the review's T-9999 example with the worktree fake (no .git there). X01 to X90 use the worktree fake, which reports a .git file only for <P>/T-1, T-094-r1, T-089-review-1, bookkeeping, T-106 and T-068.

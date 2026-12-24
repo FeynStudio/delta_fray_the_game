@@ -1,0 +1,12 @@
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index 5a2007d..8b98f03 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -698,6 +698,7 @@ try {
+   const exe = findBrowser();
+   if (!exe) throw new Error('No Chrome or Edge found; set CHROME_PATH to a Chromium-based browser');
+   server = await startServer(ROOT, 0);
++  const realClose = server.close; server = { ...server, close: async () => { await realClose(); throw Object.assign(new Error('scratch server failure'), { code: 'ESCRATCH' }); } };
+   browser = await launchBrowser(exe, profile);
+   const plain = (s) => String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
+   process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);

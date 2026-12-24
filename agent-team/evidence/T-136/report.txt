@@ -1,0 +1,22 @@
+T-136 report (values copied from tool output).
+
+BASE: 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d
+
+Before (verify.sh T-136 --feature config --label before, log agent-team/evidence/T-136/before/before-config.log):
+header: commit: 4a0d7f1  branch: task/T-136-exact-forms
+dirty: no
+RESULT: PASS
+unit tests: tests 693, pass 688, fail 0, skipped 5
+N = 693
+
+After (verify.sh T-136 --feature config --label after, log agent-team/evidence/T-136/after/after-config.log):
+header: commit: 0806fcb  branch: task/T-136-exact-forms
+dirty: no
+RESULT: PASS
+unit tests: tests 694, pass 689, fail 0, skipped 5
+N + 1 = 694
+
+guards: cd <wt> && ./scripts/guards.sh, run with the files of 0806fcb in place (just before that commit), printed nothing and exited 0; the after run's PASS guards line repeats it on 0806fcb.
+
+Proposed settings (git -C <wt> diff --no-index --numstat .claude/settings.json agent-team/evidence/T-136/proposed-.claude/settings.json):
+4	2	{.claude => agent-team/evidence/T-136/proposed-.claude}/settings.json

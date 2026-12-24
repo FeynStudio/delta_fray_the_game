@@ -52,7 +52,6 @@ Decided (2026-12-06, in session):
 - Not covered by any brief: which login `git push` uses in the agents' Windows account. Git Credential Manager may hold your own login, and then commits pushed by agents show as pushed by you. Check it in step 10.
 - The run-task, night-shift and triage files are workspace files (C:/Projects/my_ai_agent_company/.claude/commands/), not part of product-a's repository. The coordinator did not check whether the workspace folder is under git.
 - After step 6, agents can no longer edit scripts/merge-eligibility.mjs or its test. The planned deletion-only follow-up to T-082 must then be written as replacement files you copy in.
-- agent-team/FEATURE_MAP.md line 101 (T-082 known limits) still says that branches not named task/T-###-... stay in paths mode in the HB4 gate. That is no longer true after the HB4 fix. It needs a small agent-team/ edit by an agent, not by you.
 
 ## How to make each repository change
 Unless a step says otherwise: create a branch from master (named human/<something> if you chose D2 (a)), make the change, push it, open a pull request into master, and merge it with a merge commit (never squash).
@@ -130,6 +129,9 @@ Unless a step says otherwise: create a branch from master (named human/<somethin
 /tests/child-process.test.js @OWNER
 /scripts/serve.mjs @OWNER
 /tests/serve.test.js @OWNER
+/scripts/bash-guard.mjs @OWNER
+/scripts/bash-guard-lib.mjs @OWNER
+/tests/bash-guard.test.js @OWNER
 *pay* @OWNER
 *Pay* @OWNER
 *money* @OWNER

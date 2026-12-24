@@ -30,6 +30,7 @@ Give every other command with an absolute worktree path (for example `node --tes
 Write every git command in the exact form its allow rule matches, for example `git -C <your worktree path> status --short` (the status rule needs an argument after status) and `git -C <your worktree path> push -u origin task/T-###-short-name` (the push rule needs -u); a form no rule matches asks for permission, which stops an unattended run.
 Commit the real change before the first negative-control scratch edit, because the undo `git -C <your worktree path> checkout -- <file>` also drops an uncommitted real edit.
 List an allowed command or tool for every scratch file the owner or a reviewer creates, copies or deletes; when no listed command does such a step, write BLOCKED, and never use `node --test` for an action that is not a test.
+Commit the before outputs (the `--label before` folder and any other file the before run wrote) before the after run, and give the after run its own label such as `--label after`; no allow rule covers `mv`, so an evidence file is never renamed or moved, and a run that reuses a label overwrites that label's files.
 - [command]: rule `[allow rule]`
 
 ## Finish line
@@ -54,6 +55,7 @@ Done means ALL of:
 ## Decisions
 (one line each, also copied to agent-team/DECISIONS.md. Human lines hold only the human's own words, tagged as below. Agents write an Agent decision line, in the format below, for a judgment call or open question that is not a hard stop, and an Open question for the human line only for a hard stop (see ## Stop rule). Agents never write Human feedback or Human answer lines.)
 - Decided by human in session, YYYY-MM-DD: "[the human's answer, word for word]"
+- Approved to brief by human in session, YYYY-MM-DD: "[the human's answer, word for word, when it only approves writing this brief; not a build go-ahead]"
 - Agent decision, YYYY-MM-DD: [choice]. Options: [the options considered]. Why: [the reason]. Undo: [how to reverse it].
 
 ## Handoff

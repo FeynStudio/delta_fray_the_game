@@ -1,0 +1,7 @@
+diff --git a/agent-team/tasks/T-133.md b/agent-team/tasks/T-133.md
+--- a/agent-team/tasks/T-133.md
++++ b/agent-team/tasks/T-133.md
+@@ -115,2 +115,3 @@
+ ## Handoff
++- Owner choices: scratch
+ (owner fills in)

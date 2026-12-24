@@ -1,0 +1,13 @@
+Copied from Read and Grep tool output, 2026-12-23, before any fix2 code change. Paths are written as placeholders: <wt> = the T-136 task worktree, <B> = the bookkeeping worktree, both under the product-a worktrees folder; <main> = the product-a main checkout.
+
+Read of <wt>/.git:
+1	gitdir: <main>/.git/worktrees/T-136
+2
+Read of <B>/.git:
+1	gitdir: <main>/.git/worktrees/bookkeeping
+2
+(<main> stands for the drive path of the product-a main checkout, written with forward slashes and an upper-case drive letter, exactly the form in the fix2 instruction: C, colon, then /Projects/my_ai_agent_company/product-a.)
+
+Grep of <wt>/.git for \r (count mode): No matches found, 0 occurrences.
+
+Reading: the real format is one line `gitdir: <main>/.git/worktrees/<name>`, forward slashes, the worktree name equal to the folder name, ending in one LF and no CR. This matches the check asked for in fix round 2, so no stop.

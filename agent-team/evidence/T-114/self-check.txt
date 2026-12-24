@@ -1,0 +1,12 @@
+Copied from tool output: Grep tool over agent-team/evidence/T-114/ for Users[\\/]|AppData|Temp[\\/]|galaxy-smoke-[^\s*]*[\\/]|[A-Za-z]:[\\/] (wider than the brief's list: it also catches any drive-letter path).
+
+Committed folders (before, after-nc1, after-nc1p, after-nc2, after, after-input, after-turns): every hit is a unit-test name in the verify.sh log, the same five in each log, none a path:
+699: findHomePaths flags windows in a file:/// address
+703, 704, 705: findHomePaths flags home for /Users/ at the line start / after a space / after a quote
+723: findHomePaths does not flag \Users\ with no drive letter
+Committed .txt files: hits only in before-negative.txt and after-negative.txt, which describe those same test names; no path.
+No AppData, no Temp path, no galaxy-smoke- followed by a path separator, no user name and no process id in any committed file.
+
+Not committed: before-nc1/ (untracked). It holds the raw BASE message with the absolute worktree path in three lines (log 1058, log 1074, render-smoke.json 2), which is the reproduced bug. It holds no home, user or temp path. It is left untracked because the brief does not allow committing a log that holds an absolute path; before-negative.txt carries its key lines with the path written as <wt>.
+
+The fixed stderr lines (smoke render: Error (ENOENT), smoke render: scratch smoke failure) and verify.sh's PASS, FAIL and RESULT lines are kept unchanged in the committed logs; no committed log was hand-edited.

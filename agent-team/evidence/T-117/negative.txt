@@ -1,0 +1,192 @@
+Negative controls, copied from tool output on 2026-12-24. Each is a scratch edit of agent-team/tasks/_TEMPLATE.md made after the commit of the real change (024f255), run as `node --test <wt>/tests/template-process-rules.test.js`, and undone with `git -C <wt> checkout -- agent-team/tasks/_TEMPLATE.md` before the next. The absolute worktree path is written as <wt>.
+
+=== a. R6 removed (the whole line deleted) ===
+exit code 1
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.1277ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.659ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1206ms)
+✔ d. the whole template holds each of the five lines exactly once (0.1145ms)
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.6825ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.1996
+
+✖ failing tests:
+
+test at ..\T-117\tests\template-process-rules.test.js:63:1
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.6825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:65:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: test e fails, tests a to d pass. Undone with the checkout command.
+
+=== b. R6 moved to directly after the absolute-path line (before R1) ===
+exit code 1
+✖ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (2.5814ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.1683ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.102ms)
+✔ d. the whole template holds each of the five lines exactly once (0.1074ms)
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.29ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.0507
+
+✖ failing tests:
+
+test at ..\T-117\tests\template-process-rules.test.js:38:1
+✖ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (2.5814ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   "Commit the before outputs (the `--label before` folder and any other file the before run wrote) before the after run, and give the after run its own label such as `--label after`; no allow rule covers `mv`, so an evidence file is never renamed or moved, and a run that reuses a label overwrites that label's files.",
+      'Write every git command in the exact form its allow rule matches, for example `git -C <your worktree path> status --short` (the status rule needs an argument after status) and `git -C <your worktree path> push -u origin task/T-###-short-name` (the push rule needs -u); a form no rule matches asks for permission, which stops an unattended run.',
+      'Commit the real change before the first negative-control scratch edit, because the undo `git -C <your worktree path> checkout -- <file>` also drops an uncommitted real edit.',
+  -   'List an allowed command or tool for every scratch file the owner or a reviewer creates, copies or deletes; when no listed command does such a step, write BLOCKED, and never use `node --test` for an action that is not a test.'
+    ]
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:42:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "Commit the before outputs (the `--label before` folder and any other file the before run wrote) before the after run, and give the after run its own label such as `--label after`; no allow rule covers `mv`, so an evidence file is never renamed or moved, and a run that reuses a label overwrites that label's files.", 'Write every git command in the exact form its allow rule matches, for example `git -C <your worktree path> status --short` (the status rule needs an argument after status) and `git -C <your worktree path> push -u origin task/T-###-short-name` (the push rule needs -u); a form no rule matches asks for permission, which stops an unattended run.', 'Commit the real change before the first negative-control scratch edit, because the undo `git -C <your worktree path> checkout -- <file>` also drops an uncommitted real edit.' ],
+    expected: [ 'Write every git command in the exact form its allow rule matches, for example `git -C <your worktree path> status --short` (the status rule needs an argument after status) and `git -C <your worktree path> push -u origin task/T-###-short-name` (the push rule needs -u); a form no rule matches asks for permission, which stops an unattended run.', 'Commit the real change before the first negative-control scratch edit, because the undo `git -C <your worktree path> checkout -- <file>` also drops an uncommitted real edit.', 'List an allowed command or tool for every scratch file the owner or a reviewer creates, copies or deletes; when no listed command does such a step, write BLOCKED, and never use `node --test` for an action that is not a test.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\T-117\tests\template-process-rules.test.js:63:1
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.29ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '- [command]: rule `[allow rule]`'
+  - "Commit the before outputs (the `--label before` folder and any other file the before run wrote) before the after run, and give the after run its own label such as `--label after`; no allow rule covers `mv`, so an evidence file is never renamed or moved, and a run that reuses a label overwrites that label's files."
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:67:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '- [command]: rule `[allow rule]`',
+    expected: "Commit the before outputs (the `--label before` folder and any other file the before run wrote) before the after run, and give the after run its own label such as `--label after`; no allow rule covers `mv`, so an evidence file is never renamed or moved, and a run that reuses a label overwrites that label's files.",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: tests a and e fail, tests b to d pass. Undone with the checkout command.
+
+=== c. a second copy of R6 added as the last line of the template ===
+exit code 1
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.1256ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.7892ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1272ms)
+✔ d. the whole template holds each of the five lines exactly once (0.1229ms)
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.7356ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.836
+
+✖ failing tests:
+
+test at ..\T-117\tests\template-process-rules.test.js:63:1
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.7356ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  2 !== 1
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: test e fails (whole-template count 2), tests a to d pass. Undone with the checkout command.
+
+=== d. in R6, `mv` changed to `move` ===
+exit code 1
+✔ a. Commands the owner runs holds R1, R2 and R3 once each, in that order, directly after the absolute-path line (1.1324ms)
+✔ b. Context holds R4 once, directly after the original-request line (0.7649ms)
+✔ c. Allowed holds R5 once, directly after the branch line (0.1345ms)
+✔ d. the whole template holds each of the five lines exactly once (0.1212ms)
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.7089ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.0874
+
+✖ failing tests:
+
+test at ..\T-117\tests\template-process-rules.test.js:63:1
+✖ e. Commands the owner runs holds R6 once, directly after R3, and the whole template holds it exactly once (0.7089ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file:///<wt>/tests/template-process-rules.test.js:65:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Result: test e fails, tests a to d pass. Undone with the checkout command.
+
+After the last undo:
+$ git -C <wt> status --short
+(no output: no change to agent-team/tasks/_TEMPLATE.md or any other file)

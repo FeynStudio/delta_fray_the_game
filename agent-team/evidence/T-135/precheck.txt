@@ -1,0 +1,14 @@
+Copied from tool output (git rev-parse and the Grep tool) on 2026-12-24, worktree <wt>.
+
+BASE (git -C <wt> rev-parse --short HEAD, branch task/T-135-smoke-close-null cut from origin/master after git fetch origin): 1a39040
+
+T-114 on BASE: Grep of scripts/smoke.mjs for `result = { error: e.message };` finds no line. The main catch on BASE reads:
+706:  const reported = typeof e?.code === 'string' ? `${e.name} (${e.code})` : e.message;
+707:  result = { error: reported };
+
+Grep of scripts/smoke.mjs on BASE for `close failed (`, `not removed (` and `for (const [name, part]`:
+711:  for (const [name, part] of [['browser', browser], ['server', server]]) {
+716:      process.stderr.write(`smoke: ${name} close failed (${e.code ?? e.name})\n`);
+723:    process.stderr.write(`smoke: browser profile folder ${basename(profile)} not removed (${e.code})\n`);
+
+Exactly one line holds `close failed (${e.code ?? e.name})` (line 716), inside the close loop of the top-level finally (loop opens on line 711, finally on line 710). The rmSync (line 720) with T-061's `not removed (` line (line 723) follows that loop. All preconditions hold.

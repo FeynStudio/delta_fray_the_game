@@ -1,0 +1,13 @@
+Copied from tool output (2026-12-23), saved just before the last commit (it cannot show that commit).
+
+git -C <wt> diff --stat <BASE>   (BASE 4a0d7f1677bf9573542f0dcc6cd0b97b509f194d)
+ agent-team/evidence/T-083/hook-facts.txt           |  18 +
+ agent-team/evidence/T-121/after/after-config.log   | 950 +++++++++++++++++++++
+ agent-team/evidence/T-121/after/config.json        |  11 +
+ agent-team/evidence/T-121/before.txt               |  18 +
+ agent-team/evidence/T-121/before/before-config.log | 950 +++++++++++++++++++++
+ agent-team/evidence/T-121/before/config.json       |  11 +
+ agent-team/evidence/T-121/diff.txt                 |  32 +
+ agent-team/evidence/T-121/fetch-log.txt            |  11 +
+ agent-team/evidence/T-121/form-check.txt           |   9 +
+ 9 files changed, 2010 insertions(+)

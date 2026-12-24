@@ -1,0 +1,24 @@
+Copied from tool output on 2026-12-24, just before the last commit (report.txt, handoff.md and after/ staged; this file is the only one added after it).
+
+$ git -C <wt> diff --stat 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831
+ agent-team/evidence/T-117/after-tests.txt          |  133 +++
+ agent-team/evidence/T-117/after/after-config.log   | 1062 ++++++++++++++++++++
+ agent-team/evidence/T-117/after/config.json        |   11 +
+ agent-team/evidence/T-117/before-test.txt          |   42 +
+ agent-team/evidence/T-117/before/before-config.log | 1061 +++++++++++++++++++
+ agent-team/evidence/T-117/before/config.json       |   11 +
+ agent-team/evidence/T-117/feature-map-line.txt     |    1 +
+ agent-team/evidence/T-117/handoff.md               |   13 +
+ agent-team/evidence/T-117/negative.txt             |  192 ++++
+ agent-team/evidence/T-117/precheck.txt             |   31 +
+ agent-team/evidence/T-117/report.txt               |   35 +
+ agent-team/evidence/T-117/template.diff            |   18 +
+ agent-team/evidence/T-117/test.diff                |   27 +
+ agent-team/tasks/_TEMPLATE.md                      |    1 +
+ tests/template-process-rules.test.js               |    9 +
+ 15 files changed, 2647 insertions(+)
+
+$ git -C <wt> diff --stat 444e7ba28f906ffdbf7d7b5af9e5ba0b2d822831 -- agent-team/FEATURE_MAP.md
+(no output)
+
+Only agent-team/tasks/_TEMPLATE.md, tests/template-process-rules.test.js and files under agent-team/evidence/T-117/ changed; the brief agent-team/tasks/T-117.md and agent-team/FEATURE_MAP.md are not changed. 10 changed lines outside evidence.

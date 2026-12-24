@@ -1,0 +1,44 @@
+T-120 scratch edits of the negative controls (Done-when 6), each copied from git -C <your worktree path> diff -- <file> while the edit was in place. None was committed; each was undone with git -C <your worktree path> checkout -- <file>.
+
+== neg-widen (copied from: git -C <your worktree path> diff -- agent-team/evidence/T-120/scratch/tests/brief-approval.test.js) ==
+diff --git a/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js b/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+index 6c7e8a0..f939d8c 100644
+--- a/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
++++ b/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+@@ -10,7 +10,7 @@ const DECISIONS = join(ROOT, 'agent-team', 'DECISIONS.md');
+ const REASON = 'READY without a tagged human go-ahead';
+ const AUTO = /^Approval: auto: passes all checks, phase [0-9]+$/;
+ const REQUEST = /^Approval: human request in session, [0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+-const TAG = /^- Decided by human in session, ([0-9]{4}-[0-9]{2}-[0-9]{2}): ".+"/;
++const TAG = /^- (?:Decided|Approved to brief) by human in session, ([0-9]{4}-[0-9]{2}-[0-9]{2}): ".+"/;
+ const DATE = /[0-9]{4}-[0-9]{2}-[0-9]{2}/;
+ const NAME = /^T-[0-9]{3,}\.md$/i;
+
+== neg-unanchored (copied from: git -C <your worktree path> diff -- agent-team/evidence/T-120/scratch/tests/brief-approval.test.js) ==
+diff --git a/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js b/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+index 6c7e8a0..0d97854 100644
+--- a/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
++++ b/agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+@@ -10,7 +10,7 @@ const DECISIONS = join(ROOT, 'agent-team', 'DECISIONS.md');
+ const REASON = 'READY without a tagged human go-ahead';
+ const AUTO = /^Approval: auto: passes all checks, phase [0-9]+$/;
+ const REQUEST = /^Approval: human request in session, [0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+-const TAG = /^- Decided by human in session, ([0-9]{4}-[0-9]{2}-[0-9]{2}): ".+"/;
++const TAG = /Decided by human in session, ([0-9]{4}-[0-9]{2}-[0-9]{2}): ".+"/;
+ const DATE = /[0-9]{4}-[0-9]{2}-[0-9]{2}/;
+ const NAME = /^T-[0-9]{3,}\.md$/i;
+
+== neg-template-tag (copied from: git -C <your worktree path> diff -- agent-team/tasks/_TEMPLATE.md) ==
+diff --git a/agent-team/tasks/_TEMPLATE.md b/agent-team/tasks/_TEMPLATE.md
+index 825614f..286a5e4 100644
+--- a/agent-team/tasks/_TEMPLATE.md
++++ b/agent-team/tasks/_TEMPLATE.md
+@@ -55,7 +55,7 @@ Done means ALL of:
+ ## Decisions
+ (one line each, also copied to agent-team/DECISIONS.md. Human lines hold only the human's own words, tagged as below. Agents write an Agent decision line, in the format below, for a judgment call or open question that is not a hard stop, and an Open question for the human line only for a hard stop (see ## Stop rule). Agents never write Human feedback or Human answer lines.)
+ - Decided by human in session, YYYY-MM-DD: "[the human's answer, word for word]"
+-- Approved to brief by human in session, YYYY-MM-DD: "[the human's answer, word for word, when it only approves writing this brief; not a build go-ahead]"
++- Decided by human in session, YYYY-MM-DD: "[the human's answer, word for word, when it only approves writing this brief; not a build go-ahead]"
+ - Agent decision, YYYY-MM-DD: [choice]. Options: [the options considered]. Why: [the reason]. Undo: [how to reverse it].
+
+ ## Handoff

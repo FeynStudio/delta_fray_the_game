@@ -703,16 +703,17 @@ try {
   process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
   result = await FEATURES[feature](browser, `${server.url}/index.html?debug=1`, shots);
 } catch (e) {
-  result = { error: e.message };
+  const reported = typeof e?.code === 'string' ? `${e.name} (${e.code})` : e.message;
+  result = { error: reported };
   code = 1;
-  process.stderr.write(`smoke ${feature}: ${e.message}\n`);
+  process.stderr.write(`smoke ${feature}: ${reported}\n`);
 } finally {
   for (const [name, part] of [['browser', browser], ['server', server]]) {
     try {
       await part?.close();
     } catch (e) {
       code = 1;
-      process.stderr.write(`smoke: ${name} close failed (${e.code ?? e.name})\n`);
+      process.stderr.write(`smoke: ${name} close failed (${e?.code ?? e?.name ?? 'unknown'})\n`);
     }
   }
   try {

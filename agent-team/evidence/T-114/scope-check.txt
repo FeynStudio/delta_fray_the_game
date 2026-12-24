@@ -1,0 +1,6 @@
+Copied from tool output: git -C <wt> diff --stat 444e7ba at commit 9165e8f (before scope-check.txt and handoff.md were added).
+40 files changed, 7731 insertions(+), 2 deletions(-)
+Files outside agent-team/evidence/T-114/: only scripts/smoke.mjs | 5 +-
+Every other line of the stat is a file under agent-team/evidence/T-114/ (before/, after/, after-input/, after-turns/, after-nc1/, after-nc1p/, after-nc2/, and the .txt files precheck, before-negative, after-negative, scratch-changes, smoke-diff, leftover-counts, self-check, feature-map-line).
+agent-team/tasks/T-114.md is not changed on this branch: the main session instructed the owner not to edit the brief and to write the handoff to agent-team/evidence/T-114/handoff.md instead.
+before-nc1/ is untracked and not committed (see before-negative.txt and self-check.txt).
