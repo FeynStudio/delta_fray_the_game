@@ -20,3 +20,16 @@ merge-eligibility.test.js: tests 51, pass 51, fail 0
 Commit of the before outputs (made before any other commit on the branch):
 $ git -C <wt> log --oneline -1
 f2cfb2c T-117: before outputs (verify before run on BASE, precheck, report)
+
+After run on e9adc68 (template line 024f255 and all evidence committed; the before folder untouched):
+$ cd <wt> && ./scripts/verify.sh T-117 --feature config --label after
+RESULT: PASS
+Log agent-team/evidence/T-117/after/after-config.log:
+# tests 695
+# pass 690
+# fail 0
+(skipped 5)
+695 = 694 of the before run plus test e.
+
+$ cd <wt> && ./scripts/guards.sh
+exit 0, no output.
