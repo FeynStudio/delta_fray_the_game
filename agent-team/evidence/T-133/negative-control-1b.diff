@@ -1,12 +1,7 @@
 diff --git a/agent-team/evidence/T-121/handoff.md b/agent-team/evidence/T-121/handoff.md
-index cb21302..c0859e4 100644
 --- a/agent-team/evidence/T-121/handoff.md
 +++ b/agent-team/evidence/T-121/handoff.md
-@@ -1,6 +1,7 @@
- T-121 handoff (main session acting as owner, Coordinator choice C1, 2026-12-23)
-
+@@ -3,2 +3,3 @@
  - Status: DONE
 +- Owner choices: scratch
  - What changed:
-   - agent-team/evidence/T-083/hook-facts.txt: 18 lines added after the old line 21 (a blank line, the C2 header, 12 fact lines K1 to H9, 4 HK1 reading lines); 0 lines removed.
-   - agent-team/evidence/T-121/: before.txt, before/, fetch-log.txt, form-check.txt, diff.txt, after/, scope.txt, handoff.md.

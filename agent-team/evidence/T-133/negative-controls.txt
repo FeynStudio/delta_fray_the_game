@@ -117,4 +117,23 @@ Result: FAIL as expected, naming agent-team/tasks/T-001.md. Undone with git -C <
 ?? agent-team/evidence/T-133/negative-control-2.diff
 No change to tracked files; the only entries are the three new control diffs under agent-team/evidence/T-133/.
 
+== Round 2 (review round 1 Issue 1): diffs 1a and 1b re-saved and applied ==
+The round 1 copies of negative-control-1a.diff and negative-control-1b.diff held a blank context line, which lost its leading space, so git apply reported a corrupt patch. Both are now hand-written hunks with one non-blank context line on each side and no blank line: 1a inserts "- Owner choices: scratch" between "## Handoff" and "(owner fills in)" of agent-team/tasks/T-133.md (now line 116, one line above round 1's line 117); 1b inserts the same line between "- Status: DONE" and "- What changed:" of agent-team/evidence/T-121/handoff.md (line 4, as before).
+Check, in the T-133 worktree with a clean status, on head 64c8e1f (code unchanged since 8f34b75), 2026-12-24:
+- git -C <wt> apply agent-team/evidence/T-133/negative-control-1a.diff: no output, exit 0.
+  node --test <wt>/tests/handoff-decision-lines.test.js: tests 6, pass 5, fail 1; the failing test:
+  ✖ no new owner choice lines in this repo (63.4961ms)
+  AssertionError [ERR_ASSERTION]: agent-team/tasks/T-133.md:116: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)
+  Undone with git -C <wt> checkout -- agent-team/tasks/T-133.md.
+- git -C <wt> apply agent-team/evidence/T-133/negative-control-1b.diff: no output, exit 0.
+  node --test <wt>/tests/handoff-decision-lines.test.js: tests 6, pass 5, fail 1; the failing test:
+  ✖ no new owner choice lines in this repo (25.9795ms)
+  AssertionError [ERR_ASSERTION]: agent-team/evidence/T-121/handoff.md:4: write the judgment call as "- Agent decision, YYYY-MM-DD: [choice]. Options: [...]. Why: [...]. Undo: [...]." (agent-team/tasks/_TEMPLATE.md ## Decisions)
+  Undone with git -C <wt> checkout -- agent-team/evidence/T-121/handoff.md.
+- git -C <wt> status --short after both undos:
+   M agent-team/evidence/T-133/negative-control-1a.diff
+   M agent-team/evidence/T-133/negative-control-1b.diff
+  No change to tracked files outside agent-team/evidence/T-133/ (the two entries are the re-saved diffs, committed with this note).
+negative-control-2.diff is unchanged (it has no blank context line and applied cleanly in the review).
+
 Reviewer rerun: from the review worktree, git -C <review wt> apply agent-team/evidence/T-133/negative-control-<n>.diff (or make the same edit with the Edit tool), run the command above, then git -C <review wt> checkout -- <file>.

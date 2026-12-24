@@ -1,12 +1,7 @@
 diff --git a/agent-team/tasks/T-133.md b/agent-team/tasks/T-133.md
-index 283d1fa..f5de32f 100644
 --- a/agent-team/tasks/T-133.md
 +++ b/agent-team/tasks/T-133.md
-@@ -114,6 +114,7 @@ Done means ALL of:
-
+@@ -115,2 +115,3 @@
  ## Handoff
- (owner fills in)
 +- Owner choices: scratch
-
- ## Review
- (reviewer fills in)
+ (owner fills in)
