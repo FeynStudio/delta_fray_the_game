@@ -1,0 +1,19 @@
+T-092 Done-when 4, scratch runs (partial: the run stopped BLOCKED at step b)
+
+Scratch: <scratch>, made with `git worktree add --detach <scratch> 4a0d7f1` (BASE). Each run: `cd <scratch> && ./scripts/verify.sh T-092-scratch --feature config --label <label>`. Lines below are copied word for word from <scratch>/agent-team/evidence/T-092-scratch/<label>/<label>-config.log.
+
+Step a
+Label: base-template
+Probe: in agent-team/tasks/_TEMPLATE.md, line 1 "# T-### [Short title]" changed to "# T-### [Brief title]" with one Edit. scripts/verify.sh is BASE's.
+git -C <scratch> status --short just before the run:
+ M agent-team/tasks/_TEMPLATE.md
+Log lines:
+commit: 4a0d7f1  branch:   2026-12-24T15:49:12Z
+dirty: no
+RESULT: PASS
+Matches the brief (dirty: no on BASE's verify.sh, reproducing the BACKLOG report). Undone with `git -C <scratch> checkout -- agent-team/tasks/_TEMPLATE.md`.
+
+Step b (not finished)
+One Edit inserted the single added line into <scratch>/scripts/verify.sh directly after the `grep -qvE` DIRTY line (line 23). The check `git -C <scratch> diff --no-index scripts/verify.sh <wt>/agent-team/evidence/T-092/proposed/scripts/verify.sh` was refused by the bash-guard hook before it ran:
+bash-guard: --no-index with an absolute or .. path (G11)
+So the scratch commit, and steps c to h, were not run. The scratch worktree is left in place with that one uncommitted Edit to scripts/verify.sh and nothing else.
