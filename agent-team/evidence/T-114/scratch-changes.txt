@@ -13,3 +13,31 @@ index 79d83c5..f2611bc 100644
    const plain = (s) => String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
    process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
    result = await FEATURES[feature](browser, `${server.url}/index.html?debug=1`, shots);
+
+NC1p (applied on the committed change befffd3 for after-nc1p; never run on BASE):
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index bbb0b72..c9a0c42 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -699,6 +699,7 @@ try {
+   if (!exe) throw new Error('No Chrome or Edge found; set CHROME_PATH to a Chromium-based browser');
+   server = await startServer(ROOT, 0);
+   browser = await launchBrowser(exe, profile);
++  readFileSync(join(profile, 'scratch-missing'));
+   const plain = (s) => String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
+   process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
+   result = await FEATURES[feature](browser, `${server.url}/index.html?debug=1`, shots);
+
+NC2 (applied on the committed change befffd3 for after-nc2):
+diff --git a/scripts/smoke.mjs b/scripts/smoke.mjs
+index bbb0b72..e2e302b 100644
+--- a/scripts/smoke.mjs
++++ b/scripts/smoke.mjs
+@@ -699,6 +699,7 @@ try {
+   if (!exe) throw new Error('No Chrome or Edge found; set CHROME_PATH to a Chromium-based browser');
+   server = await startServer(ROOT, 0);
+   browser = await launchBrowser(exe, profile);
++  throw new Error('scratch smoke failure');
+   const plain = (s) => String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
+   process.stdout.write(`browser: ${plain(basename(exe))} ${plain(await browser.version())}\n`);
+   result = await FEATURES[feature](browser, `${server.url}/index.html?debug=1`, shots);
