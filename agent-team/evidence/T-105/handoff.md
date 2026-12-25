@@ -44,3 +44,43 @@
 - The Home-path guard entry's T-091 part says that verify.sh logs hold Node stack traces with file addresses. That is out of date once the file is applied.
 - Let route A briefs list `hash-object` for log copies too, so that a copied log can be proven byte for byte.
 - A longer path that ends with the whole checkout root loses the root part too (probes.txt). It is harmless in practice; a left boundary would need its own brief.
+
+## Fix round 1
+- Status: BLOCKED (fix round probe failed at F3; F1, F2, F4, F5, F6 and F7 done as the brief states)
+- What changed (branch task/T-105-relative-trace-paths, everything under agent-team/evidence/T-105/; the proposed verify.sh is unchanged, blob 32e8bf8):
+  - fix1/runs.txt: F1 to F7, the run lines word for word, the F3 finding with the files read, the F4 result and line count, the F5 reasons.
+  - fix1/probes/: P3 to P6 as run (zz-bytes-probe.test.js, named-bytes.test.js, bytes-check.test.js, zz-tmp-probe.test.js), comment-free.
+  - probes.txt: a "Fix round 1" part with the F2 to F5 results.
+  - feature-map-line.txt: the (T-105) known limits now name the read-error limit (the log is cut short with no `FAIL log paths` line), the unprobed root with pattern characters, the F4 result, and that keeping NUL and CR bytes is not proven.
+  - scope-check.txt: a fix-round line.
+  - after-fix1/: the verify.sh run of this round.
+- BASE: 14eafa4 (unchanged; master was not merged in).
+- Latest code commit: 14eafa4 (the branch changes only agent-team/).
+- Evidence: before (14eafa4, `dirty: no`, `RESULT: PASS`, before/before-config.log) → after (the commit that holds this part, `--label after-fix1`, after-fix1/after-fix1-config.log; the result is also in the owner's final message). Latest code commit on the branch: 14eafa4. F results, all in fix1/runs.txt:
+  - F1 PASS: scratch from a0a3e3c; both hash-object outputs are 32e8bf879da4fd233c35015a0613094f566e925b.
+  - F2 PASS as stated: run `bytes` printed `PASS named test agent-team/evidence/T-105-scratch/probe/named-bytes.test.js`, no FAIL line, `RESULT: PASS`.
+  - F3 FAIL: run `bytes-check` printed `FAIL named test agent-team/evidence/T-105-scratch/probe/bytes-check.test.js` and `RESULT: FAIL`; both tests failed on their first assertion, `assert.ok(a >= 0)`: neither `bytes` log held the `T105-BYTES-BEGIN` marker. Cause, from the `bytes` named log (Read), the `bytes` run log lines 1097 to 1111 (Read, Grep) and proposed/scripts/verify.sh lines 50, 60 to 61 and 97 to 111: Node's own reporter output was written over the spans P3 and P4 appended, because Node writes at its own file position in a log it is still writing to (the whole span in the run log, its first part in the named log). relpaths() cannot move or drop that text, so this is a probe-design failure, and it proves nothing about relpaths() either way. By reading the remains only: the file URL form right after a NUL and the Git Bash form were removed, a NUL after a rewritten form was kept, the sibling line was left unchanged; CR bytes cannot be told.
+  - F4 PASS: run `tmpfail` printed `FAIL log paths` then `RESULT: FAIL` (exit 1) in the terminal and the run log; the log kept its `commit:` line, its first PASS line and all 1112 lines; no `tmpfail-config.log.tmp` file was left.
+  - F5 done: `*` or `?` in a root, `[` or `]` in a root, a log with no final newline and a read error partway through: not probed, reasons in runs.txt and probes.txt. Node version not recorded.
+  - F6 done: probe copies written; P4, P5 and P6 copies have the same git hash as the scratch files; P3's copy is its `bytes` form.
+  - F7 PASS: scratch removed; `git worktree list` shows no T-105-scratch.
+- Nothing is live until the human copies the file in (apply-steps.txt). The owner did not run the real file in place; it ran only in the detached scratch worktree, now removed. Linux and CI were not run.
+
+### Agent decisions (fix round 1)
+- Agent decision, 2026-12-25: F4 and F5 were still done after F3 failed. Options: (1) do F4 and F5, then F6 to F8; (2) go straight to F6 to F8. Why: F4 does not depend on F3, it uses only the listed command form and label, and it covers the `FAIL log paths` branch that the security review named; the round's Stop rule asks only that the proposed file stay unchanged and that F6 to F8 be finished. Undo: disregard F4 in fix1/runs.txt.
+- Agent decision, 2026-12-25: the probe copies were compared with `git hash-object` on both sides (several paths in one call). Options: (1) as done; (2) no comparison. Why: read-only, covered by the same hash-object allow rule, and it proves three copies byte for byte. Undo: none needed.
+- Agent decision, 2026-12-25: fix1/probes/zz-bytes-probe.test.js holds P3 as the `bytes` run used it, not its later passing-off form. Options: (1) as done; (2) the passing-off form. Why: the `bytes` form is the one that wrote the bytes; the passing-off edit is described in runs.txt. Undo: replace the copy's test body with `assert.ok(true);`.
+- Agent decision, 2026-12-25: after-fix1/ is committed in a last evidence-only commit together with scope-check.txt. Options: (1) as done; (2) leave it uncommitted like after/. Why: reviewers then have a committed run of this round; that last commit changes nothing verify.sh reads. Undo: ignore after-fix1/.
+
+### Not verified (fix round 1)
+- That relpaths() keeps NUL bytes, a CR before a newline and a lone CR, and removes a root form next to them: F3's probe failed before the rewrite ran.
+- A root holding `[`, `]`, `*` or `?`, a log with no final newline and a read error partway through a log (F5).
+- That the P3 copy is byte for byte the file the `bytes` run used (the scratch held its passing-off form at the end; the copy was written from the same text).
+- Why Node writes at its own position: inferred from the log contents, not shown.
+- Linux, macOS and CI; the proposed file as the real scripts/verify.sh.
+
+### Follow-ups (fix round 1)
+- Redesign the bytes probe so the spans survive: the named test appends its span to the run log, which nothing writes while the named test runs, and the named log gets its span with leading padding longer than Node's remaining output, or through another route the coordinator picks; then run `bytes-check` again (needs new labels in the brief).
+- Note for any probe or test that writes into a verify.sh log while Node writes it: on Git Bash, Node's output can overwrite those bytes.
+
+BLOCKED: fix round probe failed, step F3. To clear it, the human chooses: a second fix round with a redesigned bytes probe (follow-up above, new labels), the reviewer's probe in a temporary folder (option (b)), or accepting the bytes behavior as read with F4 shown (option (c)).

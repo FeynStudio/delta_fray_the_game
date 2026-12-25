@@ -1,0 +1,135 @@
+T-105 fix round 1, scratch runs (option (a) of the open question under ## Decisions in the brief)
+
+Placeholders. <wt> is the task worktree. <scratch> is the scratch root with forward slashes and an upper-case drive letter. <scratch with \> is the same with backslashes, as Node's process.cwd() prints it. file:///<scratch>/ is its file URL form. <scratch-msys> is the Git Bash `pwd` form (leading slash, lower-case drive letter, no colon). R is agent-team/evidence/T-105-scratch. No machine path is written in this file.
+Probe copies, as run: fix1/probes/ (zz-bytes-probe.test.js and named-bytes.test.js in the form the `bytes` run used, bytes-check.test.js, zz-tmp-probe.test.js).
+
+F1. Scratch
+`git worktree add --detach <scratch> a0a3e3c` (full path, no -C and no cd, as the coordinator's instruction says) printed:
+Preparing worktree (detached HEAD a0a3e3c)
+HEAD is now at a0a3e3c T-105 scratch proposed verify
+(plus "Updating files" progress lines)
+`git -C <scratch> hash-object scripts/verify.sh` printed:
+32e8bf879da4fd233c35015a0613094f566e925b
+`git -C <wt> hash-object agent-team/evidence/T-105/proposed/scripts/verify.sh` printed:
+32e8bf879da4fd233c35015a0613094f566e925b
+`git -C <scratch> status --short` right afterwards printed nothing.
+Result: PASS.
+
+F2. Run bytes
+Probes written with Write: P3 at tests/zz-bytes-probe.test.js, P4 at R/probe/named-bytes.test.js.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-bytes-probe.test.js
+Command: cd <scratch> && ./scripts/verify.sh T-105-scratch --feature config --label bytes --test agent-team/evidence/T-105-scratch/probe/named-bytes.test.js
+Run log R/bytes/bytes-config.log, every commit, dirty, PASS, FAIL and RESULT line (Grep, word for word):
+commit: a0a3e3c  branch:   2026-12-25T15:31:46Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS named test agent-team/evidence/T-105-scratch/probe/named-bytes.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+No FAIL line, so no `FAIL log paths`, no `FAIL unit tests` and no `FAIL guards`. Both probes passed and wrote R/expect-run.bin and R/expect-named.bin (Glob). No .tmp file was left (Glob for **/*.tmp under R found none).
+Result: PASS as F2 states it. The spans the probes appended did not survive in the logs, though; see the F3 finding.
+
+F3. Run bytes-check
+Probes: P3 edited with Edit to its passing-off form (the test body became `assert.ok(true);`). P5 written with Write at R/probe/bytes-check.test.js. P4 was not run again.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-bytes-probe.test.js
+Command: cd <scratch> && ./scripts/verify.sh T-105-scratch --feature config --label bytes-check --test agent-team/evidence/T-105-scratch/probe/bytes-check.test.js
+Run log R/bytes-check/bytes-check-config.log, every commit, dirty, PASS, FAIL and RESULT line (Grep, word for word):
+commit: a0a3e3c  branch:   2026-12-25T15:33:33Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+FAIL named test agent-team/evidence/T-105-scratch/probe/bytes-check.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Assertion lines from the named log R/bytes-check/bytes-check-test-bytes-check.log, word for word, with blank lines, Node-internal stack frames and the error object's fields left out (they hold no machine path; the stack lines are repo-relative because this log was rewritten too):
+test at agent-team\evidence\T-105-scratch\probe\bytes-check.test.js:29:1
+✖ run log bytes (7.4343ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    assert.ok(a >= 0)
+      at check (agent-team/evidence/T-105-scratch/probe/bytes-check.test.js:17:10)
+      at TestContext.<anonymous> (agent-team/evidence/T-105-scratch/probe/bytes-check.test.js:30:3)
+test at agent-team\evidence\T-105-scratch\probe\bytes-check.test.js:33:1
+✖ named log bytes (0.6185ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    assert.ok(a >= 0)
+      at check (agent-team/evidence/T-105-scratch/probe/bytes-check.test.js:17:10)
+      at TestContext.<anonymous> (agent-team/evidence/T-105-scratch/probe/bytes-check.test.js:34:3)
+`a >= 0` is the first assertion: the `T105-BYTES-BEGIN` marker is not in either log of the `bytes` run.
+Result: FAIL. Expected `PASS named test agent-team/evidence/T-105-scratch/probe/bytes-check.test.js`.
+
+Finding (F3): the probe design lost the spans before relpaths() ran; this run says nothing about relpaths() either way.
+Files read that show it:
+- R/bytes/bytes-test-named-bytes.log (the `bytes` named log), read with the Read tool: 16 lines. It holds NUL bytes, so the Grep tool skips it as binary. Lines 1 to 3 are verify.sh's header lines. Lines 4 to 12 are Node's reporter output for P4 (`✔ bytes probe`, then the summary). Only after them come the remains of P4's span: line 13 starts in the middle of the backslash form of the scratch root (its first part, about 40 characters, is missing, so the rest is no longer a whole root and was rightly left as it is), then `\tests\x.js`, a NUL and `t.js`; line 14 is `tests/y.js` and a NUL; line 15 is the sibling line `<scratch>-other/x`; line 16 is `T105-BYTES-END`. The `T105-BYTES-BEGIN` line, `a`, the two NUL bytes and the `<scratch>/tests/x.js` line are gone.
+- R/bytes/bytes-config.log (the `bytes` run log), lines 1097 to 1111, read with the Read tool: `✔ bytes probe`, Node's summary, then the PASS lines and RESULT. A Grep count for `T105-BYTES-BEGIN` or `T105-BYTES-END` found 0. This file is read as text (the PASS-line Grep above works on it), so it holds no NUL byte: no part of P3's span is left.
+- agent-team/evidence/T-105/proposed/scripts/verify.sh lines 97 to 111 (relpaths()): it reads a log in NUL-ended pieces, removes only the root forms from each piece and prints the pieces back in the same order. It cannot move or drop text that holds no root form, such as `T105-BYTES-BEGIN`.
+- agent-team/evidence/T-105/proposed/scripts/verify.sh lines 50 and 60 to 61: the unit-test step and the named test send Node's output to the same log file the probes append to, while Node is still running.
+Cause: Node's reporter text for P4 can only be written after P4 ran, yet it stands in front of what is left of P4's span, and the start of the span is missing. So Node wrote its output at its own file position (the old end of the file), over the first bytes of the span, not after it. Inferred, not shown: the stdout handle Git Bash passes to node.exe for `>>` does not append at the end on each write. In the named log Node's remaining output was shorter than the span, so the end of the span is left. In the run log the rest of the unit-test output and the summary were longer than the span, so all of it was overwritten. A test that appends to the log its own `node --test` run is writing to cannot keep its bytes there on this machine, so P5 could not pass whatever relpaths() does.
+What the remains show, by reading only (the Read view, not a byte check): in the named log, the `file:///<scratch>/` form right after a NUL and the `<scratch-msys>/` form were removed, the NUL after `tests/y.js` is still there, and the sibling line is unchanged. The Read view cannot show whether the CR bytes were kept.
+Stop rule for this round applied: the proposed verify.sh is not changed. F6 to F8 are done with this failure written as a finding.
+
+F4. Run tmpfail (done even though F3 failed; see the Agent decision in handoff.md, "Fix round 1")
+Probe: P6 written with Write at tests/zz-tmp-probe.test.js. P3 stays in its passing-off form.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-bytes-probe.test.js
+?? tests/zz-tmp-probe.test.js
+Command: cd <scratch> && ./scripts/verify.sh T-105-scratch --feature config --label tmpfail
+Terminal, word for word:
+commit: a0a3e3c  branch:   2026-12-25T15:34:14Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+./scripts/verify.sh: line 97: agent-team/evidence/T-105-scratch/tmpfail/tmpfail-config.log.tmp: Is a directory
+FAIL log paths
+RESULT: FAIL
+Exit code 1.
+Run log R/tmpfail/tmpfail-config.log, every commit, dirty, PASS, FAIL and RESULT line (Grep, word for word, with line numbers):
+1:commit: a0a3e3c  branch:   2026-12-25T15:34:14Z
+2:dirty: yes
+3:PASS guards
+4:PASS lint
+1107:PASS unit tests
+1108:PASS config: no magic numbers
+1109:PASS config: override honored
+1110:PASS config output
+1111:FAIL log paths
+1112:RESULT: FAIL
+So the run log still holds its `commit:` line, its first PASS line and the `FAIL log paths` line, followed by `RESULT: FAIL`. The bash error line ("Is a directory") went to the terminal only: a Grep of the run log for it found nothing.
+Run log line count: 1112 (Grep count of line ends).
+Glob of R/tmpfail/**: config.json and tmpfail-config.log only. Glob for **/*.tmp under R: none. So no file `tmpfail-config.log.tmp` exists; the only thing with that name is the folder P6 made (the Glob tool lists files, not folders; the bash error line shows the folder was there).
+Result: PASS.
+
+F5. Not probed, with the reason
+- A checkout root holding `*` or `?`: Windows does not allow them in folder names.
+- A root holding `[` or `]`: the bash-guard hook refuses glob characters in git arguments (P3 e), so no allowed command makes or reaches such a worktree.
+- A log with no final newline: every log relpaths() rewrites ends with a verify.sh line or Node's summary, so the case does not arise from verify.sh.
+- A read error partway through a log: no allowed command causes one.
+Node version: not recorded (no log of this round prints it).
+
+F6. Probe copies
+Written with Write under fix1/probes/ before the scratch was removed. `git hash-object` of each scratch probe and of its copy (read-only, covered by the same hash-object allow rule):
+                              scratch                                    copy
+  named-bytes.test.js (P4)    062cffaa65e7bbe1fc0d4c14758f25b5b3d72712   062cffaa65e7bbe1fc0d4c14758f25b5b3d72712
+  bytes-check.test.js (P5)    cd538ca7c23e6af7fa3b74a40642ab7a78f4d7e5   cd538ca7c23e6af7fa3b74a40642ab7a78f4d7e5
+  zz-tmp-probe.test.js (P6)   c6b07fd86f420a6fd5effcd4153e35379f0138dd   c6b07fd86f420a6fd5effcd4153e35379f0138dd
+  zz-bytes-probe.test.js (P3) 888ccc572ee0708764d8510ca118a08cd6b417ba   51b0d69ccf4c697e8bdc4f54d523df87f1a6f2ad
+P3 differs on purpose: the scratch held its passing-off form at the end, and the copy is the form the `bytes` run used. That copy differs from the P4 copy only in the log name and the expect file name.
+
+F7. Scratch removed
+`git worktree remove --force <scratch>` (full path, no -C and no cd, as the coordinator's instruction says) printed nothing. `git worktree list` afterwards listed the main checkout, the bookkeeping worktree, <wt> (task/T-105-relative-trace-paths at bff2091) and other task worktrees, and no T-105-scratch entry. The scratch commit a0a3e3c is on no branch and was never pushed. No scratch log was copied into <wt>.
+Result: PASS.
