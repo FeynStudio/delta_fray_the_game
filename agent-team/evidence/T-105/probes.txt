@@ -1,0 +1,69 @@
+T-105 Done-when 5, path-filter probes for the security reviewer
+
+Platform: Windows only, in Git Bash. Node version: not recorded (no log prints it).
+The step letters are those of scratch-runs.txt. "Rewritten" means the checkout root was removed from the line.
+
+Kind                               Probe                       Result                        Known limit
+Encoded drive colon (%3A)          4e, P2 line 4               left as printed               yes
+Encoded separators (%2F, %5C)      not probed on their own     by reading the code: left     yes
+                                                               as printed, the match is
+                                                               literal
+Lower-case drive letter            4c, P1 line 6               rewritten                     no
+Git Bash form, lower-case drive    4c, P1 line 5               rewritten                     no
+Upper-case path                    4e, P2 line 3               left as printed               yes
+Sibling folder, forward slashes    4e, P2 line 1               left as printed, as wanted    no
+Sibling folder, backslashes        4e, P2 line 2               left as printed, as wanted    no
+Bare root, no separator after it   4e, P2 line 5               left as printed               yes
+8.3 short name of the root         not probed: no allowed command finds the short name       yes
+NTFS stream names                  not probed: they do not occur in printed text             no
+Links (checkout reached by a link) not probed: no allowed command makes one                  yes
+
+Read from the code, not probed:
+- Root as the tail of a longer path. The match has no left boundary, as the brief says each occurrence is removed. If another path ends with the whole root (for example a /mnt prefix before the Git Bash form), the root part is removed there too. The full root text has to appear, so this only affects text that already holds the root.
+- Links. `pwd` gives the path the shell used, while Node may print the real path of the target. If the two differ, the root is not found and the log keeps the absolute path.
+- What gets written. Only two paths can be rewritten: $LOG, and $NLOG only when --test was accepted in this run (TESTN above 0 and OK is yes), so an NLOG or OK variable from the caller's environment is not used on its own. The new text goes to <log>.tmp in the same folder and then replaces the log with mv.
+- Pattern characters. Every root form is quoted in the replacement, so bash reads it as plain text. The scratch root held `.` and `-`; `[`, `*` and `?` were not in it.
+
+Fix round 1 (2026-12-25, human decision option (a); runs in fix1/runs.txt, probes in fix1/probes/)
+Platform: Windows only, in Git Bash, scratch at a0a3e3c (blob 32e8bf8, the proposed file). Node version: not recorded (no log prints it).
+
+Kind                                   Step   Result
+NUL bytes, CR before LF, lone CR,      F2+F3  NOT PROVEN. The `bytes` run passed (no `FAIL log paths`), but the
+NUL right after a rewritten form,             `bytes-check` run failed: neither log held the `T105-BYTES-BEGIN`
+root forms next to them, sibling line         marker. Node's own reporter output was written over the spans the
+                                              probes appended (whole span in the run log, its first part in the
+                                              named log), before relpaths() ran. A probe-design failure, not a
+                                              relpaths() result. By reading the remains of the named-log span
+                                              only: the file URL form right after a NUL and the Git Bash form
+                                              were removed, a NUL after a rewritten form was kept, and the
+                                              sibling line was left unchanged; CR bytes cannot be told.
+Forced write failure (`<log>.tmp` is   F4     As expected: terminal and run log end `FAIL log paths` then
+a folder)                                     `RESULT: FAIL`, exit 1. The run log kept all 1112 lines, its
+                                              `commit:` line and first PASS line. No .tmp file was left.
+Root holding `*` or `?`                F5     Not probed: Windows does not allow them in folder names.
+Root holding `[` or `]`                F5     Not probed: the bash-guard hook refuses glob characters in git
+                                              arguments (P3 e), so no allowed command makes or reaches such a
+                                              worktree. Known limit.
+Log with no final newline              F5     Not probed: every log relpaths() rewrites ends with a verify.sh
+                                              line or Node's summary, so the case does not arise from verify.sh.
+Read error partway through a log       F5     Not probed: no allowed command causes one. By reading line 107,
+                                              it ends the rewrite early, so the log is cut short there with no
+                                              `FAIL log paths` line. Known limit.
+
+Fix round 2 (2026-12-25, human decision option (a) of the second open question; runs in fix2/runs.txt, probes in fix2/probes/)
+Platform: Windows only, in Git Bash, scratch at a0a3e3c (blob 32e8bf8, the proposed file). Node version: not recorded.
+The named test P7 appended the span to the run log of the `bytes2` run, which nothing else writes while the named test runs.
+
+Kind                                   Step   Result
+Span appended to the run log           G2     `PASS named test`, `RESULT: PASS`, no `FAIL log paths`; the span
+                                              stands whole between `PASS unit tests` and `PASS named test`.
+NUL bytes, two in a row                G3     Kept (byte comparison of the whole span, P8 passed).
+CR before a newline                    G3     Kept.
+Lone CR (`\r\r\n`)                     G3     Kept.
+NUL right after a rewritten form       G3     Kept, and the form before it removed.
+Root forms next to NUL and CR          G3     Removed: forward-slash form right after two NULs, backslash form,
+                                              file URL form right after a NUL, Git Bash `pwd` form.
+Sibling folder line                    G3     Left whole.
+Whole log                              G3     None of the four root forms is left anywhere in the run log.
+The named log was not part of this round's byte probe (the brief keeps the probe off the log Node writes); it goes through
+the same relpaths() call.
