@@ -1,0 +1,29 @@
+T-105 Done-when 8: steps for the human (agents do not edit scripts/verify.sh)
+
+Nothing from T-105 is live until you do these steps. The proposed file has run only in a detached scratch worktree (scratch-runs.txt), never as the real scripts/verify.sh.
+
+When: after both reviews approve and the task branch is merged to master.
+
+1. In product-a, make a branch of your own from an up-to-date master:
+   git fetch origin
+   git switch -c checks/T-105-apply origin/master
+
+2. Copy the file in and check the change:
+   cp agent-team/evidence/T-105/proposed/scripts/verify.sh scripts/verify.sh
+   git diff --stat
+   git diff
+   Expected: only scripts/verify.sh is listed, with 19 insertions and 0 deletions, all directly before the last `echo "RESULT: ...` line. If it shows any deleted line, stop and do not commit: master's verify.sh has changed since BASE 14eafa4, or the line endings differ.
+
+3. Run the full check:
+   ./scripts/verify.sh T-105-applied --feature all
+   Expected: `dirty: yes` (the change is not committed yet), `RESULT: PASS`, and no `FAIL log paths` line.
+
+4. Commit as yourself:
+   git add scripts/verify.sh
+   git commit -m "T-105: verify.sh writes checkout paths repo-relative in its logs"
+
+5. Push your branch, open the pull request with the checks-change label, and merge it (merge commit) when CI passes.
+
+6. Then the coordinator puts feature-map-line.txt into agent-team/FEATURE_MAP.md, marks the two REPEATS rows (hand-edited verify.sh logs; saved-output property, stack-trace part) as promoted, and closes BACKLOG line 183.
+
+Undo: revert the apply commit (git revert <commit>) on a new branch and merge that pull request.

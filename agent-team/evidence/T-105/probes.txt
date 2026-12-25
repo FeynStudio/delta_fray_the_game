@@ -1,0 +1,25 @@
+T-105 Done-when 5, path-filter probes for the security reviewer
+
+Platform: Windows only, in Git Bash. Node version: not recorded (no log prints it).
+The step letters are those of scratch-runs.txt. "Rewritten" means the checkout root was removed from the line.
+
+Kind                               Probe                       Result                        Known limit
+Encoded drive colon (%3A)          4e, P2 line 4               left as printed               yes
+Encoded separators (%2F, %5C)      not probed on their own     by reading the code: left     yes
+                                                               as printed, the match is
+                                                               literal
+Lower-case drive letter            4c, P1 line 6               rewritten                     no
+Git Bash form, lower-case drive    4c, P1 line 5               rewritten                     no
+Upper-case path                    4e, P2 line 3               left as printed               yes
+Sibling folder, forward slashes    4e, P2 line 1               left as printed, as wanted    no
+Sibling folder, backslashes        4e, P2 line 2               left as printed, as wanted    no
+Bare root, no separator after it   4e, P2 line 5               left as printed               yes
+8.3 short name of the root         not probed: no allowed command finds the short name       yes
+NTFS stream names                  not probed: they do not occur in printed text             no
+Links (checkout reached by a link) not probed: no allowed command makes one                  yes
+
+Read from the code, not probed:
+- Root as the tail of a longer path. The match has no left boundary, as the brief says each occurrence is removed. If another path ends with the whole root (for example a /mnt prefix before the Git Bash form), the root part is removed there too. The full root text has to appear, so this only affects text that already holds the root.
+- Links. `pwd` gives the path the shell used, while Node may print the real path of the target. If the two differ, the root is not found and the log keeps the absolute path.
+- What gets written. Only two paths can be rewritten: $LOG, and $NLOG only when --test was accepted in this run (TESTN above 0 and OK is yes), so an NLOG or OK variable from the caller's environment is not used on its own. The new text goes to <log>.tmp in the same folder and then replaces the log with mv.
+- Pattern characters. Every root form is quoted in the replacement, so bash reads it as plain text. The scratch root held `.` and `-`; `[`, `*` and `?` were not in it.
