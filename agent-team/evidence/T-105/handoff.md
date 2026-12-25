@@ -84,3 +84,34 @@
 - Note for any probe or test that writes into a verify.sh log while Node writes it: on Git Bash, Node's output can overwrite those bytes.
 
 BLOCKED: fix round probe failed, step F3. To clear it, the human chooses: a second fix round with a redesigned bytes probe (follow-up above, new labels), the reviewer's probe in a temporary folder (option (b)), or accepting the bytes behavior as read with F4 shown (option (c)).
+
+## Fix round 2
+- Status: DONE (G1 to G6; the fix round 1 F3 gap is closed for the run log)
+- What changed (branch task/T-105-relative-trace-paths, everything under agent-team/evidence/T-105/; the proposed verify.sh is unchanged, blob 32e8bf8):
+  - fix2/runs.txt: G1 to G5, the run lines word for word, what the passing check proves.
+  - fix2/probes/: P7 (named-bytes2.test.js) and P8 (bytes2-check.test.js), byte for byte the files that ran (same git hash), comment-free.
+  - probes.txt: a "Fix round 2" part with the G2 and G3 results.
+  - feature-map-line.txt: the "NUL and CR bytes not proven" wording is replaced by the G3 result.
+  - scope-check.txt: a fix-round-2 line.
+  - after-fix2/: the verify.sh run of this round.
+- BASE: 14eafa4 (unchanged; master was not merged in).
+- Latest code commit: 14eafa4 (the branch changes only agent-team/).
+- Evidence: before (14eafa4, `dirty: no`, `RESULT: PASS`, before/before-config.log) → after (the commit that holds this part, `--label after-fix2`, after-fix2/after-fix2-config.log; the result is also in the owner's final message). Latest code commit on the branch: 14eafa4. G results, all in fix2/runs.txt:
+  - G1 PASS: scratch from a0a3e3c; both hash-object outputs are 32e8bf879da4fd233c35015a0613094f566e925b; nothing added under <scratch>/tests/.
+  - G2 PASS: run `bytes2` printed `PASS named test agent-team/evidence/T-105-scratch/probe/named-bytes2.test.js`, no FAIL line, `RESULT: PASS`. The span stands whole in the run log between `PASS unit tests` and `PASS named test`.
+  - G3 PASS: run `bytes2-check` printed `PASS named test agent-team/evidence/T-105-scratch/probe/bytes2-check.test.js`, no FAIL line, `RESULT: PASS`. So in the run log, compared byte for byte with the expected span: NUL bytes, a CR before a newline, a lone CR and a NUL right after a rewritten form are kept; the forward-slash, backslash, file URL and Git Bash root forms next to them are removed; the sibling line is left whole; and none of those four root forms is left anywhere in the log.
+  - G4 PASS: both copies have the same git hash as the scratch files; probes.txt and feature-map-line.txt updated.
+  - G5 PASS: scratch removed; `git worktree list` shows no T-105-scratch.
+- Nothing is live until the human copies the file in (apply-steps.txt). The owner did not run the real file in place; it ran only in the detached scratch worktree, now removed. Linux and CI were not run.
+
+### Agent decisions (fix round 2)
+- Agent decision, 2026-12-25: P8 checks exactly one BEGIN and one END marker with `indexOf` (four assertions) before the byte comparison, as fix round 1's P5 did. Options: (1) as done; (2) only the byte comparison. Why: it makes "exactly one such span" in the brief an assertion, not an assumption. Undo: drop the four marker assertions from P8.
+- Agent decision, 2026-12-25: after-fix2/ is committed in a last evidence-only commit together with scope-check.txt, as after-fix1/ was. Options: (1) as done; (2) leave it uncommitted like after/. Why: reviewers then have a committed run of this round; that commit changes nothing verify.sh reads. Undo: ignore after-fix2/.
+
+### Not verified (fix round 2)
+- The byte behavior in the named log: this round's probe wrote only to the run log, as the brief sets; the named log goes through the same relpaths() call.
+- A root holding `[`, `]`, `*` or `?`, a log with no final newline and a read error partway through a log (fix round 1 F5, unchanged).
+- Linux, macOS and CI; the proposed file as the real scripts/verify.sh.
+
+### Follow-ups (fix round 2)
+- None new. The fix round 1 follow-up on redesigning the bytes probe is done by this round.

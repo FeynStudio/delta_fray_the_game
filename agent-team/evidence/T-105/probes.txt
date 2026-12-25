@@ -49,3 +49,21 @@ Log with no final newline              F5     Not probed: every log relpaths() r
 Read error partway through a log       F5     Not probed: no allowed command causes one. By reading line 107,
                                               it ends the rewrite early, so the log is cut short there with no
                                               `FAIL log paths` line. Known limit.
+
+Fix round 2 (2026-12-25, human decision option (a) of the second open question; runs in fix2/runs.txt, probes in fix2/probes/)
+Platform: Windows only, in Git Bash, scratch at a0a3e3c (blob 32e8bf8, the proposed file). Node version: not recorded.
+The named test P7 appended the span to the run log of the `bytes2` run, which nothing else writes while the named test runs.
+
+Kind                                   Step   Result
+Span appended to the run log           G2     `PASS named test`, `RESULT: PASS`, no `FAIL log paths`; the span
+                                              stands whole between `PASS unit tests` and `PASS named test`.
+NUL bytes, two in a row                G3     Kept (byte comparison of the whole span, P8 passed).
+CR before a newline                    G3     Kept.
+Lone CR (`\r\r\n`)                     G3     Kept.
+NUL right after a rewritten form       G3     Kept, and the form before it removed.
+Root forms next to NUL and CR          G3     Removed: forward-slash form right after two NULs, backslash form,
+                                              file URL form right after a NUL, Git Bash `pwd` form.
+Sibling folder line                    G3     Left whole.
+Whole log                              G3     None of the four root forms is left anywhere in the run log.
+The named log was not part of this round's byte probe (the brief keeps the probe off the log Node writes); it goes through
+the same relpaths() call.
