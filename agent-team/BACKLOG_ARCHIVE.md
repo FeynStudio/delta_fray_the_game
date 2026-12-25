@@ -881,3 +881,7 @@ Moved from BACKLOG.md on 2026-12-24 (close of T-092 and T-137, merged by the hum
 - At T-092's close, correct its brief's Context line ("Every other agent-team/ text in tests/ is a fixture path"), Done-when 4b ("status --short prints nothing", which step a's untracked log folder prevents) and Done-when 7 ("one sentence"; feature-map-line.txt holds three) (T-092 review rounds 1 and 2) (from T-092 night shift 2026-12-24; phase 1). CLOSED 2026-12-24: the three places in agent-team/tasks/T-092.md now carry "corrected at close" wording.
 
 - At T-137's close, word its Known limit and FEATURE_MAP sentence as "cannot reach outside that folder while no folder in the --prefix path is a link", not "cannot reach outside that folder" (T-137 security review issue 1) (from T-137 night shift 2026-12-24; phase 1). CLOSED 2026-12-24: the FEATURE_MAP G14 entry and the brief's first Known limits line carry the link wording.
+
+Moved from BACKLOG.md on 2026-12-25 (human message "update T-105 to use G14, then run night shift for T-105"):
+
+- Once T-137 is applied, change T-105's brief (and any open route A brief) so the owner makes the byte copy with the G14 form `git -C <P>/T-<id> checkout-index --force --prefix=agent-team/evidence/T-<id>/proposed/ <file>` instead of the human making it by hand (from T-137 night shift 2026-12-24; phase 1). CLOSED 2026-12-25: T-105's Commands the owner runs already lists the exact G14 form for its byte copy, so no change was needed. Other open route A briefs were not checked in this close.
