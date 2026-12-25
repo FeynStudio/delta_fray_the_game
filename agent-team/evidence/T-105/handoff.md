@@ -21,6 +21,10 @@
   - Passing run: `RESULT: PASS`, the same PASS step names as the before run.
 - Nothing is live until the human copies the file in (apply-steps.txt). The owner did not run the real file in place; it ran only in the detached scratch worktree, now removed. Linux and CI were not run.
 
+### After run
+- 6049bed (first commit with this handoff): `./scripts/verify.sh T-105 --feature config --label after-1` printed `dirty: no` and `RESULT: PASS` (after-1/after-1-config.log).
+- The next commit adds only after-1/ and this section. On it, `--label after` and guards.sh are run last; their result is in the owner's final message, and after/ stays uncommitted in the worktree.
+
 ### Agent decisions
 - Agent decision, 2026-12-24: the named log is rewritten only when `--test` was accepted in this run (TESTN above 0 and OK is yes). Options: (1) as done; (2) rewrite $NLOG whenever it is set. Why: with (2) an NLOG variable already in the caller's environment would make verify.sh rewrite that file. Undo: change the LOGS line in the proposed file.
 - Agent decision, 2026-12-24: each log is written to `<log>.tmp` and then moved over the log. Options: (1) as done; (2) write straight into the log. Why: a failed write leaves the original log whole. Undo: change the last line of relpaths() in the proposed file.
