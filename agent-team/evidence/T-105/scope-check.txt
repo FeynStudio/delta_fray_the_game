@@ -1,0 +1,22 @@
+T-105 Done-when 9, scope check
+
+Range measured: BASE 14eafa4 to 5a059e0. The later owner commits add only self-check.txt, scope-check.txt, handoff.md and after-1/ under agent-team/evidence/T-105/ (a file cannot name the commit that holds it).
+
+git -C <wt> diff --stat 14eafa4
+ agent-team/evidence/T-105/apply-steps.txt          |   29 +
+ agent-team/evidence/T-105/before/before-config.log | 1106 +++++++++++++++++++
+ agent-team/evidence/T-105/before/config.json       |   11 +
+ agent-team/evidence/T-105/feature-map-line.txt     |    9 +
+ agent-team/evidence/T-105/precheck.txt             |   18 +
+ agent-team/evidence/T-105/probes.txt               |   25 +
+ agent-team/evidence/T-105/proposed.diff            |   34 +
+ .../evidence/T-105/proposed/scripts/verify.sh      |  117 ++
+ .../evidence/T-105/scratch-logs/trace-config.log   | 1131 ++++++++++++++++++++
+ .../T-105/scratch-logs/trace-test-trace.log        |   35 +
+ agent-team/evidence/T-105/scratch-runs.txt         |  149 +++
+ 11 files changed, 2664 insertions(+)
+
+git -C <wt> diff --stat 14eafa4 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/tasks/_TEMPLATE.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md
+(printed nothing)
+
+Done-when 10, path check on the same files: a Grep of agent-team/evidence/T-105/ for the six searches the brief names and for this machine's account name found nothing.
