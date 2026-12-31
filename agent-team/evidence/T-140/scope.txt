@@ -1,0 +1,20 @@
+Taken with every other file staged; this file (scope.txt) is the only later addition.
+The brief is not listed because it is not edited on this branch (see handoff.md).
+
+$ git -C <wt> diff --stat 166671c771473477ec29236bf9faa374d6e21c31
+ .gitattributes                                     |    1 +
+ agent-team/evidence/T-140/after-apply.txt          |   63 ++
+ agent-team/evidence/T-140/after/after-config.log   | 1110 ++++++++++++++++++++
+ agent-team/evidence/T-140/after/config.json        |   11 +
+ agent-team/evidence/T-140/before-apply.txt         |   22 +
+ agent-team/evidence/T-140/before-attr.txt          |   50 +
+ agent-team/evidence/T-140/before/before-config.log | 1109 +++++++++++++++++++
+ agent-team/evidence/T-140/before/config.json       |   11 +
+ agent-team/evidence/T-140/feature-map-line.txt     |    3 +
+ agent-team/evidence/T-140/handoff.md               |   23 +
+ agent-team/evidence/T-140/neg-rule.diff            |    7 +
+ agent-team/evidence/T-140/negative.txt             |   51 +
+ agent-team/evidence/T-140/probe-js.diff            |    9 +
+ agent-team/evidence/T-140/probe-md.diff            |    9 +
+ tests/gitattributes.test.js                        |    6 +
+ 15 files changed, 2485 insertions(+)

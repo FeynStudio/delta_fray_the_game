@@ -1,0 +1,9 @@
+diff --git a/agent-team/tasks/_TEMPLATE.md b/agent-team/tasks/_TEMPLATE.md
+index 825614f..cfa0e7d 100644
+--- a/agent-team/tasks/_TEMPLATE.md
++++ b/agent-team/tasks/_TEMPLATE.md
+@@ -2,3 +2,3 @@
+ Status: DRAFT | READY | IN PROGRESS | IN REVIEW | BLOCKED | DONE
+-Owner role: owner
++Owner role: owner probe
+ Created: [date]

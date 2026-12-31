@@ -1,0 +1,63 @@
+<after> is a fresh detached worktree cut from code commit 11347b4.
+
+$ git -C <after> status --short
+(no output)
+exit 0
+
+$ git -C <after> ls-files --eol -- agent-team/evidence/T-140/probe-js.diff agent-team/evidence/T-140/probe-md.diff
+i/lf    w/lf    attr/text eol=lf      	agent-team/evidence/T-140/probe-js.diff
+i/lf    w/lf    attr/text eol=lf      	agent-team/evidence/T-140/probe-md.diff
+exit 0
+
+$ git -C <after> apply agent-team/evidence/T-140/probe-js.diff
+(no output)
+exit 0 (applied)
+
+$ git -C <after> apply agent-team/evidence/T-140/probe-md.diff
+(no output)
+exit 0 (applied)
+
+$ git -C <after> status --short
+ M agent-team/tasks/_TEMPLATE.md
+ M tests/brief-template.test.js
+
+$ git -C <after> checkout -- tests/brief-template.test.js
+exit 0
+$ git -C <after> checkout -- agent-team/tasks/_TEMPLATE.md
+exit 0
+$ git -C <after> status --short
+(no output)
+$ git -C <before> status --short
+(no output)
+
+$ git worktree remove <before>
+(no output)
+exit 0
+$ git worktree remove <after>
+(no output)
+exit 0
+
+$ git worktree list
+(paths shortened: <main> is the product's main checkout, <trees> the folder of the task worktrees)
+<main>                 5b8f7f9 [checks/T-105-apply]
+<trees>/bookkeeping    b02e586 [bookkeeping/2026-12-24-3]
+<trees>/T-092          2a454ca [task/T-092-dirty-template]
+<trees>/T-092-apply    3b40a87 [checks/T-092-apply]
+<trees>/T-094          14bbfe4 [task/T-094-reviewer-apply-rule]
+<trees>/T-099          635910f [task/T-099-hidden-code-evidence]
+<trees>/T-100          94b664c [task/T-100-gate-rerun]
+<trees>/T-105          59f48ea [task/T-105-relative-trace-paths]
+<trees>/T-111          5e6abdd [task/T-111-serve-flake-check]
+<trees>/T-114          2c32cbb [task/T-114-smoke-catch-message]
+<trees>/T-117          497a88d [task/T-117-template-before-outputs]
+<trees>/T-120          b4fadb0 [task/T-120-approval-to-brief-tag]
+<trees>/T-121          c4c8870 [task/T-121-hook-facts]
+<trees>/T-123          35e1d39 [task/T-123-checklist-hb4-note]
+<trees>/T-133          a6f39a3 [task/T-133-handoff-decision-lines]
+<trees>/T-135          7beb5e8 [task/T-135-smoke-close-null]
+<trees>/T-136          56de369 [task/T-136-exact-forms]
+<trees>/T-137          01af8c7 [task/T-137-checkout-index-rule]
+<trees>/T-137-apply    efc2628 [task/T-137-apply]
+<trees>/T-137-apply2   14eafa4 [task/T-137-apply2]
+<trees>/T-140          11347b4 [task/T-140-diff-eol]
+<main>/T-137           14eafa4 [T-137] prunable
