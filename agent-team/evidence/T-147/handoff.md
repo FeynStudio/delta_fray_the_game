@@ -1,0 +1,25 @@
+- Status: DONE
+- BASE: 4d8a357fb29c7b73d8e29d17f3627b40f725d2ec (origin/master after `git fetch origin`)
+- Latest code commit: f6e7b0b
+- What changed:
+  - package.json: the test script is now `node --test tests/*.test.js` (one line)
+  - tests/npm-test-scope.test.js: new, two tests; one pins the script text, the other that no *.test.js lies in a subfolder of tests/
+  - agent-team/evidence/T-147/: evidence, the two control diffs and feature-map-line.txt (C4 text; FEATURE_MAP itself is not edited, as the brief says)
+- Cause, from files read: package.json line 9 on BASE was `node --test` with no path, so Node searched the whole tree; scripts/verify.sh line 50 names tests/*.test.js, so verify.sh never had the problem.
+- Evidence: before (4d8a357, `npm test` exit 1: 1467 tests, 20 failed, all 20 under agent-team/evidence/; verify.sh config RESULT: PASS, dirty: no, 706 unit tests) → after (f6e7b0b, `npm test` exit 0: 708 tests, 0 failed, none under agent-team/evidence/; verify.sh config RESULT: PASS, dirty: no, 708 unit tests). Skipped: 5 in the before verify.sh run and 5 in both after runs.
+  - Paths in agent-team/evidence/T-147/: precheck.txt, before/, before-npm-test.txt, before-test.txt, after/, after-npm-test.txt, neg-a.diff, neg-b.diff, negative.txt, scope.txt, feature-map-line.txt
+  - Controls a and b each fail the first new test only; both were undone.
+- Not verified:
+  - The second new test was never seen failing; the brief asks for no control that puts a test in a subfolder of tests/.
+  - Only Windows with Node v24.15.0 was run. package.json allows Node 22 and later; Node 22 and Linux were not run.
+  - verify.sh was not repeated on the final evidence-only commit; the reviewer's run covers it.
+- Known limits and side effects:
+  - For reviewers: the two .diff files applied here as written (LF). With core.autocrlf they check out as CRLF in a fresh worktree until T-140 is merged, and `git apply` may then refuse them, as recorded in REPEATS.md. I did not test a fresh checkout. If one is refused, make the same one-line script edit by hand; its text is in the diff.
+  - A bare `node --test` typed by hand still searches the whole tree.
+  - The before `npm test` runs executed every saved evidence test. By its code, agent-team/evidence/T-105/fix1/probes/zz-tmp-probe.test.js makes folders under agent-team/evidence/T-105-scratch/ in this worktree. They hold no files, git does not show them, and I did not remove them because no listed command does so.
+- Agent decision, 2026-12-31: go on although precheck.txt lists 26 evidence test files and the brief's context says 20. Options: stop BLOCKED; go on. Why: the six extra files are T-105's, which reached master after the brief was written, and the lines the brief relies on are unchanged. Undo: delete the branch.
+- Agent decision, 2026-12-31: run `npm test` in the background and read the tool's own output file. Options: keep the cut-off output; add a reporter option; run in the background. Why: the tool cut off the first run before its counts, and this keeps the listed command unchanged. The before run was therefore done twice. Undo: nothing to undo.
+- Agent decision, 2026-12-31: commit messages carry a Co-Authored-By line below the one-line subject, although the brief lists `commit -m "<one line>"`. Options: subject only; subject plus attribution. Why: the session's instructions ask for the attribution line. Undo: none without rewriting the branch history.
+- Follow-ups (not added to BACKLOG.md on this branch):
+  - Put the feature-map-line.txt text into agent-team/FEATURE_MAP.md.
+  - Close BACKLOG line 80 (the T-102 night shift item on proposed test files) once this is merged.

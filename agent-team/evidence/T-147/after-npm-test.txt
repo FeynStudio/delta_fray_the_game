@@ -1,0 +1,24 @@
+T-147 Done-when 5: package.json script is `node --test tests/*.test.js`
+
+command: node --test <wt>/tests/npm-test-scope.test.js
+exit code: 0
+PASS npm test runs only tests/*.test.js
+PASS every unit test file is directly in tests/
+tests 2, pass 2, fail 0
+
+command: npm test --prefix <wt>   (on commit f6e7b0b, run in the background so that its whole output could be read)
+npm printed: galaxy-shooter@0.1.0 test, then: node --test tests/*.test.js
+exit code: 0
+tests 708
+suites 1
+pass 703
+fail 0
+cancelled 0
+skipped 5
+todo 0
+
+No test located under agent-team/evidence/: Grep of the whole output for evidence/ or evidence\ found only names of tests
+in tests/ and one message line printed by such a test (a T-903 path); no "test at" line and no failing test.
+
+Same counts as the unit tests in after/after-config.log: tests 708, pass 703, fail 0, skipped 5.
+before/before-config.log had tests 706, so two more than before. npm test on BASE had 1467 tests with 20 failures.
