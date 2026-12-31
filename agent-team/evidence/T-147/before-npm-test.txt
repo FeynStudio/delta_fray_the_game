@@ -1,0 +1,47 @@
+T-147 Done-when 3: npm test on BASE 4d8a357, package.json and tests/ unchanged
+
+command: npm test --prefix <wt>
+npm printed: galaxy-shooter@0.1.0 test, then: node --test
+exit code: 1
+
+Run twice with the same command. Run 1 exited 1, but the tool cut the middle and end of its output,
+so its counts were not seen. Run 2 ran in the background so that its whole output could be read; everything below is from run 2.
+
+summary (run 2):
+tests 1467
+suites 2
+pass 1433
+fail 20
+cancelled 0
+skipped 14
+todo 0
+
+verify.sh --label before ran tests/*.test.js only on the same commit: tests 706, pass 701, fail 0, skipped 5 (before/before-config.log).
+
+all 20 failing tests, from the "failing tests" list (every one lies under agent-team/evidence/):
+agent-team\evidence\T-025\proposed\no-comments.test.js:1:1 (the file itself: ERR_MODULE_NOT_FOUND for agent-team\evidence\T-025\scripts\no-comments.mjs)
+agent-team\evidence\T-038\proposed\tests\syntax-check.test.js:52:1 every .js and .mjs file under sim/ passes node --check
+agent-team\evidence\T-073\proposed\tests\child-process.test.js:167:1 every child_process call in scripts/ and tests/ of this repo follows the rules
+agent-team\evidence\T-085\proposed\tests\child-process.test.js:182:1 every child_process call in scripts/ and tests/ of this repo follows the rules
+agent-team\evidence\T-091\proposed\tests\home-paths.test.js:276:1 every listed file exists in this repo and still holds a workspace path
+agent-team\evidence\T-097\proposed\tests\child-process.test.js:206:1 every child_process call in scripts/ and tests/ of this repo follows the rules
+agent-team\evidence\T-097\proposed\tests\child-process.test.js:223:1 every frozen evidence finding is still found
+agent-team\evidence\T-098\proposed\tests\no-comments.test.js:203:1 the two real scanner directives are seen by the tokenizer
+agent-team\evidence\T-102\proposed\tests\child-process.test.js:212:1 every child_process call in scripts/ and tests/ of this repo follows the rules
+agent-team\evidence\T-102\proposed\tests\child-process.test.js:229:1 every frozen evidence finding is still found
+agent-team\evidence\T-105\fix1\probes\bytes-check.test.js:29:1 run log bytes
+agent-team\evidence\T-105\fix1\probes\bytes-check.test.js:33:1 named log bytes
+agent-team\evidence\T-105\fix1\probes\named-bytes.test.js:8:1 bytes probe
+agent-team\evidence\T-105\fix1\probes\zz-bytes-probe.test.js:8:1 bytes probe
+agent-team\evidence\T-105\fix2\probes\bytes2-check.test.js:8:1 bytes2 run log
+agent-team\evidence\T-105\fix2\probes\named-bytes2.test.js:8:1 bytes2 probe
+agent-team\evidence\T-120\proposed\tests\brief-approval.test.js:172:1 every READY brief in agent-team/tasks has an auto form or a tagged human go-ahead
+agent-team\evidence\T-120\proposed\tests\brief-approval.test.js:204:1 the template's approval-to-brief line is refused as a go-ahead
+agent-team\evidence\T-136\settings-check.test.js:34:1 proposed-settings
+agent-team\evidence\T-137\proposed\tests\bash-guard.test.js:31:1 t077-table
+
+git -C <wt> status --short after each run:
+?? agent-team/evidence/T-147/
+
+Side effect: agent-team/evidence/T-105/fix1/probes/zz-tmp-probe.test.js makes folders under agent-team/evidence/T-105-scratch/
+when it is run (read from its code). They hold no file, so git and Glob do not show them.
