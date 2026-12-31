@@ -1,0 +1,9 @@
+diff --git a/tests/brief-template.test.js b/tests/brief-template.test.js
+index dae0787..896dada 100644
+--- a/tests/brief-template.test.js
++++ b/tests/brief-template.test.js
+@@ -10,3 +10,3 @@ const LINES = TEMPLATE.split('\n');
+ const SECTION = '## Commands the owner runs';
+-const NEXT = '## Finish line';
++const NEXT = '## Finish line probe';
+ const HEADINGS = [
