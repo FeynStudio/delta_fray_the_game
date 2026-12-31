@@ -1,0 +1,14 @@
+T-147 Done-when 4: tests/npm-test-scope.test.js added, package.json still as on BASE
+
+command: node --test <wt>/tests/npm-test-scope.test.js
+exit code: 1
+
+FAIL npm test runs only tests/*.test.js
+PASS every unit test file is directly in tests/
+tests 2, pass 1, fail 1, skipped 0
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
++ 'node --test'
+- 'node --test tests/*.test.js'
+at tests/npm-test-scope.test.js:11:10
