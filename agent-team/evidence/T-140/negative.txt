@@ -1,0 +1,51 @@
+Negative control on code commit 11347b4: the rule line is removed from .gitattributes.
+Absolute worktree paths are written as <wt>.
+
+$ git -C <wt> apply agent-team/evidence/T-140/neg-rule.diff
+(no output)
+exit 0
+
+$ node --test <wt>/tests/gitattributes.test.js
+✔ .gitattributes keeps .semgrepignore at LF with exactly one rule line (0.5884ms)
+✖ .gitattributes keeps evidence .diff files at LF with exactly one rule line (0.6354ms)
+✔ .gitattributes still holds the four existing LF rules (0.4848ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.9569
+
+✖ failing tests:
+
+test at <wt>/tests/gitattributes.test.js:19:1
+✖ .gitattributes keeps evidence .diff files at LF with exactly one rule line (0.6354ms)
+  AssertionError [ERR_ASSERTION]: expected the line "agent-team/evidence/**/*.diff text eol=lf" once in .gitattributes, found 0
+
+  0 !== 1
+
+(stack trace left out: it holds only absolute paths and node internals)
+exit 1
+
+$ git -C <wt> checkout -- .gitattributes
+(no output)
+exit 0
+
+$ git -C <wt> status --short
+?? agent-team/evidence/T-140/neg-rule.diff
+
+$ node --test <wt>/tests/gitattributes.test.js
+✔ .gitattributes keeps .semgrepignore at LF with exactly one rule line (0.6115ms)
+✔ .gitattributes keeps evidence .diff files at LF with exactly one rule line (0.1294ms)
+✔ .gitattributes still holds the four existing LF rules (0.4851ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.8174
+exit 0

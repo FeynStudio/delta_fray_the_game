@@ -1,0 +1,21 @@
+T-147 Done-when 7: git -C <wt> diff --stat 4d8a357fb29c7b73d8e29d17f3627b40f725d2ec
+Run with everything staged except this file; handoff.md gained one line afterwards.
+
+ agent-team/evidence/T-147/after-npm-test.txt       |   24 +
+ agent-team/evidence/T-147/after/after-config.log   | 1111 ++++++++++++++++++++
+ agent-team/evidence/T-147/after/config.json        |   11 +
+ agent-team/evidence/T-147/before-npm-test.txt      |   47 +
+ agent-team/evidence/T-147/before-test.txt          |   14 +
+ agent-team/evidence/T-147/before/before-config.log | 1109 +++++++++++++++++++
+ agent-team/evidence/T-147/before/config.json       |   11 +
+ agent-team/evidence/T-147/feature-map-line.txt     |    1 +
+ agent-team/evidence/T-147/handoff.md               |   24 +
+ agent-team/evidence/T-147/neg-a.diff               |    9 +
+ agent-team/evidence/T-147/neg-b.diff               |    9 +
+ agent-team/evidence/T-147/negative.txt             |   25 +
+ agent-team/evidence/T-147/precheck.txt             |   43 +
+ package.json                                       |    2 +-
+ tests/npm-test-scope.test.js                       |   18 +
+ 15 files changed, 2457 insertions(+), 1 deletion(-)
+
+Outside agent-team/evidence/T-147/: package.json (one line changed) and the new test only. The brief is not edited on the branch.

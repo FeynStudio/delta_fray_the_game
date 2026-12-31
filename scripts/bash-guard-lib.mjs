@@ -23,6 +23,7 @@ const GH_OPTIONS = ['--body-file', '--repo', '--label', '--web', '--admin', '--r
 const GH_SHORT = new Set(['-F', '-R', '-l', '-w']);
 const G12 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/([A-Za-z0-9][A-Za-z0-9_-]*) apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff$/;
 const G13 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/(T-[0-9]+) merge refs\/remotes\/origin\/master$/;
+const G14 = /^git -C C:\/Projects\/my_ai_agent_company\/\.worktrees\/product-a\/(T-([0-9]+)) checkout-index --force --prefix=agent-team\/evidence\/T-\2\/proposed\/ ((?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*)$/;
 const WORKTREE_ROOT = 'C:/Projects/my_ai_agent_company/.worktrees/product-a/';
 const GITDIR = 'gitdir: c:/projects/my_ai_agent_company/product-a/.git/worktrees/';
 const MAX_GIT_FILE = 512;
@@ -292,7 +293,9 @@ function simple(words, state) {
 
 function exactForm(command, stat, read) {
   if (typeof command !== 'string') return false;
-  const match = G12.exec(command) ?? G13.exec(command);
+  const copy = G14.exec(command);
+  if (copy !== null && SECRET.test(copy[3].toLowerCase())) return false;
+  const match = G12.exec(command) ?? G13.exec(command) ?? copy;
   if (match === null) return false;
   const file = WORKTREE_ROOT + match[1] + '/.git';
   try {

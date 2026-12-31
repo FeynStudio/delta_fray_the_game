@@ -1,0 +1,5 @@
+T-105 Done-when 6, self-check
+
+- `cd <wt> && ./scripts/guards.sh` on 5a059e0, with the proposed file, the copied logs and the other evidence committed: printed nothing, exit 0.
+- A Grep of proposed/scripts/verify.sh for `#` at a line start found one line: 1:#!/usr/bin/env bash
+- The 19 added lines use: a function, `local`, `for`, `while`, `read`, `return`, arrays, `[ ]`, `&&` and `||`, `{ }`, `$( )`, parameter expansion, redirections, `pwd`, `printf`, `echo`, `tee` and `mv`. Only `tee` and `mv` are programs; everything else is part of bash. No `node`, no `sed`, no other program.

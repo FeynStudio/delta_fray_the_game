@@ -1,0 +1,26 @@
+T-105 Done-when 9, scope check
+
+Range measured: BASE 14eafa4 to 5a059e0. The later owner commits add only self-check.txt, scope-check.txt, handoff.md and after-1/ under agent-team/evidence/T-105/ (a file cannot name the commit that holds it).
+
+git -C <wt> diff --stat 14eafa4
+ agent-team/evidence/T-105/apply-steps.txt          |   29 +
+ agent-team/evidence/T-105/before/before-config.log | 1106 +++++++++++++++++++
+ agent-team/evidence/T-105/before/config.json       |   11 +
+ agent-team/evidence/T-105/feature-map-line.txt     |    9 +
+ agent-team/evidence/T-105/precheck.txt             |   18 +
+ agent-team/evidence/T-105/probes.txt               |   25 +
+ agent-team/evidence/T-105/proposed.diff            |   34 +
+ .../evidence/T-105/proposed/scripts/verify.sh      |  117 ++
+ .../evidence/T-105/scratch-logs/trace-config.log   | 1131 ++++++++++++++++++++
+ .../T-105/scratch-logs/trace-test-trace.log        |   35 +
+ agent-team/evidence/T-105/scratch-runs.txt         |  149 +++
+ 11 files changed, 2664 insertions(+)
+
+git -C <wt> diff --stat 14eafa4 -- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/tasks/_TEMPLATE.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md
+(printed nothing)
+
+Done-when 10, path check on the same files: a Grep of agent-team/evidence/T-105/ for the six searches the brief names and for this machine's account name found nothing.
+
+Fix round 1 (F8), taken at ff43683, just before the last owner commit, which adds only this line and after-fix1/: `git -C <wt> diff --stat 14eafa4` lists 21 files, all under agent-team/evidence/T-105/ (after-1/ 2, apply-steps.txt, before/ 2, feature-map-line.txt, fix1/probes/ 4, fix1/runs.txt, handoff.md, precheck.txt, probes.txt, proposed.diff, proposed/scripts/verify.sh, scope-check.txt, scratch-logs/ 2, scratch-runs.txt, self-check.txt; 4159 insertions, 0 deletions). The same command with `-- scripts/ tests/ src/ sim/ index.html scenarios/ expected/ docs/ .github/ .claude/ package.json AGENTS.md agent-team/tasks/_TEMPLATE.md agent-team/FEATURE_MAP.md agent-team/BACKLOG.md agent-team/DECISIONS.md agent-team/ROADMAP.md` printed nothing. A Grep of agent-team/evidence/T-105/ for the six searches of Done-when 10 found nothing.
+
+Fix round 2 (G6), taken at a9a9326, just before the last owner commit, which adds only this line and after-fix2/: `git -C <wt> diff --stat 14eafa4` lists 26 files, all under agent-team/evidence/T-105/ (the 21 of fix round 1 plus after-fix1/ 2, fix2/probes/ 2 and fix2/runs.txt; 5465 insertions, 0 deletions). The same command with the protected-paths list above printed nothing. A Grep of agent-team/evidence/T-105/ for the six searches of Done-when 10 found nothing.

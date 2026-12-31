@@ -1,0 +1,50 @@
+BASE: 166671c771473477ec29236bf9faa374d6e21c31
+
+$ git -C <wt> ls-files --eol -- "agent-team/evidence/*.diff"
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-025/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-036/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-038/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-039/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-047/scratch-changes.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-048/neg-a.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-048/neg-b.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-048/neg-c.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-048/neg-d.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-060/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-068/negative-edit-after.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-068/negative-edit-before.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-072/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-073/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-074/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-075/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-078/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-080/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-085/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-089/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-092/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-096/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-096/scratch.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-097/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-098/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-101/feature-map.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-101/template.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-102/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-103/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-105/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-107/feature-map.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-107/test.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-117/template.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-117/test.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-120/proposed.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-120/template.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-133/negative-control-1a.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-133/negative-control-1b.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-133/negative-control-2.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-135/before-nc1.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-135/nc1.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-135/nc2.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-135/nc3.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-135/nc4.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-136/proposed.diff
+
+45 files, all i/lf; none i/crlf or i/mixed.

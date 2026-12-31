@@ -1,0 +1,33 @@
+T-092 Done-when 8: steps for the human (agents do not edit scripts/verify.sh)
+
+Nothing from T-092 is live until you do these steps. The owner never ran the proposed file as the real scripts/verify.sh in a real checkout; it was run only in a detached scratch worktree (scratch-runs.txt).
+
+When: after both reviews approve and the task branch is merged to master.
+
+1. In product-a, on a branch of your own cut from an up-to-date master (example name checks/T-092-apply):
+   git fetch origin
+   git switch -c checks/T-092-apply origin/master
+
+2. Copy the file in and check the change:
+   cp agent-team/evidence/T-092/proposed/scripts/verify.sh scripts/verify.sh
+   git diff --stat
+   git diff
+   Expected: `git diff --stat` lists exactly scripts/verify.sh with 1 insertion and 0 deletions. `git diff` shows one added line directly after the `grep -qvE` DIRTY line:
+   [ "$DIRTY" = no ] && grep -qE '^.. agent-team/tasks/_TEMPLATE\.md$' <<< "$STATUS" && DIRTY=yes
+   If it shows more lines (for example every line changed because of line endings), stop and do not commit.
+
+3. Run the full check with the file still uncommitted:
+   ./scripts/verify.sh T-092-applied --feature all
+   Expected: `dirty: yes` (scripts/verify.sh is changed and not yet committed) and `RESULT: PASS`.
+
+4. Commit as yourself and run again:
+   git add scripts/verify.sh
+   git commit -m "T-092: verify.sh dirty line also counts agent-team/tasks/_TEMPLATE.md"
+   ./scripts/verify.sh T-092-applied-2 --feature config
+   Expected: `dirty: no` and `RESULT: PASS`. (The T-092-applied log folders are untracked under agent-team/, so they do not count.)
+
+5. Push your branch, open the pull request with the checks-change label, and merge it (merge commit) when CI passes.
+
+6. Then the coordinator puts the new line from agent-team/evidence/T-092/feature-map-line.txt into agent-team/FEATURE_MAP.md and closes BACKLOG line 186.
+
+Undo: revert the apply commit (git revert <commit>) on a new branch and merge that pull request; scripts/verify.sh goes back to BASE's text.

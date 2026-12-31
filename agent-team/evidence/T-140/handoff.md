@@ -1,0 +1,23 @@
+- Status: DONE
+- BASE: 166671c771473477ec29236bf9faa374d6e21c31 (origin/master after `git fetch origin`; it had moved past 83a6439 with the merge of #171). Branch: task/T-140-diff-eol. Latest code commit: 11347b4.
+- What changed:
+  - .gitattributes: one line appended as the last line, `agent-team/evidence/**/*.diff text eol=lf`
+  - tests/gitattributes.test.js: constant DIFF_RULE and one test, `.gitattributes keeps evidence .diff files at LF with exactly one rule line`; the two existing tests are unchanged
+  - agent-team/evidence/T-140/: evidence only
+- Files read for the cause: .gitattributes (no .diff rule on BASE), tests/gitattributes.test.js, and the `git ls-files --eol` output in before-attr.txt (all 45 stored .diff files are LF in git and CRLF in the worktree)
+- Evidence: before (166671c, verify.sh config RESULT: PASS, dirty: no, 706 unit tests: 701 pass, 5 skipped) → after (code commit 11347b4, run on evidence-only commit a7548f3, verify.sh config RESULT: PASS, dirty: no, 707 unit tests: 702 pass, 5 skipped). In agent-team/evidence/T-140/:
+  - before/before-config.log, after/after-config.log: verify.sh logs
+  - before-attr.txt: BASE hash and line endings; no stored .diff file is i/crlf or i/mixed
+  - before-apply.txt: problem reproduced in a fresh worktree of 08c90ae (rule missing): both probes w/crlf, probe-js.diff refused with exit 1, probe-md.diff applied with exit 0
+  - after-apply.txt: fresh worktree of 11347b4: clean status, both probes w/lf and attr/text eol=lf, both applied with exit 0; both probe worktrees removed without --force
+  - negative.txt with neg-rule.diff: with the rule line removed the new test fails and the two older tests pass; undone, all 3 pass
+  - scope.txt: diff stat against BASE; feature-map-line.txt: the sentence for FEATURE_MAP
+  - guards.sh: exit 0, run with all evidence files in place
+- Agent decision, 2026-12-31: this brief is not edited on the branch, so scope.txt does not list it. Options: add the handoff to the brief on the branch as the brief's Allowed section describes; leave the brief to the main session and save the handoff as evidence. Why: the task instructions for this run say the main session writes the handoff into the brief. Undo: copy handoff.md into the brief's Handoff section.
+- Agent decision, 2026-12-31: negative.txt leaves out the stack trace of the failing test and says so. Options: keep it with paths shortened; leave it out. Why: it holds only absolute paths and node internals, and Done-when 9 bans absolute worktree paths. Undo: apply neg-rule.diff and run the test again to see it.
+- Not verified:
+  - A checkout on a machine other than this one (Windows, core.autocrlf=true).
+  - Stored .diff files of other tasks were not applied; the fresh worktree only showed that the rule leaves none of them changed in git.
+  - Worktrees that existed before this change keep CRLF .diff files until those files are checked out again.
+  - after-config.log was made before scope.txt, handoff.md and the after/ files were committed; the reviewer's own run covers the final commit.
+- Follow-ups: main session appends the sentence in feature-map-line.txt to the FEATURE_MAP entry ".semgrepignore line endings (T-067)". No new BACKLOG item; BACKLOG line 100 is resolved when this merges.
