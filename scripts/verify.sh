@@ -21,6 +21,7 @@ LOG="$OUT/$LABEL-$FEATURE.log"; FAIL=0
 DIRTY=unknown
 STATUS=$(git --no-optional-locks -c core.fsmonitor=false status --porcelain --no-renames --untracked-files=normal 2>/dev/null) && DIRTY=no
 [ "$DIRTY" = no ] && grep -qvE '^(.. agent-team/|\?\? node_modules/$|\?\? \.gitignore$|$)' <<< "$STATUS" && DIRTY=yes
+[ "$DIRTY" = no ] && grep -qE '^.. agent-team/tasks/_TEMPLATE\.md$' <<< "$STATUS" && DIRTY=yes
 echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo none)  branch: $(git branch --show-current 2>/dev/null || echo none)  $(date -u +%FT%TZ)" | tee "$LOG"
 echo "dirty: $DIRTY" | tee -a "$LOG"
  
@@ -93,5 +94,24 @@ if want balance; then
   check "balance sim" node sim/balance.mjs --games 2000 --out "$OUT/balance.json"
 fi
 
+relpaths () {
+  local f=$1 b='\' bb='\\' z='\0' p w v j k s; local -a r=()
+  p=$(pwd); w=$(pwd -W 2>/dev/null) || w=$p
+  for v in "${w^}" "${w,}"; do
+    j=${v//\//"$bb"}; k=${v//\//"$b"}
+    r+=("file:///$v/" "file://$v/" "$v/" "$j$bb" "$k$b")
+  done
+  r+=("$p/")
+  local LC_ALL=C
+  while [ -n "$z" ]; do
+    IFS= read -r -d '' s || z=
+    for v in "${r[@]}"; do s=${s//"$v"/}; done
+    printf "%s$z" "$s" || return 1
+  done <"$f" >"$f.tmp" && mv -f "$f.tmp" "$f"
+}
+LOGS=("$LOG"); [ "$TESTN" -gt 0 ] && [ "$OK" = yes ] && LOGS+=("$NLOG")
+for f in "${LOGS[@]}"; do
+  relpaths "$f" || { echo "FAIL log paths" | tee -a "$LOG"; FAIL=1; }
+done
 echo "RESULT: $([ $FAIL = 0 ] && echo PASS || echo FAIL)" | tee -a "$LOG"
 exit $FAIL

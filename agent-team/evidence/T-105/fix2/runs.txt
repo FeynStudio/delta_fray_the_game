@@ -1,0 +1,78 @@
+T-105 fix round 2, scratch runs (option (a) of the second open question under ## Decisions in the brief: redo only the bytes probe)
+
+Placeholders as in fix1/runs.txt: <wt> is the task worktree, <scratch> the scratch root with forward slashes and an upper-case drive letter, <scratch with \> the same with backslashes, file:///<scratch>/ its file URL form, <scratch-msys> the Git Bash `pwd` form. R is agent-team/evidence/T-105-scratch. No machine path is written in this file.
+Probe copies: fix2/probes/named-bytes2.test.js (P7) and fix2/probes/bytes2-check.test.js (P8).
+
+G1. Scratch
+`git worktree add --detach <scratch> a0a3e3c` (full path, no -C and no cd, as the coordinator's instruction says) printed:
+Preparing worktree (detached HEAD a0a3e3c)
+HEAD is now at a0a3e3c T-105 scratch proposed verify
+(plus "Updating files" progress lines)
+`git -C <scratch> hash-object scripts/verify.sh` printed:
+32e8bf879da4fd233c35015a0613094f566e925b
+`git -C <wt> hash-object agent-team/evidence/T-105/proposed/scripts/verify.sh` printed:
+32e8bf879da4fd233c35015a0613094f566e925b
+`git -C <scratch> status --short` right afterwards printed nothing. No file under <scratch>/tests/ was added in this round (the status lines before G2 and G3 show only the untracked R folder).
+Result: PASS.
+
+G2. Run bytes2
+Probe: P7 written with Write at R/probe/named-bytes2.test.js.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+Command: cd <scratch> && ./scripts/verify.sh T-105-scratch --feature config --label bytes2 --test agent-team/evidence/T-105-scratch/probe/named-bytes2.test.js
+Terminal, word for word (the run log holds NUL bytes now, so the Grep tool skips it; I read lines 1090 to 1117 of the run log with the Read tool, and they hold `PASS unit tests` and the lines from `PASS named test` to `RESULT: PASS` as below):
+commit: a0a3e3c  branch:   2026-12-25T15:50:56Z
+dirty: no
+PASS guards
+PASS lint
+PASS unit tests
+PASS named test agent-team/evidence/T-105-scratch/probe/named-bytes2.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+No FAIL line, so no `FAIL log paths`.
+`dirty: no` (not `yes` as in round 1): nothing under tests/ was added, and the dirty rule leaves out agent-team/.
+Where the span landed, from the Read view of R/bytes2/bytes2-config.log: line 1105 `PASS unit tests`, lines 1106 to 1112 the span (`T105-BYTES-BEGIN` through `T105-BYTES-END`, the sibling line `<scratch>-other/x` on line 1111), line 1113 `PASS named test ...`. So the span is whole and sits between the two lines verify.sh wrote around the named test. The Read view is not a byte check; G3 is.
+Result: PASS.
+
+G3. Run bytes2-check
+Probe: P8 written with Write at R/probe/bytes2-check.test.js. P7 is not run again (it is not under tests/).
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+Command: cd <scratch> && ./scripts/verify.sh T-105-scratch --feature config --label bytes2-check --test agent-team/evidence/T-105-scratch/probe/bytes2-check.test.js
+Run log R/bytes2-check/bytes2-check-config.log, every commit, dirty, PASS, FAIL and RESULT line (Grep, word for word, with line numbers):
+1:commit: a0a3e3c  branch:   2026-12-25T15:51:30Z
+2:dirty: no
+3:PASS guards
+4:PASS lint
+1105:PASS unit tests
+1106:PASS named test agent-team/evidence/T-105-scratch/probe/bytes2-check.test.js
+1107:PASS config: no magic numbers
+1108:PASS config: override honored
+1109:PASS config output
+1110:RESULT: PASS
+Named log R/bytes2-check/bytes2-check-test-bytes2-check.log (Read): `✔ bytes2 run log`, `ℹ tests 1`, `ℹ pass 1`, `ℹ fail 0`.
+No `FAIL unit tests` and no `FAIL guards` line.
+What the passing P8 proves for the `bytes2` run log, byte for byte against R/expect-run2.bin (built by P7 from the same parts with each root prefix left out):
+- exactly one span from `T105-BYTES-BEGIN\n` to `T105-BYTES-END\n`;
+- kept: a CR before a newline (`a\r\n`, `tests/x.js\r\n`, the sibling line's `\r\n`), a lone CR (`t.js\r\r\n`), two NUL bytes in a row, a NUL right after a rewritten form (after `tests\x.js` and after `tests/y.js`), and a newline right after a NUL;
+- removed: `<scratch>/` before `tests/x.js` (right after two NULs), `<scratch with \>\` before `tests\x.js`, `file:///<scratch>/` before `t.js` (right after a NUL), and `<scratch-msys>/` before `tests/y.js`;
+- left whole: the sibling line `<scratch>-other/x`;
+- in the whole log, no `<scratch>/`, `<scratch with \>\`, `<scratch-msys>/` or `file:///<scratch>/` is left.
+Result: PASS.
+Glob of R afterwards: probe files, expect-run2.bin, the logs and config.json files of the two runs; no .tmp file.
+
+G4. Probe copies
+Written with Write under fix2/probes/ before the scratch was removed. `git hash-object` of each scratch probe and its copy:
+                                  scratch                                    copy
+  named-bytes2.test.js (P7)       1db15f5727318e4bf920364f1279d2a9989a6cf0   1db15f5727318e4bf920364f1279d2a9989a6cf0
+  bytes2-check.test.js (P8)       578c0e9d79893d215c60782b0a8d21ed2572d4d3   578c0e9d79893d215c60782b0a8d21ed2572d4d3
+Both copies are byte for byte the files that ran.
+Result: PASS.
+
+G5. Scratch removed
+`git worktree remove --force <scratch>` (full path, no -C and no cd) printed nothing. `git worktree list` afterwards listed the main checkout, the bookkeeping worktree, <wt> (task/T-105-relative-trace-paths at fa446c0) and other task worktrees, and no T-105-scratch entry. No scratch log was copied into <wt>.
+Result: PASS.
+
+Node version: not recorded (no log of this round prints it).

@@ -1,0 +1,35 @@
+commit: a0a3e3c  branch:   2026-12-25T03:04:10Z
+dirty: yes
+command: node --test agent-team/evidence/T-105-scratch/probe/trace.test.js
+✖ trace probe (1.0234ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.0802
+
+✖ failing tests:
+
+test at agent-team\evidence\T-105-scratch\probe\trace.test.js:6:1
+✖ trace probe (1.0234ms)
+  AssertionError [ERR_ASSERTION]: tests/x.js
+  tests/x.js
+  tests\x.js
+  "tests\\x.js"
+  tests/x.js
+  tests/x.js
+      at TestContext.<anonymous> (agent-team/evidence/T-105-scratch/probe/trace.test.js:9:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }

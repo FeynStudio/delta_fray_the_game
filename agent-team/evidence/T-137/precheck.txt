@@ -1,0 +1,20 @@
+c9bf773f589ac2fd5e73230a5fb3a6f75b3aca7e
+T-137 precheck (Done-when 1), 2026-12-24
+Line 1 is the output of `git -C <wt> rev-parse HEAD` right after `git fetch origin` and `git worktree add <P>/T-137 -b task/T-137-checkout-index-rule origin/master`. BASE = c9bf773f589ac2fd5e73230a5fb3a6f75b3aca7e (Merge pull request #161, bookkeeping/2026-12-24-2).
+
+Grep on BASE, <wt>/.claude/settings.json, pattern bash-guard|Edit\(\./scripts/bash-guard-lib\.mjs\)|checkout-index (lines copied from the tool output; the workspace prefix of the paths written as <workspace>):
+5:      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node <workspace>/product-a/scripts/bash-guard.mjs || exit 2", "onFailure": "block", "timeout": 30 } ] }
+28:      "Bash(git -C <P>/* checkout-index --force --prefix=agent-team/evidence/*)",
+65:      ... "Edit(./scripts/bash-guard.mjs)", "Edit(./scripts/bash-guard-lib.mjs)", "Edit(./tests/bash-guard.test.js)"
+Result: the bash-guard hook entry (line 5), the checkout-index allow entry (line 28) and the Edit deny for scripts/bash-guard-lib.mjs (line 65) are all present, so T-136 HX1 is applied.
+
+Grep on BASE, <wt>/scripts/bash-guard-lib.mjs, pattern ^const (G12|G13|WITH_C) :
+19:const WITH_C = new Set(['status', 'diff', 'log', 'show', 'rev-parse', 'merge-base', 'ls-files', 'check-attr', 'hash-object', 'branch', 'worktree', 'add', 'commit', 'checkout', 'fetch', 'push']);
+24:const G12 = /^git -C <P-regex>\/([A-Za-z0-9][A-Za-z0-9_-]*) apply agent-team\/evidence\/(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.diff$/;
+25:const G13 = /^git -C <P-regex>\/(T-[0-9]+) merge refs\/remotes\/origin\/master$/;
+(<P-regex> stands for the escaped regular-expression text of <P> that the file holds; it is written as a placeholder here so this .txt holds no drive path.)
+Grep on BASE, <wt>/scripts/bash-guard-lib.mjs, pattern checkout-index: 0 matches, so WITH_C has no checkout-index.
+
+Grep on BASE, pattern ^[ \t]+$|\r over scripts/bash-guard-lib.mjs and tests/bash-guard.test.js: 0 matches, so neither file has a whitespace-only line or a CR; Write keeps them byte for byte.
+
+Result: preconditions met; continue.

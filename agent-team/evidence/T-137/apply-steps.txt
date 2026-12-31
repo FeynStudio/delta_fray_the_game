@@ -1,0 +1,39 @@
+T-137 apply steps for the human (route A; Done-when 7)
+Nothing changes until you do these steps. The two target files are Edit-denied for agents and named in the CI step "Block changes to the checks".
+<P> = the product-a worktrees folder (.worktrees/product-a under the workspace). <main> = the product-a main checkout.
+Do these only after both reviews approve and the task branch task/T-137-checkout-index-rule is merged into master.
+
+HC1. Copy the files in, in one pull request with the checks-change label
+1. Fetch and make a worktree of your own on a new branch from master, for example:
+   git fetch origin
+   git worktree add <P>/T-137-apply -b task/T-137-apply origin/master
+2. In <P>/T-137-apply, copy the two proposed files over the real ones (any copy tool; byte for byte):
+   agent-team/evidence/T-137/proposed/scripts/bash-guard-lib.mjs  ->  scripts/bash-guard-lib.mjs
+   agent-team/evidence/T-137/proposed/tests/bash-guard.test.js    ->  tests/bash-guard.test.js
+3. Check the copy:
+   git -C <P>/T-137-apply diff --numstat
+     expect exactly two lines: 4 1 scripts/bash-guard-lib.mjs and 34 1 tests/bash-guard.test.js
+   git -C <P>/T-137-apply hash-object scripts/bash-guard-lib.mjs
+     expect 79352ce5812f84b77050142296f9462f2a93e853
+   git -C <P>/T-137-apply hash-object tests/bash-guard.test.js
+     expect f67e9d704fd6193e0729a4c9055ad8f47e6c0a73
+   (Both files are LF; .gitattributes keeps *.mjs and *.js as eol=lf, so these ids hold on this machine with core.autocrlf=true.)
+4. Run the checks from <P>/T-137-apply:
+   ./scripts/verify.sh T-137-applied --feature config
+     expect RESULT: PASS with tests 706 (pass 701, skipped 5) and "✔ exact-form" in the log
+   ./scripts/guards.sh
+     expect no output and exit 0
+5. Commit only those two files, push task/T-137-apply, open the pull request into master and add the checks-change label (the CI step "Block changes to the checks" needs it).
+6. Merge it with a merge commit (not squash).
+7. Bring <main> up to master. The hook runs <main>/scripts/bash-guard.mjs, which imports <main>/scripts/bash-guard-lib.mjs, so G14 is live only once <main> has the new lib checked out.
+
+HC2. Live test in a new Claude session (so the hook loads fresh), with <B> = <P>/bookkeeping and a clean task worktree <P>/T-<id> made with `git worktree add` (its .git file must read `gitdir: <main>/.git/worktrees/T-<id>`, which git writes when the admin folder name equals the worktree folder name):
+1. git -C <P>/T-<id> checkout-index --force --prefix=agent-team/evidence/T-<id>/proposed/ scripts/verify.sh
+   expect: runs with no prompt and no bash-guard message, and writes exactly <P>/T-<id>/agent-team/evidence/T-<id>/proposed/scripts/verify.sh
+2. git -C <P>/T-<id> checkout-index --force --all --prefix=agent-team/evidence/T-<id>/proposed/ scripts/verify.sh
+   expect: blocked with "bash-guard: checkout-index is not allowed with -C (G5)"
+3. git -C <B> checkout-index --force --prefix=agent-team/evidence/T-1/proposed/ scripts/verify.sh
+   expect: blocked with "bash-guard: checkout-index is not allowed with -C (G5)"
+Delete the file copied in step 1 yourself if you do not want it (agents do not delete it).
+
+Undo: revert the apply pull request's merge commit through a pull request and bring <main> up to master again; the hook then blocks every checkout-index with -C again (G5), which is safe. .claude/settings.json does not change in either direction.

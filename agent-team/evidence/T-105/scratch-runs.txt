@@ -1,0 +1,149 @@
+T-105 Done-when 4, scratch runs
+
+Scratch: <scratch>, made with `git worktree add --detach <scratch> 14eafa4` (BASE). Each run: `cd <scratch> && ./scripts/verify.sh T-105-scratch --feature config --label <label> [--test agent-team/evidence/T-105-scratch/probe/trace.test.js]`. The commit, dirty, RESULT, PASS and FAIL lines are copied word for word. Every root path is written as a placeholder.
+
+The six P1 forms of the scratch root, as searched with the Grep tool:
+  F1 file:///<scratch>/                    file URL
+  F2 <scratch>/                            forward slashes, upper-case drive letter
+  F3 <scratch with \>\                     Windows form
+  F4 <scratch with \\>\\                   JSON-escaped form
+  F5 <scratch as pwd prints it>/           Git Bash form, no colon
+  F6 <scratch, lower-case drive>/          forward slashes, lower-case drive letter
+"Drive or mount path" below means any letter + colon + slash or backslash, and the Git Bash drive mount.
+
+Step a, reproduce on BASE's verify.sh
+Label: base-trace, with --test
+Probe: P1 written to tests/zz-trace-probe.test.js and agent-team/evidence/T-105-scratch/probe/trace.test.js.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-trace-probe.test.js
+Log lines:
+commit: 14eafa4  branch:   2026-12-25T03:03:24Z
+dirty: yes
+PASS guards
+PASS lint
+FAIL unit tests
+FAIL named test agent-team/evidence/T-105-scratch/probe/trace.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+Lines holding each form (Grep count mode):
+                      run log   named log
+  F1                  2         2
+  F2                  3         3    (the two F1 lines hold F2 too)
+  F3                  1         1
+  F4                  1         1
+  F5                  1         1
+  F6                  1         1
+  probe file name after a file URL start
+                      1         1    (the stack-trace line)
+The stack-trace line in the run log read: at TestContext.<anonymous> (file:///<scratch>/tests/zz-trace-probe.test.js:9:10)
+Matches the brief (the BACKLOG report is reproduced). These logs were not copied.
+
+Step b, proposed file in place
+The same insertion was made in <scratch>/scripts/verify.sh with one Edit.
+`git -C <scratch> hash-object scripts/verify.sh` printed:
+32e8bf879da4fd233c35015a0613094f566e925b
+`git -C <wt> hash-object agent-team/evidence/T-105/proposed/scripts/verify.sh` printed:
+32e8bf879da4fd233c35015a0613094f566e925b
+`git -C <scratch> add scripts/verify.sh` and the commit "T-105 scratch proposed verify" (plus the co-author line) printed:
+[detached HEAD a0a3e3c] T-105 scratch proposed verify
+ 1 file changed, 19 insertions(+)
+git -C <scratch> status --short after the commit:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-trace-probe.test.js
+The first line is the untracked folder that holds the P1 copy and the logs of step a.
+
+Step c
+Label: trace, with --test
+Probe: P1, unchanged since step a.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-trace-probe.test.js
+Log lines:
+commit: a0a3e3c  branch:   2026-12-25T03:04:10Z
+dirty: yes
+PASS guards
+PASS lint
+FAIL unit tests
+FAIL named test agent-team/evidence/T-105-scratch/probe/trace.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+No `FAIL log paths` line.
+One Grep of both logs for any drive or mount path, any file URL and the workspace's first folder name found one line, the run log's line 742, a test name that holds "file:" and three slashes and no path. So F1 to F6 and the six shorter searches of Done-when 4c have 0 hits in both logs.
+Stack-trace lines:
+  run log, line 1114:   at TestContext.<anonymous> (tests/zz-trace-probe.test.js:9:10)
+  named log, line 24:   at TestContext.<anonymous> (agent-team/evidence/T-105-scratch/probe/trace.test.js:9:10)
+The P1 message (run log lines 1108 to 1113, named log lines 18 to 23), the same in both:
+  AssertionError [ERR_ASSERTION]: tests/x.js
+  tests/x.js
+  tests\x.js
+  "tests\\x.js"
+  tests/x.js
+  tests/x.js
+Matches the brief.
+
+Step d, copies of the two trace logs, made with Read and Write
+  <scratch>/agent-team/evidence/T-105-scratch/trace/trace-config.log to scratch-logs/trace-config.log
+  <scratch>/agent-team/evidence/T-105-scratch/trace/trace-test-trace.log to scratch-logs/trace-test-trace.log
+Compared with Grep counts on source and copy before the scratch was removed:
+                                                    trace-config.log     trace-test-trace.log
+                                                    source   copy        source   copy
+  lines                                             1131     1131        35       35
+  lines with a time ending in an odd digit          417      417         0        0
+  lines ending in a time whose first decimal is 0-4 483      483         2        2
+  lines ending in a space, a tab or a CR            0        0           0        0
+No whitespace change was seen. The counts are not a byte comparison: a hash of the source logs was not a listed command, so none was taken.
+
+Step e, near misses
+Label: near-miss, with --test
+Probe: P2 written to tests/zz-trace-near.test.js; P1 unchanged.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-trace-near.test.js
+?? tests/zz-trace-probe.test.js
+Log lines:
+commit: a0a3e3c  branch:   2026-12-25T03:04:54Z
+dirty: yes
+PASS guards
+PASS lint
+FAIL unit tests
+FAIL named test agent-team/evidence/T-105-scratch/probe/trace.test.js
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: FAIL
+P2 lines in the run log (lines 1109 to 1113), each unchanged and on exactly 1 line:
+  1. <scratch>-other/tests/x.js                       1
+  2. <scratch with \>-other\tests\x.js                1
+  3. <scratch in upper case>/tests/x.js               1
+  4. file:///<scratch with %3A as the colon>/tests/x.js  1
+  5. <scratch>                                        1
+Every other absolute path is gone: the P1 message lines (1129 to 1134) and both stack-trace lines (1114 and 1135) read as in step c, and so does the named log.
+Matches the brief. This log was not copied.
+
+Step f, passing run
+Label: pass, without --test
+Probe: in P1 (both copies) and P2 the assert.fail(...) call was replaced by assert.ok(true) with Edit.
+git -C <scratch> status --short just before the run:
+?? agent-team/evidence/T-105-scratch/
+?? tests/zz-trace-near.test.js
+?? tests/zz-trace-probe.test.js
+Log lines:
+commit: a0a3e3c  branch:   2026-12-25T03:05:28Z
+dirty: yes
+PASS guards
+PASS lint
+PASS unit tests
+PASS config: no magic numbers
+PASS config: override honored
+PASS config output
+RESULT: PASS
+No FAIL line. The PASS step names are the same, in the same order, as in before/before-config.log. A Grep for any drive or mount path, any file URL and the workspace's first folder name found only line 742, the same test name as in step c, so F1 to F6 have 0 hits. Matches the brief.
+After this run a file listing of <scratch>/agent-team/evidence/T-105-scratch/ showed only logs, config.json files and the probe: no .tmp file was left by the rewrite.
+
+Step g
+`git worktree remove --force <scratch>` (full path, no -C and no cd, as the coordinator's instruction says) printed nothing. `git worktree list` afterwards listed the main checkout, the bookkeeping worktree, <wt> (task/T-105-relative-trace-paths) and other task worktrees, and no T-105-scratch entry. The scratch commit a0a3e3c was on no branch and was never pushed.

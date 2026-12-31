@@ -1,0 +1,34 @@
+$ git -C <wt> diff --no-index --numstat scripts/verify.sh agent-team/evidence/T-105/proposed/scripts/verify.sh
+19	0	{scripts => agent-team/evidence/T-105/proposed/scripts}/verify.sh
+
+$ git -C <wt> diff --no-index scripts/verify.sh agent-team/evidence/T-105/proposed/scripts/verify.sh
+diff --git a/scripts/verify.sh b/agent-team/evidence/T-105/proposed/scripts/verify.sh
+index 3b71315..32e8bf8 100644
+--- a/scripts/verify.sh
++++ b/agent-team/evidence/T-105/proposed/scripts/verify.sh
+@@ -94,5 +94,24 @@ if want balance; then
+   check "balance sim" node sim/balance.mjs --games 2000 --out "$OUT/balance.json"
+ fi
+
++relpaths () {
++  local f=$1 b='\' bb='\\' z='\0' p w v j k s; local -a r=()
++  p=$(pwd); w=$(pwd -W 2>/dev/null) || w=$p
++  for v in "${w^}" "${w,}"; do
++    j=${v//\//"$bb"}; k=${v//\//"$b"}
++    r+=("file:///$v/" "file://$v/" "$v/" "$j$bb" "$k$b")
++  done
++  r+=("$p/")
++  local LC_ALL=C
++  while [ -n "$z" ]; do
++    IFS= read -r -d '' s || z=
++    for v in "${r[@]}"; do s=${s//"$v"/}; done
++    printf "%s$z" "$s" || return 1
++  done <"$f" >"$f.tmp" && mv -f "$f.tmp" "$f"
++}
++LOGS=("$LOG"); [ "$TESTN" -gt 0 ] && [ "$OK" = yes ] && LOGS+=("$NLOG")
++for f in "${LOGS[@]}"; do
++  relpaths "$f" || { echo "FAIL log paths" | tee -a "$LOG"; FAIL=1; }
++done
+ echo "RESULT: $([ $FAIL = 0 ] && echo PASS || echo FAIL)" | tee -a "$LOG"
+ exit $FAIL
+\ No newline at end of file
