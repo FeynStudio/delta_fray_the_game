@@ -1,0 +1,22 @@
+<before> is a fresh detached worktree cut from 08c90ae (probe patches committed, .gitattributes unchanged).
+
+$ git -C <before> ls-files --eol -- agent-team/evidence/T-140/probe-js.diff agent-team/evidence/T-140/probe-md.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-140/probe-js.diff
+i/lf    w/crlf  attr/                 	agent-team/evidence/T-140/probe-md.diff
+exit 0
+
+$ git -C <before> apply agent-team/evidence/T-140/probe-js.diff
+error: patch failed: tests/brief-template.test.js:10
+error: tests/brief-template.test.js: patch does not apply
+exit 1 (refused, nothing to undo)
+
+$ git -C <before> apply agent-team/evidence/T-140/probe-md.diff
+(no output)
+exit 0 (applied)
+
+$ git -C <before> status --short
+ M agent-team/tasks/_TEMPLATE.md
+
+$ git -C <before> checkout -- agent-team/tasks/_TEMPLATE.md
+(no output)
+exit 0

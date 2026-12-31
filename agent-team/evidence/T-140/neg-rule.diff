@@ -1,0 +1,7 @@
+diff --git a/.gitattributes b/.gitattributes
+index 8a333aa..a0a32c5 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -7,2 +7 @@
+ .semgrepignore text eol=lf
+-agent-team/evidence/**/*.diff text eol=lf

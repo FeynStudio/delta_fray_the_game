@@ -5,3 +5,4 @@
 *.js text eol=lf
 *.mjs text eol=lf
 .semgrepignore text eol=lf
+agent-team/evidence/**/*.diff text eol=lf
