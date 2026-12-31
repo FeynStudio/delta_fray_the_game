@@ -2,7 +2,7 @@
  
 Owner: Henry. Agents read this file but never edit it; they propose changes with `/plan-phase`.
  
-**Current phase: 1 — Hot-seat prototype**
+**Current phase: 2 — Feel and polish**
  
 Triage only briefs backlog lines that belong to the current phase. A phase ends when every exit-gate box is ticked; then run `/plan-phase next`, approve the plan, and update the current phase line above.
  
@@ -10,7 +10,7 @@ Triage only briefs backlog lines that belong to the current phase. A phase ends 
  
 ## Phase 1 — Hot-seat prototype
  
-**Status:** In progress
+**Status:** Done
  
 **Goal:** Two ships take turns on one screen; colliding destroys the enemy.
  
@@ -31,7 +31,7 @@ Triage only briefs backlog lines that belong to the current phase. A phase ends 
  
 ## Phase 2 — Feel and polish
  
-**Status:** Not started
+**Status:** In progress
  
 **Goal:** Tune the gauge, feedback and visuals based on Phase 1 playtest notes.
  
