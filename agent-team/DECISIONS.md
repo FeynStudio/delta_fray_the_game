@@ -593,3 +593,16 @@ Context: second answer for T-105 that day: option (a) of the open question writt
 Merged by the human, 2026-12-31: task/T-105-relative-trace-paths (PR #170) at 83a6439
 Decided by human in session, 2026-12-31: "PR#170 merged. yes to all three, record it and set T-140 and T-147 ready"
 Context: "all three" answers the main session's question: (1) the Phase 2 plan in agent-team/plans/phase-2-draft.md is approved; (2) the Phase 1 cleanup ends once T-105's proposed scripts/verify.sh is copied in; (3) build go-ahead for T-140 and T-147, both DRAFT to READY. T-105 stays IN REVIEW: its branch is merged, but scripts/verify.sh on master at 83a6439 is not yet the proposed file. Phase 2 lines are not briefed until the human moves the "Current phase" line in ROADMAP.md. The other DRAFT briefs are unchanged. Not a merge or push approval.
+Decided by human in session, 2026-12-31: "T-148 was done by me. run night shift for T-140 and T-147."
+Context: answers the first half of T-148 Q1: the human says the merges 413e80b and c6f8d47 and the all-feature verify runs committed as 8f2049d and 8f7066a (2026-12-23) were theirs. The answer does not say whether the merged/ evidence folders should stay; they stay in place and T-148 asks that once more. Also the request for tonight's night shift, limited to T-140 and T-147. Not a merge approval.
+Agent decision, 2026-12-31 (T-140): the brief is not edited on the task branch, so scope.txt does not list it; the handoff is saved as evidence and the main session writes it into the brief. Options, Why and Undo: T-140.md ## Handoff.
+Agent decision, 2026-12-31 (T-140): negative.txt leaves out the failing test's stack trace and says so. Options, Why and Undo: T-140.md ## Handoff.
+Agent decision, 2026-12-31 (T-147): went on although precheck.txt lists 26 evidence test files and the brief says 20; the six extra are T-105's. Options, Why and Undo: T-147.md ## Handoff.
+Agent decision, 2026-12-31 (T-147): ran `npm test` in the background to read its full output, so the before run was done twice. Options, Why and Undo: T-147.md ## Handoff.
+Agent decision, 2026-12-31 (T-147): commit messages carry a Co-Authored-By line below the one-line subject. Options, Why and Undo: T-147.md ## Handoff.
+Applied by the human, 2026-12-31: T-105's proposed scripts/verify.sh (checks/T-105-apply, PR #171) at 166671c
+Merged by the human, 2026-12-31: bookkeeping/2026-12-24-3 (PR #166) at 4d8a357
+Merged by the human, 2026-12-31: task/T-140-diff-eol (PR #172) at 8ed8878
+Merged by the human, 2026-12-31: task/T-147-npm-test-scope (PR #173) at 1c426d8
+Decided by human in session, 2026-12-31: "PR#172 and PR#173 merged. item 2 done. item 4 keep evidence folders."
+Context: "item 2" is the switch of the bookkeeping worktree to the new branch bookkeeping/2026-12-31, because PR #166 was merged without the records of the 2026-12-31 night shift. "item 4" answers the rest of T-148 Q1 with option A: agent-team/evidence/T-092/merged/ and agent-team/evidence/T-100/merged/ both stay. Close-out: T-105, T-140, T-147 and T-148 set to DONE; the main session checked that scripts/verify.sh on master is identical to T-105's proposed file; FEATURE_MAP and REPEATS updated; nine BACKLOG lines moved to BACKLOG_ARCHIVE.md. T-105 is applied, so by the human's decision of 2026-12-31 the Phase 1 cleanup is over. Not a merge or push approval.
