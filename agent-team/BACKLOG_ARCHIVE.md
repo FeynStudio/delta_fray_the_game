@@ -885,3 +885,23 @@ Moved from BACKLOG.md on 2026-12-24 (close of T-092 and T-137, merged by the hum
 Moved from BACKLOG.md on 2026-12-25 (human message "update T-105 to use G14, then run night shift for T-105"):
 
 - Once T-137 is applied, change T-105's brief (and any open route A brief) so the owner makes the byte copy with the G14 form `git -C <P>/T-<id> checkout-index --force --prefix=agent-team/evidence/T-<id>/proposed/ <file>` instead of the human making it by hand (from T-137 night shift 2026-12-24; phase 1). CLOSED 2026-12-25: T-105's Commands the owner runs already lists the exact G14 form for its byte copy, so no change was needed. Other open route A briefs were not checked in this close.
+
+Moved from BACKLOG.md on 2026-12-31 (close of T-105, T-140, T-147 and T-148):
+
+- Needs the human: make verify.sh (or the no-machine-path rule in briefs) show Node stack-trace paths repo-relative or exempt them, so owners stop hand-editing verify.sh logs after negative runs (REPEATS rows at 4 and 6) (from T-070 night shift 2026-12-03; phase 1). DECIDED 2026-12-10 (DECISIONS.md 2026-12-10 "take all recommendations", item 12): yes, brief it; route A. T-105 CLOSED 2026-12-31: T-105 DONE (PR #170, merge 83a6439; applied by the human in PR #171, merge 166671c).
+
+- Decide how proposed `*.test.js` replacement files under agent-team/evidence/T-###/proposed/ are kept out of any future evidence test glob, since run in place their repo-scan tests fail (T-091, T-097, T-102) (from T-102 night shift 2026-12-21; phase 1). T-147 CLOSED 2026-12-31: T-147 DONE (PR #173, merge 1c426d8).
+
+- agent-team/evidence/**/*.diff has no eol=lf in .gitattributes, so a stored patch may not apply on a CRLF checkout (T-094 rebuild handoff, 2026-12-23). (phase 1) T-140 CLOSED 2026-12-31: T-140 DONE (PR #172, merge 8ed8878).
+
+- Attribute or drop the unrequested all-feature verify runs committed as Agent Echo on 2026-12-23 at agent-team/evidence/T-100/merged/ (8f2049d) and agent-team/evidence/T-092/merged/ (8f7066a), about 1,000 lines plus images each, and record who made the origin/master merges 413e80b and c6f8d47 (from T-100 and T-092 night shift 2026-12-23; phase 1). T-148 CLOSED 2026-12-31: T-148 DONE; the human says the merges and runs were theirs and keeps both folders (DECISIONS.md 2026-12-31).
+
+- After the human applies T-105's proposed scripts/verify.sh, put agent-team/evidence/T-105/feature-map-line.txt into FEATURE_MAP, mark the REPEATS row on hand-edited verify.sh logs and the stack-trace part of the saved-output row as promoted, and close the BACKLOG line on repo-relative stack-trace paths (from T-105 night shift 2026-12-24; phase 1). CLOSED 2026-12-31: done at the T-105 close.
+
+- After T-105 is applied, correct the T-091 text in FEATURE_MAP's "Home-path guard (T-041)" entry, which says verify.sh logs hold Node stack traces with file addresses; feature-map-line.txt gives no replacement for it (from T-105 night shift 2026-12-24; phase 1). CLOSED 2026-12-31: the FEATURE_MAP Home-path guard entry is corrected.
+
+- At T-105's close, word the FEATURE_MAP known limit so it says Node percent-encodes a checkout root holding a space, `[`, `]`, `%`, `#` or non-ASCII characters in file URLs, so those stack-trace lines keep the absolute path, and note that fix1/runs.txt F5's "no allowed command reaches a `[` root" was wrong (a quoted `git worktree add` path worked) (T-105 security review round 2 issue 1) (from T-105 night shift 2026-12-25; phase 1). CLOSED 2026-12-31: the FEATURE_MAP verify.sh log header entry carries the percent-encoding wording; fix1/runs.txt F5's claim is noted as wrong in T-105.md ## Decisions.
+
+- After pull request #172 is merged, set T-140 to DONE, add agent-team/evidence/T-140/feature-map-line.txt to the FEATURE_MAP entry for .semgrepignore line endings, mark the CRLF .diff row in REPEATS.md as handled, and close the BACKLOG line on eol=lf for evidence .diff files (from T-140 night shift 2026-12-31; phase 1). CLOSED 2026-12-31: done at the T-140 close.
+
+- After pull request #173 is merged, set T-147 to DONE, add agent-team/evidence/T-147/feature-map-line.txt to FEATURE_MAP, and close the BACKLOG line on proposed test files under evidence (from T-147 night shift 2026-12-31; phase 1). CLOSED 2026-12-31: done at the T-147 close.
