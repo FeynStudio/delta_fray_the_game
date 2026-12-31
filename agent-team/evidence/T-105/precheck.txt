@@ -1,0 +1,18 @@
+T-105 Done-when 1, preconditions (Grep tool on <wt> at BASE)
+
+BASE: 14eafa48f7153493bef26e46b1fd3e396d9fab85 (origin/master, printed by `git -C <wt> rev-parse HEAD` right after the worktree was made)
+
+scripts/verify.sh on BASE (98 lines), each line found exactly once:
+3: cd "$(dirname "$0")/.." || exit 2
+11:     --test) TEST=${2:-}; TESTN=$((TESTN+1)); shift 2 || shift;;
+19: OUT=agent-team/evidence/$TASK/$LABEL; mkdir -p "$OUT"
+20: LOG="$OUT/$LABEL-$FEATURE.log"; FAIL=0
+24: [ "$DIRTY" = no ] && grep -qE '^.. agent-team/tasks/_TEMPLATE\.md$' <<< "$STATUS" && DIRTY=yes
+30:   if "$@" >>"$LOG" 2>&1; then echo "PASS $name" | tee -a "$LOG"
+97: echo "RESULT: $([ $FAIL = 0 ] && echo PASS || echo FAIL)" | tee -a "$LOG"
+Line 11 is T-080's --test case arm and line 24 is T-092's dirty line, so both changes are in BASE.
+
+Name pattern of T-080's named log, as written on line 59:
+59:     NLOG="$OUT/$LABEL-test-$(basename "$TEST" .test.js).log"
+
+.claude/settings.json line 36 holds the deny entry Edit(./scripts/verify.sh).
