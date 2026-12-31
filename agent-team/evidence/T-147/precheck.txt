@@ -1,0 +1,43 @@
+T-147 precheck, on BASE before any edit
+
+BASE (git -C <wt> rev-parse HEAD, equal to origin/master after git fetch origin):
+4d8a357fb29c7b73d8e29d17f3627b40f725d2ec
+
+package.json line 9 (Read):
+    "test": "node --test",
+
+scripts/verify.sh line 50 (Grep for files=(tests/*.test.js)):
+check "unit tests" bash -c 'shopt -s nullglob; files=(tests/*.test.js); [ ${#files[@]} -gt 0 ] || exit 1; node --test "${files[@]}"'
+
+Glob agent-team/evidence/**/*.test.js (26 files, shown relative to <wt>):
+agent-team/evidence/T-025/proposed/no-comments.test.js
+agent-team/evidence/T-036/proposed/tests/handoff-check.test.js
+agent-team/evidence/T-038/proposed/tests/syntax-check.test.js
+agent-team/evidence/T-039/proposed/tests/conflict-markers.test.js
+agent-team/evidence/T-049/probes.test.js
+agent-team/evidence/T-060/proposed/tests/serve.test.js
+agent-team/evidence/T-060/scratch/serve.test.js
+agent-team/evidence/T-066/probes.test.js
+agent-team/evidence/T-073/proposed/tests/child-process.test.js
+agent-team/evidence/T-073/scratch/tests/child-process.test.js
+agent-team/evidence/T-085/proposed/tests/child-process.test.js
+agent-team/evidence/T-085/scratch/tests/child-process.test.js
+agent-team/evidence/T-091/proposed/tests/home-paths.test.js
+agent-team/evidence/T-097/proposed/tests/child-process.test.js
+agent-team/evidence/T-098/proposed/tests/no-comments.test.js
+agent-team/evidence/T-102/proposed/tests/child-process.test.js
+agent-team/evidence/T-105/fix1/probes/bytes-check.test.js
+agent-team/evidence/T-105/fix1/probes/named-bytes.test.js
+agent-team/evidence/T-105/fix1/probes/zz-bytes-probe.test.js
+agent-team/evidence/T-105/fix1/probes/zz-tmp-probe.test.js
+agent-team/evidence/T-105/fix2/probes/bytes2-check.test.js
+agent-team/evidence/T-105/fix2/probes/named-bytes2.test.js
+agent-team/evidence/T-120/proposed/tests/brief-approval.test.js
+agent-team/evidence/T-120/scratch/tests/brief-approval.test.js
+agent-team/evidence/T-136/settings-check.test.js
+agent-team/evidence/T-137/proposed/tests/bash-guard.test.js
+
+The brief counted 20 on commit 14eafa4. The six T-105 files reached master after that
+(git -C <wt> diff --stat 14eafa4 -- package.json scripts tests agent-team/evidence), which makes 26.
+The same diff shows package.json and tests/ unchanged; scripts/verify.sh gained 19 lines (T-105)
+and its files=(tests/*.test.js) line has the text the brief relies on.

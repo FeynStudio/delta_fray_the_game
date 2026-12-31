@@ -1,0 +1,25 @@
+T-147 Done-when 6: negative controls, run on code commit f6e7b0b
+Both diffs were printed by git -C <wt> diff -U1 -- package.json from a scratch edit that was undone before the control ran.
+
+Control a: the script goes back to `node --test`
+1. git -C <wt> apply agent-team/evidence/T-147/neg-a.diff : exit 0, no output
+2. node --test <wt>/tests/npm-test-scope.test.js : exit 1
+   FAIL npm test runs only tests/*.test.js
+   PASS every unit test file is directly in tests/
+   tests 2, pass 1, fail 1
+   actual 'node --test', expected 'node --test tests/*.test.js'
+3. git -C <wt> checkout -- package.json : exit 0, no output
+
+Control b: the script also names agent-team/evidence/**/*.test.js
+1. git -C <wt> apply agent-team/evidence/T-147/neg-b.diff : exit 0, no output
+2. node --test <wt>/tests/npm-test-scope.test.js : exit 1
+   FAIL npm test runs only tests/*.test.js
+   PASS every unit test file is directly in tests/
+   tests 2, pass 1, fail 1
+   actual 'node --test tests/*.test.js agent-team/evidence/**/*.test.js', expected 'node --test tests/*.test.js'
+3. git -C <wt> checkout -- package.json : exit 0, no output
+
+After both undos: node --test <wt>/tests/npm-test-scope.test.js : exit 0, tests 2, pass 2, fail 0.
+git -C <wt> status --short listed only after/, neg-a.diff and neg-b.diff under agent-team/evidence/T-147/, so package.json is back to the commit.
+
+Not covered: no control makes the second test fail (the brief asks for none).
