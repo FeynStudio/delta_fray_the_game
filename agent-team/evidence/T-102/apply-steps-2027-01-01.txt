@@ -1,0 +1,29 @@
+T-102 and T-103 apply steps for the human, rechecked 2027-01-01 against origin/master a581595.
+These replace agent-team/evidence/T-102/apply-steps.txt and agent-team/evidence/T-103/apply-steps.txt.
+
+State: both task branches are merged (PR #139 and #140). Neither proposed file is live yet. The three target files have not changed on master since BASE 5e88336, so copying undoes nothing.
+
+In Git Bash, in the product-a folder:
+
+1. git fetch origin
+   git switch -c checks/T-102-T-103-apply origin/master
+2. git diff --stat 5e88336 -- scripts/guards.sh scripts/child-process.mjs tests/child-process.test.js
+   Must print nothing. If it prints anything, stop.
+3. cp agent-team/evidence/T-102/proposed/scripts/child-process.mjs scripts/child-process.mjs
+   cp agent-team/evidence/T-102/proposed/tests/child-process.test.js tests/child-process.test.js
+   cp agent-team/evidence/T-103/proposed/scripts/guards.sh scripts/guards.sh
+4. git diff --stat
+   Must list exactly three files: scripts/child-process.mjs (1 line changed), scripts/guards.sh (5 added), tests/child-process.test.js (6 added).
+5. git commit -m "Apply T-102 and T-103" scripts/child-process.mjs tests/child-process.test.js scripts/guards.sh
+6. ./scripts/guards.sh
+   Must print nothing.
+   ./scripts/verify.sh T-102-applied --feature all
+   Must end with RESULT: PASS. Its output folder agent-team/evidence/T-102-applied/ does not need to be committed.
+7. git push -u origin checks/T-102-T-103-apply
+   Open a pull request to master, add the checks-change label, and merge with a merge commit when CI passes.
+
+Undo after the merge: revert the merge commit in a new pull request.
+
+Afterwards the main session adds both feature-map-line.txt texts to FEATURE_MAP and closes the two BACKLOG lines (T-102, T-103).
+
+Checked 2027-01-01 on a scratch copy of master with the three files copied in: the child-process checker exits 0; child-process, brief-template, merge-eligibility and bash-guard tests: 133 tests, 132 pass, 0 fail, 1 skipped. By reading, scripts/smoke.mjs meets the new T-103 rules. Not run: guards.sh itself and verify.sh with the copied files (step 6 does both).
