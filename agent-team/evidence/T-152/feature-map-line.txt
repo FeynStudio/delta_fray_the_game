@@ -1,0 +1,17 @@
+Text for agent-team/FEATURE_MAP.md. The map is not edited on this branch.
+
+Entry "2. Map & Rendering", add to "Where it lives":
+Colors (T-152): every draw function in render.js reads config.colors at call time: background (map fill), dim (map border, power bar outside the power phase, dial arc, title) and ships[i] (ship outline, sweeping power bar, needle, explosion pieces, score). render.js still exports COLORS, which is the same object as config.colors, only for scripts/smoke.mjs and older evidence scripts; where this entry says COLORS.dim, COLORS.background or COLORS.ships, the values are set in config.colors.
+
+Entry "2. Map & Rendering", add to "Known traps":
+scripts/smoke.mjs cuts each ship color as '#rrggbb' text and looks for pixels within 48 per channel, so a ship color must be six-digit hex and differ from the other ship, dim and background by more than 48 in at least one channel; no unit test checks that distance.
+
+Entry "7. Config", add to "Where it lives":
+Colors (T-152): config.colors = { background '#05060f', dim '#9aa5b8', ships ['#4d9bff', '#ff4d4d'] } (player 1 bright retro blue, player 2 bright retro red) is the only place game colors are set. Contrast against the background (WCAG 2): dim 8.13:1, player 1 7.17:1, player 2 6.18:1. The #000 page color in index.html is page style and stays there.
+
+Entry "7. Config", add to "How an agent drives it":
+Four tests in tests/render.test.js guard the colors (T-152):
+- "colors are read from config at call time": drawFrame (power and direction phase, both turns) and drawExplosions use changed config.colors values, and COLORS is the same object as config.colors. Limit: it changes the values inside the object; if code replaced the whole config.colors object, COLORS would keep pointing at the old one.
+- "line colors have at least 3:1 contrast against the background": dim and both ship colors. Limits: 3:1 is the rule for lines, not the 4.5:1 text rule; the fading spawn-protection blink and the contrast between the two ships (colorblind players) are not tested.
+- "ship colors are six-digit hex and not pure primaries": refuses exactly #ff0000, #0000ff and #ffff00 in any letter case. Limit: a near-pure value such as #fe0000 passes.
+- "no color literal in src/ outside config.js": searches the text of every .js file in src/ for 3, 4, 6 or 8 digit hex, rgb(, rgba(, hsl( and hsla(. Limits: named colors such as 'red', other color functions, and colors built from parts are not found; index.html is not searched.

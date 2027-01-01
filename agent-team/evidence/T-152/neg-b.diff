@@ -1,0 +1,9 @@
+diff --git a/src/config.js b/src/config.js
+index f8df2d2..8f0ffad 100644
+--- a/src/config.js
++++ b/src/config.js
+@@ -39,3 +39,3 @@ const config = {
+     dim: '#9aa5b8',
+-    ships: ['#4d9bff', '#ff4d4d'],
++    ships: ['#4d9bff', '#ff0000'],
+   },

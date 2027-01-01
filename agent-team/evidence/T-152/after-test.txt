@@ -1,0 +1,19 @@
+Command: node --test <wt>/tests/render.test.js
+Run on the working tree committed unchanged as 56347cf. Exit code 0.
+Output shortened: the 32 older passing tests are left out; the four new tests and the totals are as printed.
+
+✔ colors are read from config at call time (0.8348ms)
+✔ line colors have at least 3:1 contrast against the background (0.3866ms)
+ℹ dim #9aa5b8: 8.13:1
+ℹ player 1 #4d9bff: 7.17:1
+ℹ player 2 #ff4d4d: 6.18:1
+✔ ship colors are six-digit hex and not pure primaries (0.2541ms)
+✔ no color literal in src/ outside config.js (1.5834ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.9382

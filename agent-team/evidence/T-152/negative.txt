@@ -1,0 +1,26 @@
+Negative controls for T-152, run on 56347cf
+Each: git -C <wt> apply agent-team/evidence/T-152/neg-X.diff, then node --test <wt>/tests/render.test.js, then git -C <wt> checkout -- <file>.
+Output shortened to the failing tests, their message, the ratios and the totals.
+
+neg-a.diff: player 1 is '#0000ff' in src/config.js. Exit code 1, pass 34, fail 2.
+✖ line colors have at least 3:1 contrast against the background
+  AssertionError [ERR_ASSERTION]: player 1 #0000ff: 2.35:1
+✖ ship colors are six-digit hex and not pure primaries
+  AssertionError [ERR_ASSERTION]: #0000ff is a pure primary
+
+neg-b.diff: player 2 is '#ff0000' in src/config.js. Exit code 1, pass 35, fail 1.
+✖ ship colors are six-digit hex and not pure primaries
+  AssertionError [ERR_ASSERTION]: #ff0000 is a pure primary
+The contrast test passes:
+✔ line colors have at least 3:1 contrast against the background
+ℹ player 2 #ff0000: 5.05:1
+
+neg-c.diff: drawScores in src/render.js uses the literal '#4d9bff'. Exit code 1, pass 33, fail 3.
+✖ colors are read from config at call time
+  AssertionError [ERR_ASSERTION]: turn 0 power: no old color
+✖ no color literal in src/ outside config.js
+  AssertionError [ERR_ASSERTION]: render.js holds a color literal
+✖ drawScores: player 1 top-left, player 2 top-right, each in its ship colour, minus sign kept
+  (older score test; the brief allows it to fail too)
+
+After the last undo, git -C <wt> status --short listed only the three new .diff files.
