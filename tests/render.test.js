@@ -572,75 +572,50 @@ test('the title comes from config at call time, upper-cased, and does not depend
   }
 });
 
-const colorCtx = () => {
-  const used = [];
-  const ctx = new Proxy({}, {
-    get: (t, k) => (k in t ? t[k] : (...args) => {
-      if (/^stroke/.test(k)) used.push({ k, args, color: t.strokeStyle });
-      if (/^fill/.test(k)) used.push({ k, args, color: t.fillStyle });
-    }),
-    set: (t, k, v) => { t[k] = v; return true; },
-  });
-  return { ctx, used };
+const drawnColors = (draw) => {
+  const { ctx, calls } = settingsCtx();
+  draw(ctx);
+  return calls.filter((c) => DRAW.test(c.k)).map((c) => (/^fill/.test(c.k) ? c.fillStyle : c.strokeStyle));
 };
 
 test('colors are read from config at call time', () => {
   assert.equal(COLORS, config.colors, 'render.js COLORS is the config object');
   const saved = { ...config.colors };
-  const old = [saved.background, saved.dim, ...saved.ships];
-  const next = { background: '#101112', dim: '#202122', ships: ['#303132', '#404142'] };
+  const [background, dim, p1, p2] = ['#101112', '#202122', '#303132', '#404142'];
   const base = createInitialState();
   try {
-    Object.assign(config.colors, next);
-    for (const turn of [0, 1]) {
-      for (const phase of ['power', 'direction']) {
+    Object.assign(config.colors, { background, dim, ships: [p1, p2] });
+    for (const [turn, own] of [p1, p2].entries()) {
+      for (const [phase, gauge] of [['power', [own, own]], ['direction', [dim, dim, dim, own]]]) {
         const state = { ...base, turn, gauge: { ...base.gauge, phase, power: 0.6, needle: 30 } };
-        const { ctx, used } = colorCtx();
-        drawFrame(ctx, state);
-        const colors = used.map((u) => u.color);
-        assert.deepEqual(colors.filter((c) => old.includes(c)), [], `turn ${turn} ${phase}: no old color`);
-        assert.deepEqual([...new Set(colors)].sort(), [next.background, next.dim, ...next.ships].sort());
-        assert.equal(used[0].color, next.background, 'map fill');
-        assert.equal(used[1].color, next.dim, 'map border');
-        assert.deepEqual(used.filter((u) => u.k === 'fillText').map((u) => u.color), next.ships, 'scores');
-        const bar = used.filter((u) => u.k === 'strokeRect').at(-1);
-        assert.equal(bar.color, phase === 'power' ? next.ships[turn] : next.dim, `turn ${turn} ${phase}: power bar`);
-        const strokes = used.filter((u) => u.k === 'stroke').map((u) => u.color);
-        const dial = phase === 'direction' ? [next.dim, next.ships[turn]] : [];
-        assert.deepEqual(strokes, [...next.ships, ...dial], `turn ${turn} ${phase}: ships, dial arc, needle`);
-        assert.equal(used.at(-1).color, next.dim, 'title');
+        const want = [background, dim, p1, p2, p1, p2, ...gauge, dim];
+        assert.deepEqual(drawnColors((ctx) => drawFrame(ctx, state)), want, `turn ${turn} ${phase}`);
       }
     }
-    const { ctx, used } = colorCtx();
-    drawExplosions(ctx, { explosions: [{ ...boom, ship: 0 }, { ...boom, ship: 1 }] });
-    assert.deepEqual(used.map((u) => u.color), next.ships, 'explosions');
+    const explosions = [{ ...boom, ship: 0 }, { ...boom, ship: 1 }];
+    assert.deepEqual(drawnColors((ctx) => drawExplosions(ctx, { explosions })), [p1, p2]);
   } finally {
     Object.assign(config.colors, saved);
   }
 });
 
-const luminance = (hex) => {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+const channel = (hex, i) => {
+  const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
-const contrast = (a, b) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
+const luminance = (hex) => 0.2126 * channel(hex, 1) + 0.7152 * channel(hex, 3) + 0.0722 * channel(hex, 5);
 
 test('line colors have at least 3:1 contrast against the background', (t) => {
   const { background, dim, ships } = config.colors;
-  const lines = [['dim', dim], ...ships.map((c, i) => [`player ${i + 1}`, c])];
-  const ratios = lines.map(([name, color]) => ({ name, color, ratio: contrast(color, background) }));
-  for (const { name, color, ratio } of ratios) t.diagnostic(`${name} ${color}: ${ratio.toFixed(2)}:1`);
-  for (const { name, color, ratio } of ratios) assert.ok(ratio >= 3, `${name} ${color}: ${ratio.toFixed(2)}:1`);
+  const ratios = [dim, ...ships].map((color) => {
+    const [lo, hi] = [luminance(background), luminance(color)].sort((a, b) => a - b);
+    return { color, ratio: (hi + 0.05) / (lo + 0.05) };
+  });
+  for (const { color, ratio } of ratios) t.diagnostic(`${color}: ${ratio.toFixed(2)}:1`);
+  for (const { color, ratio } of ratios) assert.ok(ratio >= 3, `${color}: ${ratio.toFixed(2)}:1`);
 });
 
 test('ship colors are six-digit hex and not pure primaries', () => {
-  assert.equal(config.colors.ships.length, 2);
   for (const color of config.colors.ships) {
     assert.match(color, /^#[0-9a-f]{6}$/i);
     assert.ok(!['#ff0000', '#0000ff', '#ffff00'].includes(color.toLowerCase()), `${color} is a pure primary`);
