@@ -34,6 +34,11 @@ const config = {
   titleTop: 16,
   titleLetterSpacing: 12,
   titleLineWidth: 2.25,
+  colors: {
+    background: '#05060f',
+    dim: '#9aa5b8',
+    ships: ['#4d9bff', '#ff4d4d'],
+  },
   spawns: [
     { x: 190, y: 480, heading: 0 },
     { x: 1090, y: 480, heading: 180 },
