@@ -45,6 +45,7 @@ const CLEAN = [
   ['the smoke exception once in scripts/smoke.mjs', one("const proc = spawn(exe, [\n  '--headless',\n], { stdio: ['ignore', 'ignore', 'pipe'] });\nconst o = { spawn: 1 };\n", 'spawn', 'scripts/smoke.mjs')],
   ['the full System32 path of tasklist', one("execFileSync('C:\\\\Windows\\\\System32\\\\tasklist.exe', []);\n", 'execFileSync')],
   ['the full System32 path in upper case', one("execFileSync('C:\\\\WINDOWS\\\\SYSTEM32\\\\TASKLIST.EXE', []);\n", 'execFileSync')],
+  ['options keys named get, set and async', one("execFile('git', [], { get: 1, set: 2, async: 3 });\n")],
 ];
 
 const FLAGGED = [
@@ -63,6 +64,11 @@ const FLAGGED = [
   ['bare ' + EX + '( with an import', one(EX + "('ls');\n"), ['tests/a.js:2: ' + EX]],
   ['bare ' + EX + 'Sync( without an import', { 'tests/a.js': EX + "Sync('ls');\n" }, ['tests/a.js:1: ' + EX]],
   ['a computed options key', one("execFile('git', [], { ['sh' + 'ell']: true });\n"), ['tests/a.js:2: options']],
+  ['a getter with a computed options key', one("execFile('git', [], { get ['sh' + 'ell']() { return true; } });\n"), ['tests/a.js:2: options']],
+  ['a setter with a computed options key', one("execFile('git', [], { set ['sh' + 'ell'](v) {} });\n"), ['tests/a.js:2: options']],
+  ['an async method with a computed options key', one("execFile('git', [], { async ['sh' + 'ell']() {} });\n"), ['tests/a.js:2: options']],
+  ['a generator method with a computed options key', one("execFile('git', [], { *['sh' + 'ell']() {} });\n"), ['tests/a.js:2: options']],
+  ['an async generator method with a computed options key', one("execFile('git', [], { async *['sh' + 'ell']() {} });\n"), ['tests/a.js:2: options']],
   ['a __proto__ options key', one("spawn('git', [], { __proto__: opts });\n", 'spawn'), ['tests/a.js:2: options']],
   ['a third argument that only starts like a function', one("execFile('git', [], function () {} && opts);\n"), ['tests/a.js:2: options']],
   ['a variable named async as third argument', one("execFile('git', [], async);\n"), ['tests/a.js:2: options']],
