@@ -81,6 +81,11 @@ for sm_fn in scoreShot stateShot phaseShot; do
   sm_body=$(sed -n "/^async function $sm_fn(/,/^}/p" "$sm")
   grep -qF 'withPage(browser,' <<< "$sm_body" && ! grep -q 'open' <<< "$sm_body" || smoke_fail "$sm_fn in scripts/smoke.mjs must open its page through withPage only"
 done
+sm_fl=$(grep -niE 'no-sandbox|disable-web-security|remote-allow-origins|allow-file-access-from-files' "$sm" 2>/dev/null | tr -d '\r')
+if [ -n "$sm_fl" ]; then smoke_fail "scripts/smoke.mjs must not name a sandbox- or security-weakening browser flag (no-sandbox, disable-web-security, remote-allow-origins, allow-file-access-from-files)"; echo "$sm_fl"; fi
+sm_dp=$(grep -oiE "remote-debugging-port[^'\"\`,[:blank:]]*" "$sm" 2>/dev/null | tr -d '\r')
+sm_lb=$(sed -n '/^async function launchBrowser(/,/^}/p' "$sm" 2>/dev/null | grep -oF "'--remote-debugging-port=0'" | wc -l)
+if [ "$sm_dp" != 'remote-debugging-port=0' ] || [ "$sm_lb" != 1 ]; then smoke_fail "scripts/smoke.mjs must pass '--remote-debugging-port=0' exactly once, inside launchBrowser, and no other remote-debugging port"; grep -niE 'remote-debugging-port' "$sm" 2>/dev/null | tr -d '\r'; fi
 node scripts/semgrepignore-check.mjs || FAIL=1
 node scripts/hidden-code.mjs || FAIL=1
 sa=scripts/serve.mjs
