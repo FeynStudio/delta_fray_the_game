@@ -606,3 +606,6 @@ Merged by the human, 2026-12-31: task/T-140-diff-eol (PR #172) at 8ed8878
 Merged by the human, 2026-12-31: task/T-147-npm-test-scope (PR #173) at 1c426d8
 Decided by human in session, 2026-12-31: "PR#172 and PR#173 merged. item 2 done. item 4 keep evidence folders."
 Context: "item 2" is the switch of the bookkeeping worktree to the new branch bookkeeping/2026-12-31, because PR #166 was merged without the records of the 2026-12-31 night shift. "item 4" answers the rest of T-148 Q1 with option A: agent-team/evidence/T-092/merged/ and agent-team/evidence/T-100/merged/ both stay. Close-out: T-105, T-140, T-147 and T-148 set to DONE; the main session checked that scripts/verify.sh on master is identical to T-105's proposed file; FEATURE_MAP and REPEATS updated; nine BACKLOG lines moved to BACKLOG_ARCHIVE.md. T-105 is applied, so by the human's decision of 2026-12-31 the Phase 1 cleanup is over. Not a merge or push approval.
+Merged by the human, 2026-12-31: bookkeeping/2026-12-31 (PR #174) at e601b7a
+Merged by the human, 2026-12-31: human/phase-2-start (PR #175) at ea4cef6. ROADMAP.md now says Current phase: 2, Phase 1 Done, Phase 2 In progress.
+Agent decision, 2026-12-31 (T-152): shortened the four new color tests to keep the change under 100 lines outside evidence. Options, Why and Undo: T-152.md ## Handoff.
