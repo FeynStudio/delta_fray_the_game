@@ -1,0 +1,7 @@
+Before/after screenshots, compared by eye by the owner with the Read tool (no pixel diff was run)
+before/ is from ea4cef6. after/ was opened from the run on bfa45c2; the final run on 4652664 wrote the same four files byte for byte (git status lists only after-render.log as changed).
+
+render-smoke.png: player 1's ship, its 0 and the sweeping power bar go from cyan-blue to a stronger blue, player 2's ship and its 0 from salmon to a stronger red; positions, sizes, border and title look the same.
+render-smoke-negative-score.png: same color change on both ships, the power bar, -12 and -7; minus signs are visible; positions, sizes, border and title look the same.
+render-smoke-negative-score-1000.png: same color change in the square 2x view on both ships, the power bar, -12 and -7; positions, sizes, border and title look the same.
+render-smoke-title-ship.png: player 1's ship and the dial needle go to the stronger blue, player 2's ship to the stronger red, both 0 scores too; the locked power bar, dial arc, title and border stay the same grey; positions and sizes look the same.

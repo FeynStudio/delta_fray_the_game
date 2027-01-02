@@ -1,0 +1,9 @@
+diff --git a/src/render.js b/src/render.js
+index f9ac4f5..89191a8 100644
+--- a/src/render.js
++++ b/src/render.js
+@@ -184,3 +184,3 @@ export function drawScores(ctx, state) {
+     ctx.textAlign = right ? 'right' : 'left';
+-    ctx.fillStyle = shipColor(i);
++    ctx.fillStyle = '#4d9bff';
+     ctx.fillText(String(score), right ? config.worldWidth - m : m, m);

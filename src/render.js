@@ -3,11 +3,7 @@ import { currentScores, isSpawnProtected, shipPoints } from './rules.js';
 
 export { shipPoints };
 
-export const COLORS = {
-  background: '#05060f',
-  dim: '#9aa5b8',
-  ships: ['#4fd1ff', '#ff6b6b'],
-};
+export const COLORS = config.colors;
 
 export function fitScale(viewWidth, viewHeight, worldWidth, worldHeight) {
   return Math.min(viewWidth / worldWidth, viewHeight / worldHeight);
@@ -29,14 +25,14 @@ export function fitCanvas(canvas, viewWidth, viewHeight, dpr) {
 }
 
 export function drawMap(ctx) {
-  ctx.fillStyle = COLORS.background;
+  ctx.fillStyle = config.colors.background;
   ctx.fillRect(0, 0, config.worldWidth, config.worldHeight);
-  ctx.strokeStyle = COLORS.dim;
+  ctx.strokeStyle = config.colors.dim;
   ctx.lineWidth = 2;
   ctx.strokeRect(1, 1, config.worldWidth - 2, config.worldHeight - 2);
 }
 
-const shipColor = (i) => COLORS.ships[i % COLORS.ships.length];
+const shipColor = (i) => config.colors.ships[i % config.colors.ships.length];
 
 export function protectionAlpha(clockMs) {
   const period = config.protectionBlinkMs;
@@ -100,7 +96,7 @@ export function gaugeLayout(state) {
 
 function powerBar(ctx, state, bar) {
   const { phase, power } = state.gauge;
-  const color = phase === 'power' ? shipColor(state.turn) : COLORS.dim;
+  const color = phase === 'power' ? shipColor(state.turn) : config.colors.dim;
   ctx.lineWidth = config.gaugeLineWidth;
   ctx.strokeStyle = color;
   ctx.strokeRect(bar.x, bar.y, bar.w, bar.h);
@@ -112,7 +108,7 @@ function directionDial(ctx, state, dial) {
   const { needle } = state.gauge;
   const max = rad(config.gaugeNeedleMax);
   ctx.lineWidth = config.gaugeLineWidth;
-  ctx.strokeStyle = COLORS.dim;
+  ctx.strokeStyle = config.colors.dim;
   ctx.beginPath();
   ctx.arc(dial.x, dial.y, dial.r, dial.facing - max, dial.facing + max);
   ctx.closePath();
@@ -200,7 +196,7 @@ export function drawTitle(ctx) {
   ctx.lineWidth = config.titleLineWidth;
   ctx.lineJoin = 'round';
   ctx.globalAlpha = 1;
-  ctx.strokeStyle = COLORS.dim;
+  ctx.strokeStyle = config.colors.dim;
   ctx.strokeText(config.titleText.toUpperCase(), config.worldWidth / 2, config.titleTop);
   ctx.restore();
 }

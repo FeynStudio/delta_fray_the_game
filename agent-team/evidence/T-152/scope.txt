@@ -1,0 +1,30 @@
+Command: git -C <wt> diff --stat ea4cef646b15e86e97e4b0f05b5439213410d935
+Run on b692880. scope.txt and handoff.md were added after it, both in agent-team/evidence/T-152/.
+
+ agent-team/evidence/T-152/after-test.txt           |   20 +
+ agent-team/evidence/T-152/after/after-render.log   | 1116 ++++++++++++++++++++
+ .../after/render-smoke-negative-score-1000.png     |  Bin 0 -> 42480 bytes
+ .../T-152/after/render-smoke-negative-score.png    |  Bin 0 -> 24767 bytes
+ .../T-152/after/render-smoke-title-ship.png        |  Bin 0 -> 27109 bytes
+ agent-team/evidence/T-152/after/render-smoke.json  |   12 +
+ agent-team/evidence/T-152/after/render-smoke.png   |  Bin 0 -> 25176 bytes
+ agent-team/evidence/T-152/before/before-render.log | 1109 +++++++++++++++++++
+ .../before/render-smoke-negative-score-1000.png    |  Bin 0 -> 42538 bytes
+ .../T-152/before/render-smoke-negative-score.png   |  Bin 0 -> 24806 bytes
+ .../T-152/before/render-smoke-title-ship.png       |  Bin 0 -> 27176 bytes
+ agent-team/evidence/T-152/before/render-smoke.json |   12 +
+ agent-team/evidence/T-152/before/render-smoke.png  |  Bin 0 -> 25212 bytes
+ agent-team/evidence/T-152/compare.txt              |    7 +
+ agent-team/evidence/T-152/feature-map-line.txt     |   17 +
+ agent-team/evidence/T-152/neg-a.diff               |    9 +
+ agent-team/evidence/T-152/neg-b.diff               |    9 +
+ agent-team/evidence/T-152/neg-c.diff               |    9 +
+ agent-team/evidence/T-152/negative.txt             |   28 +
+ agent-team/evidence/T-152/precheck.txt             |   31 +
+ src/config.js                                      |    5 +
+ src/render.js                                      |   18 +-
+ tests/render.test.js                               |   76 +-
+ 23 files changed, 2460 insertions(+), 18 deletions(-)
+
+Outside evidence: 5 + 18 + 76 = 99 changed lines (81 added, 18 removed), under 100.
+Nothing in expected/, scenarios/ or scripts/ changes.

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import config from '../src/config.js';
 import {
   COLORS, drawExplosions, drawGauge, drawScores, drawShips, explosionPieces, fitCanvas, fitScale, gaugeLayout,
@@ -269,7 +270,7 @@ test('drawExplosions: nothing without explosions; strokes in the ship colour wit
   drawExplosions(ctx, state);
   assert.equal(JSON.stringify(state), before);
   assert.equal(calls.filter(([k]) => k === 'stroke').length, 1);
-  assert.deepEqual(styles, [COLORS.ships[boom.ship]]);
+  assert.deepEqual(styles, [config.colors.ships[boom.ship]]);
   assert.equal(calls.filter(([k]) => k === 'moveTo').length, 6);
   assert.ok(!calls.some(([k]) => /fill/i.test(String(k))), 'outline only');
 });
@@ -289,11 +290,11 @@ test('drawScores: player 1 top-left, player 2 top-right, each in its ship colour
   const [p1, p2] = texts;
   assert.equal(p1.text, '-2');
   assert.ok(p1.x >= 0 && p1.x < W / 4 && p1.y >= 0 && p1.y < H / 4, JSON.stringify(p1));
-  assert.equal(p1.color, COLORS.ships[0]);
+  assert.equal(p1.color, config.colors.ships[0]);
   assert.equal(p2.text, '7');
   assert.ok(p2.x > (3 * W) / 4 && p2.x <= W && p2.y >= 0 && p2.y < H / 4, JSON.stringify(p2));
   assert.equal(p2.align, 'right', 'right-aligned so the text stays inside the map');
-  assert.equal(p2.color, COLORS.ships[1]);
+  assert.equal(p2.color, config.colors.ships[1]);
   assert.deepEqual(state, copy, 'state unchanged');
 });
 
@@ -376,7 +377,7 @@ test('drawShips: only a spawn-protected ship is drawn below full opacity; global
     strokes.forEach((s, i) => {
       assert.ok(Math.abs(s.alpha - want[i]) < 1e-9, `clock ${clock}, ship ${i}: alpha ${s.alpha}, want ${want[i]}`);
       assert.equal(s.alpha < 1, isSpawnProtected(state, i) && clock % P !== 0, `ship ${i} below 1 only when protected`);
-      assert.equal(s.color, COLORS.ships[i]);
+      assert.equal(s.color, config.colors.ships[i]);
     });
     assert.equal(t.globalAlpha, 1, 'globalAlpha left at 1 for the gauges and anything drawn later');
     assert.deepEqual(state, copy, 'state unchanged');
@@ -405,7 +406,7 @@ test('respawn turn with an explosion running: only the respawned protected ship 
 
     const one = alphaCtx();
     drawShips(one.ctx, state);
-    assert.deepEqual(one.strokes.map((s) => s.color), COLORS.ships);
+    assert.deepEqual(one.strokes.map((s) => s.color), config.colors.ships);
     assert.equal(one.strokes[0].alpha, 1);
     assert.ok(Math.abs(one.strokes[1].alpha - want) < 1e-9, `clock ${clock}: ${one.strokes[1].alpha}`);
     assert.equal(one.t.globalAlpha, 1);
@@ -421,7 +422,7 @@ test('respawn turn with an explosion running: only the respawned protected ship 
     const faded = calls.filter((c) => /^(stroke|strokeRect|fill|fillRect|fillText)$/.test(c.k) && c.alpha !== 1);
     assert.equal(faded.length, 1, `exactly one faded draw call: ${JSON.stringify(faded)}`);
     assert.ok(Math.abs(faded[0].alpha - want) < 1e-9);
-    assert.equal(strokes[1].color, COLORS.ships[1], 'explosion stroke in ship 1 colour');
+    assert.equal(strokes[1].color, config.colors.ships[1], 'explosion stroke in ship 1 colour');
     assert.equal(strokes[1].alpha, 1, 'explosion pieces at full opacity');
     assert.equal(strokes[3], faded[0], 'the faded call is ship 1 outline, after the explosion and ship 0');
     assert.ok(strokes.slice(4).length > 0 && strokes.slice(4).every((c) => c.alpha === 1), 'gauge at full opacity');
@@ -517,7 +518,7 @@ test('drawFrame draws the title last: strokeText "DELTA FRAY", centred at worldW
     assert.ok(last.args[2] >= 0 && last.args[2] < config.worldHeight / 2, `${name}: y ${last.args[2]} in the top half`);
     assert.equal(last.args[2], config.titleTop);
     assert.equal(last.font, `${config.titleFontSize}px monospace`);
-    assert.equal(last.strokeStyle, COLORS.dim);
+    assert.equal(last.strokeStyle, config.colors.dim);
     assert.equal(last.globalAlpha, 1, `${name}: the title never blinks with a protected ship`);
     assert.ok(!draws.some((c) => /^fill/.test(c.k) && c.args?.[0] === 'DELTA FRAY'), `${name}: no filled title`);
     assert.equal(texts.filter((c) => c.k === 'strokeText').length, 1, `${name}: one title`);
@@ -568,5 +569,66 @@ test('the title comes from config at call time, upper-cased, and does not depend
   } finally {
     config.titleText = saved.text;
     config.titleTop = saved.top;
+  }
+});
+
+const drawnColors = (draw) => {
+  const { ctx, calls } = settingsCtx();
+  draw(ctx);
+  return calls.filter((c) => DRAW.test(c.k)).map((c) => (/^fill/.test(c.k) ? c.fillStyle : c.strokeStyle));
+};
+
+test('colors are read from config at call time', () => {
+  assert.equal(COLORS, config.colors, 'render.js COLORS is the config object');
+  const saved = { ...config.colors };
+  const [background, dim, p1, p2] = ['#101112', '#202122', '#303132', '#404142'];
+  const base = createInitialState();
+  try {
+    Object.assign(config.colors, { background, dim, ships: [p1, p2] });
+    for (const [turn, own] of [p1, p2].entries()) {
+      for (const [phase, gauge] of [['power', [own, own]], ['direction', [dim, dim, dim, own]]]) {
+        const state = { ...base, turn, gauge: { ...base.gauge, phase, power: 0.6, needle: 30 } };
+        const want = [background, dim, p1, p2, p1, p2, ...gauge, dim];
+        assert.deepEqual(drawnColors((ctx) => drawFrame(ctx, state)), want, `turn ${turn} ${phase}`);
+      }
+    }
+    const explosions = [{ ...boom, ship: 0 }, { ...boom, ship: 1 }];
+    assert.deepEqual(drawnColors((ctx) => drawExplosions(ctx, { explosions })), [p1, p2]);
+  } finally {
+    Object.assign(config.colors, saved);
+  }
+});
+
+const channel = (hex, i) => {
+  const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+const luminance = (hex) => 0.2126 * channel(hex, 1) + 0.7152 * channel(hex, 3) + 0.0722 * channel(hex, 5);
+
+test('line colors have at least 3:1 contrast against the background', (t) => {
+  const { background, dim, ships } = config.colors;
+  const ratios = [dim, ...ships].map((color) => {
+    const [lo, hi] = [luminance(background), luminance(color)].sort((a, b) => a - b);
+    return { color, ratio: (hi + 0.05) / (lo + 0.05) };
+  });
+  for (const { color, ratio } of ratios) t.diagnostic(`${color}: ${ratio.toFixed(2)}:1`);
+  for (const { color, ratio } of ratios) assert.ok(ratio >= 3, `${color}: ${ratio.toFixed(2)}:1`);
+});
+
+test('ship colors are six-digit hex and not pure primaries', () => {
+  for (const color of config.colors.ships) {
+    assert.match(color, /^#[0-9a-f]{6}$/i);
+    assert.ok(!['#ff0000', '#0000ff', '#ffff00'].includes(color.toLowerCase()), `${color} is a pure primary`);
+  }
+});
+
+test('no color literal in src/ outside config.js', () => {
+  const src = new URL('../src/', import.meta.url);
+  const files = readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.js') && f !== 'config.js');
+  assert.ok(files.includes('render.js'), 'render.js is scanned');
+  for (const file of files) {
+    const text = readFileSync(new URL(file.replaceAll('\\', '/'), src), 'utf8');
+    const found = text.match(/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b(?:rgb|hsl)a?\(/gi) ?? [];
+    assert.deepEqual(found, [], `${file} holds a color literal`);
   }
 });

@@ -1,0 +1,31 @@
+T-152 precheck, read on BASE before any edit
+BASE: ea4cef646b15e86e97e4b0f05b5439213410d935
+
+Color lines of COLORS in src/render.js on BASE (lines 7 to 9):
+  background: '#05060f',
+  dim: '#9aa5b8',
+  ships: ['#4fd1ff', '#ff6b6b'],
+
+Grep for COLORS in src/, tests/ and scripts/ (paths shortened to be relative to <wt>):
+scripts/smoke.mjs:361:  const { COLORS } = await import('/src/render.js');
+scripts/smoke.mjs:376:    const color = COLORS.ships[i % COLORS.ships.length];
+scripts/smoke.mjs:518:  const { COLORS } = await import('/src/render.js');
+scripts/smoke.mjs:529:    const color = COLORS.ships[i];
+src/render.js:6:export const COLORS = {
+src/render.js:32:  ctx.fillStyle = COLORS.background;
+src/render.js:34:  ctx.strokeStyle = COLORS.dim;
+src/render.js:39:const shipColor = (i) => COLORS.ships[i % COLORS.ships.length];
+src/render.js:103:  const color = phase === 'power' ? shipColor(state.turn) : COLORS.dim;
+src/render.js:115:  ctx.strokeStyle = COLORS.dim;
+src/render.js:203:  ctx.strokeStyle = COLORS.dim;
+tests/render.test.js:5:  COLORS, drawExplosions, drawGauge, drawScores, drawShips, explosionPieces, fitCanvas, fitScale, gaugeLayout,
+tests/render.test.js:272:  assert.deepEqual(styles, [COLORS.ships[boom.ship]]);
+tests/render.test.js:292:  assert.equal(p1.color, COLORS.ships[0]);
+tests/render.test.js:296:  assert.equal(p2.color, COLORS.ships[1]);
+tests/render.test.js:379:      assert.equal(s.color, COLORS.ships[i]);
+tests/render.test.js:408:    assert.deepEqual(one.strokes.map((s) => s.color), COLORS.ships);
+tests/render.test.js:424:    assert.equal(strokes[1].color, COLORS.ships[1], 'explosion stroke in ship 1 colour');
+tests/render.test.js:520:    assert.equal(last.strokeStyle, COLORS.dim);
+
+Result: matches the brief's Context (same colors, same uses, smoke.mjs scorePixelsProbe and blankCaptureProbe, no other test file).
+A Grep for hex, rgb( and hsl( text in src/ finds only the three color lines above.
