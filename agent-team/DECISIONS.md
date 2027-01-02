@@ -615,3 +615,8 @@ Context: answers the main session's question about the T-152 ship colors #4d9bff
 Applied by the human, 2027-01-01: T-102's proposed scripts/child-process.mjs and tests/child-process.test.js and T-103's proposed scripts/guards.sh (checks/T-102-T-103-apply, PR #179) at 75a8118
 Applied by the human, 2027-01-01: T-145 H1 and H2 (workspace triage.md and night-shift.md) and T-146 H1 (workspace run-task.md)
 Context: the main session checked that the three T-102 and T-103 files on master have the same blob hashes as the proposed files, and that the three workspace files equal the prepared copies. T-146 set to DONE after its four checks passed. T-145 stays DRAFT: its template build has no go-ahead. FEATURE_MAP and REPEATS updated; five BACKLOG lines moved to BACKLOG_ARCHIVE.md.
+Merged by the human, 2027-01-02: bookkeeping/2027-01-01 (PR #178) at 296c780
+Merged by the human, 2027-01-02: task/T-152-palette (PR #177) at b04fd33
+Decided by human in session, 2027-01-02: "PR#177 and PR#178 merged. clean up. start building T-153"
+Context: T-152 set to DONE, its FEATURE_MAP text added, two BACKLOG lines archived. Clean up: the T-152 and old bookkeeping worktrees and eight local branches whose commits are all on master were removed. T-153 was already READY; its build started. Not a merge approval for T-153.
+Agent decision, 2027-01-02 (T-153): also changed the existing render test "colors are read from config at call time", because it lists every drawn color and the labels add two. Options, Why and Undo: T-153.md ## Decisions.
