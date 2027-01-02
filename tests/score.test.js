@@ -2,6 +2,7 @@ import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import config from '../src/config.js';
 import { createInitialState, currentScores, endTurn, resolveMove, scoreMove } from '../src/rules.js';
+import { startScoreCues, stepScoreCues } from '../src/input.js';
 
 const original = structuredClone(config);
 afterEach(() => Object.assign(config, structuredClone(original)));
@@ -114,4 +115,64 @@ test('endTurn keeps scores unchanged', () => {
   const ended = endTurn(deepFreeze({ ...after, scores }));
   assert.deepEqual(ended.scores, [-1, 0]);
   assert.equal(ended.turn, 1);
+});
+
+const WALL_P2 = [{ x: 600, y: 200, heading: 0, alive: true }, { x: 80, y: 480, heading: 180, alive: true }];
+const HIT_THEN_WALL_P2 = [{ x: 60, y: 480, heading: 0, alive: true }, { x: 130, y: 480, heading: 180, alive: true }];
+const CUES = [
+  { name: 'kill by player 1', turn: 0, ships: KILL, values: [1] },
+  { name: 'kill by player 2', turn: 1, ships: KILL, values: [1] },
+  { name: 'wall death of player 1', turn: 0, ships: WALL, values: [-2] },
+  { name: 'wall death of player 2', turn: 1, ships: WALL_P2, values: [-2] },
+  { name: 'hit-then-wall by player 1', turn: 0, ships: HIT_THEN_WALL, values: [1, -2] },
+  { name: 'hit-then-wall by player 2', turn: 1, ships: HIT_THEN_WALL_P2, values: [1, -2] },
+];
+const ended = ({ turn, ships }) => play(turn, ships, { distance: config.maxMove, angle: turn === 0 ? 0 : 180 }, [0, 0]);
+
+for (const c of CUES) {
+  test(`score cue start: ${c.name} gives [${c.values}], the same total as scoreMove`, () => {
+    const { after, scores } = ended(c);
+    const { scoreCues } = startScoreCues(after);
+    assert.deepEqual(scoreCues, [{ ship: c.turn, values: c.values, elapsed: 0 }]);
+    assert.equal(scoreCues[0].values.reduce((a, b) => a + b), scores[c.turn]);
+  });
+
+  test(`score cue end: ${c.name}, there at scoreCueMs - 1 and gone at scoreCueMs`, () => {
+    const late = stepScoreCues(deepFreeze(startScoreCues(ended(c).after)), config.scoreCueMs - 1);
+    assert.deepEqual(late.scoreCues, [{ ship: c.turn, values: c.values, elapsed: config.scoreCueMs - 1 }]);
+    assert.deepEqual(stepScoreCues(deepFreeze(late), 1).scoreCues, []);
+  });
+}
+
+test('no score cue after a plain move or a sweep of a spawn-protected enemy; a running cue is left alone', () => {
+  const spawn = config.spawns[1];
+  const sweep = [{ x: spawn.x - 90, y: spawn.y, heading: 0, alive: true }, { ...spawn, alive: true, unmovedSinceSpawn: true }];
+  const scoreCues = [{ ship: 0, values: [1], elapsed: 700 }];
+  for (const [ships, move] of [[KILL, { distance: 10, angle: 270 }], [sweep, { distance: 100, angle: 0 }]]) {
+    const { after } = play(0, ships, move, [0, 0]);
+    assert.equal(startScoreCues(after), after);
+    assert.deepEqual(startScoreCues({ ...after, scoreCues }).scoreCues, scoreCues);
+  }
+});
+
+test('a second score cue replaces the same player\'s old one at elapsed 0 and keeps the other player\'s', () => {
+  const other = { ship: 1, values: [1], elapsed: 300 };
+  const running = [{ ship: 0, values: [1], elapsed: 900 }, other];
+  const state = deepFreeze({ ...ended(CUES[2]).after, scoreCues: running });
+  const copy = structuredClone(state);
+  const next = startScoreCues(state);
+  assert.deepEqual(next.scoreCues, [other, { ship: 0, values: [-2], elapsed: 0 }]);
+  assert.deepEqual(stepScoreCues(deepFreeze(next), 50).scoreCues.map((c) => c.elapsed), [350, 50]);
+  assert.deepEqual(state, copy, 'state unchanged');
+});
+
+test('score cues read points and time from config at call time; no cue or no time returns the same state', () => {
+  Object.assign(config, { scoreKill: 5, scoreWall: -7, scoreCueMs: 40 });
+  const state = deepFreeze(startScoreCues(ended(CUES[4]).after));
+  assert.deepEqual(state.scoreCues[0].values, [5, -7]);
+  assert.equal(stepScoreCues(state, 39).scoreCues.length, 1);
+  assert.equal(stepScoreCues(state, 40).scoreCues.length, 0);
+  assert.equal(stepScoreCues(state, 0), state);
+  const none = deepFreeze(createInitialState());
+  assert.equal(stepScoreCues(none, 10), none);
 });

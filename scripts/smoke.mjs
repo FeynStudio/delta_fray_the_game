@@ -450,6 +450,33 @@ async function titleShipProbe(gauge) {
   return want;
 }
 
+async function scoreCueProbe(ended) {
+  const cfg = (await import('/src/config.js')).default;
+  const g = window.__game;
+  const play = (turn, places) => {
+    const s = g.getState();
+    s.ships = places.map((place, i) => ({ ...s.ships[i], ...place, alive: true }));
+    s.turn = turn;
+    s.gauge = { ...s.gauge, phase: 'power', power: 1, backward: false };
+    g.setState(s);
+    g.press('Space');
+    const d = g.getState();
+    d.gauge = { ...d.gauge, needle: 0 };
+    g.setState(d);
+    g.press('Space');
+    g.step(cfg.moveAnimMs);
+  };
+  play(0, [{ x: 200, y: 480, heading: 0 }, { x: 300, y: 490, heading: 180 }]);
+  play(1, [{ x: 60, y: 480, heading: 0 }, { x: 130, y: 480, heading: 180 }]);
+  g.step(cfg.moveAnimMs / 2);
+  if (ended) g.step(cfg.scoreCueMs);
+  const cues = [{ ship: 0, values: [cfg.scoreKill] }, { ship: 1, values: [cfg.scoreKill, cfg.scoreWall] }];
+  return {
+    scores: [cfg.scoreStart + cfg.scoreKill, cfg.scoreStart + cfg.scoreKill + cfg.scoreWall],
+    cues: ended ? [] : cues,
+  };
+}
+
 const headingOff = (s, want) => Math.abs((((s.ships[0].heading - want.angle) % 360) + 540) % 360 - 180) > 1e-6;
 
 function backwardMidWrong(s, want) {
@@ -512,6 +539,12 @@ function titleShipWrong(s, want) {
     return `ship 0 (alive ${ship.alive}) at (${ship.x}, ${ship.y}) is not under the title, wanted (${want.x}, ${want.y})`;
   }
   return null;
+}
+
+function scoreCueWrong(s, want) {
+  const got = { scores: s.scores, cues: (s.scoreCues ?? []).map(({ ship, values }) => ({ ship, values })) };
+  return JSON.stringify(got) === JSON.stringify(want) ? null
+    : `wanted scores and cues ${JSON.stringify(want)}, got ${JSON.stringify(got)}`;
 }
 
 async function blankCaptureProbe(base64) {
@@ -622,6 +655,8 @@ const FEATURES = {
     await scoreShot(browser, url, shots, '-negative-score', FULL_HD, [-12, -7]);
     await scoreShot(browser, url, shots, '-negative-score-1000', SQUARE_2X, [-12, -7]);
     await stateShot(browser, url, shots, '-title-ship', titleShipProbe, [GAUGE], titleShipWrong);
+    await stateShot(browser, url, shots, '-score-cue', scoreCueProbe, [false], scoreCueWrong);
+    await stateShot(browser, url, shots, '-score-cue-after', scoreCueProbe, [true], scoreCueWrong);
     return {
       'one canvas': r1.canvases === 1,
       'fits the 1920x1080 window': r1.fits === true,

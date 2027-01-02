@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import config from '../src/config.js';
 import {
   COLORS, drawExplosions, drawGauge, drawScores, drawShips, explosionPieces, fitCanvas, fitScale, gaugeLayout,
-  drawFrame, drawTitle, protectionAlpha, shipPoints,
+  drawFrame, drawScoreLabels, drawTitle, protectionAlpha, shipPoints,
 } from '../src/render.js';
 import { createInitialState, isSpawnProtected } from '../src/rules.js';
 
@@ -544,11 +544,68 @@ test('the scores of the next frame are not drawn with the title font or letter s
   drawFrame(ctx, state);
   calls.length = 0;
   drawFrame(ctx, state);
-  const scores = calls.filter((c) => c.k === 'fillText');
-  assert.equal(scores.length, 2);
-  for (const c of scores) {
-    assert.equal(c.font, `${config.scoreFontSize}px monospace`);
-    assert.equal(c.letterSpacing, '0px');
+  const texts = calls.filter((c) => c.k === 'fillText');
+  const number = `${config.scoreFontSize}px monospace`, label = `${config.scoreLabelFontSize}px monospace`;
+  assert.deepEqual(texts.map((c) => [c.args[0], c.font]), [['4', number], ['-1', number], ['P1', label], ['P2', label]]);
+  for (const c of texts) assert.equal(c.letterSpacing, '0px');
+});
+
+const labelCalls = (state, draw = drawScoreLabels) => {
+  const { ctx, calls, o } = settingsCtx();
+  draw(ctx, state);
+  assert.equal(o.globalAlpha, 1);
+  return calls.filter((c) => c.k === 'fillText');
+};
+const cueState = (...cues) => deepFreeze({
+  ...createInitialState(), scoreCues: cues.map(([ship, values]) => ({ ship, values, elapsed: 0 })),
+});
+
+test('drawScoreLabels: the exact text of every cue for both players, full strength, state unchanged', () => {
+  const { scoreKill: kill, scoreWall: wall } = config;
+  const rows = [
+    [cueState(), 'P1', 'P2'],
+    [createInitialState(), 'P1', 'P2'],
+    [cueState([0, [kill]]), 'P1 +1', 'P2'],
+    [cueState([1, [kill]]), 'P1', '+1 P2'],
+    [cueState([0, [wall]]), 'P1 -2', 'P2'],
+    [cueState([1, [wall]]), 'P1', '-2 P2'],
+    [cueState([0, [kill, wall]]), 'P1 +1 -2', 'P2'],
+    [cueState([1, [kill, wall]]), 'P1', '+1 -2 P2'],
+    [cueState([1, [kill, wall]], [0, [kill]]), 'P1 +1', '+1 -2 P2'],
+  ];
+  for (const [state, ...want] of rows) {
+    const copy = structuredClone(state);
+    const texts = labelCalls(state);
+    assert.deepEqual(texts.map((c) => c.args[0]), want);
+    assert.ok(texts.every((c) => c.globalAlpha === 1));
+    assert.deepEqual(state, copy, 'state unchanged');
+  }
+});
+
+test('drawScoreLabels: place, alignment, size and color come from config, below a number that never moves', () => {
+  const saved = structuredClone(config);
+  const check = () => {
+    const m = config.scoreMargin, y = m + config.scoreFontSize + config.scoreLabelGap;
+    const want = [[m, 'left'], [W - m, 'right']].map(([x, align], i) => (
+      [x, y, align, 'top', `${config.scoreLabelFontSize}px monospace`, config.colors.ships[i]]));
+    const numbers = [cueState(), cueState([0, [1]], [1, [1, -2]])].map((state) => {
+      const texts = labelCalls(state, drawFrame);
+      assert.deepEqual(texts.slice(2).map((c) => (
+        [c.args[1], c.args[2], c.textAlign, c.textBaseline, c.font, c.fillStyle])), want);
+      return texts.slice(0, 2);
+    });
+    assert.deepEqual(numbers[0], numbers[1], 'the numbers are drawn the same with and without a cue');
+    assert.ok(numbers[0].every((c) => y > c.args[2] + config.scoreFontSize), 'labels start below the numbers');
+  };
+  check();
+  try {
+    Object.assign(config, { scoreMargin: 30, scoreFontSize: 40, scoreLabelGap: 7, scoreLabelFontSize: 11, scoreLabels: ['A', 'B'] });
+    config.colors.ships = ['#303132', '#404142'];
+    check();
+    assert.deepEqual(labelCalls(cueState([0, [1]])).map((c) => c.args[0]), ['A +1', 'B']);
+  } finally {
+    Object.assign(config.colors, saved.colors);
+    Object.assign(config, { ...saved, colors: config.colors });
   }
 });
 
@@ -588,7 +645,7 @@ test('colors are read from config at call time', () => {
     for (const [turn, own] of [p1, p2].entries()) {
       for (const [phase, gauge] of [['power', [own, own]], ['direction', [dim, dim, dim, own]]]) {
         const state = { ...base, turn, gauge: { ...base.gauge, phase, power: 0.6, needle: 30 } };
-        const want = [background, dim, p1, p2, p1, p2, ...gauge, dim];
+        const want = [background, dim, p1, p2, p1, p2, p1, p2, ...gauge, dim];
         assert.deepEqual(drawnColors((ctx) => drawFrame(ctx, state)), want, `turn ${turn} ${phase}`);
       }
     }

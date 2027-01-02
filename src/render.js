@@ -187,6 +187,21 @@ export function drawScores(ctx, state) {
   });
 }
 
+export function drawScoreLabels(ctx, state) {
+  const m = config.scoreMargin;
+  ctx.font = `${config.scoreLabelFontSize}px monospace`;
+  ctx.textBaseline = 'top';
+  config.scoreLabels.forEach((label, i) => {
+    const right = i % 2 === 1;
+    const cue = (state.scoreCues ?? []).find((c) => c.ship === i);
+    const values = (cue?.values ?? []).map((v) => (v > 0 ? `+${v}` : String(v)));
+    ctx.textAlign = right ? 'right' : 'left';
+    ctx.fillStyle = shipColor(i);
+    ctx.fillText((right ? [...values, label] : [label, ...values]).join(' '),
+      right ? config.worldWidth - m : m, m + config.scoreFontSize + config.scoreLabelGap);
+  });
+}
+
 export function drawTitle(ctx) {
   ctx.save();
   ctx.font = `${config.titleFontSize}px monospace`;
@@ -204,6 +219,7 @@ export function drawTitle(ctx) {
 export function drawFrame(ctx, state) {
   drawMap(ctx);
   drawScores(ctx, state);
+  drawScoreLabels(ctx, state);
   drawExplosions(ctx, state);
   drawShips(ctx, state);
   drawGauge(ctx, state);
