@@ -1,0 +1,19 @@
+T-153 precheck, 2027-01-02, on a clean worktree before any edit
+
+BASE (git -C <wt> rev-parse HEAD): b04fd33cfa4e62373abbb91ad7f03013a640ff53
+T-152 merge commit on BASE: b04fd33 "Merge pull request #177 from FeynStudio/task/T-152-palette" (BASE itself)
+
+Where the colors live on BASE
+  src/config.js, config.colors: background '#05060f', dim '#9aa5b8', ships ['#4d9bff', '#ff4d4d'].
+  src/render.js reads config.colors at call time; shipColor(i) gives the ship color.
+  COLORS in src/render.js is exported as the same object.
+  tests/render.test.js bans color literals in src/ outside config.js.
+
+Grep tool, pattern scoreCue|scoreLabel, in src/, tests/ and scripts/: no matches.
+
+Brief's Context compared with the files on BASE
+  As described: scoreMove (src/rules.js), startExplosions and stepExplosions (src/input.js), press() and step()
+  (src/game.js), drawScores and drawFrame order (src/render.js), stateShot and scorePixelsProbe (scripts/smoke.mjs).
+  Different: T-152 added the test "colors are read from config at call time" to tests/render.test.js. It lists the
+  color of every draw call of drawFrame in order, two score texts included. Two label texts add two entries to that
+  list, so this test has to change as well as the next-frame test the brief names. See the Agent decision in handoff.md.
