@@ -1,0 +1,18 @@
+T-153 scope, 2027-01-02
+Command: git -C <wt> diff --stat b04fd33cfa4e62373abbb91ad7f03013a640ff53
+Run with the evidence staged, before scope.txt and handoff.md were written (both are in agent-team/evidence/T-153/).
+
+Files outside agent-team/evidence/T-153/ (all of them, all named in Allowed):
+ scripts/smoke.mjs                                  |   35 +
+ src/config.js                                      |    4 +
+ src/game.js                                        |    7 +-
+ src/input.js                                       |   17 +
+ src/render.js                                      |   16 +
+ tests/game.test.js                                 |   39 +
+ tests/render.test.js                               |   71 +-
+ tests/score.test.js                                |   61 +
+
+240 added and 10 removed, 250 changed lines outside evidence (limit 400).
+The other 28 files are all under agent-team/evidence/T-153/; the whole stat reads
+ 36 files changed, 3887 insertions(+), 10 deletions(-)
+src/rules.js, expected/, scenarios/ and the brief are not in the list.

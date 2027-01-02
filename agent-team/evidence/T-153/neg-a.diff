@@ -1,0 +1,9 @@
+diff --git a/src/input.js b/src/input.js
+index 2c936df..30015a0 100644
+--- a/src/input.js
++++ b/src/input.js
+@@ -127,3 +127,3 @@ export function stepScoreCues(state, ms) {
+     .map((c) => ({ ...c, elapsed: c.elapsed + ms }))
+-    .filter((c) => c.elapsed < config.scoreCueMs);
++    .filter((c) => c.elapsed < 2 * config.scoreCueMs);
+   return { ...state, scoreCues };

@@ -1,0 +1,9 @@
+diff --git a/src/game.js b/src/game.js
+index b6c3025..f268e32 100644
+--- a/src/game.js
++++ b/src/game.js
+@@ -35,3 +35,3 @@ function step(ms) {
+   if (wasMoving && !state.anim) {
+-    if (scores) state = startScoreCues({ ...state, scores });
++    if (scores) state = { ...state, scores };
+     state = endTurn(startExplosions(state));

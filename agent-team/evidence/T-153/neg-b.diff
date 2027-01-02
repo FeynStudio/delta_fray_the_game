@@ -1,0 +1,8 @@
+diff --git a/src/input.js b/src/input.js
+index 2c936df..1fcb2c3 100644
+--- a/src/input.js
++++ b/src/input.js
+@@ -117,3 +117,2 @@ export function startScoreCues(state) {
+   const values = kills.map(() => config.scoreKill);
+-  if (state.ships[state.turn].alive === false) values.push(config.scoreWall);
+   if (values.length === 0) return state;
