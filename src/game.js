@@ -1,6 +1,7 @@
 import { createInitialState, endTurn, resolveMove, scoreMove } from './rules.js';
 import {
-  keyFromEvent, moveFromGauge, pressKey, startExplosions, startMove, stepExplosions, stepGauge, stepMove,
+  keyFromEvent, moveFromGauge, pressKey, startExplosions, startMove, startScoreCues, stepExplosions, stepGauge, stepMove,
+  stepScoreCues,
 } from './input.js';
 import { drawFrame, fitCanvas } from './render.js';
 import log from './log.js';
@@ -30,9 +31,9 @@ function step(ms) {
   state = { ...state, clock: (state.clock ?? 0) + ms };
   const wasMoving = Boolean(state.anim);
   const scores = state.anim?.scores;
-  state = stepMove(stepGauge(stepExplosions(state, ms), ms), ms);
+  state = stepMove(stepGauge(stepScoreCues(stepExplosions(state, ms), ms), ms), ms);
   if (wasMoving && !state.anim) {
-    if (scores) state = { ...state, scores };
+    if (scores) state = startScoreCues({ ...state, scores });
     state = endTurn(startExplosions(state));
   }
 }

@@ -1,0 +1,36 @@
+T-153 unit tests on the code committed as 8315afe, 2027-01-02 (run just before that commit, same file contents)
+Command: node --test <wt>/tests/score.test.js <wt>/tests/game.test.js <wt>/tests/render.test.js
+Shortened: only the tests that are new or changed in this task and the totals are kept; every other line was a pass too.
+The full list is in after/after-render.log, which ran on the commit itself.
+
+tests/game.test.js
+✔ score cue after a hit: starts in the step the score changes and ends after scoreCueMs (0.3344ms)
+✔ the next player can lock and launch while a score cue shows, and both players' cues can show at once (1.0614ms)
+
+tests/render.test.js
+✔ the scores of the next frame are not drawn with the title font or letter spacing (0.2605ms)
+✔ drawScoreLabels: the exact text of every cue for both players, full strength, state unchanged (0.6649ms)
+✔ drawScoreLabels: place, alignment, size and color come from config, below a number that never moves (0.8783ms)
+✔ colors are read from config at call time (0.5631ms)
+
+tests/score.test.js
+✔ score cue start: kill by player 1 gives [1], the same total as scoreMove (0.2699ms)
+✔ score cue end: kill by player 1, there at scoreCueMs - 1 and gone at scoreCueMs (0.2933ms)
+✔ score cue start: kill by player 2 gives [1], the same total as scoreMove (0.1011ms)
+✔ score cue end: kill by player 2, there at scoreCueMs - 1 and gone at scoreCueMs (0.099ms)
+✔ score cue start: wall death of player 1 gives [-2], the same total as scoreMove (0.1127ms)
+✔ score cue end: wall death of player 1, there at scoreCueMs - 1 and gone at scoreCueMs (0.1311ms)
+✔ score cue start: wall death of player 2 gives [-2], the same total as scoreMove (0.1358ms)
+✔ score cue end: wall death of player 2, there at scoreCueMs - 1 and gone at scoreCueMs (0.1235ms)
+✔ score cue start: hit-then-wall by player 1 gives [1,-2], the same total as scoreMove (0.1613ms)
+✔ score cue end: hit-then-wall by player 1, there at scoreCueMs - 1 and gone at scoreCueMs (0.1465ms)
+✔ score cue start: hit-then-wall by player 2 gives [1,-2], the same total as scoreMove (0.1066ms)
+✔ score cue end: hit-then-wall by player 2, there at scoreCueMs - 1 and gone at scoreCueMs (0.1256ms)
+✔ no score cue after a plain move or a sweep of a spawn-protected enemy; a running cue is left alone (0.2901ms)
+✔ a second score cue replaces the same player's old one at elapsed 0 and keeps the other player's (0.3185ms)
+✔ score cues read points and time from config at call time; no cue or no time returns the same state (0.2335ms)
+
+ℹ tests 95
+ℹ pass 95
+ℹ fail 0
+ℹ skipped 0

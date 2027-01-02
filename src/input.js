@@ -111,3 +111,20 @@ export function stepExplosions(state, ms) {
     .filter((e) => e.elapsed < config.explosionMs);
   return { ...state, explosions };
 }
+
+export function startScoreCues(state) {
+  const kills = state.ships.filter((ship, i) => i !== state.turn && ship.alive === false);
+  const values = kills.map(() => config.scoreKill);
+  if (state.ships[state.turn].alive === false) values.push(config.scoreWall);
+  if (values.length === 0) return state;
+  const others = (state.scoreCues ?? []).filter((c) => c.ship !== state.turn);
+  return { ...state, scoreCues: [...others, { ship: state.turn, values, elapsed: 0 }] };
+}
+
+export function stepScoreCues(state, ms) {
+  if (!state.scoreCues || !(ms > 0)) return state;
+  const scoreCues = state.scoreCues
+    .map((c) => ({ ...c, elapsed: c.elapsed + ms }))
+    .filter((c) => c.elapsed < config.scoreCueMs);
+  return { ...state, scoreCues };
+}

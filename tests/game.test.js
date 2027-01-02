@@ -378,6 +378,45 @@ test('scores add up over several turns; turn and gauge behave as before', () => 
   assert.deepEqual(game.getState().scores, [-1, 1], 'later steps never change the scores');
 });
 
+const HIT = [{ x: 200, y: 480, heading: 0, alive: true }, { x: 300, y: 490, heading: 180, alive: true }];
+
+test('score cue after a hit: starts in the step the score changes and ends after scoreCueMs', () => {
+  const cue = { ship: 0, values: [config.scoreKill] };
+  launchFrom(0, HIT, 1, 0);
+  game.step(T() - 1);
+  assert.deepEqual(game.getState().scoreCues ?? [], [], 'no cue before the move ends');
+  assert.deepEqual(game.getState().scores, [0, 0]);
+  game.step(1);
+  assert.deepEqual(game.getState().scoreCues, [{ ...cue, elapsed: 0 }]);
+  assert.deepEqual(game.getState().scores, [config.scoreKill, 0]);
+  game.step(config.scoreCueMs - 1);
+  assert.deepEqual(game.getState().scoreCues, [{ ...cue, elapsed: config.scoreCueMs - 1 }]);
+  game.step(1);
+  assert.deepEqual(game.getState().scoreCues, []);
+  assert.deepEqual(game.getState().scores, [config.scoreKill, 0]);
+});
+
+test('the next player can lock and launch while a score cue shows, and both players\' cues can show at once', () => {
+  launchFrom(0, HIT, 1, 0);
+  game.step(T());
+  const s = game.getState();
+  game.setState({
+    ...s, ships: [{ x: 60, y: 480, heading: 0, alive: true }, { x: 130, y: 480, heading: 180, alive: true }],
+  });
+  launch(1, 0);
+  assert.equal(game.getState().gauge.phase, 'moving');
+  assert.equal(game.getState().scoreCues.length, 1, 'launched while the cue shows');
+  game.step(T());
+  const both = game.getState();
+  assert.equal(both.turn, 0, 'the move ended on time');
+  assert.deepEqual(both.scoreCues, [
+    { ship: 0, values: [config.scoreKill], elapsed: T() },
+    { ship: 1, values: [config.scoreKill, config.scoreWall], elapsed: 0 },
+  ]);
+  game.step(config.scoreCueMs - T());
+  assert.deepEqual(game.getState().scoreCues.map((c) => c.ship), [1], 'each cue ends on its own time');
+});
+
 test('a state loaded without scores starts from [0, 0] when a move ends', () => {
   const { scores: _none, ...s } = createInitialState();
   game.setState({ ...s, ships: [{ x: 1200, y: 480, heading: 0, alive: true }, s.ships[1]] });

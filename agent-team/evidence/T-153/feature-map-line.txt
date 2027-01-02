@@ -1,0 +1,10 @@
+Text for agent-team/FEATURE_MAP.md (not edited on this branch)
+
+Section 2, Map & Rendering, "Where it lives", after the Scores (T-012) sentence:
+Score labels and cue (T-153): drawScoreLabels(ctx, state) draws config.scoreLabels ("P1", "P2") one line below each score number (y = config.scoreMargin + config.scoreFontSize + config.scoreLabelGap), same margin and alignment as the number, in the ship color, monospace config.scoreLabelFontSize; drawFrame calls it right after drawScores. While state.scoreCues holds an entry for that player, its values stand on the label's line on the inner side, one space apart, a value above 0 with a "+": kill `P1 +1` / `+1 P2`, wall death `P1 -2` / `-2 P2`, hit-then-wall `P1 +1 -2` / `+1 -2 P2` (both events, kill first, never the net -1). Full strength, no blink or fade. The number itself never moves.
+
+Section 6, Respawn & Turns, "Where it lives", after the Score (T-012) sentence:
+Score cue (T-153): in that same step, right after the new scores are put in and before endTurn, input.startScoreCues(state) sets the entry { ship: state.turn, values, elapsed: 0 } in state.scoreCues, with config.scoreKill for each destroyed enemy, then config.scoreWall if the mover died; a move with no score change adds nothing and leaves a running cue alone. input.stepScoreCues(state, ms) ages the entries on every step and removes them at config.scoreCueMs (1500). One entry per player: a new cue replaces that player's old one, and both players' cues can show at once. Decoration only: play never waits for it. Tests in tests/score.test.js, tests/game.test.js and tests/render.test.js.
+
+smoke.mjs line, at the end:
+Score cue captures (T-153): the render feature also saves render-smoke-score-cue.png (player 1 made a kill, then player 2 a hit-then-wall, half of config.moveAnimMs later: `P1 +1` under 1, `+1 -2 P2` under -1) and render-smoke-score-cue-after.png (config.scoreCueMs later: the same scores, labels alone); scoreCueProbe plays both moves through press() and step(), and scoreCueWrong compares the scores and the ship and values of state.scoreCues with config before and after each capture.

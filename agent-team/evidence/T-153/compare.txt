@@ -1,0 +1,15 @@
+T-153 screenshots, opened one by one with the Read tool on 2027-01-02 and compared by eye (no pixel diff).
+before/ was taken on b04fd33, after/ on 8315afe.
+
+1. before/render-smoke.png: 0 top left in blue, 0 top right in red, no labels.
+2. after/render-smoke.png: same picture; new are "P1" under the left 0 and "P2" under the right 0, each in its ship color. The numbers have not moved.
+3. before/render-smoke-negative-score.png: -12 left, -7 right, no labels.
+4. after/render-smoke-negative-score.png: same picture plus "P1" under -12 and "P2" under -7. The numbers have not moved.
+5. before/render-smoke-negative-score-1000.png: -12 left, -7 right at 1000 x 1000, 2x; no labels.
+6. after/render-smoke-negative-score-1000.png: same picture plus "P1" and "P2"; the numbers have not moved and both labels are inside the border.
+7. before/render-smoke-title-ship.png: ship 1 and its dial in the title, scores 0 and 0, no labels.
+8. after/render-smoke-title-ship.png: same picture plus "P1" and "P2"; both are far from the title, the ship and the dial.
+9. after/render-smoke-score-cue.png: left 1 with "P1 +1" under it, right -1 with "+1 -2 P2" under it. Explosion pieces are still on the map. The cues are inside the border, with a wide gap to the title on both sides.
+10. after/render-smoke-score-cue-after.png: still 1 and -1, now with "P1" and "P2" alone; no explosion pieces left.
+
+Result: in the four pairs only the labels are new; pictures 9 and 10 read as C7 expects; every label and cue is inside the map border and clear of the title.

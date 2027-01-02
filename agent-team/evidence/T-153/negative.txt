@@ -1,0 +1,46 @@
+T-153 negative controls on 8315afe, 2027-01-02. Each .diff was applied with plain `git apply`, run, and undone with
+`git checkout -- <file>`; afterwards git status showed no changed source file.
+
+neg-a.diff (src/input.js: stepScoreCues keeps a cue for twice config.scoreCueMs)
+Command: the item 6 command; exit code 1. The tool cut the middle of its output, so tests/score.test.js was run once more
+alone with the same control: 28 tests, 21 pass, 7 fail.
+Failing in tests/score.test.js:
+  score cue end: kill by player 1, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue end: kill by player 2, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue end: wall death of player 1, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue end: wall death of player 2, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue end: hit-then-wall by player 1, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue end: hit-then-wall by player 2, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cues read points and time from config at call time; no cue or no time returns the same state
+Failing in tests/game.test.js (item 6 run):
+  score cue after a hit: starts in the step the score changes and ends after scoreCueMs
+  the next player can lock and launch while a score cue shows, and both players' cues can show at once
+Not seen: the totals of the item 6 run and the results of the last render tests, which were in the cut part.
+
+neg-b.diff (src/input.js: startScoreCues leaves out the wall value)
+Command: the item 6 command; exit code 1; output cut in the same way, so tests/score.test.js was run once more alone:
+28 tests, 18 pass, 10 fail.
+Failing in tests/score.test.js:
+  score cue start: wall death of player 1 gives [-2], the same total as scoreMove
+  score cue end: wall death of player 1, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue start: wall death of player 2 gives [-2], the same total as scoreMove
+  score cue end: wall death of player 2, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue start: hit-then-wall by player 1 gives [1,-2], the same total as scoreMove
+  score cue end: hit-then-wall by player 1, there at scoreCueMs - 1 and gone at scoreCueMs
+  score cue start: hit-then-wall by player 2 gives [1,-2], the same total as scoreMove
+  score cue end: hit-then-wall by player 2, there at scoreCueMs - 1 and gone at scoreCueMs
+  a second score cue replaces the same player's old one at elapsed 0 and keeps the other player's
+  score cues read points and time from config at call time; no cue or no time returns the same state
+Failing in tests/game.test.js (item 6 run):
+  the next player can lock and launch while a score cue shows, and both players' cues can show at once
+Not seen: the same parts as for neg-a.
+
+neg-c.diff (src/game.js: step() does not call startScoreCues)
+Command: cd <wt> && ./scripts/verify.sh T-153 --feature render --label neg-c; log in neg-c/neg-c-render.log
+dirty: yes (the control itself), PASS guards, PASS lint, FAIL unit tests, FAIL render browser runs,
+FAIL render browser output, RESULT: FAIL
+Failing unit tests (2, both the item 4 tests in tests/game.test.js):
+  score cue after a hit: starts in the step the score changes and ends after scoreCueMs
+  the next player can lock and launch while a score cue shows, and both players' cues can show at once
+Browser run: fails on render-smoke-score-cue.png, wanted cues for ship 0 [1] and ship 1 [1,-2], got none, before and
+after the capture; the scores were right (1 and -1).
