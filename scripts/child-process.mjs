@@ -219,7 +219,7 @@ function checkText(file, text) {
     if (keyed('__proto__')) add(token.line, 'options');
     const open = [];
     inside.forEach((t, k) => {
-      const computed = is(t, 'punct', '[') && (is(inside[k - 1], 'punct', '{') || is(inside[k - 1], 'punct', ','));
+      const computed = is(t, 'punct', '[') && (is(inside[k - 1], 'punct', '{') || is(inside[k - 1], 'punct', ',') || is(inside[k - 1], 'punct', '*') || (['get', 'set', 'async'].some((n) => is(inside[k - 1], 'name', n)) && !isDot(inside[k - 2])));
       if ((is(t, 'punct', '...') || computed) && open[open.length - 1] === '{') add(token.line, 'options');
       if (isOpener(t)) open.push(t.value);
       else if (t.type === 'punct' && CLOSERS.includes(t.value)) open.pop();
