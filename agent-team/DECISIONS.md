@@ -619,3 +619,4 @@ Merged by the human, 2027-01-02: bookkeeping/2027-01-01 (PR #178) at 296c780
 Merged by the human, 2027-01-02: task/T-152-palette (PR #177) at b04fd33
 Decided by human in session, 2027-01-02: "PR#177 and PR#178 merged. clean up. start building T-153"
 Context: T-152 set to DONE, its FEATURE_MAP text added, two BACKLOG lines archived. Clean up: the T-152 and old bookkeeping worktrees and eight local branches whose commits are all on master were removed. T-153 was already READY; its build started. Not a merge approval for T-153.
+Agent decision, 2027-01-02 (T-153): also changed the existing render test "colors are read from config at call time", because it lists every drawn color and the labels add two. Options, Why and Undo: T-153.md ## Decisions.

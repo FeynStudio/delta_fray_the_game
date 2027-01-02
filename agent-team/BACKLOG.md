@@ -108,3 +108,4 @@
 - State in owner prompts or the brief template that an evidence file which condenses command output must say so; T-147 condensed three files without saying it (from T-147 night shift 2026-12-31; phase 1).
 - Raise the contrast limit in tests/render.test.js from 3:1 to 4.5:1 for the two ship colors, because the scores use them as text; both already pass (T-152 design review) (from T-152 night shift 2026-12-31; phase 2). T-160
 - If red looks weak in play, try a slightly lighter player 2 red between #ff4d4d and #ff6b6b in src/config.js to help red-weak players (T-152 design review) (from T-152 night shift 2026-12-31; phase 2). T-161
+- At T-153's close, put the text of agent-team/evidence/T-153/feature-map-line.txt into agent-team/FEATURE_MAP.md (from T-153 2027-01-02; phase 2).
