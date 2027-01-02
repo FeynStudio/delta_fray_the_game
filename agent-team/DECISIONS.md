@@ -609,3 +609,9 @@ Context: "item 2" is the switch of the bookkeeping worktree to the new branch bo
 Merged by the human, 2026-12-31: bookkeeping/2026-12-31 (PR #174) at e601b7a
 Merged by the human, 2026-12-31: human/phase-2-start (PR #175) at ea4cef6. ROADMAP.md now says Current phase: 2, Phase 1 Done, Phase 2 In progress.
 Agent decision, 2026-12-31 (T-152): shortened the four new color tests to keep the change under 100 lines outside evidence. Options, Why and Undo: T-152.md ## Handoff.
+Merged by the human, 2027-01-01: bookkeeping/2026-12-31-2 (PR #176) at a581595
+Decided by human in session, 2027-01-01: "PR#176 merged. re-check steps for T-102 and T-103 as the instructions are out of date and provide me with the updated steps. give me steps for T-145 and T-146 fix. yes i am happy with the new colors, start building T-152."
+Context: answers the main session's question about the T-152 ship colors #4d9bff and #ff4d4d. T-152 was already built and approved by the night shift of 2026-12-31 (PR #177), so nothing was rebuilt. Not a merge approval for PR #177, and not read as an answer to the T-161 question. Updated T-102 and T-103 copy-in steps: agent-team/evidence/T-102/apply-steps-2027-01-01.txt.
+Applied by the human, 2027-01-01: T-102's proposed scripts/child-process.mjs and tests/child-process.test.js and T-103's proposed scripts/guards.sh (checks/T-102-T-103-apply, PR #179) at 75a8118
+Applied by the human, 2027-01-01: T-145 H1 and H2 (workspace triage.md and night-shift.md) and T-146 H1 (workspace run-task.md)
+Context: the main session checked that the three T-102 and T-103 files on master have the same blob hashes as the proposed files, and that the three workspace files equal the prepared copies. T-146 set to DONE after its four checks passed. T-145 stays DRAFT: its template build has no go-ahead. FEATURE_MAP and REPEATS updated; five BACKLOG lines moved to BACKLOG_ARCHIVE.md.
